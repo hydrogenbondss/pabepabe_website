@@ -62,9 +62,9 @@ None of this requires a custom build to fix. The redesign is achievable on Shopi
 - Compare JW Anderson: image-led mega menu with product counts per category (`Bags [58]`), collaborations surfaced as a top-level destination.
 
 ### 4.3 Hero
-- Full-bleed slideshow of campaign photographs with white serif text overlaid directly on the photo ("Functional surrealism" + subtitle).
-- **No CTA button on the hero.** The strongest campaign imagery on the site doesn't lead anywhere.
-- Text-over-photo legibility is fragile (white serif over busy imagery) — on mobile it degrades further.
+- Full-bleed slideshow of campaign photographs; the `" Functional surrealism "` tagline section sits against the hero — on some slides it renders as white serif text directly over busy photography.
+- **No CTA button anywhere in the hero.** The strongest campaign imagery on the site doesn't lead anywhere.
+- Text-over-photo legibility is fragile on the overlaid slides — on mobile it degrades further.
 
 ### 4.4 Homepage body
 - Structure: hero slideshow → KNOB product rail → full-width typographic banners (orange "KNOB MINI", red "The new KNOB SCRIPT") → product grid → newsletter → footer.
@@ -89,11 +89,13 @@ None of this requires a custom build to fix. The redesign is achievable on Shopi
 - "Shipping calculated at checkout" is the only logistics info — no delivery estimates, no returns summary, no policy links.
 - Description is a wall of generic retail copy ("Don't miss out on this signature piece—it's the perfect accessory for anyone with attitude!") — off-brand for an art label.
 - Materials disclosed inconsistently per colorway ("Second Layered Leather" appears on some).
-- Dated "Pin it / Pin on Pinterest" share button.
-- No related-products rail, no reviews, no recently-viewed.
+- Variant UI is inconsistent between products: text pills on KNOB Large, a dropdown on KNOB Mini.
+- Gallery is a plain vertical scroll — no zoom, no thumbnails, no video, no scale reference. Shop Pay dynamic checkout button exists (good), alongside a dated Share/Tweet/Pin-it social row.
+- No breadcrumbs, no related-products rail, no reviews, no recently-viewed.
 
 ### 4.8 Search
-- Full-screen overlay with a large input — actually one of the better components. Keep the pattern, add predictive product results with thumbnails.
+- Full-screen overlay with a large input — visually one of the better components.
+- **No predictive search**: typing "knob" yields no autocomplete or product suggestions; requires manual submit. Modern e-comm standard is instant results with thumbnails.
 
 ### 4.9 Cart
 - **Page-type cart** (`cartType: "page"`) — full page reload to view the cart; no drawer.
@@ -115,9 +117,10 @@ None of this requires a custom build to fix. The redesign is achievable on Shopi
 - **Announcement bar wraps to ~3 lines**, eating a fifth of the first viewport with bad news.
 - Header is standard (hamburger / logo / cart) — fine.
 - **Hero:** white serif text over a busy photo — legibility is poor on small screens; still no CTA. (Mobile best practice for this kind of brand: copy on solid ground, image below — never washed-out text on the photo.)
+- **Header is not sticky** — scroll down and navigation, search, and cart are gone. Sticky header (or a bottom-docked contextual nav, à la Moncler 2026) is table stakes for mobile e-comm.
 - **Menu:** full-screen white overlay with three huge links and nothing else — no imagery, no categories, no series entry points. A missed brand moment; the menu could be a gallery.
 - **Product grid:** 2-across, workable but images are small and cards feel empty.
-- **PDP:** variant pills wrap onto 3 lines ("BLACK ( PREORDER- not available now) - Sold out"); description is an unscannable text wall; **no sticky add-to-cart** — the buy button scrolls away.
+- **PDP:** variant pills wrap onto 3 lines ("BLACK ( PREORDER- not available now) - Sold out"); description is an unscannable text wall; gallery swipes but has no position indicators; **no sticky add-to-cart** — the buy button scrolls away.
 - **Cart:** functional page cart, same gaps as desktop.
 - **Overall:** the site is technically responsive, but it's compressed desktop. Nothing about the mobile experience is designed *for* mobile.
 
@@ -136,12 +139,16 @@ None of this requires a custom build to fix. The redesign is achievable on Shopi
 | Frontend | Legacy pipeline (theme.scss.css, vendor.js, lazysizes); no custom fonts | 🟡 Low |
 | Social | Only Facebook + Instagram; no TikTok/Xiaohongshu despite HK/Asia audience | 🟡 Low |
 | Analytics | No GA4/GTM/pixel detectable in homepage source | 🟡 Low — verify |
+| Chat | A generic "Chat" widget floats bottom-right — unstyled, adds template feel | 🟡 Low |
 
 ---
 
 ## 7. Content & copy issues
 
 - Announcement bar tone (see 4.1).
+- **Newsletter copy, verbatim:** "Want to get closely to our Promotions, new products and sales? Directly to your inbox :D" — typo ("get closely to"), stray capitalization, and a ":D" emoji on a luxury-adjacent brand.
+- **About page typo:** "inspired by daily life and object" (should be "objects") — the brand's single paragraph of self-description has a grammar error.
+- **Seasonal copy gone stale:** "Go mini with summer outfits!" still live in September.
 - PDP copy is template retail-speak; brand voice absent.
 - Variant naming is internal-facing and exposes stock problems.
 - Product naming inconsistent: "KNOB bag LARGE" vs "Knob Script Large" vs "KNOB mini".
@@ -157,6 +164,7 @@ None of this requires a custom build to fix. The redesign is achievable on Shopi
 - **Mega-menu navigation** with category imagery and product counts; Collaborations elevated to a top-level destination.
 - **Editorial homepage modules:** "The Denim Edit", "Men's New In", "Loafer Bags" — campaign banners alternate with product rails, each with a clear point of view.
 - **Product cards with hover swap** — packshot → on-model shot; `[New]` badges; "3 colours" swatch meta; clean price display.
+- **Quick-view slide-out drawer** on the PLP — shoppers can inspect a product without leaving the grid.
 - **Restraint elsewhere:** white ground, black text, product-first. The weirdness lives in the photography, not the UI chrome. *This is the key lesson for PabePabe: the stranger the product, the calmer the frame.*
 
 ### Other benchmarks
@@ -179,6 +187,7 @@ Modern themes that ship the JWA patterns out of the box: **Prestige** (luxury ed
 - [ ] Unpublish/redirect stale pages and collections (`discount-2023-april`, `2023-april-sale`, `year-end-sale-2023`, `ss21-rafter`, `ss21-campaign`)
 - [ ] Fix the `collection-07-sound-pratice` URL typo (301 to corrected handle)
 - [ ] Clean variant names; hide sold-out preorder variants; standardize product-name capitalization
+- [ ] Fix copy errors: newsletter ("get closely to" + ":D"), About page ("daily life and object"), stale "summer outfits" seasonal line
 - [ ] Create Shipping / Returns / FAQ pages; link in footer; update © 2025 → 2026
 
 ### P1 — The redesign (what we present)
