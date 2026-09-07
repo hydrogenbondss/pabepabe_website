@@ -1,5 +1,8 @@
-/* PabePabe v4 — The Knob Door (gate) + The Descent (scroll journey).
-   Plain JS, no dependencies. Transform/opacity only. */
+/* PabePabe v5 — The Journey: the door → the sky → the shop floor.
+   One continuous, reversible, scroll-scrubbed scene sequence on the
+   homepage. Scroll progress drives every layer through a rAF loop with
+   lerp smoothing (scrub ≈1.2 feel); scrolling up reverses exactly.
+   Plain JS, no dependencies. Transforms and opacity only. */
 (function () {
   'use strict';
 
@@ -58,189 +61,133 @@
     try { localStorage.setItem(GATE_KEY, String(Date.now())); } catch (e) {}
   }
 
-  /* ============================================================
-     THE GATE
-     ============================================================ */
-  var gate = document.getElementById('gate');
+  var journey = document.getElementById('journey');
+  var header = document.getElementById('site-header');
+  if (!journey) return;
 
-  if (gate) {
-    buildStars(document.getElementById('gate-stars'), 64, 20180930, { twinkle: motionOK, sparkEvery: 14 });
-    buildStars(document.getElementById('gate-doorway-stars'), 22, 62062, {});
+  /* ---------- no journey on this visit: straight to the shop ---------- */
+  function skipJourney() {
+    html.classList.remove('journey-want');
+    html.classList.add('journey-skip');
+    journey.classList.remove('is-on');
+    journey.style.height = '';
+    if (header) header.classList.add('is-solid');
   }
 
-  if (gate && html.classList.contains('gate-pending')) {
-    initGate(gate);
-  }
-
-  function initGate(gateEl) {
-    var knob = document.getElementById('gate-knob');
-    var hint = document.getElementById('gate-hint');
-    var skip = document.getElementById('gate-skip');
-    var cursor = document.getElementById('gate-cursor');
-    var isMobile = window.matchMedia('(max-width: 900px)').matches;
-    var done = false;
-    var opened = false;
-
-    // the journey always starts at the top of the sky
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
-
-    /* --- the turn: click, tap, or a weighted drag --- */
-    var dragging = false, dragX0 = 0, dragRot = 0, moved = false;
-
-    function setKnobRotation(deg, animate) {
-      knob.style.transition = animate ? '' : 'none';
-      knob.style.transform = deg ? 'rotate(' + deg + 'deg)' : '';
-      if (animate) {
-        knob.addEventListener('transitionend', function h() {
-          knob.removeEventListener('transitionend', h);
-          knob.style.transition = '';
-          knob.style.transform = '';
-        });
-      }
-    }
-
-    knob.addEventListener('pointerdown', function (e) {
-      if (done || opened) return;
-      dragging = true; moved = false; dragX0 = e.clientX; dragRot = 0;
-      try { knob.setPointerCapture(e.pointerId); } catch (err) {}
-    });
-    knob.addEventListener('pointermove', function (e) {
-      if (!dragging) return;
-      var dx = e.clientX - dragX0;
-      if (Math.abs(dx) > 4) moved = true;
-      dragRot = Math.max(-8, Math.min(80, dx * 0.55));
-      setKnobRotation(dragRot, false);
-    });
-    knob.addEventListener('pointerup', function (e) {
-      if (!dragging) return;
-      dragging = false;
-      if (done || opened) return;
-      if (moved) {
-        if (dragRot > 26) { openSequence(); }
-        else { setKnobRotation(0, true); }
-      }
-      // a clean click (no drag) falls through to the click handler
-    });
-    knob.addEventListener('pointercancel', function () {
-      if (dragging) { dragging = false; setKnobRotation(0, true); }
-    });
-    knob.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (done || opened || moved) return;
-      openSequence();
-    });
-
-    /* --- timed sequence per art direction §7.3 (halved on mobile §7.7) --- */
-    function openSequence() {
-      if (opened || done) return;
-      opened = true;
-      knob.classList.add('is-turning');
-      knob.style.transform = '';   // hand over to the class
-      hint.style.opacity = '0';
-      cursor.classList.remove('on');
-      var t1 = isMobile ? 300 : 400;   // knob turn
-      var t2 = isMobile ? 550 : 800;   // door swing / wipe
-      var t3 = isMobile ? 300 : 600;   // threshold push
-      setTimeout(function () { gateEl.classList.add('is-open'); }, t1);
-      setTimeout(function () { gateEl.classList.add('is-through'); }, t1 + t2);
-      setTimeout(finish, t1 + t2 + t3 + 120);
-    }
-
-    function finish() {
-      if (done) return;
-      done = true;
-      rememberVisit();
-      html.classList.remove('gate-pending');
-      document.body.classList.remove('no-scroll');
-      gateEl.setAttribute('aria-hidden', 'true');
-      gateEl.inert = true;
-    }
-
-    /* --- the quiet ways in: skip link + ESC --- */
-    skip.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (done) return;
-      opened = true;
-      gateEl.classList.add('is-through');   // fast crossfade, no swing
-      setTimeout(finish, 500);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !done) {
-        opened = true;
-        gateEl.classList.add('is-through');
-        setTimeout(finish, 320);
-      }
-    });
-
-    /* --- circular turn affordance around the pointer over the knob --- */
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      var cx = -100, cy = -100, ringOn = false, cursorRaf = false;
-      document.addEventListener('mousemove', function (e) {
-        cx = e.clientX; cy = e.clientY;
-        if (!cursorRaf) {
-          cursorRaf = true;
-          requestAnimationFrame(function () {
-            cursorRaf = false;
-            cursor.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
-          });
-        }
-      });
-      knob.addEventListener('mouseenter', function () { cursor.classList.add('on'); });
-      knob.addEventListener('mouseleave', function () { cursor.classList.remove('on'); });
-    }
+  if (!html.classList.contains('journey-want') || !motionOK) {
+    skipJourney();
+    return;
   }
 
   /* ============================================================
-     THE DESCENT
+     ACTIVATION — first-time, full-motion, bare-homepage arrival
      ============================================================ */
-  var descent = document.getElementById('descent');
-  if (!descent) return;
+  journey.classList.add('is-on');
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
 
-  var sky = document.getElementById('descent-sky');
-  var world = document.getElementById('descent-world');
-  var tint = document.getElementById('descent-tint');
-  var grain = document.getElementById('descent-grain');
-  var landing = document.getElementById('descent-landing');
-  var starsFar = descent.querySelector('.descent__stars--far');
-  var starsNear = descent.querySelector('.descent__stars--near');
+  var sticky = document.getElementById('j-sticky');
+  var sky = document.getElementById('j-sky');
+  var skyA = document.getElementById('j-sky-a');
+  var skyB = document.getElementById('j-sky-b');
+  var starsFar = document.getElementById('j-stars-far');
+  var starsNear = document.getElementById('j-stars-near');
+  var veil = document.getElementById('j-veil');
+  var grain = document.getElementById('j-grain');
+  var door = document.getElementById('j-door');
+  var doorFrame = document.getElementById('j-door-frame');
+  var doorAjar = document.getElementById('j-door-ajar');
+  var glow = document.getElementById('j-glow');
+  var knob = document.getElementById('j-knob');
+  var hint = document.getElementById('j-hint');
+  var landing = document.getElementById('j-landing');
   var grid = document.getElementById('landing-grid');
-  var landerImgs = Array.prototype.slice.call(descent.querySelectorAll('.descent__landers img'));
+  var landerImgs = Array.prototype.slice.call(journey.querySelectorAll('.journey__landers img'));
   var transformer = document.getElementById('transformer');
+  var transProp = transformer && transformer.querySelector('.transformer__prop');
+  var transProduct = transformer && transformer.querySelector('.transformer__product');
 
-  buildStars(starsFar, 90, 1010, { twinkle: motionOK });
-  buildStars(starsNear, 52, 2020, { twinkle: motionOK, sparkEvery: 9 });
+  buildStars(starsFar, 70, 1010, { twinkle: true });
+  buildStars(starsNear, 40, 2020, { twinkle: true, sparkEvery: 9 });
+
+  /* the descent cast, read from data attributes */
+  var floaters = Array.prototype.map.call(journey.querySelectorAll('.floater'), function (el) {
+    return {
+      el: el,
+      x: parseFloat(el.getAttribute('data-x')) || 0,
+      xm: el.getAttribute('data-xm') !== null ? parseFloat(el.getAttribute('data-xm')) : null,
+      y0: parseFloat(el.getAttribute('data-y0')) || 0,
+      v: parseFloat(el.getAttribute('data-v')) || -1,
+      p0: parseFloat(el.getAttribute('data-p0')) || 0,
+      p1: parseFloat(el.getAttribute('data-p1')) || 1
+    };
+  });
+  var texts = Array.prototype.map.call(journey.querySelectorAll('.journey__title, .journey__line, .journey__ring'), function (el) {
+    return {
+      el: el,
+      v: parseFloat(el.getAttribute('data-v')) || 0,
+      p0: parseFloat(el.getAttribute('data-p0')) || 0,
+      p1: parseFloat(el.getAttribute('data-p1')) || 1
+    };
+  });
 
   // gentle bob offsets so no two objects share a rhythm
-  descent.querySelectorAll('.floater img').forEach(function (img, i) {
+  journey.querySelectorAll('.floater img').forEach(function (img, i) {
     img.style.setProperty('--bobd', (4.2 + (i % 4) * 0.7).toFixed(2) + 's');
     img.style.setProperty('--bobdl', (-i * 1.3).toFixed(2) + 's');
   });
 
-  var isFull = false;
-  var layers = [];
-  var landers = [];
-  var cards = [];
-  var Smax = 0, vh = 0, sectionTop = 0;
+  var VH = 0, regionH = 0, journeyTop = 0;
+  var doorRect = null;
+  var isMobile = false;
+  var lastW = 0;
   var ss = 0;                       // smoothed scroll (scrub ≈1.2 feel)
   var rafId = 0, lastT = 0;
-  var shootTimer = 0;
+  var remembered = false, hintGone = false;
+  var landers = [], cards = [];
 
-  function measure() {
-    vh = window.innerHeight;
-    sectionTop = descent.offsetTop;
-    // let the world find its natural height, then size the section to it
-    descent.style.height = '';
-    var worldH = world.offsetHeight;
-    descent.style.height = worldH + 'px';
-    Smax = Math.max(1, worldH - vh);
+  /* the knob's anchor point inside each door frame (image-space fractions),
+     measured from the artwork; the cutout drifts between them as the
+     ajar frame crossfades in. Anchors are nudged off the painted knob so
+     the cutout fully covers the painted bag (no doubling at the edges). */
+  var KNOB_CLOSED = [0.515, 0.50];
+  var KNOB_AJAR = [0.475, 0.52];
+  var DOOR_NATURAL = [1536, 1024];
 
-    layers = Array.prototype.map.call(descent.querySelectorAll('[data-depth]'), function (el) {
-      return { el: el, r: parseFloat(el.getAttribute('data-depth')) || 1 };
-    });
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function seg(p, a, b) { return clamp01((p - a) / (b - a)); }
+  function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeInQuad(t) { return t * t; }
 
-    // docking targets: the four grid cards. Rects are transform-independent
-    // here because the world's translate applies to both equally.
+  /* object-fit: cover geometry for the door artwork inside the stage */
+  function coverRect(nw, nh, bw, bh) {
+    var s = Math.max(bw / nw, bh / nh);
+    var w = nw * s, h = nh * s;
+    return { left: (bw - w) / 2, top: (bh - h) / 2, w: w, h: h };
+  }
+
+  function layoutDoor() {
+    var bw = sticky.clientWidth, bh = sticky.clientHeight;
+    var r = coverRect(DOOR_NATURAL[0], DOOR_NATURAL[1], bw, bh);
+    doorRect = r;
+    var kx = r.left + KNOB_CLOSED[0] * r.w;
+    var ky = r.top + KNOB_CLOSED[1] * r.h;
+    // the cutout's own knob pivot sits at 52%/51% of the cutout
+    var ow = Math.min(0.22 * r.w, 0.68 * bw);
+    var oh = ow * 1427 / 760;
+    knob.style.width = ow + 'px';
+    knob.style.left = (kx - 0.52 * ow) + 'px';
+    knob.style.top = (ky - 0.51 * oh) + 'px';
+    knob.style.opacity = '1';
+    // the approach scales about the knob — you move towards the knob itself
+    doorFrame.style.transformOrigin = kx.toFixed(1) + 'px ' + ky.toFixed(1) + 'px';
+    // the warm spill sits on the door's opening edge
+    glow.style.left = (r.left + 0.585 * r.w) + 'px';
+    glow.style.top = (r.top + 0.50 * r.h) + 'px';
+  }
+
+  function measureLanders() {
     cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
     var landingRect = landing.getBoundingClientRect();
     landers = landerImgs.map(function (img, i) {
@@ -248,6 +195,7 @@
       var media = card && card.querySelector('.card__media');
       var cw = 0, ch = 0, cx = 0, cy = 0, w = 0, h = 0;
       if (media) {
+        // both rects carry the landing transform equally — it cancels
         var r = media.getBoundingClientRect();
         cw = r.width; ch = r.height;
         cx = r.left - landingRect.left + cw / 2;
@@ -260,95 +208,110 @@
       return {
         img: img, card: card, cx: cx, cy: cy, w: w, h: h,
         dx: [-0.055, 0.05, -0.045, 0.06][i] * window.innerWidth,
-        dy: -(0.17 * vh) - i * 14,
+        dy: -(0.17 * VH) - i * 14,
         rot: [-7, 5, -4, 6][i]
       };
     });
   }
 
-  function enableFull() {
-    if (isFull) return;
-    isFull = true;
-    descent.classList.add('is-full');
-    // wait a frame so .is-full layout (300vh sky) applies before measuring
-    requestAnimationFrame(function () {
-      measure();
-      ss = Math.max(0, Math.min(Smax, window.scrollY - sectionTop));
-      apply(ss, ss);
-      startLoop();
-      scheduleShootingStar();
-      // the section height just changed — let header sync etc. recompute
-      window.dispatchEvent(new Event('scroll'));
-    });
-  }
-
-  function disableFull() {
-    if (!isFull) return;
-    isFull = false;
-    descent.classList.remove('is-full');
-    descent.style.height = '';
-    world.style.transform = '';
-    layers.forEach(function (l) { l.el.style.transform = ''; });
-    tint.style.opacity = '';
-    grain.style.opacity = '';
-    starsFar.style.opacity = '';
-    starsNear.style.opacity = '';
-    landers.forEach(function (l) {
-      l.img.style.transform = '';
-      l.img.style.opacity = '';
-      if (l.card) l.card.style.opacity = '';
-    });
-    if (transformer) {
-      var p = transformer.querySelector('.transformer__product');
-      var pr = transformer.querySelector('.transformer__prop');
-      if (p) { p.style.opacity = ''; p.style.transform = ''; }
-      if (pr) pr.style.opacity = '';
+  function measure() {
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    // mobile URL-bar show/hide wobbles innerHeight; only re-measure the
+    // world when the width changes or the height moves decisively
+    if (w === lastW && Math.abs(h - VH) < 120 && regionH) {
+      VH = h;
+      return;
     }
-    clearTimeout(shootTimer);
-    stopLoop();
-  }
-
-  function evaluateMode() {
-    var wantFull = motionOK && window.innerWidth > 900;
-    if (wantFull && !isFull) enableFull();
-    else if (!wantFull && isFull) disableFull();
+    lastW = w;
+    VH = h;
+    isMobile = w <= 900;
+    regionH = Math.round(VH * 5);
+    journey.style.height = regionH + 'px';
+    journeyTop = journey.offsetTop;
+    floaters.forEach(function (f) {
+      f.el.style.left = (isMobile && f.xm !== null ? f.xm : f.x) + '%';
+    });
+    layoutDoor();
+    measureLanders();
   }
 
   /* ---------- render one frame ---------- */
-  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function apply() {
+    var Smax = Math.max(1, regionH - VH);
+    var p = clamp01(ss / Smax);
 
-  function apply(smoothed, raw) {
-    world.style.transform = 'translate3d(0,' + (-smoothed).toFixed(2) + 'px,0)';
-    for (var i = 0; i < layers.length; i++) {
-      var l = layers[i];
-      l.el.style.transform = 'translate3d(0,' + (smoothed * (1 - l.r)).toFixed(2) + 'px,0)';
+    /* --- S0 → S1: approach the door, it swings ajar, you pass through --- */
+    var approach = easeInOutCubic(seg(p, 0, 0.16));
+    var through = easeInQuad(seg(p, 0.16, 0.27));
+    var doorScale = 1 + 0.35 * approach + 0.85 * through;
+    var ajarT = seg(p, 0.10, 0.20);
+    var doorOp = 1 - seg(p, 0.17, 0.26);
+    doorFrame.style.transform = 'scale(' + doorScale.toFixed(4) + ')';
+    doorAjar.style.opacity = ajarT.toFixed(3);
+    door.style.opacity = doorOp.toFixed(3);
+    door.style.visibility = doorOp <= 0 ? 'hidden' : '';
+    // the warm light spills as the door opens, washes past as you enter
+    glow.style.opacity = (0.9 * seg(p, 0.10, 0.19) * (1 - seg(p, 0.22, 0.30))).toFixed(3);
+    glow.style.transform = 'translate(-50%,-50%) scale(' + (0.5 + 1.3 * seg(p, 0.10, 0.27)).toFixed(3) + ')';
+    if (doorRect) {
+      var ax = KNOB_CLOSED[0] + (KNOB_AJAR[0] - KNOB_CLOSED[0]) * ajarT;
+      var ay = KNOB_CLOSED[1] + (KNOB_AJAR[1] - KNOB_CLOSED[1]) * ajarT;
+      knob.style.transform = 'translate3d(' + ((ax - KNOB_CLOSED[0]) * doorRect.w).toFixed(1) + 'px,' +
+        ((ay - KNOB_CLOSED[1]) * doorRect.h).toFixed(1) + 'px,0)';
     }
+    knob.style.pointerEvents = p < 0.02 ? '' : 'none';
 
-    var p = smoothed / Smax;
-    tint.style.opacity = Math.min(0.88, p * 1.12).toFixed(3);
+    /* --- S1: the sky opens --- */
+    var skyT = seg(p, 0.14, 0.28);
+    sky.style.opacity = skyT.toFixed(3);
+    sky.style.visibility = skyT <= 0 ? 'hidden' : '';
+    // slow rise through the sky + the mid-journey crossfade (never repeats)
+    var skyY = (-7 * seg(p, 0.26, 0.82) * VH / 100).toFixed(1);
+    skyA.style.transform = 'translate3d(0,' + skyY + 'px,0) scale(1.08)';
+    skyB.style.transform = 'translate3d(0,' + skyY + 'px,0) scale(1.08)';
+    skyB.style.opacity = seg(p, 0.48, 0.60).toFixed(3);
 
-    // the last stars fade; the grain lifts
-    var starFade = 1 - clamp01((smoothed - (Smax - 0.9 * vh)) / (0.7 * vh));
+    // the last stars fade; the grain lifts; the sky lightens to white
+    var starFade = 1 - seg(p, 0.76, 0.86);
     starsFar.style.opacity = starFade.toFixed(3);
     starsNear.style.opacity = starFade.toFixed(3);
-    grain.style.opacity = (0.05 * (1 - clamp01((smoothed - (Smax - 0.6 * vh)) / (0.45 * vh)))).toFixed(3);
+    grain.style.opacity = (0.05 * (1 - seg(p, 0.78, 0.90))).toFixed(3);
+    veil.style.opacity = seg(p, 0.78, 0.92).toFixed(3);
 
-    // the transformation: a plain knob becomes the KNOB Mini
+    /* --- S2–S3: the descent cast drifts past at its own speeds --- */
+    var castFade = 1 - seg(p, 0.78, 0.85);
+    for (var i = 0; i < floaters.length; i++) {
+      var f = floaters[i];
+      var op = seg(p, f.p0, f.p0 + 0.05) * (1 - seg(p, f.p1 - 0.06, f.p1)) * castFade;
+      var y = (f.y0 + (p - f.p0) * f.v * 100) / 100 * VH;
+      f.el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+      f.el.style.opacity = op.toFixed(3);
+      f.el.style.visibility = op <= 0 ? 'hidden' : '';
+    }
+    for (var t = 0; t < texts.length; t++) {
+      var tx = texts[t];
+      var top = seg(p, tx.p0, tx.p0 + 0.04) * (1 - seg(p, tx.p1 - 0.05, tx.p1));
+      tx.el.style.transform = 'translate3d(0,' + ((p - tx.p0) * tx.v * VH).toFixed(1) + 'px,0)';
+      tx.el.style.opacity = top.toFixed(3);
+      tx.el.style.visibility = top <= 0 ? 'hidden' : '';
+    }
+
+    /* --- the transformation: a plain knob becomes the KNOB Mini --- */
     if (transformer) {
-      var prop = transformer.querySelector('.transformer__prop');
-      var product = transformer.querySelector('.transformer__product');
-      var frameY = transformer.offsetTop - smoothed * (parseFloat(transformer.getAttribute('data-depth')) || 1);
-      var tx = clamp01((vh * 0.66 - frameY) / (vh * 0.3));
-      if (prop) prop.style.opacity = (1 - tx).toFixed(3);
-      if (product) {
-        product.style.opacity = tx.toFixed(3);
-        product.style.transform = 'scale(' + (0.9 + 0.1 * tx).toFixed(3) + ')';
+      var xf = seg(p, 0.62, 0.70);
+      if (transProp) transProp.style.opacity = (1 - xf).toFixed(3);
+      if (transProduct) {
+        transProduct.style.opacity = xf.toFixed(3);
+        transProduct.style.transform = 'scale(' + (0.9 + 0.1 * xf).toFixed(3) + ')';
       }
     }
 
-    // the landing: floaters dock into the grid, dream → object
-    var tl = clamp01((smoothed - (Smax - 0.62 * vh)) / (0.52 * vh));
+    /* --- S4: the landing — the white floor rises, the objects dock --- */
+    var rise = easeOutCubic(seg(p, 0.80, 0.96));
+    landing.style.transform = 'translate3d(0,' + ((1 - rise) * 102).toFixed(2) + '%,0)';
+
+    var tl = seg(p, 0.84, 0.97);
     for (var j = 0; j < landers.length; j++) {
       var L = landers[j];
       if (!L.card || !L.w) continue;
@@ -356,14 +319,27 @@
       var e = easeInOutCubic(ti);
       var hx = L.cx + L.dx, hy = L.cy + L.dy;
       var x = hx + (L.cx - hx) * e;
-      var y = hy + (L.cy - hy) * e;
-      var scale = 1.14 + (1 - 1.14) * e;
+      var y2 = hy + (L.cy - hy) * e;
+      var sc = 1.14 + (1 - 1.14) * e;
       var rot = L.rot * (1 - e);
       L.img.style.width = L.w + 'px';
       L.img.style.transform = 'translate3d(' + (x - L.w / 2).toFixed(2) + 'px,' +
-        (y - L.h / 2).toFixed(2) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
+        (y2 - L.h / 2).toFixed(2) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
       L.img.style.opacity = (1 - clamp01((ti - 0.78) / 0.22)).toFixed(3);
       L.card.style.opacity = clamp01((ti - 0.5) / 0.45).toFixed(3);
+    }
+
+    /* --- header: cream over the night, solid once the floor is up --- */
+    if (header) header.classList.toggle('is-solid', p > 0.86);
+
+    /* --- the visit is remembered and the hint never returns --- */
+    if (!remembered && p > 0.01) {
+      remembered = true;
+      rememberVisit();
+    }
+    if (!hintGone && ss > 4) {
+      hintGone = true;
+      hint.classList.add('is-gone');
     }
   }
 
@@ -372,103 +348,56 @@
     rafId = 0;
     var dt = Math.min(64, t - (lastT || t));
     lastT = t;
-    var target = Math.max(0, Math.min(Smax, window.scrollY - sectionTop));
+    var Smax = Math.max(1, regionH - window.innerHeight);
+    var target = Math.max(0, Math.min(Smax, window.scrollY - journeyTop));
     ss += (target - ss) * (1 - Math.exp(-dt / 400));
     if (Math.abs(target - ss) < 0.05) ss = target;
-    apply(ss, target);
+    apply();
     if (ss !== target) startLoop();
   }
   function startLoop() {
-    if (!rafId && isFull) rafId = requestAnimationFrame(frame);
+    if (!rafId) rafId = requestAnimationFrame(frame);
   }
   function stopLoop() {
     if (rafId) cancelAnimationFrame(rafId);
     rafId = 0; lastT = 0;
   }
 
-  /* ---------- shooting stars: one every 12–20s, never near text/product --- */
-  function scheduleShootingStar() {
-    clearTimeout(shootTimer);
-    if (!isFull) return;
-    shootTimer = setTimeout(function () {
-      tryShoot();
-      scheduleShootingStar();
-    }, 12000 + Math.random() * 8000);
-  }
-  function tryShoot() {
-    if (document.hidden || !isFull) return;
-    var y = window.scrollY;
-    if (y < sectionTop - vh || y > sectionTop + Smax) return;
-    // fire only when the top band of the frame is clear of text and product
-    var band = { top: y + vh * 0.06, bottom: y + vh * 0.24 };
-    var busy = descent.querySelectorAll('.descent__title, .descent__line, .floater');
-    for (var i = 0; i < busy.length; i++) {
-      var r = busy[i].getBoundingClientRect();
-      var absTop = r.top + y, absBottom = r.bottom + y;
-      if (absBottom > band.top - 24 && absTop < band.bottom + 24 && r.width > 0) return;
-    }
-    var star = document.createElement('span');
-    star.className = 'shooting-star';
-    star.style.top = (ss + vh * (0.07 + Math.random() * 0.14)) + 'px';
-    star.style.left = (8 + Math.random() * 40) + '%';
-    sky.appendChild(star);
-    var anim = star.animate([
-      { transform: 'translateX(0) rotate(-16deg)', opacity: 0 },
-      { opacity: 1, offset: 0.18 },
-      { transform: 'translateX(26vw) rotate(-16deg)', opacity: 0 }
-    ], { duration: 800, easing: 'cubic-bezier(.25,.46,.45,.94)' });
-    anim.onfinish = function () { star.remove(); };
-  }
-
-  /* ---------- flow mode: subtle drift on touch/small screens ---------- */
-  var flowFloaters = Array.prototype.slice.call(descent.querySelectorAll('.floater'));
-  var flowRaf = 0;
-  function flowDrift() {
-    flowRaf = 0;
-    var vhNow = window.innerHeight;
-    for (var i = 0; i < flowFloaters.length; i++) {
-      var el = flowFloaters[i];
-      var r = el.getBoundingClientRect();
-      if (r.bottom < -80 || r.top > vhNow + 80) continue;
-      var delta = (r.top + r.height / 2) - vhNow / 2;
-      var y = Math.max(-24, Math.min(24, -delta * 0.045));
-      el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
-    }
-  }
-  function onFlowScroll() {
-    if (!flowRaf && !isFull && motionOK) flowRaf = requestAnimationFrame(flowDrift);
-  }
-
-  // lander aspect ratios arrive with the images — re-measure then
-  landerImgs.forEach(function (img) {
-    if (!img.complete) {
-      img.addEventListener('load', function () { if (isFull) { measure(); apply(ss, ss); } });
-    }
+  /* ---------- the knob: one gesture into the journey ---------- */
+  knob.addEventListener('click', function () {
+    var Smax = Math.max(1, regionH - window.innerHeight);
+    window.scrollTo({ top: journeyTop + Smax * 0.32, behavior: 'smooth' });
   });
-  window.addEventListener('load', function () { if (isFull) { measure(); apply(ss, ss); } });
 
   /* ---------- wiring ---------- */
-  window.addEventListener('scroll', function () {
-    if (isFull) startLoop(); else onFlowScroll();
-  }, { passive: true });
+  window.addEventListener('scroll', startLoop, { passive: true });
 
   var resizeT;
   window.addEventListener('resize', function () {
     clearTimeout(resizeT);
     resizeT = setTimeout(function () {
-      evaluateMode();
-      if (isFull) { measure(); apply(ss, ss); }
-      else onFlowScroll();
+      measure();
+      apply();
     }, 180);
   }, { passive: true });
 
+  // lander aspect ratios arrive with the images — re-measure then
+  landerImgs.forEach(function (img) {
+    if (!img.complete) {
+      img.addEventListener('load', function () { measureLanders(); apply(); });
+    }
+  });
+  window.addEventListener('load', function () { measure(); apply(); });
+
   if (window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener) {
     window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', function (e) {
-      motionOK = !e.matches;
-      evaluateMode();
+      if (e.matches) {
+        stopLoop();
+        skipJourney();
+      }
     });
   }
 
-  evaluateMode();
-  if (!isFull) onFlowScroll();
+  measure();
+  apply();
 })();

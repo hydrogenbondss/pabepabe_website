@@ -21,10 +21,10 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="css/main.min.css">
 <script>
-/* Pre-paint gate decision: the Knob Door only appears for first-time,
-   full-motion arrivals on the bare homepage. Everything else — returning
-   visitors (30d), deep links with hash/query, reduced motion, no-JS —
-   lands directly on the open shop. */
+/* Pre-paint journey decision: the scroll journey (door → sky → shop floor)
+   only runs for first-time, full-motion arrivals on the bare homepage.
+   Everything else — returning visitors (30d), deep links with hash/query,
+   reduced motion, no-JS — lands directly on the shop content. */
 (function () {
   try {
     var d = document.documentElement;
@@ -36,49 +36,15 @@
     try { seen = +localStorage.getItem('pabe_gate_seen') || 0; } catch (e) {}
     var returning = seen && (Date.now() - seen) < 2592e6; /* 30 days */
     if (motionOk && !returning && !location.hash && !location.search) {
-      d.classList.add('gate-pending');
+      d.classList.add('journey-want');
+    } else {
+      d.classList.add('journey-skip');
     }
   } catch (e) {}
 })();
 </script>
 </head>
 <body>
-
-<!-- ============ THE KNOB DOOR — entrance gate (first visit only) ============
-     Overlay, never a wall: the homepage lives beneath in the DOM. Hidden
-     unless the pre-paint script sets html.gate-pending. -->
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Entrance — the Knob Door">
-  <div class="gate__scene" id="gate-scene">
-    <div class="gate__stars" id="gate-stars" aria-hidden="true"></div>
-    <div class="gate__moon" aria-hidden="true">
-      <svg viewBox="0 0 100 100">
-        <mask id="crescent-cut">
-          <rect width="100" height="100" fill="#fff"/>
-          <circle cx="66" cy="42" r="38" fill="#000"/>
-        </mask>
-        <circle cx="50" cy="50" r="42" fill="currentColor" mask="url(#crescent-cut)"/>
-      </svg>
-    </div>
-    <p class="gate__brand">PabePabe — Functional Surrealism</p>
-    <div class="gate__door">
-      <div class="gate__doorway" aria-hidden="true">
-        <div class="gate__doorway-stars" id="gate-doorway-stars"></div>
-      </div>
-      <div class="gate__panel" id="gate-panel">
-        <span class="gate__molding gate__molding--outer" aria-hidden="true"></span>
-        <span class="gate__molding gate__molding--upper" aria-hidden="true"></span>
-        <span class="gate__molding gate__molding--lower" aria-hidden="true"></span>
-        <button class="gate__knob" id="gate-knob" aria-label="Turn the knob to enter the shop">
-          <img src="assets/img/cutouts/knob-large.webp" alt="" draggable="false" width="760" height="1427">
-        </button>
-      </div>
-    </div>
-    <p class="gate__hint" id="gate-hint">Turn the knob.</p>
-    <a class="gate__skip" id="gate-skip" href="#main">Enter the shop →</a>
-  </div>
-  <span class="gate__cursor" id="gate-cursor" aria-hidden="true"></span>
-  <div class="gate__grain" aria-hidden="true"></div>
-</div>
 
 <!-- Announcement bar: thin solid bar, rotating caps messages -->
 <div class="announce" id="announce">
@@ -91,7 +57,8 @@
 <header class="site-header site-header--over" id="site-header">
   <div class="wrap site-header__bar">
     <a class="logo" href="index.html" aria-label="PabePabe home">
-      <img src="assets/logo-night.webp" alt="PabePabe" width="348" height="89">
+      <img class="logo__img logo__img--night" src="assets/logo-night.webp" alt="PabePabe" width="348" height="89">
+      <img class="logo__img logo__img--cream" src="assets/logo-cream.webp" alt="" aria-hidden="true" width="348" height="89">
     </a>
     <nav class="main-nav" aria-label="Main">
       <ul>
@@ -172,160 +139,175 @@
 </header>
 
 <main id="main">
-  <!-- 0. THE DESCENT — night-sky scroll journey between gate and shop.
-       Full parallax choreography on motion-ok desktop; a calm static
-       composition everywhere else. Content first: every object is real. -->
-  <section class="descent" id="descent" aria-label="Collection 10 — a night-sky descent">
-    <div class="descent__sticky">
-      <div class="descent__world" id="descent-world">
-        <div class="descent__sky" id="descent-sky">
-          <div class="descent__stars descent__stars--far" data-depth="0.15" aria-hidden="true"></div>
-          <div class="descent__stars descent__stars--near" data-depth="0.25" aria-hidden="true"></div>
-          <div class="descent__moon" data-depth="0.10" style="--x:61%;--y:3%" aria-hidden="true">
-            <span class="descent__moon-disc"></span>
-            <span class="descent__moon-ring"></span>
-          </div>
-          <div class="descent__cloud descent__cloud--1" data-depth="0.35" style="--x:-12%;--y:12%" aria-hidden="true"></div>
-          <div class="descent__cloud descent__cloud--2" data-depth="0.35" style="--x:58%;--y:44%" aria-hidden="true"></div>
-          <div class="descent__cloud descent__cloud--3" data-depth="0.35" style="--x:8%;--y:74%" aria-hidden="true"></div>
-          <div class="descent__tint" id="descent-tint" aria-hidden="true"></div>
+  <!-- 0. THE JOURNEY — one continuous, reversible, scroll-scrubbed world.
+       We land at the door (S0); scrolling down approaches it, swings it ajar
+       and opens the sky (S1); the descent drifts past five real objects and
+       one transformation (S2–S3); the white shop floor rises and the objects
+       dock into the grid (S4). Scrolling up reverses through every scene.
+       Runs only for first-time, full-motion arrivals (html.journey-want);
+       everyone else lands directly on the shop content below. -->
+  <section class="journey" id="journey" aria-label="Collection 10 — a night-sky journey">
+    <div class="journey__sticky" id="j-sticky">
 
-          <div class="descent__title" data-depth="0.85" style="--x:7%;--y:8%">
-            <span class="eyebrow">Now showing</span>
-            <h2>Collection 10 —<br>Living/Room</h2>
-          </div>
+      <!-- the sky: two painted backdrops crossfaded mid-journey so it never repeats -->
+      <div class="journey__sky" id="j-sky" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 900px)" srcset="assets/img/sky-backdrop-mobile.webp">
+          <img class="journey__sky-img" id="j-sky-a" src="assets/img/sky-backdrop.webp" alt="" loading="lazy" fetchpriority="low" width="1536" height="1024">
+        </picture>
+        <img class="journey__sky-img journey__sky-img--alt" id="j-sky-b" src="assets/img/sky-backdrop-alt.webp" alt="" loading="lazy" fetchpriority="low" width="1536" height="1024">
+        <div class="journey__stars journey__stars--far" id="j-stars-far"></div>
+        <div class="journey__stars journey__stars--near" id="j-stars-near"></div>
+        <div class="journey__veil" id="j-veil"></div>
+      </div>
 
-          <figure class="floater" data-depth="0.55" style="--x:31%;--y:11%;--w:34vh;--wm:54vw;--xm:22%">
-            <img src="assets/img/cutouts/knob-large.webp" alt="KNOB Bag Large" fetchpriority="high" width="760" height="1427">
-          </figure>
-          <figure class="floater floater--m-hide" data-depth="0.50" style="--x:6%;--y:31%;--w:23vh;--wm:30vw">
-            <img src="assets/img/cutouts/lyre.webp" alt="Lyre Bag" loading="lazy" width="580" height="620">
-          </figure>
-          <figure class="floater" data-depth="0.72" style="--x:66%;--y:33%;--w:29vh;--wm:36vw;--xm:56%">
-            <img src="assets/img/cutouts/rainboot.webp" alt="Single Rainboot" loading="lazy" width="580" height="519">
-          </figure>
-          <p class="descent__line" data-depth="0.85" style="--x:52%;--y:50%">Household objects,<br>rehomed as bags.</p>
-          <figure class="floater floater--small floater--m-hide" data-depth="0.50" style="--x:13%;--y:57%;--w:10vh">
-            <img src="assets/img/cutouts/kalimba.webp" alt="Mini Kalimba" loading="lazy" width="400" height="360">
-          </figure>
-          <figure class="floater" data-depth="0.68" style="--x:63%;--y:58%;--w:25vh;--wm:34vw;--xm:54%">
-            <img src="assets/img/cutouts/ocarina.webp" alt="Ocarina Bag" loading="lazy" width="580" height="489">
-          </figure>
-          <figure class="floater transformer floater--m-hide" data-depth="0.60" style="--x:36%;--y:50%;--w:19vh" id="transformer">
-            <img class="transformer__prop" src="assets/img/cutouts/knob-hardware.webp" alt="" loading="lazy" width="300" height="300">
-            <img class="transformer__product" src="assets/img/cutouts/knob-mini.webp" alt="KNOB Mini" loading="lazy" width="460" height="475">
-          </figure>
-          <figure class="floater" data-depth="0.65" style="--x:64%;--y:76%;--w:23vh;--wm:31vw;--xm:55%">
-            <img src="assets/img/cutouts/socket.webp" alt="Socket Boston Large" loading="lazy" width="580" height="482">
-          </figure>
-          <span class="descent__ring" data-depth="0.85" style="--x:74%;--y:40%" aria-hidden="true"></span>
-          <p class="descent__line descent__line--serif" data-depth="0.85" style="--x:50%;--y:88%">The dream ends on the shop floor.</p>
-          <div class="descent__grain" id="descent-grain" aria-hidden="true"></div>
+      <!-- the descent cast: five real objects at Ernst scales + one transformation.
+           data-x/-y0: stage-% origin · data-v: rise speed (stage-heights per unit p)
+           data-p0/-p1: visibility window in journey progress · data-xm: mobile left -->
+      <div class="journey__title" data-p0=".24" data-p1=".58" data-v="-.28" style="--x:7%;--y:9%">
+        <span class="eyebrow">Now showing</span>
+        <h2>Collection 10 —<br>Living/Room</h2>
+      </div>
+
+      <figure class="floater" data-x="27" data-y0="74" data-v="-1.9" data-p0=".26" data-p1=".66" data-xm="14" style="--w:37vh;--wm:52vw">
+        <img src="assets/img/cutouts/knob-large.webp" alt="KNOB Bag Large" loading="lazy" fetchpriority="low" width="760" height="1427">
+      </figure>
+      <figure class="floater" data-x="67" data-y0="88" data-v="-1.5" data-p0=".36" data-p1=".74" data-xm="58" style="--w:23vh;--wm:30vw">
+        <img src="assets/img/cutouts/lyre.webp" alt="Lyre Bag" loading="lazy" fetchpriority="low" width="580" height="620">
+      </figure>
+      <figure class="floater" data-x="9" data-y0="96" data-v="-1.35" data-p0=".40" data-p1=".76" data-xm="4" style="--w:26vh;--wm:36vw">
+        <img src="assets/img/cutouts/rainboot.webp" alt="Single Rainboot" loading="lazy" fetchpriority="low" width="580" height="519">
+      </figure>
+      <p class="journey__line" data-p0=".44" data-p1=".70" data-v="-.9" style="--x:52%;--y:44%">Household objects,<br>rehomed as bags.</p>
+      <figure class="floater transformer" id="transformer" data-x="40" data-y0="86" data-v="-1.25" data-p0=".52" data-p1=".82" data-xm="30" style="--w:20vh;--wm:27vw">
+        <img class="transformer__prop" src="assets/img/cutouts/knob-hardware.webp" alt="" loading="lazy" fetchpriority="low" width="300" height="300">
+        <img class="transformer__product" src="assets/img/cutouts/knob-mini.webp" alt="KNOB Mini" loading="lazy" fetchpriority="low" width="460" height="475">
+      </figure>
+      <figure class="floater" data-x="63" data-y0="100" data-v="-1.45" data-p0=".58" data-p1=".88" data-xm="55" style="--w:25vh;--wm:34vw">
+        <img src="assets/img/cutouts/ocarina.webp" alt="Ocarina Bag" loading="lazy" fetchpriority="low" width="580" height="489">
+      </figure>
+      <figure class="floater" data-x="13" data-y0="106" data-v="-1.35" data-p0=".62" data-p1=".90" data-xm="6" style="--w:24vh;--wm:31vw">
+        <img src="assets/img/cutouts/socket.webp" alt="Socket Boston Large" loading="lazy" fetchpriority="low" width="580" height="482">
+      </figure>
+      <span class="journey__ring" data-p0=".34" data-p1=".74" data-v="-.5" style="--x:74%;--y:28%" aria-hidden="true"></span>
+      <p class="journey__line journey__line--serif" data-p0=".72" data-p1=".88" data-v="-.35" style="--x:50%;--y:80%">The dream ends on the shop floor.</p>
+
+      <!-- S4 — the seam: the white shop floor rises; the objects dock -->
+      <div class="journey__landing" id="j-landing">
+        <div class="journey__landers" id="j-landers" aria-hidden="true">
+          <img data-land="l0" src="assets/img/cutouts/knob-large.webp" alt="" loading="lazy" fetchpriority="low" width="760" height="1427">
+          <img data-land="l1" src="assets/img/cutouts/rainboot.webp" alt="" loading="lazy" fetchpriority="low" width="580" height="519">
+          <img data-land="l2" src="assets/img/cutouts/ocarina.webp" alt="" loading="lazy" fetchpriority="low" width="580" height="489">
+          <img data-land="l3" src="assets/img/cutouts/socket.webp" alt="" loading="lazy" fetchpriority="low" width="580" height="482">
         </div>
-
-        <!-- The seam: the white shop floor rises through the deepest blue -->
-        <div class="descent__landing" id="descent-landing">
-          <div class="descent__landers" id="descent-landers" aria-hidden="true">
-            <img data-land="l0" src="assets/img/cutouts/knob-large.webp" alt="" loading="lazy" width="760" height="1427">
-            <img data-land="l1" src="assets/img/cutouts/rainboot.webp" alt="" loading="lazy" width="580" height="519">
-            <img data-land="l2" src="assets/img/cutouts/ocarina.webp" alt="" loading="lazy" width="580" height="489">
-            <img data-land="l3" src="assets/img/cutouts/socket.webp" alt="" loading="lazy" width="580" height="482">
-          </div>
-          <div class="rowhead descent__rowhead">
-            <h2>The same objects, on the ground.</h2>
-            <a class="u-link" href="collection.html">Shop all objects</a>
-          </div>
-          <div class="grid4 descent__grid" id="landing-grid">
-            <a class="card" href="product.html" data-id="knob-bag-large">
-              <div class="card__media">
-                <img class="img-a" src="assets/img/knob-bag-large-a.webp" alt="KNOB Bag Large — KNOB series" loading="lazy" width="800" height="800">
-                <img class="img-b" src="assets/img/knob-bag-large-b.webp" alt="" loading="lazy" fetchpriority="low" width="821" height="1231">
-              </div>
-              <div class="card__dashes"><i class="on"></i><i></i></div>
-              <div class="card__name">KNOB Bag Large</div>
-              <div class="card__price">HK$2,860</div>
-              <div class="card__quick">
-                <button class="soldout" data-add="knob-bag-large" data-variant="Black">Black</button>
-                <button class="soldout" data-add="knob-bag-large" data-variant="Aged Brown">Aged Brown</button>
-                <button data-add="knob-bag-large" data-variant="Black + Canvas">Black + Canvas</button>
-                <button class="soldout" data-add="knob-bag-large" data-variant="Suede Brown">Suede Brown</button>
-                <button class="card__qv" data-quickview="knob-bag-large">Quick view</button>
-              </div>
-            </a>
-            <a class="card no-swap" href="product.html" data-id="single-rainboot">
-              <div class="card__media">
-                <img class="img-a" src="assets/img/single-rainboot-a.webp" alt="Single Rainboot — Rainboot series" loading="lazy" width="1024" height="1024">
-              </div>
-              <div class="card__dashes"><i class="on"></i><i></i></div>
-              <div class="card__name">Single Rainboot</div>
-              <div class="card__price">HK$680</div>
-              <div class="card__quick">
-                <button data-add="single-rainboot" data-variant="Yellow">Yellow</button>
-                <button data-add="single-rainboot" data-variant="Pink">Pink</button>
-                <button data-add="single-rainboot" data-variant="Navy">Navy</button>
-                <button class="soldout" data-add="single-rainboot" data-variant="Black">Black</button>
-                <button class="card__qv" data-quickview="single-rainboot">Quick view</button>
-              </div>
-            </a>
-            <a class="card card--night" href="product.html" data-id="ocarina-bag">
-              <div class="card__media">
-                <span class="card__badge">New</span>
-                <img class="img-a" src="assets/img/ocarina-bag-a.webp" alt="Ocarina Bag — Sound Objects series" loading="lazy" width="1024" height="1024">
-                <img class="img-b" src="assets/img/ocarina-bag-b.webp" alt="" loading="lazy" fetchpriority="low" width="1024" height="1365">
-                <span class="starfield" aria-hidden="true"><span class="star"></span><span class="star star--2"></span></span>
-              </div>
-              <div class="card__dashes"><i class="on"></i><i></i></div>
-              <div class="card__name">Ocarina Bag</div>
-              <div class="card__price">HK$3,150</div>
-              <div class="card__quick">
-                <button data-add="ocarina-bag" data-variant="White">White</button>
-                <button data-add="ocarina-bag" data-variant="Black">Black</button>
-                <button class="card__qv" data-quickview="ocarina-bag">Quick view</button>
-              </div>
-            </a>
-            <a class="card" href="product.html" data-id="socket-boston-large">
-              <div class="card__media">
-                <img class="img-a" src="assets/img/socket-boston-large-a.webp" alt="Socket Boston Large — Socket series" loading="lazy" width="800" height="800">
-                <img class="img-b" src="assets/img/socket-boston-large-b.webp" alt="" loading="lazy" fetchpriority="low" width="1024" height="1536">
-              </div>
-              <div class="card__dashes"><i class="on"></i><i></i></div>
-              <div class="card__name">Socket Boston Large</div>
-              <div class="card__price">HK$1,880</div>
-              <div class="card__quick">
-                <button data-add="socket-boston-large" data-variant="Gray">Gray</button>
-                <button data-add="socket-boston-large" data-variant="Chocolate">Chocolate</button>
-                <button data-add="socket-boston-large" data-variant="Black">Black</button>
-                <button class="soldout" data-add="socket-boston-large" data-variant="White">White</button>
-                <button class="card__qv" data-quickview="socket-boston-large">Quick view</button>
-              </div>
-            </a>
-          </div>
+        <div class="rowhead journey__rowhead">
+          <h2>The same objects, on the ground.</h2>
+          <a class="u-link" href="collection.html">Shop all objects</a>
+        </div>
+        <div class="grid4 journey__grid" id="landing-grid">
+          <a class="card" href="product.html" data-id="knob-bag-large">
+            <div class="card__media">
+              <img class="img-a" src="assets/img/knob-bag-large-a.webp" alt="KNOB Bag Large — KNOB series" loading="lazy" fetchpriority="low" width="800" height="800">
+              <img class="img-b" src="assets/img/knob-bag-large-b.webp" alt="" loading="lazy" fetchpriority="low" width="821" height="1231">
+            </div>
+            <div class="card__dashes"><i class="on"></i><i></i></div>
+            <div class="card__name">KNOB Bag Large</div>
+            <div class="card__price">HK$2,860</div>
+            <div class="card__quick">
+              <button class="soldout" data-add="knob-bag-large" data-variant="Black">Black</button>
+              <button class="soldout" data-add="knob-bag-large" data-variant="Aged Brown">Aged Brown</button>
+              <button data-add="knob-bag-large" data-variant="Black + Canvas">Black + Canvas</button>
+              <button class="soldout" data-add="knob-bag-large" data-variant="Suede Brown">Suede Brown</button>
+              <button class="card__qv" data-quickview="knob-bag-large">Quick view</button>
+            </div>
+          </a>
+          <a class="card no-swap" href="product.html" data-id="single-rainboot">
+            <div class="card__media">
+              <img class="img-a" src="assets/img/single-rainboot-a.webp" alt="Single Rainboot — Rainboot series" loading="lazy" fetchpriority="low" width="1024" height="1024">
+            </div>
+            <div class="card__dashes"><i class="on"></i><i></i></div>
+            <div class="card__name">Single Rainboot</div>
+            <div class="card__price">HK$680</div>
+            <div class="card__quick">
+              <button data-add="single-rainboot" data-variant="Yellow">Yellow</button>
+              <button data-add="single-rainboot" data-variant="Pink">Pink</button>
+              <button data-add="single-rainboot" data-variant="Navy">Navy</button>
+              <button class="soldout" data-add="single-rainboot" data-variant="Black">Black</button>
+              <button class="card__qv" data-quickview="single-rainboot">Quick view</button>
+            </div>
+          </a>
+          <a class="card card--night" href="product.html" data-id="ocarina-bag">
+            <div class="card__media">
+              <span class="card__badge">New</span>
+              <img class="img-a" src="assets/img/ocarina-bag-a.webp" alt="Ocarina Bag — Sound Objects series" loading="lazy" fetchpriority="low" width="1024" height="1024">
+              <img class="img-b" src="assets/img/ocarina-bag-b.webp" alt="" loading="lazy" fetchpriority="low" width="1024" height="1365">
+              <span class="orbit" aria-hidden="true"><span class="orbit__ellipse"><span class="orbit__spin" style="--dur:7.2s"><span class="orbit__arm" style="--a:12deg"><span class="orbit__star" style="--s:1;--o:.95"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg></span></span><span class="orbit__arm" style="--a:108deg"><span class="orbit__star" style="--s:.7;--o:.6"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg></span></span><span class="orbit__arm" style="--a:204deg"><span class="orbit__star" style="--s:.85;--o:.8"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg></span></span><span class="orbit__arm" style="--a:297deg"><span class="orbit__star" style="--s:.62;--o:.55"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg></span></span></span></span></span>
+            </div>
+            <div class="card__dashes"><i class="on"></i><i></i></div>
+            <div class="card__name">Ocarina Bag</div>
+            <div class="card__price">HK$3,150</div>
+            <div class="card__quick">
+              <button data-add="ocarina-bag" data-variant="White">White</button>
+              <button data-add="ocarina-bag" data-variant="Black">Black</button>
+              <button class="card__qv" data-quickview="ocarina-bag">Quick view</button>
+            </div>
+          </a>
+          <a class="card" href="product.html" data-id="socket-boston-large">
+            <div class="card__media">
+              <img class="img-a" src="assets/img/socket-boston-large-a.webp" alt="Socket Boston Large — Socket series" loading="lazy" fetchpriority="low" width="800" height="800">
+              <img class="img-b" src="assets/img/socket-boston-large-b.webp" alt="" loading="lazy" fetchpriority="low" width="1024" height="1536">
+            </div>
+            <div class="card__dashes"><i class="on"></i><i></i></div>
+            <div class="card__name">Socket Boston Large</div>
+            <div class="card__price">HK$1,880</div>
+            <div class="card__quick">
+              <button data-add="socket-boston-large" data-variant="Gray">Gray</button>
+              <button data-add="socket-boston-large" data-variant="Chocolate">Chocolate</button>
+              <button data-add="socket-boston-large" data-variant="Black">Black</button>
+              <button class="soldout" data-add="socket-boston-large" data-variant="White">White</button>
+              <button class="card__qv" data-quickview="socket-boston-large">Quick view</button>
+            </div>
+          </a>
         </div>
       </div>
+
+      <!-- S0 — the door: the rendered artwork, the real KNOB over its knob -->
+      <div class="journey__door" id="j-door">
+        <div class="journey__door-frame" id="j-door-frame">
+          <picture>
+            <source media="(max-width: 900px)" srcset="assets/img/door-closed-mobile.webp">
+            <img class="journey__door-img" id="j-door-closed" src="assets/img/door-closed.webp" alt="A tall door standing in a night sky, the KNOB bag hanging from its knob" fetchpriority="high" width="1536" height="1024">
+          </picture>
+          <picture>
+            <source media="(max-width: 900px)" srcset="assets/img/door-ajar-mobile.webp">
+            <img class="journey__door-img journey__door-img--ajar" id="j-door-ajar" src="assets/img/door-ajar.webp" alt="" loading="lazy" fetchpriority="low" width="1536" height="1024">
+          </picture>
+          <div class="journey__glow" id="j-glow" aria-hidden="true"></div>
+          <button class="journey__knob" id="j-knob" aria-label="Turn the knob — scroll to enter">
+            <img src="assets/img/cutouts/knob-large.webp" alt="" draggable="false" width="760" height="1427">
+          </button>
+        </div>
+      </div>
+
+      <!-- the scroll hint: a tiny knob that turns; gone after the first scroll -->
+      <div class="journey__hint" id="j-hint" aria-hidden="true">
+        <span class="journey__hint-knob">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1" opacity=".55"/>
+            <g class="journey__hint-turn">
+              <circle cx="16" cy="16" r="9" fill="currentColor"/>
+              <path d="M16 16V8.6" stroke="#0E1B3D" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </span>
+        <span class="journey__hint-text">Scroll</span>
+      </div>
+
+      <div class="journey__grain" id="j-grain" aria-hidden="true"></div>
     </div>
   </section>
 
-  <!-- 1. HERO: 50/50 split, full height, small caps overlays -->
-  <section class="hero" aria-label="Featured">
-    <div class="split">
-      <a class="split__panel" href="collection.html">
-        <img src="assets/img/hero-campaign.webp" alt="PabePabe campaign — Collection 10 Living/Room" loading="lazy" width="1024" height="1536" data-parallax="0.08">
-        <span class="split__labels">
-          <span class="split__name">Collection 10 — Living/Room</span>
-          <span class="split__cta">Shop now</span>
-        </span>
-      </a>
-      <a class="split__panel" href="product.html">
-        <img src="assets/img/knob-bag-large-g3.webp" alt="KNOB Bag Large worn on body" loading="lazy" width="821" height="1231" data-parallax="0.08">
-        <span class="split__labels">
-          <span class="split__name">KNOB Bag Large</span>
-          <span class="split__cta">Shop now</span>
-        </span>
-      </a>
-    </div>
-  </section>
-
-  <!-- 2. CATEGORY SPOTLIGHT: 50/50 split -->
+  <!-- 1. CATEGORY SPOTLIGHT: 50/50 split -->
   <section aria-label="Shop by series" id="series">
     <div class="split">
       <a class="split__panel" href="collection.html?series=knob">
@@ -345,7 +327,7 @@
     </div>
   </section>
 
-  <!-- 3. PRODUCT ROW: 4-col grid, card anatomy with dashes + hover quick-shop -->
+  <!-- 2. PRODUCT ROW: 4-col grid, card anatomy with dashes + hover quick-shop -->
   <section aria-label="New objects">
     <div class="rowhead">
       <h2>New from Collection 10 — Living/Room</h2>
@@ -354,7 +336,7 @@
     <div class="grid4" id="home-grid"></div>
   </section>
 
-  <!-- 4. ACCESSORY SPOTLIGHT: 50/50 split -->
+  <!-- 3. ACCESSORY SPOTLIGHT: 50/50 split -->
   <section aria-label="More series">
     <div class="split">
       <a class="split__panel" href="collection.html?series=rainboot">
@@ -374,7 +356,7 @@
     </div>
   </section>
 
-  <!-- 5. GALLERY+STORE: night text module (the one added module; deck 2.4) -->
+  <!-- 4. GALLERY+STORE: night text module (the one added module; deck 2.4) -->
   <section class="textmod textmod--night" id="visit" aria-label="Gallery and store">
     <span class="deco-star" style="top:22%;left:12%;width:14px;height:14px" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg>
@@ -600,22 +582,7 @@
   const grid = document.getElementById('home-grid');
   const items = PRODUCTS.slice().sort((a, b) => b.added - a.added).slice(0, 4);
   grid.innerHTML = items.map(renderCard).join('');
-
-  // Header: transparent (cream text) while over the night descent,
-  // solidifies to cream/ink as the white shop floor rises at the seam.
-  const header = document.getElementById('site-header');
-  const descent = document.getElementById('descent');
-  const hero = document.querySelector('.hero');
-  function syncHeader() {
-    const limit = descent
-      ? descent.offsetTop + descent.offsetHeight - window.innerHeight * 1.4
-      : hero.offsetHeight - 70;
-    header.classList.toggle('is-solid', window.scrollY > limit);
-  }
-  window.addEventListener('scroll', syncHeader, { passive: true });
-  window.addEventListener('resize', syncHeader, { passive: true });
-  window.addEventListener('load', syncHeader);
-  syncHeader();
+  // Header transparency over the journey is synced by knob-door.js.
 })();
 </script>
 </body>

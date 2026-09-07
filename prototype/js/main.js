@@ -326,8 +326,24 @@
     searchResults.innerHTML = hits.map(searchCard).join('');
   }
 
-  function starfield() {
-    return '<span class="starfield" aria-hidden="true"><span class="star"></span><span class="star star--2"></span></span>';
+  /* Orbit stars: 4 cream four-point stars on a slow elliptical orbit around
+     the product image. The squash+spin+counter-spin construction keeps each
+     star upright and undistorted while its center travels the ellipse.
+     Angle offset and period vary per card so no two cards share a rhythm. */
+  const ORBIT_SVG = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg>';
+  function orbitStars(id) {
+    let h = 0;
+    for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+    const dur = (6.4 + (h % 15) / 10).toFixed(1) + 's';        // 6.4–7.8s
+    const base = h % 60;                                        // angle offset
+    const stars = [[0, 1, .95], [103, .7, .6], [198, .85, .8], [291, .62, .55]];
+    return '<span class="orbit" aria-hidden="true"><span class="orbit__ellipse">' +
+      '<span class="orbit__spin" style="--dur:' + dur + '">' +
+      stars.map(s =>
+        '<span class="orbit__arm" style="--a:' + (s[0] + base) + 'deg">' +
+        '<span class="orbit__star" style="--s:' + s[1] + ';--o:' + s[2] + '">' + ORBIT_SVG + '</span></span>'
+      ).join('') +
+      '</span></span></span>';
   }
 
   function searchCard(p) {
@@ -335,7 +351,7 @@
       <a class="card ${p.badge === 'soldout' ? 'is-soldout' : ''} ${p.night ? 'card--night' : ''}" href="product.html">
         <div class="card__media">
           <img class="img-a" src="${p.img}" alt="${p.name} — ${SERIES[p.series].name}" loading="lazy" decoding="async"${imgDims(p.img)}>
-          ${p.night ? starfield() : ''}
+          ${p.night ? orbitStars(p.id) : ''}
         </div>
         <div class="card__dashes"><i class="on"></i><i></i></div>
         <div class="card__name">${p.name}</div>
@@ -501,7 +517,7 @@
           ${badge}
           <img class="img-a" src="${p.img}" alt="${p.name} — ${SERIES[p.series].name}"${aLoading}${aPriority}${aDecoding}${imgDims(p.img)}>
           ${p.img2 ? `<img class="img-b" src="${p.img2}" alt="" loading="lazy" decoding="async" fetchpriority="low"${imgDims(p.img2)}>` : ''}
-          ${p.night ? starfield() : ''}
+          ${p.night ? orbitStars(p.id) : ''}
         </div>
         ${dashes}
         <div class="card__name">${p.name}</div>
@@ -510,16 +526,15 @@
       </a>`;
   };
 
-  /* ---------- Shooting stars on touch (tap / tap-hold) ---------- */
+  /* ---------- Orbit stars on touch (tap shows one slow revolution) ---------- */
   const reduceMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (!reduceMotionMQ.matches) {
     document.addEventListener('touchstart', function (e) {
       const card = e.target.closest('.card--night');
       if (!card) return;
-      card.classList.remove('stars-on');
-      void card.offsetWidth;
       card.classList.add('stars-on');
-      setTimeout(() => card.classList.remove('stars-on'), 1100);
+      clearTimeout(card._orbitT);
+      card._orbitT = setTimeout(() => card.classList.remove('stars-on'), 4000);
     }, { passive: true });
   }
 

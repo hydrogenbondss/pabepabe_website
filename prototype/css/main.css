@@ -122,14 +122,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .site-header--over:not(.is-solid):not(.mega-open) .main-nav a,
 .site-header--over:not(.is-solid):not(.mega-open) .header-util a,
 .site-header--over:not(.is-solid):not(.mega-open) .header-util button { color: var(--cream); }
-.site-header--over:not(.is-solid):not(.mega-open) .logo img { content: url('../assets/logo-cream.webp'); }
+.site-header--over:not(.is-solid):not(.mega-open) .logo__img--night { display: none; }
+.site-header--over:not(.is-solid):not(.mega-open) .logo__img--cream { display: block; }
 .site-header { transition: background .3s var(--ease); }
 body:has(.site-header--over) main { margin-top: calc(-1 * var(--head-h)); }
 .site-header.mega-open { background: var(--cream); color: var(--ink); }
 .site-header.mega-open .main-nav a,
 .site-header.mega-open .header-util a,
 .site-header.mega-open .header-util button { color: var(--ink); }
-.site-header.mega-open .logo img { content: url('../assets/logo-night.webp'); }
 /* inner pages: hairline under header */
 body:not(:has(.site-header--over)) .site-header { border-bottom: 1px solid var(--line-soft); }
 
@@ -146,8 +146,10 @@ body:not(:has(.site-header--over)) .site-header { border-bottom: 1px solid var(-
 .main-nav a:hover::after, .main-nav li.open > a::after { transform: scaleX(1); }
 
 .logo { display: inline-flex; align-items: center; justify-content: center; }
-.logo img { height: 30px; width: auto; }
-.logo--light img { content: url('../assets/logo-cream.webp'); }
+.logo img { height: 30px; width: auto; aspect-ratio: 348 / 89; }
+/* cream/night variants as two stacked imgs — the old content:url() swap
+   collapsed the header to a tiny dark square when the swapped asset 404'd */
+.logo__img--cream { display: none; }
 
 .header-util {
   display: flex; align-items: center; justify-content: flex-end; gap: 22px;
@@ -205,10 +207,6 @@ body:not(:has(.site-header--over)) .site-header { border-bottom: 1px solid var(-
   content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(to top, rgba(10, 16, 38, .38), transparent 26%);
 }
-.hero .split__panel::before {
-  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(10, 16, 38, .3), transparent 18%);
-}
 .split__panel img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   transition: transform .8s var(--ease);
@@ -227,9 +225,6 @@ body:not(:has(.site-header--over)) .site-header { border-bottom: 1px solid var(-
 .split__panel:hover .split__cta { text-decoration: none; }
 .split__panel--dark-text .split__name,
 .split__panel--dark-text .split__cta { color: var(--ink); }
-
-/* hero variant: taller, header overlays it */
-.hero .split__panel { min-height: calc(100vh - var(--bar-h)); min-height: calc(100svh - var(--bar-h)); }
 
 /* ---------- product row / grids ---------- */
 .rowhead {
@@ -298,26 +293,42 @@ body:not(:has(.site-header--over)) .site-header { border-bottom: 1px solid var(-
   color: var(--night); text-decoration: underline; text-underline-offset: 3px; padding: 2px 0;
 }
 
-/* night cards: shooting stars */
+/* night cards: orbit stars — small cream four-point stars slowly ORBIT the
+   product on hover. The ellipse is a scaleY-squashed rotating ring; each
+   star counter-rotates (spin + counter-spin cancel) so it stays upright and
+   undistorted while its center travels the elliptical path. */
 .card--night .card__media { background: var(--night-deep); }
-.starfield { position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
-.starfield .star {
-  position: absolute; top: 18%; left: -10%; width: 90px; height: 2px;
-  background: linear-gradient(90deg, transparent, var(--night));
-  box-shadow: 0 0 6px rgba(18, 36, 90, .45);
-  border-radius: 2px;
-  opacity: 0; transform: rotate(-18deg);
+.orbit {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  opacity: 0; transition: opacity .4s var(--ease);
 }
-.starfield .star--2 { top: 46%; animation-delay: .35s !important; }
-.card--night:hover .star, .card--night.stars-on .star {
-  animation: shoot 1s var(--ease) forwards;
+.card--night:hover .orbit, .card--night:focus-within .orbit, .card--night.stars-on .orbit { opacity: 1; }
+.orbit__ellipse {
+  position: absolute; left: 50%; top: 50%;
+  width: 84%; aspect-ratio: 1;
+  transform: translate(-50%, -50%) scaleY(.56);
 }
-.card--night:hover .star--2, .card--night.stars-on .star--2 { animation-delay: .35s; }
-@keyframes shoot {
-  0% { opacity: 0; transform: translateX(0) rotate(-18deg); }
-  15% { opacity: 1; }
-  100% { opacity: 0; transform: translateX(320%) rotate(-18deg); }
+.orbit__spin { position: absolute; inset: 0; animation: orbitSpin var(--dur, 7s) linear infinite; }
+.orbit__arm { position: absolute; inset: 0; transform: rotate(var(--a)); }
+.orbit__star {
+  position: absolute; left: 50%; top: 0;
+  width: 15px; height: 15px; margin: -8px 0 0 -8px;
+  color: var(--cream); opacity: var(--o, .9);
+  animation: orbitCounter var(--dur, 7s) linear infinite;
+  filter: drop-shadow(0 0 5px rgba(245, 239, 221, .5));
 }
+.orbit__star svg {
+  width: 100%; height: 100%;
+  transform: rotate(calc(-1 * var(--a))) scaleY(1.7857) scale(var(--s, 1));
+}
+/* spin only while visible */
+.orbit__spin, .orbit__star { animation-play-state: paused; }
+.card--night:hover .orbit__spin, .card--night:hover .orbit__star,
+.card--night:focus-within .orbit__spin, .card--night:focus-within .orbit__star,
+.card--night.stars-on .orbit__spin, .card--night.stars-on .orbit__star { animation-play-state: running; }
+@keyframes orbitSpin { to { transform: rotate(360deg); } }
+@keyframes orbitCounter { to { transform: rotate(-360deg); } }
+@media (prefers-reduced-motion: reduce) { .orbit { display: none; } }
 
 /* ---------- editorial text module (interlude) ---------- */
 .textmod {
@@ -870,7 +881,6 @@ body:not(:has(.site-header--over)) .site-header { border-bottom: 1px solid var(-
 
   .split { grid-template-columns: 1fr; }
   .split__panel { min-height: 72vw; }
-  .hero .split__panel { min-height: calc(88svh - var(--bar-h)); }
   .split__labels { bottom: 22px; }
 
   .grid4 { grid-template-columns: repeat(2, 1fr); gap: 30px 10px; padding-bottom: 30px; }
@@ -895,7 +905,7 @@ body:not(:has(.site-header--over)) .site-header { border-bottom: 1px solid var(-
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
 
   .qv__box { grid-template-columns: 1fr; }
-  .qv__media img { aspect-ratio: 16/10; }
+  .qv__media img { aspect-ratio: 4/5; }
   .search__results { grid-template-columns: 1fr 1fr; }
 }
 
@@ -904,253 +914,117 @@ body:not(:has(.site-header--over)) .site-header { border-bottom: 1px solid var(-
 }
 
 /* ============================================================
-   v4 — THE KNOB DOOR + THE DESCENT
-   Gate overlay (first visit) and the night-sky scroll journey.
-   Palette-locked: #12245A / #0E1B3D / #F5EFDD. One gradient,
-   one glow, grain at 5% in night zones only.
+   v5 — THE JOURNEY
+   One continuous, reversible, scroll-scrubbed world on the
+   homepage: the door (S0) → the door ajar, the sky opens (S1) →
+   the descent past five real objects + one transformation
+   (S2–S3) → the landing on the white shop floor (S4). Scroll
+   progress drives everything (rAF + lerp, scrub ≈1.2 feel);
+   scrolling up reverses through the scenes exactly.
+   Palette-locked: #12245A / #0E1B3D / #F5EFDD. Grain at 5% in
+   the night zone only, lifting at the seam.
    ============================================================ */
 
 :root {
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
-  --gate-turn: cubic-bezier(.22, 1, .36, 1);
-  --gate-swing: cubic-bezier(.45, 0, .55, 1);
+  --knob-turn: cubic-bezier(.22, 1, .36, 1);
 }
 
-/* ------------------------------------------------------------
-   THE GATE — hidden unless the pre-paint script allows it
-   ------------------------------------------------------------ */
-.gate { display: none; }
-html.gate-pending .gate { display: block; }
-html.gate-pending body { overflow: hidden; }
+/* the journey exists only for first-time, full-motion arrivals on the
+   bare homepage — everyone else lands directly on the shop content */
+.journey { display: none; }
+html.journey-want .journey { display: block; }
+html.journey-skip main { margin-top: 0; }
+html.journey-skip .site-header--over {
+  background: var(--cream); color: var(--ink);
+  border-bottom: 1px solid var(--line-soft);
+}
+html.journey-skip .site-header--over .main-nav a,
+html.journey-skip .site-header--over .header-util a,
+html.journey-skip .site-header--over .header-util button { color: var(--ink); }
 
-.gate {
-  position: fixed; inset: 0; z-index: 200;
+.journey {
+  position: relative;
+  height: 100vh;                /* pre-activation: a single static frame */
+  background: var(--night-deep);
+  color: var(--cream);
 }
-.gate__scene {
-  position: absolute; inset: 0; overflow: hidden;
-  background: linear-gradient(to bottom, var(--night), var(--night-deep));
-  transform-origin: 50% 46%;
-  transition: transform .6s cubic-bezier(.55, .06, .35, 1), opacity .45s ease .12s;
+html.journey-want .journey { height: 500vh; }   /* JS restates it in px */
+.journey__sticky {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  overflow: hidden;
 }
-.gate.is-through .gate__scene { transform: scale(1.15); opacity: 0; }
 
-.gate__stars { position: absolute; inset: 0; }
-.gstar {
-  position: absolute; background: var(--cream); border-radius: 50%;
+/* ---------- the sky: two painted backdrops, crossfaded mid-journey ---------- */
+.journey__sky { position: absolute; inset: 0; z-index: 1; opacity: 0; }
+.journey__sky picture { position: absolute; inset: 0; display: block; }
+.journey__sky-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 28%;
+  transform: scale(1.08);       /* headroom for the slow rise */
+  will-change: transform;
 }
-.gstar.tw { animation: gtwinkle var(--d, 3s) ease-in-out var(--dl, 0s) infinite; }
+.journey__sky-img--alt { opacity: 0; }
+
+.journey__stars { position: absolute; inset: 0; pointer-events: none; }
+.dstar { position: absolute; background: var(--cream); border-radius: 50%; }
+.dstar.tw { animation: gtwinkle var(--d, 3s) ease-in-out var(--dl, 0s) infinite; }
+.dstar--spark { background: none; border-radius: 0; color: var(--cream); }
+.dstar--spark svg { width: 100%; height: 100%; }
 @keyframes gtwinkle {
   0%, 100% { opacity: var(--o0, .4); }
   50% { opacity: var(--o1, 1); }
 }
 
-.gate__moon {
-  position: absolute; top: 8%; left: 11%;
-  width: clamp(64px, 8.5vw, 116px); color: var(--cream);
-}
-.gate__moon svg { width: 100%; height: auto; }
-.gate__moon::after {
-  content: ''; position: absolute; inset: -62%;
-  background: radial-gradient(circle, rgba(245, 239, 221, .16), transparent 62%);
-  pointer-events: none;
-}
-
-.gate__brand {
-  position: absolute; top: 7%; left: 0; right: 0;
-  text-align: center; color: var(--cream); opacity: .72;
-  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
-}
-
-/* the door */
-.gate__door {
-  position: absolute; left: 50%; top: 50%;
-  transform: translate(-50%, -47%);
-  height: min(72vh, 640px);
-  aspect-ratio: 0.56;
-  perspective: 1500px;
-}
-.gate__doorway {
-  position: absolute; inset: 0; overflow: hidden;
-  background: var(--night-deep);
-  box-shadow: inset 0 0 0 1px rgba(245, 239, 221, .22);
-}
-.gate__doorway-stars { position: absolute; inset: 0; }
-.gate__panel {
-  position: absolute; inset: 0;
-  background: var(--night);
-  border: 1px solid rgba(245, 239, 221, .5);
-  box-shadow: 0 30px 130px 54px rgba(14, 27, 61, .85);
-  transform-origin: left center;
-  transition: transform .8s var(--gate-swing);
-  backface-visibility: hidden;
-}
-.gate.is-open .gate__panel { transform: rotateY(-97deg); }
-
-/* Mucha panel molding — hairline cream rules */
-.gate__molding { position: absolute; border: 1px solid rgba(245, 239, 221, .5); pointer-events: none; }
-.gate__molding--outer { inset: 12px; }
-.gate__molding--upper { left: 13%; right: 13%; top: 7%; height: 42%; border-color: rgba(245, 239, 221, .36); }
-.gate__molding--lower { left: 13%; right: 13%; top: 57%; bottom: 9%; border-color: rgba(245, 239, 221, .36); }
-
-/* the knob is the KNOB bag — the gate is literally made of product */
-.gate__knob {
-  position: absolute; right: 6%; top: 34%;
-  width: 58%; z-index: 2; padding: 0;
-  transform-origin: 53.7% 40.5%;
-  transition: transform .4s var(--gate-turn), filter .2s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-.gate__knob img { width: 100%; height: auto; pointer-events: none; }
-.gate__knob:hover { filter: drop-shadow(0 0 22px rgba(245, 239, 221, .38)); transform: rotate(-5deg); }
-.gate__knob.is-turning { transform: rotate(80deg); }
-.gate__knob::after {
-  content: ''; position: absolute; left: 53.7%; top: 40.5%;
-  width: 62%; aspect-ratio: 1; border-radius: 50%;
-  transform: translate(-50%, -50%);
-  border: 1px solid rgba(245, 239, 221, .65);
-  animation: knobpulse 2.8s ease-out infinite;
-  pointer-events: none;
-}
-@keyframes knobpulse {
-  0% { transform: translate(-50%, -50%) scale(.72); opacity: .75; }
-  70% { opacity: .18; }
-  100% { transform: translate(-50%, -50%) scale(1.28); opacity: 0; }
-}
-.gate__knob.is-turning::after, .gate.is-open .gate__knob::after { animation: none; opacity: 0; }
-
-.gate__hint {
-  position: absolute; left: 50%; top: calc(50% + min(36vh, 320px) + 30px);
-  transform: translateX(-50%);
-  font-family: 'Times New Roman', Times, serif; font-style: italic;
-  font-size: 20px; color: var(--cream); opacity: .85; white-space: nowrap;
-}
-.gate__skip {
-  position: absolute; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%;
-  transform: translateX(-50%);
-  color: var(--cream); opacity: .72;
-  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
-  text-decoration: underline; text-underline-offset: 4px;
-  padding: 14px 20px;
-}
-.gate__skip:hover { opacity: 1; text-decoration: none; }
-.gate__skip:focus-visible, .gate__knob:focus-visible {
-  outline: 2px solid var(--cream); outline-offset: 4px;
-}
-
-/* subtle circular turn affordance around the pointer, over the knob */
-.gate__cursor {
-  position: fixed; left: 0; top: 0; z-index: 5;
-  width: 38px; height: 38px; margin: -19px 0 0 -19px;
-  border: 1px solid rgba(245, 239, 221, .85); border-radius: 50%;
-  pointer-events: none; opacity: 0; transition: opacity .2s ease;
-}
-.gate__cursor.on { opacity: 1; }
-
-.gate__grain {
-  position: absolute; inset: 0; z-index: 6; pointer-events: none;
-  background-image: var(--grain);
-  mix-blend-mode: soft-light; opacity: .05;
-}
-
-/* ------------------------------------------------------------
-   THE DESCENT — base state is the calm flow layout
-   (mobile / reduced motion / no-JS). JS adds .is-full on
-   motion-ok desktop for the sticky parallax choreography.
-   ------------------------------------------------------------ */
-.descent {
-  position: relative;
-  background: linear-gradient(to bottom, var(--night), var(--night-deep));
-  color: var(--cream);
-}
-.descent__sticky { position: relative; }
-.descent__world { position: relative; }
-/* overflow hidden here (never on .descent — it would break the sticky pin):
-   keeps the extended star fields and drifting clouds inside the sky */
-.descent__sky { position: relative; height: 175vh; overflow: hidden; }
-
-.descent__tint {
-  position: absolute; inset: 0; z-index: 2;
-  background: var(--night-deep); opacity: 0; pointer-events: none;
-}
-
-.descent__stars {
-  position: absolute; left: 0; right: 0; top: -45%; height: 190%;
-  pointer-events: none;
-}
-.dstar { position: absolute; background: var(--cream); border-radius: 50%; }
-.dstar.tw { animation: gtwinkle var(--d, 3s) ease-in-out var(--dl, 0s) infinite; }
-.dstar--spark { background: none; border-radius: 0; color: var(--cream); }
-.dstar--spark svg { width: 100%; height: 100%; }
-
-.shooting-star {
-  position: absolute; width: 90px; height: 2px; border-radius: 2px;
-  background: linear-gradient(90deg, transparent, var(--cream));
-  box-shadow: 0 0 8px rgba(245, 239, 221, .5);
+/* the white veil: the sky lightens to white as the floor rises */
+.journey__veil {
+  position: absolute; inset: 0; background: #fff;
   opacity: 0; pointer-events: none;
 }
 
-.descent__moon {
-  position: absolute; left: var(--x); top: var(--y);
-  width: 15vw; max-width: 230px; min-width: 110px; aspect-ratio: 1;
-}
-.descent__moon-disc {
-  position: absolute; inset: 0; border-radius: 50%;
-  background: var(--cream);
-  box-shadow: 0 0 70px 34px rgba(245, 239, 221, .14);
-}
-.descent__moon-ring {
-  position: absolute; inset: -19%;
-  border: 1px solid rgba(245, 239, 221, .45); border-radius: 50%;
-}
-
-.descent__cloud {
-  position: absolute; left: var(--x); top: var(--y);
-  width: 46vw; height: 15vh; border-radius: 50%;
-  background: var(--cream); opacity: .08; filter: blur(42px);
-  pointer-events: none;
-}
-.descent__cloud--2 { width: 40vw; height: 13vh; opacity: .07; }
-.descent__cloud--3 { width: 36vw; height: 12vh; opacity: .06; }
-
-.descent__title {
+/* ---------- the descent cast (Dalí flotation, Ernst scale) ---------- */
+.journey__title {
   position: absolute; left: var(--x); top: var(--y); z-index: 4;
+  opacity: 0; will-change: transform, opacity;
 }
-.descent__title .eyebrow { color: var(--cream); opacity: .62; margin-bottom: 16px; }
-.descent__title h2 {
+.journey__title .eyebrow { color: var(--cream); opacity: .62; margin-bottom: 16px; }
+.journey__title h2 {
   font-family: 'Times New Roman', Times, serif; font-weight: 400;
   font-size: clamp(42px, 5.6vw, 84px); line-height: 1.02; letter-spacing: .01em;
   color: var(--cream); white-space: nowrap;
 }
 
-.descent__line {
+.journey__line {
   position: absolute; left: var(--x); top: var(--y); z-index: 4;
-  color: var(--cream); opacity: .8;
+  color: var(--cream); opacity: 0; will-change: transform, opacity;
   font-size: 12px; font-weight: 600; text-transform: uppercase;
   letter-spacing: .1em; line-height: 2;
 }
-.descent__line--serif {
+.journey__line--serif {
   font-family: 'Times New Roman', Times, serif; font-style: italic;
-  text-transform: none; letter-spacing: .02em; font-size: 20px; opacity: .85;
-  transform: translateX(-50%); white-space: nowrap;
+  text-transform: none; letter-spacing: .02em; font-size: 20px;
+  translate: -50% 0;            /* composes with the JS-driven transform */
+  white-space: nowrap;
 }
 
-.descent__ring {
+.journey__ring {
   position: absolute; left: var(--x); top: var(--y); z-index: 4;
   width: 24vw; max-width: 360px; min-width: 180px; aspect-ratio: 1;
   border: 1px solid rgba(245, 239, 221, .2); border-radius: 50%;
-  pointer-events: none;
+  pointer-events: none; opacity: 0; will-change: transform, opacity;
 }
 
-/* floating products — Dalí flotation, Ernst scale */
 .floater {
-  position: absolute; left: var(--x); top: var(--y);
+  position: absolute; left: 0; top: 0;
   width: var(--w); margin: 0; z-index: 3;
+  opacity: 0; will-change: transform, opacity;
 }
 .floater img {
   width: 100%; height: auto;
-  filter: drop-shadow(16px 20px 34px rgba(14, 27, 61, .38));
+  filter: drop-shadow(18px 26px 44px rgba(14, 27, 61, .32));
 }
-html.motion-ok .floater img {
+html.motion-ok .journey.is-on .floater img {
   animation: bob var(--bobd, 5.2s) ease-in-out var(--bobdl, 0s) infinite alternate;
 }
 @keyframes bob {
@@ -1159,88 +1033,124 @@ html.motion-ok .floater img {
 }
 
 /* the transformation: a plain door knob becomes the KNOB Mini */
-.transformer__prop { display: none; }
-.descent.is-full .transformer__prop {
-  display: block; position: absolute; left: 50%; top: 41%; width: 66%;
+.transformer__prop {
+  position: absolute; left: 50%; top: 41%; width: 66%;
   transform: translate(-50%, -50%);
 }
-.descent.is-full .transformer__product { opacity: 0; }
+.transformer__product { opacity: 0; transform-origin: 50% 50%; }
+.journey.is-on .transformer img { animation: none; }
 
-/* the seam — the white floor rises; the edge is a Kentridge smudge */
-.descent__landing {
-  position: relative; z-index: 6;
+/* ---------- S4 — the seam: the white floor rises, smudge edge ---------- */
+.journey__landing {
+  position: absolute; left: 0; right: 0; top: 0; height: 100%; z-index: 6;
   background: #fff; color: var(--ink);
+  transform: translateY(102%);
+  will-change: transform;
 }
-.descent__landing::before {
-  content: ''; position: absolute; left: 0; right: 0; top: -15vh; height: 15vh;
+.journey__landing::before {
+  content: ''; position: absolute; left: 0; right: 0; top: -14vh; height: 14vh;
   background: #fff; pointer-events: none;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 74%);
   mask-image: linear-gradient(to bottom, transparent, #000 74%);
 }
-.descent__rowhead { padding-top: 64px; }
-.descent__grid { padding-bottom: 64px; }
+.journey__rowhead { padding-top: 64px; }
+.journey__grid { padding-bottom: 64px; }
 
-/* landers: cutouts that dock into the grid (full choreography only) */
-.descent__landers { display: none; }
-.descent.is-full .descent__landers {
-  display: block; position: absolute; inset: 0; z-index: 5; pointer-events: none;
-}
-.descent__landers img {
+/* landers: cutouts that fly down and dock into the grid cards */
+.journey__landers { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.journey__landers img {
   position: absolute; left: 0; top: 0;
+  height: auto;                 /* JS sets width px; height follows the natural ratio */
   transform-origin: 50% 50%;
   will-change: transform, opacity;
   filter: drop-shadow(14px 18px 30px rgba(14, 27, 61, .3));
 }
-.descent.is-full .transformer img { animation: none; }
-.descent.is-full .transformer__product { transform-origin: 50% 50%; }
-.descent.is-full .descent__grid .card { opacity: 0; }
+.journey.is-on .journey__grid .card { opacity: 0; }
 
-/* grain — inside the sky so it never touches commerce */
-.descent__grain {
-  position: absolute; inset: 0; z-index: 8; pointer-events: none;
+/* ---------- S0 — the door: rendered artwork + the real KNOB ---------- */
+.journey__door { position: absolute; inset: 0; z-index: 10; }
+.journey__door-frame {
+  position: absolute; inset: 0;
+  will-change: transform, opacity;
+}
+.journey__door-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center center;
+}
+.journey__door-img--ajar { opacity: 0; }
+
+/* the warm spill from the ajar door */
+.journey__glow {
+  position: absolute; left: 56%; top: 50%;
+  width: 64vh; aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(.5);
+  background: radial-gradient(circle, rgba(245, 239, 221, .34), rgba(240, 214, 150, .13) 42%, transparent 68%);
+  mix-blend-mode: screen;
+  opacity: 0; pointer-events: none;
+}
+
+/* the real KNOB cutout over the rendered knob — the interactive element.
+   Defaults match the JS cover-fit math at ~1440×900 so the pre-JS first
+   paint already sits on the knob; JS then positions it exactly. */
+.journey__knob {
+  position: absolute; left: 40.1%; top: 16.3%; width: 22%; z-index: 2; padding: 0;
+  opacity: 0;                   /* JS reveals it once positioned (no first-paint jump) */
+  transition: filter .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.journey__knob img {
+  width: 100%; height: auto; pointer-events: none;
+  transform-origin: 52% 51%;     /* the knob pivot inside the cutout */
+  transition: transform .3s var(--ease);
+  filter: drop-shadow(10px 14px 26px rgba(14, 27, 61, .4));
+}
+.journey__knob:hover { filter: drop-shadow(0 0 26px rgba(245, 239, 221, .5)); }
+.journey__knob:hover img { transform: rotate(-4deg) scale(1.02); }
+.journey__knob:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+
+/* the scroll hint: a tiny knob that gives a gentle quarter-turn */
+.journey__hint {
+  position: absolute; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); z-index: 12;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  color: var(--cream); pointer-events: none;
+  transition: opacity .6s ease;
+}
+.journey__hint.is-gone { opacity: 0; }
+.journey__hint-knob { width: 30px; height: 30px; display: block; }
+.journey__hint-knob svg { width: 100%; height: 100%; }
+.journey__hint-turn {
+  transform-box: view-box; transform-origin: 16px 16px;
+  animation: hintTurn 2.5s cubic-bezier(.45, 0, .25, 1) infinite;
+}
+@keyframes hintTurn {
+  0% { transform: rotate(0); }
+  28% { transform: rotate(80deg); }
+  55% { transform: rotate(80deg); }
+  85%, 100% { transform: rotate(0); }
+}
+.journey__hint-text {
+  font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .18em; opacity: .85;
+}
+
+/* grain — over the whole night world, lifting at the seam */
+.journey__grain {
+  position: absolute; inset: 0; z-index: 14; pointer-events: none;
   background-image: var(--grain);
   mix-blend-mode: soft-light; opacity: .05;
 }
 
-/* ---------- full choreography (motion-ok desktop, set by JS) ---------- */
-.descent.is-full .descent__sticky {
-  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
-}
-.descent.is-full .descent__sky { height: 300vh; }
-.descent.is-full .descent__landing { min-height: 100vh; }
-.descent.is-full [data-depth] { will-change: transform; }
-.descent.is-full .descent__world { will-change: transform; }
-
-/* ------------------------------------------------------------
-   mobile translation — compress, don't port
-   ------------------------------------------------------------ */
+/* ---------- mobile: same journey, resized cast ---------- */
 @media (max-width: 900px) {
-  .gate__door {
-    height: auto; width: 76vw; aspect-ratio: 0.56;
-    transform: translate(-50%, -44%);
-  }
-  .gate__panel {
-    transform-origin: center top;
-    transition: transform .55s cubic-bezier(.6, .05, .3, 1);
-  }
-  .gate.is-open .gate__panel { transform: translateY(-104%); }
-  .gate__knob { right: 4%; top: 33%; width: 62%; }
-  .gate__hint { top: auto; bottom: 17%; font-size: 18px; }
-  .gate__moon { top: 6%; left: 8%; }
-  .gate__brand { top: 4.5%; }
-
-  .descent__sky { height: 150vh; }
-  .descent__title { left: 6%; }
-  .descent__title h2 { font-size: clamp(34px, 9vw, 44px); }
-  .descent__moon { left: 58%; width: 24vw; }
-  .descent__cloud { width: 80vw; }
-  .descent__line { font-size: 11px; }
-  .descent__line--serif { font-size: 17px; }
-  .descent__ring { display: none; }
-
-  /* fewer floaters, resized for the small sky */
-  .floater { width: var(--wm, var(--w)); left: var(--xm, var(--x)); }
-  .floater--m-hide { display: none; }
+  .journey__title { left: 6%; }
+  .journey__title h2 { font-size: clamp(34px, 9vw, 44px); }
+  .journey__line { font-size: 11px; }
+  .journey__line--serif { font-size: 17px; }
+  .journey__ring { display: none; }
+  .floater { width: var(--wm, var(--w)); }
+  .journey__rowhead { padding-top: 42px; }
+  .journey__grid { padding-bottom: 42px; gap: 26px 10px; }
 }
 
 /* ---------- reduced motion ---------- */
