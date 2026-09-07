@@ -286,12 +286,17 @@
     searchResults.innerHTML = hits.map(searchCard).join('');
   }
 
+  function starfield() {
+    return '<span class="starfield" aria-hidden="true"><span class="star"></span><span class="star star--2"></span></span>';
+  }
+
   function searchCard(p) {
     return `
-      <a class="card ${p.badge === 'soldout' ? 'is-soldout' : ''}" href="product.html">
+      <a class="card ${p.badge === 'soldout' ? 'is-soldout' : ''} ${p.night ? 'card--night' : ''}" href="product.html">
         <div class="card__media">
           <img class="img-a" src="${p.img}" alt="${p.name}" loading="lazy">
           ${p.img2 ? `<img class="img-b" src="${p.img2}" alt="" loading="lazy">` : ''}
+          ${p.night ? starfield() : ''}
         </div>
         <div class="card__info">
           <div class="card__series">${SERIES[p.series].name}</div>
@@ -425,11 +430,12 @@
       ? '<span class="card__badge card__badge--new">New</span>'
       : soldout ? '<span class="card__badge card__badge--soldout">Sold out</span>' : '';
     return `
-      <a class="card ${soldout ? 'is-soldout' : ''} ${p.img2 ? '' : 'no-swap'}" href="product.html" data-id="${p.id}">
+      <a class="card ${soldout ? 'is-soldout' : ''} ${p.img2 ? '' : 'no-swap'} ${p.night ? 'card--night' : ''}" href="product.html" data-id="${p.id}">
         <div class="card__media">
           ${badge}
           <img class="img-a" src="${p.img}" alt="${p.name}" loading="lazy">
           ${p.img2 ? `<img class="img-b" src="${p.img2}" alt="" loading="lazy">` : ''}
+          ${p.night ? starfield() : ''}
           ${soldout ? '' : `<button class="card__quick" data-quickview="${p.id}">Quick view</button>`}
         </div>
         <div class="card__info">
@@ -439,6 +445,57 @@
         </div>
       </a>`;
   };
+
+  /* ---------- Shooting stars on touch (tap / tap-hold) ---------- */
+  const reduceMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reduceMotionMQ.matches) {
+    document.addEventListener('touchstart', function (e) {
+      const card = e.target.closest('.card--night');
+      if (!card) return;
+      card.classList.remove('stars-on');
+      // force reflow so the animation restarts on repeated taps
+      void card.offsetWidth;
+      card.classList.add('stars-on');
+      setTimeout(() => card.classList.remove('stars-on'), 1100);
+    }, { passive: true });
+  }
+
+  /* ---------- Scroll parallax (rAF-throttled, transform-based) ---------- */
+  (function initParallax() {
+    const coarsePointer = window.matchMedia('(hover: none), (pointer: coarse)');
+    if (reduceMotionMQ.matches || coarsePointer.matches) return;
+
+    const els = Array.from(document.querySelectorAll('[data-parallax]')).map(el => ({
+      el,
+      speed: parseFloat(el.getAttribute('data-parallax')) || .1,
+      host: el.closest('[data-parallax-host]') || el.parentElement,
+    }));
+    if (!els.length) return;
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const vh = window.innerHeight;
+      for (const item of els) {
+        const r = item.host.getBoundingClientRect();
+        if (r.bottom < -120 || r.top > vh + 120) continue;
+        const delta = (r.top + r.height / 2) - vh / 2;
+        // clamp so scaled images never reveal their edges
+        const maxT = item.el.tagName === 'IMG' ? r.height * 0.07 : 26;
+        const y = Math.max(-maxT, Math.min(maxT, -delta * item.speed));
+        item.el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+      }
+    }
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  })();
 
   /* ---------- Init ---------- */
   updateBadge();

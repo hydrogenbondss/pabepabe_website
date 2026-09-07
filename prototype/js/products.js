@@ -1,12 +1,15 @@
 /* PabePabe — curated product data distilled from pabepabeofficial.com Shopify JSON (Sep 2026).
    Prices in HKD. Images are real PabePabe CDN assets saved locally. */
 
+/* One signature colour across all series: deep night blue (no rainbow). */
+const NIGHT = '#12245A';
+
 const SERIES = {
-  knob:     { name: 'KNOB',          color: '#FF5C1C', tagline: 'The door knob bag that started it all.' },
-  script:   { name: 'KNOB Script',   color: '#E63329', tagline: 'The KNOB, redrawn with a sharper line.' },
-  sound:    { name: 'Sound Objects', color: '#7B5EA7', tagline: 'Instruments you can carry.' },
-  rainboot: { name: 'Rainboot',      color: '#F2C200', tagline: 'Weatherproof, in spirit.' },
-  socket:   { name: 'Socket',        color: '#7C9EB2', tagline: 'Stay plugged in.' },
+  knob:     { name: 'KNOB',          color: NIGHT, tagline: 'The door knob bag that started it all.' },
+  script:   { name: 'KNOB Script',   color: NIGHT, tagline: 'The KNOB, redrawn with a sharper line.' },
+  sound:    { name: 'Sound Objects', color: NIGHT, tagline: 'Instruments you can carry.' },
+  rainboot: { name: 'Rainboot',      color: NIGHT, tagline: 'Weatherproof, in spirit.' },
+  socket:   { name: 'Socket',        color: NIGHT, tagline: 'Stay plugged in.' },
 };
 
 const PRODUCTS = [
@@ -110,6 +113,7 @@ const PRODUCTS = [
     img: 'assets/img/knob-script-bag-small-a.jpg',
     img2: 'assets/img/knob-script-bag-small-b.jpg',
     badge: null,
+    night: true,
     added: 15,
     colorTags: ['black'],
     variants: [
@@ -128,6 +132,7 @@ const PRODUCTS = [
     img: 'assets/img/ocarina-bag-a.jpg',
     img2: 'assets/img/ocarina-bag-b.jpg',
     badge: 'new',
+    night: true,
     added: 14,
     colorTags: ['white', 'black'],
     variants: [
@@ -145,6 +150,7 @@ const PRODUCTS = [
     img: 'assets/img/lyre-bag-a.jpg',
     img2: 'assets/img/lyre-bag-b.jpg',
     badge: null,
+    night: true,
     added: 8,
     colorTags: ['white', 'black'],
     variants: [
@@ -292,6 +298,7 @@ const PRODUCTS = [
     img: 'assets/img/on-off-a.jpg',
     img2: 'assets/img/on-off-b.jpg',
     badge: null,
+    night: true,
     added: 17,
     colorTags: ['black', 'white'],
     variants: [

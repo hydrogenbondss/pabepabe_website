@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PabePabe — Functional Surrealism | Sculptural Leather Objects</title>
 <meta name="description" content="PabePabe is a Hong Kong art-accessories brand making sculptural leather bags shaped like everyday objects. Functional Surrealism since 2018.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,9 +25,6 @@
 <!-- Header -->
 <header class="site-header">
   <div class="wrap site-header__bar">
-    <button class="icon-btn burger" data-open-menu aria-label="Open menu">
-      <svg viewBox="0 0 20 14" fill="none"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.6"/></svg>
-    </button>
     <a class="logo" href="index.html">PabePabe</a>
     <nav class="main-nav" aria-label="Main">
       <ul>
@@ -33,6 +32,7 @@
           <a href="collection.html" aria-haspopup="true">Shop</a>
         </li>
         <li><a href="index.html#series">Series</a></li>
+        <li><a href="art-stories.html">Art Stories</a></li>
         <li><a href="index.html#about">About</a></li>
       </ul>
     </nav>
@@ -47,6 +47,9 @@
         <svg viewBox="0 0 20 20" fill="none"><path d="M3.5 6h13l-1 12.5h-11L3.5 6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8V4.5a3 3 0 016 0V8" stroke="currentColor" stroke-width="1.6"/></svg>
         <span class="cart-count">0</span>
       </button>
+      <button class="icon-btn burger" data-open-menu aria-label="Open menu">
+        <svg viewBox="0 0 20 14" fill="none"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
     </div>
   </div>
     <div class="mega" role="menu" aria-label="Shop menu">
@@ -55,7 +58,7 @@
           <a class="mega__img" href="collection.html?series=knob">
             <img src="assets/img/knob-bag-large-a.jpg" alt="KNOB Bag Large">
           </a>
-          <div class="mega__name"><span class="mega__dot" style="background:#FF5C1C"></span>KNOB</div>
+          <div class="mega__name"><span class="mega__dot"></span>KNOB</div>
           <div class="mega__links">
             <a href="product.html">KNOB Bag Large</a>
             <a href="collection.html?series=knob">KNOB Bag Small</a>
@@ -67,7 +70,7 @@
           <a class="mega__img" href="collection.html?series=sound">
             <img src="assets/img/ocarina-bag-a.jpg" alt="Ocarina Bag">
           </a>
-          <div class="mega__name"><span class="mega__dot" style="background:#7B5EA7"></span>Sound Objects</div>
+          <div class="mega__name"><span class="mega__dot"></span>Sound Objects</div>
           <div class="mega__links">
             <a href="collection.html?series=sound">Ocarina Bag</a>
             <a href="collection.html?series=sound">Lyre Bag</a>
@@ -79,7 +82,7 @@
           <a class="mega__img" href="collection.html?series=rainboot">
             <img src="assets/img/single-rainboot-a.jpg" alt="Single Rainboot">
           </a>
-          <div class="mega__name"><span class="mega__dot" style="background:#F2C200"></span>Rainboot</div>
+          <div class="mega__name"><span class="mega__dot"></span>Rainboot</div>
           <div class="mega__links">
             <a href="collection.html?series=rainboot">Single Rainboot</a>
             <a href="collection.html?series=rainboot">EarPod Mini Bag</a>
@@ -90,7 +93,7 @@
           <a class="mega__img" href="collection.html?series=socket">
             <img src="assets/img/socket-boston-large-a.jpg" alt="Socket Boston Large">
           </a>
-          <div class="mega__name"><span class="mega__dot" style="background:#7C9EB2"></span>Socket</div>
+          <div class="mega__name"><span class="mega__dot"></span>Socket</div>
           <div class="mega__links">
             <a href="collection.html?series=socket">Socket Boston Large</a>
             <a href="collection.html?series=socket">Socket Boston Small</a>
@@ -105,94 +108,139 @@
 </header>
 
 <main>
-  <!-- Hero -->
+  <!-- Hero: big PLP banner -->
   <section class="hero">
-    <div class="hero__copy">
-      <span class="eyebrow" style="color:rgba(255,255,255,.6)">Est. 2018 — Hong Kong</span>
-      <h1 class="display hero__title">Functional<br>Surrealism</h1>
-      <p class="hero__sub">Sculptural leather objects for everyday life. Door knobs, rain boots and power sockets — reimagined as bags.</p>
-      <a class="btn btn--on-dark" href="collection.html">Shop the collection
-        <svg viewBox="0 0 14 14" fill="none"><path d="M1 7h11M8 2.5L12.5 7 8 11.5" stroke="currentColor" stroke-width="1.6"/></svg>
-      </a>
+    <div class="hero__main">
+      <div class="hero__panel grain">
+        <span class="deco deco--moon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M34.2 9.2A18 18 0 1 0 34.2 38.8 15 15 0 1 1 34.2 9.2Z" fill="currentColor"/></svg>
+        </span>
+        <span class="deco deco--star-a twinkle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg>
+        </span>
+        <span class="deco deco--star-b twinkle twinkle--slow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg>
+        </span>
+        <span class="eyebrow eyebrow--on-dark">Est. 2018 — Hong Kong</span>
+        <h2 class="display hero__headline">Functional<br>Surrealism</h2>
+        <p class="hero__sub">Everyday objects, remade as sculptural leather bags. Door knobs, rain boots and power sockets — reimagined under a night sky.</p>
+        <a class="btn btn--on-dark" href="collection.html">Shop the collection
+          <svg viewBox="0 0 14 14" fill="none"><path d="M1 7h11M8 2.5L12.5 7 8 11.5" stroke="currentColor" stroke-width="1.6"/></svg>
+        </a>
+        <div class="hero__meta">
+          <span>Collection 10 — Living/Room</span>
+          <span>N 22.28° — E 114.15°</span>
+        </div>
+      </div>
+      <div class="hero__media">
+        <img src="assets/img/hero-campaign.jpg" alt="PabePabe campaign — model with power tools and a Socket bag" fetchpriority="high" data-parallax="0.12">
+      </div>
     </div>
-    <div class="hero__img">
-      <img src="assets/img/hero-campaign.jpg" alt="PabePabe campaign — model with power tools and a Socket bag" fetchpriority="high">
+    <div class="hero__masthead grain">
+      <span class="hero__tag">16 objects — HK$380 to HK$4,800</span>
+      <h1 class="display hero__title">PabePabe<span class="hero__reg">®</span></h1>
+    </div>
+  </section>
+
+  <!-- Curated PLP: grid begins immediately -->
+  <section class="section--grid">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Collection 10 — Living/Room</span>
+          <h2 class="section-title" style="margin-top:8px">New objects</h2>
+        </div>
+        <a class="section-link" href="collection.html">Shop all objects</a>
+      </div>
+      <div class="plp-grid home-grid" id="home-grid"></div>
     </div>
   </section>
 
   <!-- Series banners -->
   <section class="series-banners" id="series" aria-label="Shop by series">
-    <a class="series-banner" style="background:#FF5C1C" href="collection.html?series=knob">
-      <span class="series-banner__word">KNOB</span>
+    <a class="series-banner grain" href="collection.html?series=knob">
+      <span class="series-banner__index">01</span>
+      <span class="series-banner__word" data-parallax="0.04">KNOB</span>
+      <span class="deco deco--star" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg>
+      </span>
       <span class="series-banner__meta">
         <span class="series-banner__count">4 objects</span>
         <span class="series-banner__arrow"><svg viewBox="0 0 14 14" fill="none"><path d="M1 7h11M8 2.5L12.5 7 8 11.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
       </span>
     </a>
-    <a class="series-banner" style="background:#E63329" href="collection.html?series=script">
-      <span class="series-banner__word">KNOB Script</span>
+    <a class="series-banner series-banner--deep grain" href="collection.html?series=script">
+      <span class="series-banner__index">02</span>
+      <span class="series-banner__word" data-parallax="0.04">KNOB Script</span>
+      <span class="deco deco--star" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg>
+      </span>
       <span class="series-banner__meta">
         <span class="series-banner__count">2 objects</span>
         <span class="series-banner__arrow"><svg viewBox="0 0 14 14" fill="none"><path d="M1 7h11M8 2.5L12.5 7 8 11.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
       </span>
     </a>
-    <a class="series-banner" style="background:#7B5EA7" href="collection.html?series=sound">
-      <span class="series-banner__word">Sound Objects</span>
+    <a class="series-banner grain" href="collection.html?series=sound">
+      <span class="series-banner__index">03</span>
+      <span class="series-banner__word" data-parallax="0.04">Sound Objects</span>
+      <span class="deco deco--star" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg>
+      </span>
       <span class="series-banner__meta">
         <span class="series-banner__count">4 objects</span>
         <span class="series-banner__arrow"><svg viewBox="0 0 14 14" fill="none"><path d="M1 7h11M8 2.5L12.5 7 8 11.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
       </span>
     </a>
-    <a class="series-banner" style="background:#F2C200" href="collection.html?series=rainboot">
-      <span class="series-banner__word">Rainboot</span>
+    <a class="series-banner series-banner--deep grain" href="collection.html?series=rainboot">
+      <span class="series-banner__index">04</span>
+      <span class="series-banner__word" data-parallax="0.04">Rainboot</span>
+      <span class="deco deco--star" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg>
+      </span>
       <span class="series-banner__meta">
         <span class="series-banner__count">3 objects</span>
         <span class="series-banner__arrow"><svg viewBox="0 0 14 14" fill="none"><path d="M1 7h11M8 2.5L12.5 7 8 11.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
       </span>
     </a>
-    <a class="series-banner" style="background:#7C9EB2" href="collection.html?series=socket">
-      <span class="series-banner__word">Socket</span>
+    <a class="series-banner grain" href="collection.html?series=socket">
+      <span class="series-banner__index">05</span>
+      <span class="series-banner__word" data-parallax="0.04">Socket</span>
+      <span class="deco deco--star" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg>
+      </span>
       <span class="series-banner__meta">
         <span class="series-banner__count">3 objects</span>
         <span class="series-banner__arrow"><svg viewBox="0 0 14 14" fill="none"><path d="M1 7h11M8 2.5L12.5 7 8 11.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
       </span>
     </a>
-  </section>
-
-  <!-- New rail -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">Collection 10 — Living/Room</span>
-          <h2 class="section-title" style="margin-top:8px">New this season</h2>
-        </div>
-        <div class="rail-nav">
-          <button data-rail-prev aria-label="Scroll back"><svg viewBox="0 0 14 14" fill="none"><path d="M13 7H2M6 2.5L1.5 7 6 11.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
-          <button data-rail-next aria-label="Scroll forward"><svg viewBox="0 0 14 14" fill="none"><path d="M1 7h11M8 2.5L12.5 7 8 11.5" stroke="currentColor" stroke-width="1.6"/></svg></button>
-        </div>
-      </div>
-      <div class="rail" id="new-rail"></div>
-    </div>
   </section>
 
   <!-- Story -->
   <section class="story" id="about">
     <div class="story__img">
-      <img src="assets/img/story-store.jpg" alt="KNOB bags stacked on a sculptural yellow chair in the PabePabe gallery store" loading="lazy">
+      <img src="assets/img/editorial-tiles.jpg" alt="Indigo canvas KNOB totes with leather flaps on dark blue tiles" loading="lazy" data-parallax="0.08">
     </div>
     <div class="story__copy">
       <span class="eyebrow">Gallery + Store — SoHo, Hong Kong</span>
       <h2 class="display story__title">A ridiculous aesthetic, taken seriously</h2>
       <p class="story__body">PabePabe began in 2018 with a simple question: what if a bag closed with a door knob? Seven years later the answer fills a gallery-store in SoHo — part showroom, part sculpture park, where every object is useful and nothing is quite what it seems.</p>
       <p class="story__body">Each piece is cut, stitched and finished by hand, then photographed like the art object it insists it is.</p>
-      <a class="btn btn--ghost" href="collection.html">Meet the objects</a>
+      <a class="btn btn--ghost" href="art-stories.html">Read the art stories</a>
     </div>
   </section>
 
-  <!-- Manifesto strip -->
-  <section class="section--tight">
-    <div class="wrap" style="text-align:center">
+  <!-- Night interlude -->
+  <section class="interlude grain">
+    <span class="deco deco--star-a twinkle" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg>
+    </span>
+    <span class="deco deco--star-b twinkle twinkle--slow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg>
+    </span>
+    <span class="deco deco--moon" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M34.2 9.2A18 18 0 1 0 34.2 38.8 15 15 0 1 1 34.2 9.2Z" fill="currentColor"/></svg>
+    </span>
+    <div class="wrap">
       <p class="display reveal" style="font-size:clamp(26px,4.6vw,56px);max-width:22ch;margin:0 auto">A door knob you can carry. A rain boot for your phone. A socket that holds your keys.</p>
     </div>
   </section>
@@ -211,11 +259,11 @@
   <!-- Newsletter -->
   <section class="newsletter">
     <div class="wrap">
-      <h2 class="display newsletter__title">First dibs on new objects</h2>
-      <p class="newsletter__sub">One email per collection drop. No noise, no discount spam — just the next ridiculous thing, early.</p>
+      <h2 class="display newsletter__title">The Mailing List</h2>
+      <p class="newsletter__sub">New objects, restocks and gallery shows — the list hears first. One email when it matters, none when it doesn't.</p>
       <form class="newsletter__form" novalidate>
         <input type="email" placeholder="Email address" aria-label="Email address" required>
-        <button type="submit">Sign up
+        <button type="submit">Join the list
           <svg viewBox="0 0 14 14" fill="none" width="14" height="14"><path d="M1 7h11M8 2.5L12.5 7 8 11.5" stroke="currentColor" stroke-width="1.6"/></svg>
         </button>
       </form>
@@ -230,7 +278,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="logo">PabePabe</div>
-        <p>Sculptural leather objects from Hong Kong. Functional Surrealism since 2018.</p>
+        <p>Making strange things since 2018. Sculptural leather objects from Hong Kong.</p>
         <div class="footer-socials">
           <a href="#">Instagram</a>
           <a href="#">Xiaohongshu</a>
@@ -261,6 +309,7 @@
         <h4>Brand</h4>
         <ul>
           <li><a href="index.html#about">About</a></li>
+          <li><a href="art-stories.html">Art Stories</a></li>
           <li><a href="#">Stockists</a></li>
           <li><a href="#">Journal</a></li>
         </ul>
@@ -308,6 +357,7 @@
     </div>
     <div class="mmenu__links">
       <a href="collection.html">Shop all objects</a>
+      <a href="art-stories.html">Art Stories</a>
       <a href="index.html#about">About PabePabe</a>
       <a href="#">Contact</a>
     </div>
@@ -394,16 +444,10 @@
 <script src="js/main.js"></script>
 <script>
 (function () {
-  // Homepage rail: newest first, badge "New" items lead
-  const rail = document.getElementById('new-rail');
+  // Homepage curated PLP: newest first, 8 objects
+  const grid = document.getElementById('home-grid');
   const items = PRODUCTS.slice().sort((a, b) => b.added - a.added).slice(0, 8);
-  rail.innerHTML = items.map(renderCard).join('');
-
-  const prev = document.querySelector('[data-rail-prev]');
-  const next = document.querySelector('[data-rail-next]');
-  function step() { return rail.querySelector('.card').offsetWidth + 16; }
-  prev.addEventListener('click', () => rail.scrollBy({ left: -step() * 2, behavior: 'smooth' }));
-  next.addEventListener('click', () => rail.scrollBy({ left: step() * 2, behavior: 'smooth' }));
+  grid.innerHTML = items.map(renderCard).join('');
 })();
 </script>
 </body>

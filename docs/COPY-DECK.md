@@ -292,6 +292,68 @@ Newsletter block repeats section 2.5 ("The Mailing List"). Legal line: `© 2026 
 
 ---
 
-## 9. Voice decisions — summary
+## 9. Art Stories page (`art-stories.html`)
+
+An exhibition-archive page, gallery-like, on the deep-night-blue ground. Reverse-chronological entries; each carries a number, a label, a title, two short paragraphs and one image. Voice rules unchanged: the work is strange, the writing stays sober.
+
+### 9.1 Page hero
+
+```text
+Eyebrow:  The exhibition archive
+Title:    Art Stories
+Intro:    Collections are numbered like exhibitions, because that is how we think of them. A reverse walk through the rooms so far — from the current show back to the first boot.
+```
+
+### 9.2 Entry 01 — Collection 10: Living/Room · Now showing
+
+```text
+Household objects, rehomed as bags. A door knob promoted to closure. A socket that powers nothing and holds everything. Living/Room is the current exhibition — the KNOB series in leather, suede and canvas, sized for the daily inventory.
+
+Every piece opens, closes and carries. The room it lives in is up to you.
+```
+
+Link: `View the collection` → Collection page, KNOB filter.
+
+### 9.3 Entry 02 — Collection 07: Sound Practice · Paris Fashion Week
+
+```text
+A collection of instruments that do not play, presented as a concert that did. Sound Practice was shown at Paris Fashion Week with Fashion Farm Foundation — ocarinas, lyres, kalimbas and a wooden fish, remade in leather and performed live.
+
+The instruments kept their shapes and lost their voices. The bags kept everything else.
+```
+
+Link: `Meet the Sound Objects` → Collection page, Sound Objects filter.
+
+### 9.4 Entry 03 — Gallery+Store: 62B Staunton Street · Ongoing programme
+
+```text
+Part exhibition space, part shop. The room at G/F 62B Staunton Street, Central, is lent to artists for shows while the bags live among the work, priced and on the wall. Past residents have filled it with painting, sculpture and sound; the objects stayed put through all of it.
+
+Open Tuesday to Sunday, 14:00–19:00. Walk-ins welcome. The door knob on the door is, as far as we know, just a door knob.
+```
+
+Link: `About the Gallery+Store` → Homepage About block. `[Confirm list of past resident artists before naming names.]`
+
+### 9.5 Entry 04 — SS21: Rafter · From the archive
+
+```text
+The rainboot origins. Rafter looked at the working wardrobe of the factory floor — water boots, paint buckets, labour gloves — and rebuilt it in leather.
+
+One boot, no foot. The Single Rainboot has been in the collection ever since, weather irrelevant.
+```
+
+Link: `See the Rainboot series` → Collection page, Rainboot filter.
+
+### 9.6 Outro
+
+```text
+The next room is already being built.
+```
+
+CTA: `Shop Collection 10` → Collection page.
+
+---
+
+## 10. Voice decisions — summary
 
 Every line in this deck was written against one principle: the products are already funny, so the copy stays sober. The wit is structural, not decorative — it lives in deadpan juxtapositions ("The door knob, promoted to closure", "Door not included") rather than in puns, hype or exclamation marks, all of which were removed along with every retail cliché from the old site ("Don't miss out", "perfect accessory for anyone with attitude", ":D"). Operational bad news (duties, restocks, preorders) is stated plainly and professionally instead of apologized for, which turns the announcement bar from three warnings into three useful facts. Vocabulary is standardized around the art-world frame the brand already owns — collections are exhibitions, products are objects, the store is a Gallery+Store — so the site speaks like the gallery it is. Finally, all copy is anchored to numbered collections rather than seasons, which structurally prevents the stale-copy problem ("Go mini with summer outfits!" in September) from recurring.
