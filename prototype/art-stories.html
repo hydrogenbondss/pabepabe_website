@@ -3,343 +3,300 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Art Stories — PabePabe | Exhibition Archive</title>
-<meta name="description" content="The PabePabe exhibition archive — Collection 10 Living/Room, Collection 07 Sound Practice at Paris Fashion Week, the Gallery+Store shows at 62B Staunton Street, and SS21 Rafter.">
+<title>Art Stories — PabePabe</title>
+<meta name="description" content="The PabePabe exhibition archive — collections are numbered like exhibitions. A reverse walk through the rooms so far.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
 
-<!-- Announcement -->
 <div class="announce" id="announce">
-  <span>Worldwide shipping from Hong Kong — free over HK$1,500</span>
-  <button class="announce__close" aria-label="Dismiss announcement">
-    <svg viewBox="0 0 12 12" fill="none"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.5"/></svg>
-  </button>
+  <span>Ships worldwide from Hong Kong. Import duties may apply.</span>
+  <span>Collection 10 — Living/Room. Now showing.</span>
+  <span>Gallery+Store, 62B Staunton St, Central. Tue–Sun 14:00–19:00</span>
 </div>
 
-<!-- Header -->
-<header class="site-header">
+<header class="site-header" id="site-header">
   <div class="wrap site-header__bar">
-    <a class="logo" href="index.html">PabePabe</a>
+    <a class="logo" href="index.html" aria-label="PabePabe home">
+      <img src="assets/logo-night.png" alt="PabePabe" width="116" height="30">
+    </a>
     <nav class="main-nav" aria-label="Main">
       <ul>
-        <li class="has-mega">
-          <a href="collection.html" aria-haspopup="true">Shop</a>
-        </li>
+        <li class="has-mega"><a href="collection.html" aria-haspopup="true">Shop</a></li>
+        <li><a href="art-stories.html">Art Stories</a></li>
         <li><a href="index.html#series">Series</a></li>
-        <li><a href="art-stories.html" aria-current="page">Art Stories</a></li>
-        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#visit">About</a></li>
       </ul>
     </nav>
-    <div class="header-icons">
-      <button class="icon-btn" data-open-search aria-label="Search">
-        <svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="M14 14l4.5 4.5" stroke="currentColor" stroke-width="1.6"/></svg>
+    <div class="header-util">
+      <button data-open-search aria-label="Search">
+        <svg viewBox="0 0 14 14" fill="none"><circle cx="5.75" cy="5.75" r="4.2" stroke="currentColor" stroke-width="1.3"/><path d="M9.5 9.5L13 13" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="u-hide-m">Search</span>
       </button>
-      <a class="icon-btn icon-btn--account" href="#" aria-label="Account">
-        <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="6.5" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 18.5c1.4-3.6 4.2-5 7.5-5s6.1 1.4 7.5 5" stroke="currentColor" stroke-width="1.6"/></svg>
-      </a>
-      <button class="icon-btn" data-open-cart aria-label="Cart">
-        <svg viewBox="0 0 20 20" fill="none"><path d="M3.5 6h13l-1 12.5h-11L3.5 6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 8V4.5a3 3 0 016 0V8" stroke="currentColor" stroke-width="1.6"/></svg>
-        <span class="cart-count">0</span>
+      <a href="art-stories.html" class="u-hide-m">Gallery+Store</a>
+      <button data-open-cart aria-label="Cart">
+        <span class="u-hide-m">Cart</span>
+        <svg class="u-show-m" viewBox="0 0 14 14" fill="none"><path d="M2.5 4.5h9l-.8 8.5H3.3l-.8-8.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M5 6V3.5a2 2 0 014 0V6" stroke="currentColor" stroke-width="1.2"/></svg>
+        <span data-cart-count></span>
       </button>
       <button class="icon-btn burger" data-open-menu aria-label="Open menu">
-        <svg viewBox="0 0 20 14" fill="none"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.6"/></svg>
+        <svg viewBox="0 0 18 12" fill="none"><path d="M0 1h18M0 11h18" stroke="currentColor" stroke-width="1.4"/></svg>
       </button>
     </div>
   </div>
-    <div class="mega" role="menu" aria-label="Shop menu">
-      <div class="mega__inner">
-        <div class="mega__col">
-          <a class="mega__img" href="collection.html?series=knob">
-            <img src="assets/img/knob-bag-large-a.jpg" alt="KNOB Bag Large">
-          </a>
-          <div class="mega__name"><span class="mega__dot"></span>KNOB</div>
-          <div class="mega__links">
-            <a href="product.html">KNOB Bag Large</a>
-            <a href="collection.html?series=knob">KNOB Bag Small</a>
-            <a href="collection.html?series=knob">KNOB Mini</a>
-            <a href="collection.html?series=script">KNOB Script</a>
-          </div>
-        </div>
-        <div class="mega__col">
-          <a class="mega__img" href="collection.html?series=sound">
-            <img src="assets/img/ocarina-bag-a.jpg" alt="Ocarina Bag">
-          </a>
-          <div class="mega__name"><span class="mega__dot"></span>Sound Objects</div>
-          <div class="mega__links">
-            <a href="collection.html?series=sound">Ocarina Bag</a>
-            <a href="collection.html?series=sound">Lyre Bag</a>
-            <a href="collection.html?series=sound">Mini Kalimba</a>
-            <a href="collection.html?series=sound">MUYU Wooden Fish</a>
-          </div>
-        </div>
-        <div class="mega__col">
-          <a class="mega__img" href="collection.html?series=rainboot">
-            <img src="assets/img/single-rainboot-a.jpg" alt="Single Rainboot">
-          </a>
-          <div class="mega__name"><span class="mega__dot"></span>Rainboot</div>
-          <div class="mega__links">
-            <a href="collection.html?series=rainboot">Single Rainboot</a>
-            <a href="collection.html?series=rainboot">EarPod Mini Bag</a>
-            <a href="collection.html?series=rainboot">Ninja Phone Bag</a>
-          </div>
-        </div>
-        <div class="mega__col">
-          <a class="mega__img" href="collection.html?series=socket">
-            <img src="assets/img/socket-boston-large-a.jpg" alt="Socket Boston Large">
-          </a>
-          <div class="mega__name"><span class="mega__dot"></span>Socket</div>
-          <div class="mega__links">
-            <a href="collection.html?series=socket">Socket Boston Large</a>
-            <a href="collection.html?series=socket">Socket Boston Small</a>
-            <a href="collection.html?series=socket">On-Off Bag</a>
-          </div>
-        </div>
-        <div class="mega__col">
-          <a class="mega__all" href="collection.html">View all objects &rarr;</a>
-        </div>
+  <div class="mega" role="menu" aria-label="Objects menu">
+    <div class="mega__inner">
+      <div class="mega__col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a class="accent" href="collection.html">Collection 10 — Living/Room</a></li>
+          <li><a href="art-stories.html">Art Stories</a></li>
+          <li><a href="art-stories.html">Gallery+Store</a></li>
+          <li><a href="index.html#visit">Stockists</a></li>
+        </ul>
       </div>
-    </div>
-</header>
-
-<main class="night-page">
-  <!-- Page hero -->
-  <section class="as-hero grain">
-    <span class="deco deco--moon" aria-hidden="true">
-      <svg viewBox="0 0 48 48" fill="none"><path d="M34.2 9.2A18 18 0 1 0 34.2 38.8 15 15 0 1 1 34.2 9.2Z" fill="currentColor"/></svg>
-    </span>
-    <span class="deco deco--star-a twinkle" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg>
-    </span>
-    <span class="deco deco--star-b twinkle twinkle--slow" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg>
-    </span>
-    <span class="deco deco--star-c twinkle" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg>
-    </span>
-    <div class="wrap">
-      <span class="eyebrow eyebrow--on-dark">The exhibition archive</span>
-      <h1 class="display as-hero__title">Art Stories</h1>
-      <p class="as-hero__sub">Collections are numbered like exhibitions, because that is how we think of them. A reverse walk through the rooms so far — from the current show back to the first boot.</p>
-    </div>
-  </section>
-
-  <!-- 01 — Collection 10: Living/Room -->
-  <section class="as-entry">
-    <div class="wrap" style="display:contents">
-      <div class="as-entry__media">
-        <img src="assets/img/editorial-wall.jpg" alt="KNOB bags in leather, suede and canvas stacked on a sofa" loading="lazy" data-parallax="0.07">
-      </div>
-      <div class="as-entry__copy">
-        <div class="as-entry__meta">
-          <span class="as-entry__no">01</span>
-          <span>Collection 10</span>
-          <span>Now showing</span>
-        </div>
-        <h2 class="display as-entry__title">Living/Room</h2>
-        <div class="as-entry__body">
-          <p>Household objects, rehomed as bags. A door knob promoted to closure. A socket that powers nothing and holds everything. Living/Room is the current exhibition — the KNOB series in leather, suede and canvas, sized for the daily inventory.</p>
-          <p>Every piece opens, closes and carries. The room it lives in is up to you.</p>
-        </div>
-        <a class="as-entry__link" href="collection.html?series=knob">View the collection</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 — Collection 07: Sound Practice -->
-  <section class="as-entry as-entry--flip">
-    <div class="wrap" style="display:contents">
-      <div class="as-entry__media">
-        <img src="assets/img/ocarina-bag-a.jpg" alt="The Ocarina Bag — a smooth leather instrument carried by its mouthpiece" loading="lazy" data-parallax="0.07">
-      </div>
-      <div class="as-entry__copy">
-        <div class="as-entry__meta">
-          <span class="as-entry__no">02</span>
-          <span>Collection 07</span>
-          <span>Paris Fashion Week</span>
-        </div>
-        <h2 class="display as-entry__title">Sound Practice</h2>
-        <div class="as-entry__body">
-          <p>A collection of instruments that do not play, presented as a concert that did. Sound Practice was shown at Paris Fashion Week with Fashion Farm Foundation — ocarinas, lyres, kalimbas and a wooden fish, remade in leather and performed live.</p>
-          <p>The instruments kept their shapes and lost their voices. The bags kept everything else.</p>
-        </div>
-        <a class="as-entry__link" href="collection.html?series=sound">Meet the Sound Objects</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 — Gallery+Store exhibitions -->
-  <section class="as-entry">
-    <div class="wrap" style="display:contents">
-      <div class="as-entry__media">
-        <img src="assets/img/story-store.jpg" alt="KNOB bags stacked on a sculptural chair inside the Gallery+Store" loading="lazy" data-parallax="0.07">
-      </div>
-      <div class="as-entry__copy">
-        <div class="as-entry__meta">
-          <span class="as-entry__no">03</span>
-          <span>Gallery+Store</span>
-          <span>Ongoing programme</span>
-        </div>
-        <h2 class="display as-entry__title">62B Staunton Street</h2>
-        <div class="as-entry__body">
-          <p>Part exhibition space, part shop. The room at G/F 62B Staunton Street, Central, is lent to artists for shows while the bags live among the work, priced and on the wall. Past residents have filled it with painting, sculpture and sound; the objects stayed put through all of it.</p>
-          <p>Open Tuesday to Sunday, 14:00–19:00. Walk-ins welcome. The door knob on the door is, as far as we know, just a door knob.</p>
-        </div>
-        <a class="as-entry__link" href="index.html#about">About the Gallery+Store</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 — SS21: Rafter -->
-  <section class="as-entry as-entry--flip">
-    <div class="wrap" style="display:contents">
-      <div class="as-entry__media">
-        <img src="assets/img/single-rainboot-a.jpg" alt="The Single Rainboot — a miniature wellington remade as a crossbody pouch" loading="lazy" data-parallax="0.07">
-      </div>
-      <div class="as-entry__copy">
-        <div class="as-entry__meta">
-          <span class="as-entry__no">04</span>
-          <span>SS21</span>
-          <span>From the archive</span>
-        </div>
-        <h2 class="display as-entry__title">Rafter</h2>
-        <div class="as-entry__body">
-          <p>The rainboot origins. Rafter looked at the working wardrobe of the factory floor — water boots, paint buckets, labour gloves — and rebuilt it in leather.</p>
-          <p>One boot, no foot. The Single Rainboot has been in the collection ever since, weather irrelevant.</p>
-        </div>
-        <a class="as-entry__link" href="collection.html?series=rainboot">See the Rainboot series</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Outro -->
-  <section class="as-outro">
-    <div class="wrap">
-      <p class="display reveal">The next room is already being built.</p>
-      <a class="btn btn--on-dark" href="collection.html">Shop Collection 10
-        <svg viewBox="0 0 14 14" fill="none"><path d="M1 7h11M8 2.5L12.5 7 8 11.5" stroke="currentColor" stroke-width="1.6"/></svg>
-      </a>
-    </div>
-  </section>
-</main>
-
-<!-- Footer -->
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="logo">PabePabe</div>
-        <p>Making strange things since 2018. Sculptural leather objects from Hong Kong.</p>
-        <div class="footer-socials">
-          <a href="#">Instagram</a>
-          <a href="#">Xiaohongshu</a>
-          <a href="#">Pinterest</a>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h4>Shop</h4>
+      <div class="mega__col">
+        <h3>Series</h3>
         <ul>
           <li><a href="collection.html?series=knob">KNOB</a></li>
           <li><a href="collection.html?series=script">KNOB Script</a></li>
           <li><a href="collection.html?series=sound">Sound Objects</a></li>
           <li><a href="collection.html?series=rainboot">Rainboot</a></li>
           <li><a href="collection.html?series=socket">Socket</a></li>
-          <li><a href="collection.html">All objects</a></li>
         </ul>
       </div>
-      <div class="footer-col">
-        <h4>Help</h4>
+      <div class="mega__col">
+        <h3>KNOB Line</h3>
         <ul>
-          <li><a href="#">Shipping</a></li>
-          <li><a href="#">Returns</a></li>
-          <li><a href="#">FAQ</a></li>
-          <li><a href="#">Contact</a></li>
+          <li><a href="product.html">KNOB Bag Large</a></li>
+          <li><a href="collection.html?series=knob">KNOB Bag Small</a></li>
+          <li><a href="collection.html?series=knob">KNOB Mini</a></li>
+          <li><a href="collection.html?series=knob">KNOB Tote</a></li>
         </ul>
       </div>
-      <div class="footer-col">
-        <h4>Brand</h4>
+      <div class="mega__col">
+        <h3>Sound Objects</h3>
         <ul>
-          <li><a href="index.html#about">About</a></li>
-          <li><a href="art-stories.html">Art Stories</a></li>
-          <li><a href="#">Stockists</a></li>
-          <li><a href="#">Journal</a></li>
+          <li><a href="collection.html?series=sound">Ocarina Bag</a></li>
+          <li><a href="collection.html?series=sound">Lyre Bag</a></li>
+          <li><a href="collection.html?series=sound">Mini Kalimba</a></li>
+          <li><a href="collection.html?series=sound">MUYU Wooden Fish</a></li>
+        </ul>
+      </div>
+      <div class="mega__col">
+        <h3>Rainboot &amp; Socket</h3>
+        <ul>
+          <li><a href="collection.html?series=rainboot">Single Rainboot</a></li>
+          <li><a href="collection.html?series=rainboot">EarPod Mini Bag</a></li>
+          <li><a href="collection.html?series=rainboot">Ninja Phone Bag</a></li>
+          <li><a href="collection.html?series=socket">Socket Boston</a></li>
+          <li><a href="collection.html?series=socket">On-Off Bag</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 PabePabe. All rights reserved.</span>
-      <div class="footer-pay">
-        <span>Visa</span><span>Mastercard</span><span>Amex</span><span>PayPal</span><span>Apple Pay</span><span>FPS</span>
-      </div>
+  </div>
+</header>
+
+<main class="stories">
+  <!-- Page hero: eyebrow / huge title / intro -->
+  <section class="stories__hero">
+    <span class="deco-star" style="top:60px;right:18%;width:16px;height:16px" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg>
+    </span>
+    <span class="deco-star deco-star--slow" style="top:150px;right:9%;width:9px;height:9px" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg>
+    </span>
+    <span class="eyebrow">The exhibition archive</span>
+    <h1>Art Stories</h1>
+    <p>Collections are numbered like exhibitions, because that is how we think of them. A reverse walk through the rooms so far — from the current show back to the first boot.</p>
+  </section>
+
+  <!-- Entry 01 -->
+  <section class="story">
+    <div class="story__media">
+      <img src="assets/img/knob-bag-large-g4.jpg" alt="KNOB Bag Large in aged brown, worn on body" loading="lazy">
     </div>
+    <div>
+      <span class="story__no">01</span>
+      <span class="story__label">Collection 10: Living/Room · Now showing</span>
+      <h2 class="story__title">Living/Room</h2>
+      <div class="story__body">
+        <p>Household objects, rehomed as bags. A door knob promoted to closure. A socket that powers nothing and holds everything. Living/Room is the current exhibition — the KNOB series in leather, suede and canvas, sized for the daily inventory.</p>
+        <p>Every piece opens, closes and carries. The room it lives in is up to you.</p>
+      </div>
+      <a class="story__link" href="collection.html?series=knob">View the collection</a>
+    </div>
+  </section>
+
+  <!-- Entry 02 -->
+  <section class="story">
+    <div class="story__media">
+      <img src="assets/img/ocarina-bag-b.jpg" alt="Ocarina Bag — Sound Objects series" loading="lazy">
+    </div>
+    <div>
+      <span class="story__no">02</span>
+      <span class="story__label">Collection 07: Sound Practice · Paris Fashion Week</span>
+      <h2 class="story__title">Sound Practice</h2>
+      <div class="story__body">
+        <p>A collection of instruments that do not play, presented as a concert that did. Sound Practice was shown at Paris Fashion Week with Fashion Farm Foundation — ocarinas, lyres, kalimbas and a wooden fish, remade in leather and performed live.</p>
+        <p>The instruments kept their shapes and lost their voices. The bags kept everything else.</p>
+      </div>
+      <a class="story__link" href="collection.html?series=sound">Meet the Sound Objects</a>
+    </div>
+  </section>
+
+  <!-- Entry 03 -->
+  <section class="story">
+    <div class="story__media">
+      <img src="assets/img/story-store.jpg" alt="The PabePabe Gallery+Store at 62B Staunton Street, Central" loading="lazy">
+    </div>
+    <div>
+      <span class="story__no">03</span>
+      <span class="story__label">Gallery+Store: 62B Staunton Street · Ongoing programme</span>
+      <h2 class="story__title">The Gallery+Store</h2>
+      <div class="story__body">
+        <p>Part exhibition space, part shop. The room at G/F 62B Staunton Street, Central, is lent to artists for shows while the bags live among the work, priced and on the wall. Past residents have filled it with painting, sculpture and sound; the objects stayed put through all of it.</p>
+        <p>Open Tuesday to Sunday, 14:00–19:00. Walk-ins welcome. The door knob on the door is, as far as we know, just a door knob.</p>
+      </div>
+      <a class="story__link" href="index.html#visit">About the Gallery+Store</a>
+    </div>
+  </section>
+
+  <!-- Entry 04 -->
+  <section class="story">
+    <div class="story__media">
+      <img src="assets/img/single-rainboot-a.jpg" alt="Single Rainboot — the rainboot origins" loading="lazy">
+    </div>
+    <div>
+      <span class="story__no">04</span>
+      <span class="story__label">SS21: Rafter · From the archive</span>
+      <h2 class="story__title">Rafter</h2>
+      <div class="story__body">
+        <p>The rainboot origins. Rafter looked at the working wardrobe of the factory floor — water boots, paint buckets, labour gloves — and rebuilt it in leather.</p>
+        <p>One boot, no foot. The Single Rainboot has been in the collection ever since, weather irrelevant.</p>
+      </div>
+      <a class="story__link" href="collection.html?series=rainboot">See the Rainboot series</a>
+    </div>
+  </section>
+
+  <!-- Outro -->
+  <section class="stories__outro">
+    <p>The next room is already being built.</p>
+    <a class="btn btn--cream" href="collection.html">Shop Collection 10</a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Objects</h4>
+      <ul>
+        <li><a href="collection.html">All Objects</a></li>
+        <li><a href="collection.html?series=knob">KNOB</a></li>
+        <li><a href="collection.html?series=sound">Sound Objects</a></li>
+        <li><a href="collection.html?series=rainboot">Rainboot</a></li>
+        <li><a href="collection.html?series=socket">Socket</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>The Brand</h4>
+      <ul>
+        <li><a href="art-stories.html">Art Stories</a></li>
+        <li><a href="index.html#visit">Gallery+Store</a></li>
+        <li><a href="index.html#visit">Stockists</a></li>
+        <li><a href="product.html">Shipping &amp; Returns</a></li>
+        <li><a href="index.html#visit">Contact</a></li>
+      </ul>
+      <ul style="margin-top:22px">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Xiaohongshu</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-news">
+      <h4>The Mailing List</h4>
+      <p>New objects, restocks and gallery shows — the list hears first. One email when it matters, none when it doesn't.</p>
+      <form data-newsletter novalidate>
+        <input type="email" placeholder="Email address" aria-label="Email address" required>
+        <button type="submit">Join the list</button>
+      </form>
+      <p class="ok">Thanks — you're on the list.</p>
+    </div>
+  </div>
+  <div class="footer-mark" aria-hidden="true">
+    <img src="assets/flower-night.png" alt="">
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 PabePabe</span>
+    <span>Making strange things since 2018</span>
+    <a href="#">Hong Kong / English</a>
   </div>
 </footer>
 
 <!-- Mobile menu -->
 <div class="mmenu" id="mmenu" aria-hidden="true">
   <div class="mmenu__head">
-    <span class="logo">PabePabe</span>
+    <span class="logo"><img src="assets/logo-night.png" alt="PabePabe"></span>
     <button class="icon-btn" data-close-menu aria-label="Close menu">
-      <svg viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.6"/></svg>
+      <svg viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4"/></svg>
     </button>
   </div>
   <div class="mmenu__body">
-    <div class="mmenu__series">
-      <a href="collection.html?series=knob">
-        <img src="assets/img/knob-bag-large-a.jpg" alt="">
-        <span class="w">KNOB</span><span class="n">4 objects</span>
-      </a>
-      <a href="collection.html?series=script">
-        <img src="assets/img/knob-script-bag-long-a.jpg" alt="">
-        <span class="w">Script</span><span class="n">2 objects</span>
-      </a>
-      <a href="collection.html?series=sound">
-        <img src="assets/img/ocarina-bag-a.jpg" alt="">
-        <span class="w">Sound</span><span class="n">4 objects</span>
-      </a>
-      <a href="collection.html?series=rainboot">
-        <img src="assets/img/single-rainboot-a.jpg" alt="">
-        <span class="w">Rainboot</span><span class="n">3 objects</span>
-      </a>
-      <a href="collection.html?series=socket">
-        <img src="assets/img/socket-boston-large-a.jpg" alt="">
-        <span class="w">Socket</span><span class="n">3 objects</span>
-      </a>
-    </div>
-    <div class="mmenu__links">
-      <a href="collection.html">Shop all objects</a>
+    <div class="mmenu__main">
+      <div class="mmenu__acc">
+        <button class="mmenu__acc-head">Shop
+          <svg viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+        <div class="mmenu__acc-body">
+          <a href="collection.html">All Objects</a>
+          <a href="collection.html?series=knob">KNOB</a>
+          <a href="collection.html?series=script">KNOB Script</a>
+          <a href="collection.html?series=sound">Sound Objects</a>
+          <a href="collection.html?series=rainboot">Rainboot</a>
+          <a href="collection.html?series=socket">Socket</a>
+        </div>
+      </div>
+      <a class="accent" href="collection.html">Collection 10</a>
       <a href="art-stories.html">Art Stories</a>
-      <a href="index.html#about">About PabePabe</a>
-      <a href="#">Contact</a>
+      <a href="index.html#visit">Gallery+Store</a>
     </div>
-    <div class="mmenu__foot">
+    <div class="mmenu__util">
+      <button data-open-search>
+        <svg viewBox="0 0 14 14" fill="none"><circle cx="5.75" cy="5.75" r="4.2" stroke="currentColor" stroke-width="1.3"/><path d="M9.5 9.5L13 13" stroke="currentColor" stroke-width="1.3"/></svg>
+        Search
+      </button>
+      <button data-open-cart>
+        <svg viewBox="0 0 14 14" fill="none"><path d="M2.5 4.5h9l-.8 8.5H3.3l-.8-8.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M5 6V3.5a2 2 0 014 0V6" stroke="currentColor" stroke-width="1.2"/></svg>
+        Cart <span data-cart-count></span>
+      </button>
       <a href="#">Instagram</a>
       <a href="#">Xiaohongshu</a>
-      <a href="#">Pinterest</a>
     </div>
   </div>
 </div>
 
-<!-- Search overlay -->
+<!-- Search drawer -->
 <div class="search" id="search" aria-hidden="true">
   <div class="search__head">
-    <svg viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="M14 14l4.5 4.5" stroke="currentColor" stroke-width="1.6"/></svg>
-    <input class="search__input" type="search" placeholder="Search objects" aria-label="Search objects">
+    <h2>Search</h2>
     <button class="icon-btn" data-close-search aria-label="Close search">
-      <svg viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.6"/></svg>
+      <svg viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4"/></svg>
     </button>
   </div>
-  <div class="search__body">
-    <div class="search__meta">Popular right now</div>
-    <div class="search__tags" style="margin-bottom:24px">
-      <button>KNOB</button><button>Rainboot</button><button>Socket</button><button>Ocarina</button><button>Pink</button>
-    </div>
-    <div class="search__results"></div>
+  <div class="search__form">
+    <input type="search" placeholder="Search the objects" aria-label="Search the objects">
+  </div>
+  <div class="search__meta">Popular right now</div>
+  <div class="search__tags">
+    <button>KNOB</button><button>Rainboot</button><button>Socket</button><button>Ocarina</button><button>Pink</button>
+  </div>
+  <div class="search__results"></div>
+  <div class="search__all">
+    <a class="btn" href="collection.html">See all objects</a>
   </div>
 </div>
 
@@ -349,7 +306,7 @@
   <div class="cart__head">
     <h2>Cart <span>(0)</span></h2>
     <button class="icon-btn" data-close-cart aria-label="Close cart">
-      <svg viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.6"/></svg>
+      <svg viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4"/></svg>
     </button>
   </div>
   <div class="ship-bar">
@@ -358,18 +315,19 @@
   </div>
   <div class="cart__items"></div>
   <div class="cart__empty">
-    <p class="display" style="font-size:24px">Nothing in here yet</p>
-    <p>The door is open. Walk through it.</p>
-    <a class="btn" href="collection.html" data-close-cart>Shop objects</a>
+    <p class="t">Your cart is empty.</p>
+    <p>The objects are patient.</p>
+    <a class="u-link" href="collection.html" data-close-cart>Browse the collection</a>
   </div>
   <div class="cart__upsell">
-    <h3>Complete the look</h3>
+    <h3>Pairs with</h3>
     <div class="pairs"></div>
   </div>
   <div class="cart__foot">
     <div class="cart__sub"><span>Subtotal</span><span class="cart__subtotal">HK$0</span></div>
-    <p class="cart__note">Shipping and taxes calculated at checkout.</p>
-    <button class="btn btn--full" onclick="location.href='#'">Checkout</button>
+    <p class="cart__note">Dispatched from Hong Kong. Import duties may apply — see Shipping &amp; Returns.</p>
+    <button class="btn btn--full" onclick="location.href='#'">Check out</button>
+    <a class="cart__continue" href="collection.html" data-close-cart>Continue browsing</a>
   </div>
 </aside>
 
@@ -381,11 +339,11 @@
     </button>
     <div class="qv__media"><img src="" alt=""></div>
     <div class="qv__info">
-      <span class="eyebrow qv__series"></span>
+      <span class="qv__series"></span>
       <h3 class="qv__title"></h3>
       <div class="qv__price"></div>
       <div class="qv__thumbs"></div>
-      <p class="qv__desc" style="font-size:14px"></p>
+      <p class="qv__desc"></p>
       <div>
         <div class="opt-label">Colour</div>
         <div class="pills"></div>

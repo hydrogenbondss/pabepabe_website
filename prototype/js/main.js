@@ -1,4 +1,4 @@
-/* PabePabe prototype — shared interactions */
+/* PabePabe — shared interactions (Camper Lab mirror build) */
 (function () {
   'use strict';
 
@@ -51,9 +51,8 @@
 
   function updateBadge() {
     const n = cartCount();
-    document.querySelectorAll('.cart-count').forEach(b => {
-      b.textContent = n;
-      b.classList.toggle('on', n > 0);
+    document.querySelectorAll('[data-cart-count]').forEach(b => {
+      b.textContent = n > 0 ? '(' + n + ')' : '';
     });
   }
 
@@ -122,9 +121,11 @@
     const pct = Math.min(100, Math.round(subtotal / FREE_SHIPPING_THRESHOLD * 100));
     fill.style.width = pct + '%';
     if (subtotal >= FREE_SHIPPING_THRESHOLD) {
-      msg.innerHTML = '<b>Free shipping unlocked</b> — nicely done.';
+      msg.innerHTML = '<b>Free worldwide shipping.</b> The objects travel on us.';
+    } else if (subtotal > 0) {
+      msg.innerHTML = '<b>' + formatPrice(FREE_SHIPPING_THRESHOLD - subtotal) + '</b> away from free worldwide shipping.';
     } else {
-      msg.innerHTML = '<b>' + formatPrice(FREE_SHIPPING_THRESHOLD - subtotal) + '</b> away from free shipping';
+      msg.innerHTML = 'Free worldwide shipping on orders over <b>' + formatPrice(FREE_SHIPPING_THRESHOLD) + '</b>.';
     }
   }
 
@@ -182,6 +183,7 @@
     const addBtn = e.target.closest('[data-add]');
     if (addBtn) {
       e.preventDefault();
+      e.stopPropagation();
       addToCart(addBtn.getAttribute('data-add'), addBtn.getAttribute('data-variant'));
       return;
     }
@@ -189,6 +191,7 @@
     const qvBtn = e.target.closest('[data-quickview]');
     if (qvBtn) {
       e.preventDefault();
+      e.stopPropagation();
       openQuickView(qvBtn.getAttribute('data-quickview'));
       return;
     }
@@ -212,29 +215,31 @@
     if (e.target.closest('[data-open-search]')) { e.preventDefault(); openSearch(); return; }
     if (e.target.closest('[data-close-search]')) { closeSearch(); return; }
     if (e.target.closest('[data-close-qv]')) { closeQuickView(); return; }
+    if (e.target.closest('[data-open-filters]')) { openFilters(); return; }
+    if (e.target.closest('[data-close-filters]')) { closeFilters(); return; }
   });
 
   overlayEl && overlayEl.addEventListener('click', function () {
     closeCart();
     closeQuickView();
+    closeFilters();
   });
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    closeCart(); closeMenu(); closeSearch(); closeQuickView();
+    closeCart(); closeMenu(); closeSearch(); closeQuickView(); closeFilters();
   });
 
-  /* ---------- Mega menu (desktop) ---------- */
+  /* ---------- Mega menu (desktop hover, like Camper Lab) ---------- */
   const header = document.querySelector('.site-header');
   const megaTrigger = document.querySelector('.main-nav .has-mega');
   let megaTimer;
-  if (header && megaTrigger) {
-    const openMega = () => { clearTimeout(megaTimer); header.classList.add('mega-open'); };
-    const closeMega = () => { megaTimer = setTimeout(() => header.classList.remove('mega-open'), 120); };
+  if (header && megaTrigger && window.matchMedia('(hover: hover)').matches) {
+    const openMega = () => { clearTimeout(megaTimer); header.classList.add('mega-open'); megaTrigger.classList.add('open'); };
+    const closeMega = () => { megaTimer = setTimeout(() => { header.classList.remove('mega-open'); megaTrigger.classList.remove('open'); }, 140); };
     megaTrigger.addEventListener('mouseenter', openMega);
     header.addEventListener('mouseleave', closeMega);
     header.addEventListener('mouseenter', () => clearTimeout(megaTimer));
-    // touch: first tap on Shop opens menu, second tap navigates
     megaTrigger.querySelector('a').addEventListener('click', e => {
       if (window.innerWidth >= 900 && !header.classList.contains('mega-open')) {
         e.preventDefault();
@@ -248,9 +253,36 @@
   function openMenu() { mmenu.classList.add('open'); document.body.classList.add('no-scroll'); }
   function closeMenu() { mmenu.classList.remove('open'); document.body.classList.remove('no-scroll'); }
 
+  // drill-down accordions
+  document.querySelectorAll('.mmenu__acc-head').forEach(head => {
+    head.addEventListener('click', () => {
+      const acc = head.closest('.mmenu__acc');
+      const body = acc.querySelector('.mmenu__acc-body');
+      acc.classList.toggle('open');
+      body.style.maxHeight = acc.classList.contains('open') ? body.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  /* ---------- Filter drawer ---------- */
+  const fdrawer = document.getElementById('fdrawer');
+  function openFilters() {
+    if (!fdrawer) return;
+    fdrawer.classList.add('open');
+    overlayEl.classList.add('on');
+    document.body.classList.add('no-scroll');
+  }
+  function closeFilters() {
+    if (!fdrawer) return;
+    fdrawer.classList.remove('open');
+    if (!cartEl || !cartEl.classList.contains('open')) {
+      overlayEl && overlayEl.classList.remove('on');
+      document.body.classList.remove('no-scroll');
+    }
+  }
+
   /* ---------- Search ---------- */
   const searchEl = document.getElementById('search');
-  const searchInput = searchEl && searchEl.querySelector('.search__input');
+  const searchInput = searchEl && searchEl.querySelector('input');
   const searchResults = searchEl && searchEl.querySelector('.search__results');
   const searchMeta = searchEl && searchEl.querySelector('.search__meta');
   const searchTags = searchEl && searchEl.querySelector('.search__tags');
@@ -258,7 +290,7 @@
   function openSearch() {
     searchEl.classList.add('open');
     document.body.classList.add('no-scroll');
-    setTimeout(() => searchInput.focus(), 60);
+    setTimeout(() => searchInput.focus(), 80);
     renderSearch('');
   }
   function closeSearch() {
@@ -282,7 +314,9 @@
       SERIES[p.series].name.toLowerCase().includes(q) ||
       p.colorTags.some(c => c.includes(q))
     );
-    searchMeta.textContent = hits.length ? hits.length + ' result' + (hits.length > 1 ? 's' : '') : 'No results for “' + q + '”';
+    searchMeta.textContent = hits.length
+      ? hits.length + ' result' + (hits.length > 1 ? 's' : '')
+      : 'Nothing found. That object may not exist yet — try “knob”, “boot” or “socket”.';
     searchResults.innerHTML = hits.map(searchCard).join('');
   }
 
@@ -295,14 +329,11 @@
       <a class="card ${p.badge === 'soldout' ? 'is-soldout' : ''} ${p.night ? 'card--night' : ''}" href="product.html">
         <div class="card__media">
           <img class="img-a" src="${p.img}" alt="${p.name}" loading="lazy">
-          ${p.img2 ? `<img class="img-b" src="${p.img2}" alt="" loading="lazy">` : ''}
           ${p.night ? starfield() : ''}
         </div>
-        <div class="card__info">
-          <div class="card__series">${SERIES[p.series].name}</div>
-          <div class="card__name">${p.name}</div>
-          <div class="card__price">${formatPrice(p.price)}</div>
-        </div>
+        <div class="card__dashes"><i class="on"></i><i></i></div>
+        <div class="card__name">${p.name}</div>
+        <div class="card__price">${formatPrice(p.price)}</div>
       </a>`;
   }
 
@@ -385,18 +416,25 @@
     }
   });
 
-  /* ---------- Announcement bar ---------- */
+  /* ---------- Announcement bar rotation (3 messages, 5s) ---------- */
   const announce = document.getElementById('announce');
   if (announce) {
-    if (localStorage.getItem('pabe_announce_closed') === '1') announce.classList.add('hidden');
-    announce.querySelector('.announce__close').addEventListener('click', () => {
-      announce.classList.add('hidden');
-      localStorage.setItem('pabe_announce_closed', '1');
-    });
+    const msgs = announce.querySelectorAll('span');
+    if (msgs.length > 1) {
+      let ai = 0;
+      msgs[0].classList.add('on');
+      setInterval(() => {
+        msgs[ai].classList.remove('on');
+        ai = (ai + 1) % msgs.length;
+        msgs[ai].classList.add('on');
+      }, 5000);
+    } else if (msgs.length === 1) {
+      msgs[0].classList.add('on');
+    }
   }
 
   /* ---------- Newsletter ---------- */
-  document.querySelectorAll('.newsletter__form').forEach(form => {
+  document.querySelectorAll('[data-newsletter]').forEach(form => {
     form.addEventListener('submit', e => {
       e.preventDefault();
       const input = form.querySelector('input');
@@ -405,9 +443,9 @@
         return;
       }
       form.reset();
-      const ok = form.parentElement.querySelector('.newsletter__ok');
+      const ok = form.parentElement.querySelector('.ok');
       ok && ok.classList.add('on');
-      toast('Welcome to the ridiculous. Check your inbox.');
+      toast('You are on the list. One email when it matters.');
     });
   });
 
@@ -423,12 +461,22 @@
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
   }
 
-  /* ---------- Card renderer (shared) ---------- */
+  /* ---------- Card renderer (Camper Lab anatomy) ---------- */
   window.renderCard = function (p) {
     const soldout = p.badge === 'soldout';
     const badge = p.badge === 'new'
-      ? '<span class="card__badge card__badge--new">New</span>'
+      ? '<span class="card__badge">New</span>'
       : soldout ? '<span class="card__badge card__badge--soldout">Sold out</span>' : '';
+    const imgs = [p.img, p.img2].filter(Boolean);
+    const dashes = imgs.length > 1
+      ? `<div class="card__dashes"><i class="on"></i>${'<i></i>'.repeat(imgs.length - 1)}</div>`
+      : '<div class="card__dashes"><i class="on"></i><i></i></div>';
+    // hover quick-shop row: colour variants (mirrors their size run)
+    const quick = soldout ? '' : `
+      <div class="card__quick">
+        ${p.variants.map(v => `<button class="${v.available ? '' : 'soldout'}" data-add="${p.id}" data-variant="${v.name}">${v.name}</button>`).join('')}
+        <button class="card__qv" data-quickview="${p.id}">Quick view</button>
+      </div>`;
     return `
       <a class="card ${soldout ? 'is-soldout' : ''} ${p.img2 ? '' : 'no-swap'} ${p.night ? 'card--night' : ''}" href="product.html" data-id="${p.id}">
         <div class="card__media">
@@ -436,13 +484,11 @@
           <img class="img-a" src="${p.img}" alt="${p.name}" loading="lazy">
           ${p.img2 ? `<img class="img-b" src="${p.img2}" alt="" loading="lazy">` : ''}
           ${p.night ? starfield() : ''}
-          ${soldout ? '' : `<button class="card__quick" data-quickview="${p.id}">Quick view</button>`}
         </div>
-        <div class="card__info">
-          <div class="card__series">${SERIES[p.series].name}</div>
-          <div class="card__name">${p.name}</div>
-          <div class="card__price">${formatPrice(p.price)}</div>
-        </div>
+        ${dashes}
+        <div class="card__name">${p.name}</div>
+        <div class="card__price">${formatPrice(p.price)}</div>
+        ${quick}
       </a>`;
   };
 
@@ -453,7 +499,6 @@
       const card = e.target.closest('.card--night');
       if (!card) return;
       card.classList.remove('stars-on');
-      // force reflow so the animation restarts on repeated taps
       void card.offsetWidth;
       card.classList.add('stars-on');
       setTimeout(() => card.classList.remove('stars-on'), 1100);
@@ -480,10 +525,9 @@
         const r = item.host.getBoundingClientRect();
         if (r.bottom < -120 || r.top > vh + 120) continue;
         const delta = (r.top + r.height / 2) - vh / 2;
-        // clamp so scaled images never reveal their edges
-        const maxT = item.el.tagName === 'IMG' ? r.height * 0.07 : 26;
+        const maxT = item.el.tagName === 'IMG' ? r.height * 0.06 : 22;
         const y = Math.max(-maxT, Math.min(maxT, -delta * item.speed));
-        item.el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+        item.el.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0) scale(1.06)';
       }
     }
     function onScroll() {
