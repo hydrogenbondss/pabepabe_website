@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,8 +11,65 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
+<script>
+/* Pre-paint gate decision: the Knob Door only appears for first-time,
+   full-motion arrivals on the bare homepage. Everything else — returning
+   visitors (30d), deep links with hash/query, reduced motion, no-JS —
+   lands directly on the open shop. */
+(function () {
+  try {
+    var d = document.documentElement;
+    d.classList.remove('no-js');
+    d.classList.add('js');
+    var motionOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (motionOk) d.classList.add('motion-ok');
+    var seen = 0;
+    try { seen = +localStorage.getItem('pabe_gate_seen') || 0; } catch (e) {}
+    var returning = seen && (Date.now() - seen) < 2592e6; /* 30 days */
+    if (motionOk && !returning && !location.hash && !location.search) {
+      d.classList.add('gate-pending');
+    }
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
+
+<!-- ============ THE KNOB DOOR — entrance gate (first visit only) ============
+     Overlay, never a wall: the homepage lives beneath in the DOM. Hidden
+     unless the pre-paint script sets html.gate-pending. -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Entrance — the Knob Door">
+  <div class="gate__scene" id="gate-scene">
+    <div class="gate__stars" id="gate-stars" aria-hidden="true"></div>
+    <div class="gate__moon" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <mask id="crescent-cut">
+          <rect width="100" height="100" fill="#fff"/>
+          <circle cx="66" cy="42" r="38" fill="#000"/>
+        </mask>
+        <circle cx="50" cy="50" r="42" fill="currentColor" mask="url(#crescent-cut)"/>
+      </svg>
+    </div>
+    <p class="gate__brand">PabePabe — Functional Surrealism</p>
+    <div class="gate__door">
+      <div class="gate__doorway" aria-hidden="true">
+        <div class="gate__doorway-stars" id="gate-doorway-stars"></div>
+      </div>
+      <div class="gate__panel" id="gate-panel">
+        <span class="gate__molding gate__molding--outer" aria-hidden="true"></span>
+        <span class="gate__molding gate__molding--upper" aria-hidden="true"></span>
+        <span class="gate__molding gate__molding--lower" aria-hidden="true"></span>
+        <button class="gate__knob" id="gate-knob" aria-label="Turn the knob to enter the shop">
+          <img src="assets/img/cutouts/knob-large.png" alt="" draggable="false">
+        </button>
+      </div>
+    </div>
+    <p class="gate__hint" id="gate-hint">Turn the knob.</p>
+    <a class="gate__skip" id="gate-skip" href="#main">Enter the shop →</a>
+  </div>
+  <span class="gate__cursor" id="gate-cursor" aria-hidden="true"></span>
+  <div class="gate__grain" aria-hidden="true"></div>
+</div>
 
 <!-- Announcement bar: thin solid bar, rotating caps messages -->
 <div class="announce" id="announce">
@@ -105,7 +162,140 @@
   </div>
 </header>
 
-<main>
+<main id="main">
+  <!-- 0. THE DESCENT — night-sky scroll journey between gate and shop.
+       Full parallax choreography on motion-ok desktop; a calm static
+       composition everywhere else. Content first: every object is real. -->
+  <section class="descent" id="descent" aria-label="Collection 10 — a night-sky descent">
+    <div class="descent__sticky">
+      <div class="descent__world" id="descent-world">
+        <div class="descent__sky" id="descent-sky">
+          <div class="descent__stars descent__stars--far" data-depth="0.15" aria-hidden="true"></div>
+          <div class="descent__stars descent__stars--near" data-depth="0.25" aria-hidden="true"></div>
+          <div class="descent__moon" data-depth="0.10" style="--x:61%;--y:3%" aria-hidden="true">
+            <span class="descent__moon-disc"></span>
+            <span class="descent__moon-ring"></span>
+          </div>
+          <div class="descent__cloud descent__cloud--1" data-depth="0.35" style="--x:-12%;--y:12%" aria-hidden="true"></div>
+          <div class="descent__cloud descent__cloud--2" data-depth="0.35" style="--x:58%;--y:44%" aria-hidden="true"></div>
+          <div class="descent__cloud descent__cloud--3" data-depth="0.35" style="--x:8%;--y:74%" aria-hidden="true"></div>
+          <div class="descent__tint" id="descent-tint" aria-hidden="true"></div>
+
+          <div class="descent__title" data-depth="0.85" style="--x:7%;--y:8%">
+            <span class="eyebrow">Now showing</span>
+            <h2>Collection 10 —<br>Living/Room</h2>
+          </div>
+
+          <figure class="floater" data-depth="0.55" style="--x:31%;--y:11%;--w:34vh;--wm:54vw;--xm:22%">
+            <img src="assets/img/cutouts/knob-large.png" alt="KNOB Bag Large" fetchpriority="high">
+          </figure>
+          <figure class="floater floater--m-hide" data-depth="0.50" style="--x:6%;--y:31%;--w:23vh;--wm:30vw">
+            <img src="assets/img/cutouts/lyre.png" alt="Lyre Bag" loading="lazy">
+          </figure>
+          <figure class="floater" data-depth="0.72" style="--x:66%;--y:33%;--w:29vh;--wm:36vw;--xm:56%">
+            <img src="assets/img/cutouts/rainboot.png" alt="Single Rainboot" loading="lazy">
+          </figure>
+          <p class="descent__line" data-depth="0.85" style="--x:52%;--y:50%">Household objects,<br>rehomed as bags.</p>
+          <figure class="floater floater--small floater--m-hide" data-depth="0.50" style="--x:13%;--y:57%;--w:10vh">
+            <img src="assets/img/cutouts/kalimba.png" alt="Mini Kalimba" loading="lazy">
+          </figure>
+          <figure class="floater" data-depth="0.68" style="--x:63%;--y:58%;--w:25vh;--wm:34vw;--xm:54%">
+            <img src="assets/img/cutouts/ocarina.png" alt="Ocarina Bag" loading="lazy">
+          </figure>
+          <figure class="floater transformer floater--m-hide" data-depth="0.60" style="--x:36%;--y:50%;--w:19vh" id="transformer">
+            <img class="transformer__prop" src="assets/img/cutouts/knob-hardware.png" alt="" loading="lazy">
+            <img class="transformer__product" src="assets/img/cutouts/knob-mini.png" alt="KNOB Mini" loading="lazy">
+          </figure>
+          <figure class="floater" data-depth="0.65" style="--x:64%;--y:76%;--w:23vh;--wm:31vw;--xm:55%">
+            <img src="assets/img/cutouts/socket.png" alt="Socket Boston Large" loading="lazy">
+          </figure>
+          <span class="descent__ring" data-depth="0.85" style="--x:74%;--y:40%" aria-hidden="true"></span>
+          <p class="descent__line descent__line--serif" data-depth="0.85" style="--x:50%;--y:88%">The dream ends on the shop floor.</p>
+          <div class="descent__grain" id="descent-grain" aria-hidden="true"></div>
+        </div>
+
+        <!-- The seam: the white shop floor rises through the deepest blue -->
+        <div class="descent__landing" id="descent-landing">
+          <div class="descent__landers" id="descent-landers" aria-hidden="true">
+            <img data-land="l0" src="assets/img/cutouts/knob-large.png" alt="">
+            <img data-land="l1" src="assets/img/cutouts/rainboot.png" alt="">
+            <img data-land="l2" src="assets/img/cutouts/ocarina.png" alt="">
+            <img data-land="l3" src="assets/img/cutouts/socket.png" alt="">
+          </div>
+          <div class="rowhead descent__rowhead">
+            <h2>The same objects, on the ground.</h2>
+            <a class="u-link" href="collection.html">Shop all objects</a>
+          </div>
+          <div class="grid4 descent__grid" id="landing-grid">
+            <a class="card" href="product.html" data-id="knob-bag-large">
+              <div class="card__media">
+                <img class="img-a" src="assets/img/knob-bag-large-a.jpg" alt="KNOB Bag Large" loading="lazy">
+                <img class="img-b" src="assets/img/knob-bag-large-b.jpg" alt="" loading="lazy">
+              </div>
+              <div class="card__dashes"><i class="on"></i><i></i></div>
+              <div class="card__name">KNOB Bag Large</div>
+              <div class="card__price">HK$2,860</div>
+              <div class="card__quick">
+                <button class="soldout" data-add="knob-bag-large" data-variant="Black">Black</button>
+                <button class="soldout" data-add="knob-bag-large" data-variant="Aged Brown">Aged Brown</button>
+                <button data-add="knob-bag-large" data-variant="Black + Canvas">Black + Canvas</button>
+                <button class="soldout" data-add="knob-bag-large" data-variant="Suede Brown">Suede Brown</button>
+                <button class="card__qv" data-quickview="knob-bag-large">Quick view</button>
+              </div>
+            </a>
+            <a class="card no-swap" href="product.html" data-id="single-rainboot">
+              <div class="card__media">
+                <img class="img-a" src="assets/img/single-rainboot-a.jpg" alt="Single Rainboot" loading="lazy">
+              </div>
+              <div class="card__dashes"><i class="on"></i><i></i></div>
+              <div class="card__name">Single Rainboot</div>
+              <div class="card__price">HK$680</div>
+              <div class="card__quick">
+                <button data-add="single-rainboot" data-variant="Yellow">Yellow</button>
+                <button data-add="single-rainboot" data-variant="Pink">Pink</button>
+                <button data-add="single-rainboot" data-variant="Navy">Navy</button>
+                <button class="soldout" data-add="single-rainboot" data-variant="Black">Black</button>
+                <button class="card__qv" data-quickview="single-rainboot">Quick view</button>
+              </div>
+            </a>
+            <a class="card card--night" href="product.html" data-id="ocarina-bag">
+              <div class="card__media">
+                <span class="card__badge">New</span>
+                <img class="img-a" src="assets/img/ocarina-bag-a.jpg" alt="Ocarina Bag" loading="lazy">
+                <img class="img-b" src="assets/img/ocarina-bag-b.jpg" alt="" loading="lazy">
+                <span class="starfield" aria-hidden="true"><span class="star"></span><span class="star star--2"></span></span>
+              </div>
+              <div class="card__dashes"><i class="on"></i><i></i></div>
+              <div class="card__name">Ocarina Bag</div>
+              <div class="card__price">HK$3,150</div>
+              <div class="card__quick">
+                <button data-add="ocarina-bag" data-variant="White">White</button>
+                <button data-add="ocarina-bag" data-variant="Black">Black</button>
+                <button class="card__qv" data-quickview="ocarina-bag">Quick view</button>
+              </div>
+            </a>
+            <a class="card" href="product.html" data-id="socket-boston-large">
+              <div class="card__media">
+                <img class="img-a" src="assets/img/socket-boston-large-a.jpg" alt="Socket Boston Large" loading="lazy">
+                <img class="img-b" src="assets/img/socket-boston-large-b.jpg" alt="" loading="lazy">
+              </div>
+              <div class="card__dashes"><i class="on"></i><i></i></div>
+              <div class="card__name">Socket Boston Large</div>
+              <div class="card__price">HK$1,880</div>
+              <div class="card__quick">
+                <button data-add="socket-boston-large" data-variant="Gray">Gray</button>
+                <button data-add="socket-boston-large" data-variant="Chocolate">Chocolate</button>
+                <button data-add="socket-boston-large" data-variant="Black">Black</button>
+                <button class="soldout" data-add="socket-boston-large" data-variant="White">White</button>
+                <button class="card__qv" data-quickview="socket-boston-large">Quick view</button>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 1. HERO: 50/50 split, full height, small caps overlays -->
   <section class="hero" aria-label="Featured">
     <div class="split">
@@ -356,6 +546,7 @@
 
 <script src="js/products.js"></script>
 <script src="js/main.js"></script>
+<script src="js/knob-door.js"></script>
 <script>
 (function () {
   // Homepage product row: 4 newest objects
@@ -363,14 +554,20 @@
   const items = PRODUCTS.slice().sort((a, b) => b.added - a.added).slice(0, 4);
   grid.innerHTML = items.map(renderCard).join('');
 
-  // Header: transparent over hero → solid cream after scrolling past it
+  // Header: transparent (cream text) while over the night descent,
+  // solidifies to cream/ink as the white shop floor rises at the seam.
   const header = document.getElementById('site-header');
+  const descent = document.getElementById('descent');
   const hero = document.querySelector('.hero');
   function syncHeader() {
-    const limit = hero.offsetHeight - 70;
+    const limit = descent
+      ? descent.offsetTop + descent.offsetHeight - window.innerHeight * 1.4
+      : hero.offsetHeight - 70;
     header.classList.toggle('is-solid', window.scrollY > limit);
   }
   window.addEventListener('scroll', syncHeader, { passive: true });
+  window.addEventListener('resize', syncHeader, { passive: true });
+  window.addEventListener('load', syncHeader);
   syncHeader();
 })();
 </script>
