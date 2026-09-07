@@ -182,7 +182,7 @@ Modern themes that ship the JWA patterns out of the box: **Prestige** (luxury ed
 ## 9. Prioritized action list
 
 ### P0 — Fix immediately (even before the redesign)
-- [ ] Fix the **$0 "sale" price** on SINGLE RAINBOOT
+- [ ] Fix the **$0 "sale" price** on SINGLE RAINBOOT — and note its imagery is currently **400px Taobao reseller photos** (see `docs/PHOTOGRAPHY-BRIEF.md`); unpublish the product until reshot
 - [ ] SEO titles + meta descriptions; alt text on all imagery
 - [ ] Unpublish/redirect stale pages and collections (`discount-2023-april`, `2023-april-sale`, `year-end-sale-2023`, `ss21-rafter`, `ss21-campaign`)
 - [ ] Fix the `collection-07-sound-pratice` URL typo (301 to corrected handle)
