@@ -191,6 +191,44 @@
   </section>
 </main>
 
+<!-- Stockist marquee: two identical row copies in an overflow-hidden track;
+     translateX(0 → -50%) wraps seamlessly (inter-copy gap == intra-row gap) -->
+<section class="stockists" aria-label="Stockists">
+  <span class="stockists__label">In good company.</span>
+  <div class="stockists__viewport">
+    <div class="stockists__track">
+      <ul class="stockists__row">
+        <li class="stockists__name">Selfridges</li>
+        <li class="stockists__star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg></li>
+        <li class="stockists__name">CLUB21</li>
+        <li class="stockists__star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg></li>
+        <li class="stockists__name">HBX</li>
+        <li class="stockists__star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg></li>
+        <li class="stockists__name">K11 MUSEA</li>
+        <li class="stockists__star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg></li>
+        <li class="stockists__name">SocietyA</li>
+        <li class="stockists__star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg></li>
+        <li class="stockists__name">Novelty Lane</li>
+        <li class="stockists__star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg></li>
+      </ul>
+      <ul class="stockists__row stockists__row--dup" aria-hidden="true">
+        <li class="stockists__name">Selfridges</li>
+        <li class="stockists__star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg></li>
+        <li class="stockists__name">CLUB21</li>
+        <li class="stockists__star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg></li>
+        <li class="stockists__name">HBX</li>
+        <li class="stockists__star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg></li>
+        <li class="stockists__name">K11 MUSEA</li>
+        <li class="stockists__star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg></li>
+        <li class="stockists__name">SocietyA</li>
+        <li class="stockists__star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg></li>
+        <li class="stockists__name">Novelty Lane</li>
+        <li class="stockists__star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2c.7 5.3 4 8.6 10 10-6 1.4-9.3 4.7-10 10-.7-5.3-4-8.6-10-10 6-1.4 9.3-4.7 10-10z" fill="currentColor"/></svg></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-col">

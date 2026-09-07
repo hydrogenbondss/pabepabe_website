@@ -1241,3 +1241,67 @@ html.motion-ok .floater img {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ============================================================
+   STOCKIST MARQUEE — infinite wordmark loop above the footer.
+   Two identical row copies in an overflow-hidden track;
+   translateX(0 → -50%) wraps seamlessly because each copy is
+   self-delimiting: gap between items == padding-right of a copy,
+   so the inter-copy spacing equals the intra-row spacing.
+   JS (main.js) doubles the pair in identical halves when one half
+   is narrower than the viewport (coverage), and snaps every row to
+   a whole-pixel width so the -50% keyframe lands on exact pixels.
+   ============================================================ */
+.stockists {
+  background: var(--cream);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  margin-bottom: -1px; /* overlaps the footer's identical top rule — no doubled hairline */
+  padding: 13px 0 16px;
+  overflow: hidden;
+}
+.stockists__label {
+  display: block; text-align: center;
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .12em; color: rgba(26, 26, 26, .48);
+  margin-bottom: 10px;
+}
+.stockists__viewport { overflow: hidden; }
+.stockists__track {
+  display: flex; width: max-content;
+  will-change: transform;
+  animation: stockists-scroll 28s linear infinite;
+}
+.stockists:hover .stockists__track { animation-play-state: paused; }
+.stockists__row {
+  display: flex; flex: none; align-items: center;
+  gap: 48px; padding-right: 48px;
+}
+.stockists__row li { flex: none; }
+.stockists__name {
+  font-size: 13px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .1em; color: rgba(26, 26, 26, .55);
+  white-space: nowrap;
+}
+.stockists__star { width: 10px; height: 10px; color: rgba(26, 26, 26, .35); }
+.stockists__star svg { width: 100%; height: 100%; }
+
+@keyframes stockists-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 900px) {
+  .stockists { padding: 11px 0 13px; }
+  .stockists__label { font-size: 10px; letter-spacing: .1em; margin-bottom: 8px; }
+  .stockists__name { font-size: 11px; letter-spacing: .08em; }
+  .stockists__row { gap: 28px; padding-right: 28px; }
+  .stockists__star { width: 8px; height: 8px; }
+}
+
+/* reduced motion: one static centered row, no animation, no dup copy */
+@media (prefers-reduced-motion: reduce) {
+  .stockists__track { animation: none; width: 100%; transform: none; will-change: auto; }
+  .stockists__row { width: 100%; flex-wrap: wrap; justify-content: center; row-gap: 8px; padding-right: 0; }
+  .stockists__row--dup { display: none; }
+}

@@ -541,6 +541,46 @@
     update();
   })();
 
+  /* ---------- Stockist marquee: coverage + whole-pixel width ----------
+     Two guarantees the CSS alone cannot make:
+     1. Coverage — the -50% wrap is seamless only while one half of the
+        track is at least viewport-wide, otherwise a blank gap enters
+        before the wrap. The six names are ~1.1k px, so on wide screens
+        the authored pair is doubled (always in identical halves, so
+        -50% stays an exact multiple of the row width).
+     2. Whole pixels — text widths are fractional; snapping every row
+        to the same integer width makes the 100% keyframe land on exact
+        device pixels, so the wrap frame is pixel-identical to t=0.
+     Skipped for reduced motion: the static centered row keeps its
+     fluid 100% width and the authored two rows. */
+  (function () {
+    const tracks = document.querySelectorAll('.stockists__track');
+    if (!tracks.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    tracks.forEach(track => {
+      const pristine = track.innerHTML;
+      function build() {
+        track.innerHTML = pristine;
+        let half = track.scrollWidth / 2;
+        const need = track.parentElement.clientWidth;
+        while (half < need && half < 8192) {
+          track.innerHTML += track.innerHTML;
+          half *= 2;
+        }
+        const rows = track.querySelectorAll('.stockists__row');
+        rows.forEach((r, i) => {
+          r.style.width = '';
+          if (i > 0) r.setAttribute('aria-hidden', 'true');
+        });
+        const w = Math.ceil(rows[0].getBoundingClientRect().width);
+        rows.forEach(r => { r.style.width = w + 'px'; });
+      }
+      build();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+      window.addEventListener('resize', build);
+    });
+  })();
+
   /* ---------- Init ---------- */
   updateBadge();
   renderCart();
