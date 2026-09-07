@@ -42,12 +42,21 @@ input, select { font-family: inherit; }
 ul { list-style: none; }
 svg { display: block; }
 
+/* keyboard focus: visible ring, mouse/tap unchanged */
+a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--night);
+  outline-offset: 2px;
+}
+.textmod--night a:focus-visible, .announce a:focus-visible, .stories__outro a:focus-visible {
+  outline-color: var(--cream);
+}
+
 .wrap { padding-left: var(--pad); padding-right: var(--pad); }
 
 /* ---------- shared type utilities ---------- */
 .caps { text-transform: uppercase; letter-spacing: .05em; }
 .eyebrow {
-  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  font-size: 12px; font-weight: 600; text-transform: uppercase;
   letter-spacing: .08em; display: block;
 }
 .u-link { text-decoration: underline; text-underline-offset: 3px; }
@@ -80,7 +89,7 @@ svg { display: block; }
   height: var(--bar-h);
   background: var(--night-deep); color: var(--cream);
   display: flex; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em;
+  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em;
   position: relative; z-index: 60;
   text-align: center; padding: 0 16px;
 }
@@ -113,14 +122,14 @@ svg { display: block; }
 .site-header--over:not(.is-solid):not(.mega-open) .main-nav a,
 .site-header--over:not(.is-solid):not(.mega-open) .header-util a,
 .site-header--over:not(.is-solid):not(.mega-open) .header-util button { color: var(--cream); }
-.site-header--over:not(.is-solid):not(.mega-open) .logo img { content: url('../assets/logo-cream.png'); }
+.site-header--over:not(.is-solid):not(.mega-open) .logo img { content: url('../assets/logo-cream.webp'); }
 .site-header { transition: background .3s var(--ease); }
 body:has(.site-header--over) main { margin-top: calc(-1 * var(--head-h)); }
 .site-header.mega-open { background: var(--cream); color: var(--ink); }
 .site-header.mega-open .main-nav a,
 .site-header.mega-open .header-util a,
 .site-header.mega-open .header-util button { color: var(--ink); }
-.site-header.mega-open .logo img { content: url('../assets/logo-night.png'); }
+.site-header.mega-open .logo img { content: url('../assets/logo-night.webp'); }
 /* inner pages: hairline under header */
 body:not(:has(.site-header--over)) .site-header { border-bottom: 1px solid var(--line-soft); }
 
@@ -138,7 +147,7 @@ body:not(:has(.site-header--over)) .site-header { border-bottom: 1px solid var(-
 
 .logo { display: inline-flex; align-items: center; justify-content: center; }
 .logo img { height: 30px; width: auto; }
-.logo--light img { content: url('../assets/logo-cream.png'); }
+.logo--light img { content: url('../assets/logo-cream.webp'); }
 
 .header-util {
   display: flex; align-items: center; justify-content: flex-end; gap: 22px;
@@ -329,12 +338,12 @@ body:not(:has(.site-header--over)) .site-header { border-bottom: 1px solid var(-
   padding: 16px var(--pad); border-bottom: 1px solid var(--line-soft);
   position: sticky; top: var(--head-h); background: var(--cream); z-index: 40;
 }
-.crumbs { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; font-weight: 500; }
-.crumbs a { opacity: .55; }
+.crumbs { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; font-weight: 500; }
+.crumbs a { opacity: .7; }
 .crumbs a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
 .crumbs .sep { margin: 0 8px; opacity: .35; }
 .crumbs b { font-weight: 700; }
-.plp-lede { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; opacity: .55; margin-top: 4px; }
+.plp-lede { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; opacity: .7; margin-top: 4px; }
 
 .filter-btn {
   font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
@@ -385,7 +394,7 @@ body:not(:has(.site-header--over)) .site-header { border-bottom: 1px solid var(-
 .fopts--col { grid-template-columns: 1fr; }
 .fopt {
   border: 1px solid var(--line); padding: 11px 12px;
-  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
+  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
   display: flex; align-items: center; gap: 9px; cursor: pointer;
   transition: border-color .2s, background .2s, color .2s;
   user-select: none;
@@ -444,7 +453,7 @@ body:not(:has(.site-header--over)) .site-header { border-bottom: 1px solid var(-
 }
 .pdp__optlabel .u-link { float: right; font-weight: 500; }
 .pdp__variants { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.pdp__variants .fopt.soldout { opacity: .4; text-decoration: line-through; pointer-events: none; }
+.pdp__variants .fopt.soldout { opacity: .65; text-decoration: line-through; pointer-events: none; }
 
 .pdp__dims {
   display: flex; justify-content: space-between; gap: 10px;
@@ -579,7 +588,7 @@ body:not(:has(.site-header--over)) .site-header { border-bottom: 1px solid var(-
   display: grid; grid-template-columns: 1.2fr 1.2fr 1.6fr;
   gap: 44px; position: relative; z-index: 2;
 }
-.footer-col h4 {
+.footer-col h3 {
   font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
   margin-bottom: 16px;
 }
@@ -615,7 +624,7 @@ body:not(:has(.site-header--over)) .site-header { border-bottom: 1px solid var(-
   position: absolute; right: -30px; bottom: -46px; z-index: 1;
   width: 300px; opacity: .9; pointer-events: none;
 }
-.footer-mark img { width: 100%; }
+.footer-mark img { width: 100%; height: auto; }
 
 .footer-bottom {
   display: flex; justify-content: space-between; align-items: center; gap: 14px;
@@ -853,7 +862,10 @@ body:not(:has(.site-header--over)) .site-header { border-bottom: 1px solid var(-
   /* mobile header: logo owns the left corner; search, cart, burger right */
   .site-header__bar { gap: 0; }
   .header-util { gap: 2px; }
-  .icon-btn.burger { display: inline-grid; margin-right: -8px; }
+  /* 44px tap targets; the buttons are backgroundless, so the extra
+     hit area is invisible and the icon spacing reads unchanged */
+  .header-util button { min-width: 44px; min-height: 44px; justify-content: center; }
+  .icon-btn.burger { display: inline-grid; margin-right: -8px; width: 44px; height: 44px; }
   .logo img { height: 24px; }
 
   .split { grid-template-columns: 1fr; }
@@ -1262,8 +1274,8 @@ html.motion-ok .floater img {
 }
 .stockists__label {
   display: block; text-align: center;
-  font-size: 11px; font-weight: 600; text-transform: uppercase;
-  letter-spacing: .12em; color: rgba(26, 26, 26, .48);
+  font-size: 12px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .12em; color: rgba(26, 26, 26, .68);
   margin-bottom: 10px;
 }
 .stockists__viewport { overflow: hidden; }
@@ -1280,7 +1292,7 @@ html.motion-ok .floater img {
 .stockists__row li { flex: none; }
 .stockists__name {
   font-size: 13px; font-weight: 600; text-transform: uppercase;
-  letter-spacing: .1em; color: rgba(26, 26, 26, .55);
+  letter-spacing: .1em; color: rgba(26, 26, 26, .68);
   white-space: nowrap;
 }
 .stockists__star { width: 10px; height: 10px; color: rgba(26, 26, 26, .35); }
@@ -1293,8 +1305,8 @@ html.motion-ok .floater img {
 
 @media (max-width: 900px) {
   .stockists { padding: 11px 0 13px; }
-  .stockists__label { font-size: 10px; letter-spacing: .1em; margin-bottom: 8px; }
-  .stockists__name { font-size: 11px; letter-spacing: .08em; }
+  .stockists__label { font-size: 12px; letter-spacing: .1em; margin-bottom: 8px; }
+  .stockists__name { font-size: 12px; letter-spacing: .08em; }
   .stockists__row { gap: 28px; padding-right: 28px; }
   .stockists__star { width: 8px; height: 8px; }
 }

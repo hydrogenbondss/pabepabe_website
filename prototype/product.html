@@ -5,12 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KNOB Bag Large — PabePabe</title>
 <meta name="description" content="A large shoulder bag that opens with a door knob. Ox leather over a canvas lining. L41 × W15 × H31 cm. Door not included.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PabePabe">
+<meta property="og:title" content="KNOB Bag Large — PabePabe">
+<meta property="og:description" content="A large shoulder bag that opens with a door knob. Ox leather over a canvas lining. L41 × W15 × H31 cm. Door not included.">
+<meta property="og:url" content="https://pabepabe-preview.vercel.app/product.html">
+<meta property="og:image" content="https://pabepabe-preview.vercel.app/assets/img/hero-campaign.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="css/main.min.css">
 </head>
 <body>
 
@@ -23,7 +32,7 @@
 <header class="site-header" id="site-header">
   <div class="wrap site-header__bar">
     <a class="logo" href="index.html" aria-label="PabePabe home">
-      <img src="assets/logo-night.png" alt="PabePabe" width="116" height="30">
+      <img src="assets/logo-night.webp" alt="PabePabe" width="348" height="89">
     </a>
     <nav class="main-nav" aria-label="Main">
       <ul>
@@ -109,7 +118,7 @@
 
     <div>
       <div class="pdp__stage">
-        <img id="pdp-main" src="assets/img/knob-bag-large-g1.jpg" alt="KNOB Bag Large">
+        <img id="pdp-main" src="assets/img/knob-bag-large-g1.webp" alt="KNOB Bag Large" fetchpriority="high" width="800" height="800">
         <button class="pdp__nav pdp__nav--prev" id="pdp-prev" aria-label="Previous image">
           <svg viewBox="0 0 14 14" fill="none"><path d="M9 1L3 7l6 6" stroke="currentColor" stroke-width="1.4"/></svg>
         </button>
@@ -237,7 +246,7 @@
 <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-col">
-      <h4>Objects</h4>
+      <h3>Objects</h3>
       <ul>
         <li><a href="collection.html">All Objects</a></li>
         <li><a href="collection.html?series=knob">KNOB</a></li>
@@ -247,7 +256,7 @@
       </ul>
     </div>
     <div class="footer-col">
-      <h4>The Brand</h4>
+      <h3>The Brand</h3>
       <ul>
         <li><a href="art-stories.html">Art Stories</a></li>
         <li><a href="index.html#visit">Gallery+Store</a></li>
@@ -261,7 +270,7 @@
       </ul>
     </div>
     <div class="footer-col footer-news">
-      <h4>The Mailing List</h4>
+      <h3>The Mailing List</h3>
       <p>New objects, restocks and gallery shows — the list hears first. One email when it matters, none when it doesn't.</p>
       <form data-newsletter novalidate>
         <input type="email" placeholder="Email address" aria-label="Email address" required>
@@ -271,7 +280,7 @@
     </div>
   </div>
   <div class="footer-mark" aria-hidden="true">
-    <img src="assets/flower-night.png" alt="">
+    <img src="assets/flower-night.webp" alt="" width="128" height="80">
   </div>
   <div class="footer-bottom">
     <span>© 2026 PabePabe</span>
@@ -282,7 +291,7 @@
 
 <!-- Sticky mobile ATC -->
 <div class="sticky-atc" id="sticky-atc">
-  <img src="assets/img/knob-bag-large-a.jpg" alt="">
+  <img src="assets/img/knob-bag-large-a.webp" alt="" width="800" height="800">
   <div>
     <div class="sticky-atc__name">KNOB Bag Large</div>
     <div class="sticky-atc__price">HK$2,860</div>
@@ -291,9 +300,9 @@
 </div>
 
 <!-- Mobile menu -->
-<div class="mmenu" id="mmenu" aria-hidden="true">
+<div class="mmenu" id="mmenu" inert>
   <div class="mmenu__head">
-    <span class="logo"><img src="assets/logo-night.png" alt="PabePabe"></span>
+    <span class="logo"><img src="assets/logo-night.webp" alt="PabePabe" width="348" height="89"></span>
     <button class="icon-btn" data-close-menu aria-label="Close menu">
       <svg viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4"/></svg>
     </button>
@@ -333,7 +342,7 @@
 </div>
 
 <!-- Search drawer -->
-<div class="search" id="search" aria-hidden="true">
+<div class="search" id="search" inert>
   <div class="search__head">
     <h2>Search</h2>
     <button class="icon-btn" data-close-search aria-label="Close search">
@@ -355,7 +364,7 @@
 
 <!-- Cart drawer -->
 <div class="overlay" id="overlay"></div>
-<aside class="cart" id="cart" aria-label="Shopping cart">
+<aside class="cart" id="cart" aria-label="Shopping cart" inert>
   <div class="cart__head">
     <h2>Cart <span>(0)</span></h2>
     <button class="icon-btn" data-close-cart aria-label="Close cart">
@@ -407,18 +416,18 @@
   </div>
 </div>
 
-<script src="js/products.js"></script>
-<script src="js/main.js"></script>
+<script src="js/products.min.js"></script>
+<script src="js/main.min.js"></script>
 <script>
 (function () {
   const P = productById('knob-bag-large');
   const GALLERY = [
-    'assets/img/knob-bag-large-g1.jpg',
-    'assets/img/knob-bag-large-g2.jpg',
-    'assets/img/knob-bag-large-g3.jpg',
-    'assets/img/knob-bag-large-g4.jpg',
-    'assets/img/knob-bag-large-g5.jpg',
-    'assets/img/knob-bag-large-g6.jpg',
+    'assets/img/knob-bag-large-g1.webp',
+    'assets/img/knob-bag-large-g2.webp',
+    'assets/img/knob-bag-large-g3.webp',
+    'assets/img/knob-bag-large-g4.webp',
+    'assets/img/knob-bag-large-g5.webp',
+    'assets/img/knob-bag-large-g6.webp',
   ];
   let gi = 0;
   let selected = P.variants.find(v => v.available).name;
@@ -428,12 +437,14 @@
   const thumbs = document.getElementById('pdp-thumbs');
   const dashes = document.getElementById('pdp-dashes');
   thumbs.innerHTML = GALLERY.map((src, i) =>
-    `<button class="${i === 0 ? 'on' : ''}" data-i="${i}"><img src="${src}" alt="View ${i + 1}" loading="lazy"></button>`).join('');
+    `<button class="${i === 0 ? 'on' : ''}" data-i="${i}"><img src="${src}" alt="View ${i + 1}" loading="lazy"${imgDims(src)}></button>`).join('');
   dashes.innerHTML = GALLERY.map((_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('');
 
   function show(i) {
     gi = (i + GALLERY.length) % GALLERY.length;
     main.src = GALLERY[gi];
+    const gd = IMG_DIMS[GALLERY[gi]];
+    if (gd) { main.width = gd[0]; main.height = gd[1]; }
     thumbs.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === gi));
     dashes.querySelectorAll('i').forEach((d, j) => d.classList.toggle('on', j === gi));
   }
@@ -504,7 +515,7 @@
     const p = productById(id);
     return `
       <div class="pair">
-        <img src="${p.img}" alt="${p.name}">
+        <img src="${p.img}" alt="${p.name}"${imgDims(p.img)}>
         <div>
           <div class="pair__name">${p.name}</div>
           <div class="pair__price">${formatPrice(p.price)}</div>

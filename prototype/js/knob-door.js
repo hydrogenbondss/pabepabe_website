@@ -154,6 +154,7 @@
       html.classList.remove('gate-pending');
       document.body.classList.remove('no-scroll');
       gateEl.setAttribute('aria-hidden', 'true');
+      gateEl.inert = true;
     }
 
     /* --- the quiet ways in: skip link + ESC --- */

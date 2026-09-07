@@ -5,12 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PabePabe — Functional Surrealism | Sculptural Leather Objects</title>
 <meta name="description" content="PabePabe is a Hong Kong art-accessories brand making sculptural leather bags shaped like everyday objects. Functional Surrealism since 2018.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PabePabe">
+<meta property="og:title" content="PabePabe — Functional Surrealism | Sculptural Leather Objects">
+<meta property="og:description" content="PabePabe is a Hong Kong art-accessories brand making sculptural leather bags shaped like everyday objects. Functional Surrealism since 2018.">
+<meta property="og:url" content="https://pabepabe-preview.vercel.app/index.html">
+<meta property="og:image" content="https://pabepabe-preview.vercel.app/assets/img/hero-campaign.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="css/main.min.css">
 <script>
 /* Pre-paint gate decision: the Knob Door only appears for first-time,
    full-motion arrivals on the bare homepage. Everything else — returning
@@ -60,7 +69,7 @@
         <span class="gate__molding gate__molding--upper" aria-hidden="true"></span>
         <span class="gate__molding gate__molding--lower" aria-hidden="true"></span>
         <button class="gate__knob" id="gate-knob" aria-label="Turn the knob to enter the shop">
-          <img src="assets/img/cutouts/knob-large.png" alt="" draggable="false">
+          <img src="assets/img/cutouts/knob-large.webp" alt="" draggable="false" width="760" height="1427">
         </button>
       </div>
     </div>
@@ -82,7 +91,7 @@
 <header class="site-header site-header--over" id="site-header">
   <div class="wrap site-header__bar">
     <a class="logo" href="index.html" aria-label="PabePabe home">
-      <img src="assets/logo-night.png" alt="PabePabe" width="116" height="30">
+      <img src="assets/logo-night.webp" alt="PabePabe" width="348" height="89">
     </a>
     <nav class="main-nav" aria-label="Main">
       <ul>
@@ -187,27 +196,27 @@
           </div>
 
           <figure class="floater" data-depth="0.55" style="--x:31%;--y:11%;--w:34vh;--wm:54vw;--xm:22%">
-            <img src="assets/img/cutouts/knob-large.png" alt="KNOB Bag Large" fetchpriority="high">
+            <img src="assets/img/cutouts/knob-large.webp" alt="KNOB Bag Large" fetchpriority="high" width="760" height="1427">
           </figure>
           <figure class="floater floater--m-hide" data-depth="0.50" style="--x:6%;--y:31%;--w:23vh;--wm:30vw">
-            <img src="assets/img/cutouts/lyre.png" alt="Lyre Bag" loading="lazy">
+            <img src="assets/img/cutouts/lyre.webp" alt="Lyre Bag" loading="lazy" width="580" height="620">
           </figure>
           <figure class="floater" data-depth="0.72" style="--x:66%;--y:33%;--w:29vh;--wm:36vw;--xm:56%">
-            <img src="assets/img/cutouts/rainboot.png" alt="Single Rainboot" loading="lazy">
+            <img src="assets/img/cutouts/rainboot.webp" alt="Single Rainboot" loading="lazy" width="580" height="519">
           </figure>
           <p class="descent__line" data-depth="0.85" style="--x:52%;--y:50%">Household objects,<br>rehomed as bags.</p>
           <figure class="floater floater--small floater--m-hide" data-depth="0.50" style="--x:13%;--y:57%;--w:10vh">
-            <img src="assets/img/cutouts/kalimba.png" alt="Mini Kalimba" loading="lazy">
+            <img src="assets/img/cutouts/kalimba.webp" alt="Mini Kalimba" loading="lazy" width="400" height="360">
           </figure>
           <figure class="floater" data-depth="0.68" style="--x:63%;--y:58%;--w:25vh;--wm:34vw;--xm:54%">
-            <img src="assets/img/cutouts/ocarina.png" alt="Ocarina Bag" loading="lazy">
+            <img src="assets/img/cutouts/ocarina.webp" alt="Ocarina Bag" loading="lazy" width="580" height="489">
           </figure>
           <figure class="floater transformer floater--m-hide" data-depth="0.60" style="--x:36%;--y:50%;--w:19vh" id="transformer">
-            <img class="transformer__prop" src="assets/img/cutouts/knob-hardware.png" alt="" loading="lazy">
-            <img class="transformer__product" src="assets/img/cutouts/knob-mini.png" alt="KNOB Mini" loading="lazy">
+            <img class="transformer__prop" src="assets/img/cutouts/knob-hardware.webp" alt="" loading="lazy" width="300" height="300">
+            <img class="transformer__product" src="assets/img/cutouts/knob-mini.webp" alt="KNOB Mini" loading="lazy" width="460" height="475">
           </figure>
           <figure class="floater" data-depth="0.65" style="--x:64%;--y:76%;--w:23vh;--wm:31vw;--xm:55%">
-            <img src="assets/img/cutouts/socket.png" alt="Socket Boston Large" loading="lazy">
+            <img src="assets/img/cutouts/socket.webp" alt="Socket Boston Large" loading="lazy" width="580" height="482">
           </figure>
           <span class="descent__ring" data-depth="0.85" style="--x:74%;--y:40%" aria-hidden="true"></span>
           <p class="descent__line descent__line--serif" data-depth="0.85" style="--x:50%;--y:88%">The dream ends on the shop floor.</p>
@@ -217,10 +226,10 @@
         <!-- The seam: the white shop floor rises through the deepest blue -->
         <div class="descent__landing" id="descent-landing">
           <div class="descent__landers" id="descent-landers" aria-hidden="true">
-            <img data-land="l0" src="assets/img/cutouts/knob-large.png" alt="">
-            <img data-land="l1" src="assets/img/cutouts/rainboot.png" alt="">
-            <img data-land="l2" src="assets/img/cutouts/ocarina.png" alt="">
-            <img data-land="l3" src="assets/img/cutouts/socket.png" alt="">
+            <img data-land="l0" src="assets/img/cutouts/knob-large.webp" alt="" loading="lazy" width="760" height="1427">
+            <img data-land="l1" src="assets/img/cutouts/rainboot.webp" alt="" loading="lazy" width="580" height="519">
+            <img data-land="l2" src="assets/img/cutouts/ocarina.webp" alt="" loading="lazy" width="580" height="489">
+            <img data-land="l3" src="assets/img/cutouts/socket.webp" alt="" loading="lazy" width="580" height="482">
           </div>
           <div class="rowhead descent__rowhead">
             <h2>The same objects, on the ground.</h2>
@@ -229,8 +238,8 @@
           <div class="grid4 descent__grid" id="landing-grid">
             <a class="card" href="product.html" data-id="knob-bag-large">
               <div class="card__media">
-                <img class="img-a" src="assets/img/knob-bag-large-a.jpg" alt="KNOB Bag Large" loading="lazy">
-                <img class="img-b" src="assets/img/knob-bag-large-b.jpg" alt="" loading="lazy">
+                <img class="img-a" src="assets/img/knob-bag-large-a.webp" alt="KNOB Bag Large — KNOB series" loading="lazy" width="800" height="800">
+                <img class="img-b" src="assets/img/knob-bag-large-b.webp" alt="" loading="lazy" fetchpriority="low" width="821" height="1231">
               </div>
               <div class="card__dashes"><i class="on"></i><i></i></div>
               <div class="card__name">KNOB Bag Large</div>
@@ -245,7 +254,7 @@
             </a>
             <a class="card no-swap" href="product.html" data-id="single-rainboot">
               <div class="card__media">
-                <img class="img-a" src="assets/img/single-rainboot-a.jpg" alt="Single Rainboot" loading="lazy">
+                <img class="img-a" src="assets/img/single-rainboot-a.webp" alt="Single Rainboot — Rainboot series" loading="lazy" width="1024" height="1024">
               </div>
               <div class="card__dashes"><i class="on"></i><i></i></div>
               <div class="card__name">Single Rainboot</div>
@@ -261,8 +270,8 @@
             <a class="card card--night" href="product.html" data-id="ocarina-bag">
               <div class="card__media">
                 <span class="card__badge">New</span>
-                <img class="img-a" src="assets/img/ocarina-bag-a.jpg" alt="Ocarina Bag" loading="lazy">
-                <img class="img-b" src="assets/img/ocarina-bag-b.jpg" alt="" loading="lazy">
+                <img class="img-a" src="assets/img/ocarina-bag-a.webp" alt="Ocarina Bag — Sound Objects series" loading="lazy" width="1024" height="1024">
+                <img class="img-b" src="assets/img/ocarina-bag-b.webp" alt="" loading="lazy" fetchpriority="low" width="1024" height="1365">
                 <span class="starfield" aria-hidden="true"><span class="star"></span><span class="star star--2"></span></span>
               </div>
               <div class="card__dashes"><i class="on"></i><i></i></div>
@@ -276,8 +285,8 @@
             </a>
             <a class="card" href="product.html" data-id="socket-boston-large">
               <div class="card__media">
-                <img class="img-a" src="assets/img/socket-boston-large-a.jpg" alt="Socket Boston Large" loading="lazy">
-                <img class="img-b" src="assets/img/socket-boston-large-b.jpg" alt="" loading="lazy">
+                <img class="img-a" src="assets/img/socket-boston-large-a.webp" alt="Socket Boston Large — Socket series" loading="lazy" width="800" height="800">
+                <img class="img-b" src="assets/img/socket-boston-large-b.webp" alt="" loading="lazy" fetchpriority="low" width="1024" height="1536">
               </div>
               <div class="card__dashes"><i class="on"></i><i></i></div>
               <div class="card__name">Socket Boston Large</div>
@@ -300,14 +309,14 @@
   <section class="hero" aria-label="Featured">
     <div class="split">
       <a class="split__panel" href="collection.html">
-        <img src="assets/img/hero-campaign.jpg" alt="PabePabe campaign — Collection 10 Living/Room" fetchpriority="high" data-parallax="0.08">
+        <img src="assets/img/hero-campaign.webp" alt="PabePabe campaign — Collection 10 Living/Room" loading="lazy" width="1024" height="1536" data-parallax="0.08">
         <span class="split__labels">
           <span class="split__name">Collection 10 — Living/Room</span>
           <span class="split__cta">Shop now</span>
         </span>
       </a>
       <a class="split__panel" href="product.html">
-        <img src="assets/img/knob-bag-large-g3.jpg" alt="KNOB Bag Large worn on body" fetchpriority="high" data-parallax="0.08">
+        <img src="assets/img/knob-bag-large-g3.webp" alt="KNOB Bag Large worn on body" loading="lazy" width="821" height="1231" data-parallax="0.08">
         <span class="split__labels">
           <span class="split__name">KNOB Bag Large</span>
           <span class="split__cta">Shop now</span>
@@ -320,14 +329,14 @@
   <section aria-label="Shop by series" id="series">
     <div class="split">
       <a class="split__panel" href="collection.html?series=knob">
-        <img src="assets/img/editorial-tiles.jpg" alt="Indigo canvas KNOB totes with leather flaps on dark blue tiles" loading="lazy" data-parallax="0.08">
+        <img src="assets/img/editorial-tiles.webp" alt="Indigo canvas KNOB totes with leather flaps on dark blue tiles" loading="lazy" width="1024" height="1536" data-parallax="0.08">
         <span class="split__labels">
           <span class="split__name">KNOB</span>
           <span class="split__cta">Shop KNOB</span>
         </span>
       </a>
       <a class="split__panel" href="collection.html?series=sound">
-        <img src="assets/img/lyre-bag-b.jpg" alt="Lyre Bag — Sound Objects series" loading="lazy" data-parallax="0.08">
+        <img src="assets/img/lyre-bag-b.webp" alt="Lyre Bag — Sound Objects series" loading="lazy" width="1024" height="1365" data-parallax="0.08">
         <span class="split__labels">
           <span class="split__name">Sound Objects</span>
           <span class="split__cta">Shop Sound Objects</span>
@@ -349,14 +358,14 @@
   <section aria-label="More series">
     <div class="split">
       <a class="split__panel" href="collection.html?series=rainboot">
-        <img src="assets/img/single-rainboot-a.jpg" alt="Single Rainboot — miniature wellington crossbody pouch" loading="lazy" data-parallax="0.08">
+        <img src="assets/img/single-rainboot-a.webp" alt="Single Rainboot — miniature wellington crossbody pouch" loading="lazy" width="1024" height="1024" data-parallax="0.08">
         <span class="split__labels">
           <span class="split__name">Rainboot</span>
           <span class="split__cta">Shop Rainboot</span>
         </span>
       </a>
       <a class="split__panel" href="collection.html?series=socket">
-        <img src="assets/img/socket-boston-large-a.jpg" alt="Socket Boston Large — leather boston bag with three-pin socket" loading="lazy" data-parallax="0.08">
+        <img src="assets/img/socket-boston-large-a.webp" alt="Socket Boston Large — leather boston bag with three-pin socket" loading="lazy" width="800" height="800" data-parallax="0.08">
         <span class="split__labels">
           <span class="split__name">Socket</span>
           <span class="split__cta">Shop Socket</span>
@@ -422,7 +431,7 @@
 <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-col">
-      <h4>Objects</h4>
+      <h3>Objects</h3>
       <ul>
         <li><a href="collection.html">All Objects</a></li>
         <li><a href="collection.html?series=knob">KNOB</a></li>
@@ -432,7 +441,7 @@
       </ul>
     </div>
     <div class="footer-col">
-      <h4>The Brand</h4>
+      <h3>The Brand</h3>
       <ul>
         <li><a href="art-stories.html">Art Stories</a></li>
         <li><a href="index.html#visit">Gallery+Store</a></li>
@@ -446,7 +455,7 @@
       </ul>
     </div>
     <div class="footer-col footer-news">
-      <h4>The Mailing List</h4>
+      <h3>The Mailing List</h3>
       <p>New objects, restocks and gallery shows — the list hears first. One email when it matters, none when it doesn't.</p>
       <form data-newsletter novalidate>
         <input type="email" placeholder="Email address" aria-label="Email address" required>
@@ -456,7 +465,7 @@
     </div>
   </div>
   <div class="footer-mark" aria-hidden="true">
-    <img src="assets/flower-night.png" alt="">
+    <img src="assets/flower-night.webp" alt="" width="128" height="80">
   </div>
   <div class="footer-bottom">
     <span>© 2026 PabePabe</span>
@@ -466,9 +475,9 @@
 </footer>
 
 <!-- Mobile menu -->
-<div class="mmenu" id="mmenu" aria-hidden="true">
+<div class="mmenu" id="mmenu" inert>
   <div class="mmenu__head">
-    <span class="logo"><img src="assets/logo-night.png" alt="PabePabe"></span>
+    <span class="logo"><img src="assets/logo-night.webp" alt="PabePabe" width="348" height="89"></span>
     <button class="icon-btn" data-close-menu aria-label="Close menu">
       <svg viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4"/></svg>
     </button>
@@ -508,7 +517,7 @@
 </div>
 
 <!-- Search drawer -->
-<div class="search" id="search" aria-hidden="true">
+<div class="search" id="search" inert>
   <div class="search__head">
     <h2>Search</h2>
     <button class="icon-btn" data-close-search aria-label="Close search">
@@ -530,7 +539,7 @@
 
 <!-- Cart drawer -->
 <div class="overlay" id="overlay"></div>
-<aside class="cart" id="cart" aria-label="Shopping cart">
+<aside class="cart" id="cart" aria-label="Shopping cart" inert>
   <div class="cart__head">
     <h2>Cart <span>(0)</span></h2>
     <button class="icon-btn" data-close-cart aria-label="Close cart">
@@ -582,9 +591,9 @@
   </div>
 </div>
 
-<script src="js/products.js"></script>
-<script src="js/main.js"></script>
-<script src="js/knob-door.js"></script>
+<script src="js/products.min.js"></script>
+<script src="js/main.min.js"></script>
+<script src="js/knob-door.min.js"></script>
 <script>
 (function () {
   // Homepage product row: 4 newest objects

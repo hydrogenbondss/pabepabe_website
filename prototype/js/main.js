@@ -88,7 +88,7 @@
       return `
         <div class="cart-item" data-key="${i.key}">
           <a href="product.html" aria-label="${p.name}">
-            <img src="${p.img}" alt="${p.name}">
+            <img src="${p.img}" alt="${p.name}"${imgDims(p.img)}>
           </a>
           <div>
             <div class="cart-item__top">
@@ -138,7 +138,7 @@
       .slice(0, 2);
     box.innerHTML = picks.map(p => `
       <div class="pair">
-        <img src="${p.img}" alt="${p.name}">
+        <img src="${p.img}" alt="${p.name}"${imgDims(p.img)}>
         <div>
           <div class="pair__name">${p.name}</div>
           <div class="pair__price">${formatPrice(p.price)}</div>
@@ -149,12 +149,14 @@
 
   function openCart() {
     renderCart();
+    cartEl.inert = false;
     cartEl.classList.add('open');
     overlayEl.classList.add('on');
     document.body.classList.add('no-scroll');
   }
   function closeCart() {
     cartEl.classList.remove('open');
+    cartEl.inert = true;
     overlayEl.classList.remove('on');
     document.body.classList.remove('no-scroll');
   }
@@ -250,8 +252,8 @@
 
   /* ---------- Mobile menu ---------- */
   const mmenu = document.getElementById('mmenu');
-  function openMenu() { mmenu.classList.add('open'); document.body.classList.add('no-scroll'); }
-  function closeMenu() { mmenu.classList.remove('open'); document.body.classList.remove('no-scroll'); }
+  function openMenu() { mmenu.inert = false; mmenu.classList.add('open'); document.body.classList.add('no-scroll'); }
+  function closeMenu() { mmenu.classList.remove('open'); mmenu.inert = true; document.body.classList.remove('no-scroll'); }
 
   // drill-down accordions
   document.querySelectorAll('.mmenu__acc-head').forEach(head => {
@@ -267,6 +269,7 @@
   const fdrawer = document.getElementById('fdrawer');
   function openFilters() {
     if (!fdrawer) return;
+    fdrawer.inert = false;
     fdrawer.classList.add('open');
     overlayEl.classList.add('on');
     document.body.classList.add('no-scroll');
@@ -274,6 +277,7 @@
   function closeFilters() {
     if (!fdrawer) return;
     fdrawer.classList.remove('open');
+    fdrawer.inert = true;
     if (!cartEl || !cartEl.classList.contains('open')) {
       overlayEl && overlayEl.classList.remove('on');
       document.body.classList.remove('no-scroll');
@@ -288,6 +292,7 @@
   const searchTags = searchEl && searchEl.querySelector('.search__tags');
 
   function openSearch() {
+    searchEl.inert = false;
     searchEl.classList.add('open');
     document.body.classList.add('no-scroll');
     setTimeout(() => searchInput.focus(), 80);
@@ -295,6 +300,7 @@
   }
   function closeSearch() {
     searchEl.classList.remove('open');
+    searchEl.inert = true;
     document.body.classList.remove('no-scroll');
     if (searchInput) searchInput.value = '';
   }
@@ -328,7 +334,7 @@
     return `
       <a class="card ${p.badge === 'soldout' ? 'is-soldout' : ''} ${p.night ? 'card--night' : ''}" href="product.html">
         <div class="card__media">
-          <img class="img-a" src="${p.img}" alt="${p.name}" loading="lazy">
+          <img class="img-a" src="${p.img}" alt="${p.name} — ${SERIES[p.series].name}" loading="lazy" decoding="async"${imgDims(p.img)}>
           ${p.night ? starfield() : ''}
         </div>
         <div class="card__dashes"><i class="on"></i><i></i></div>
@@ -364,8 +370,10 @@
     const main = qvEl.querySelector('.qv__media img');
     main.src = imgs[0];
     main.alt = p.name;
+    const md = IMG_DIMS[imgs[0]];
+    if (md) { main.width = md[0]; main.height = md[1]; }
     qvEl.querySelector('.qv__thumbs').innerHTML = imgs.map((src, i) =>
-      `<button class="${i === 0 ? 'on' : ''}" data-img="${src}"><img src="${src}" alt=""></button>`).join('');
+      `<button class="${i === 0 ? 'on' : ''}" data-img="${src}"><img src="${src}" alt=""${imgDims(src)}></button>`).join('');
 
     qvEl.querySelector('.pills').innerHTML = p.variants.map(v =>
       `<button class="pill ${v.name === qvVariant ? 'on' : ''} ${v.available ? '' : 'soldout'}" data-v="${v.name}">${v.name}</button>`).join('');
@@ -399,7 +407,11 @@
     if (thumb) {
       qvEl.querySelectorAll('.qv__thumbs button').forEach(b => b.classList.remove('on'));
       thumb.classList.add('on');
-      qvEl.querySelector('.qv__media img').src = thumb.getAttribute('data-img');
+      const mainImg = qvEl.querySelector('.qv__media img');
+      const src = thumb.getAttribute('data-img');
+      mainImg.src = src;
+      const td = IMG_DIMS[src];
+      if (td) { mainImg.width = td[0]; mainImg.height = td[1]; }
       return;
     }
     const pill = e.target.closest('.pill');
@@ -461,8 +473,11 @@
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
   }
 
-  /* ---------- Card renderer (Camper Lab anatomy) ---------- */
-  window.renderCard = function (p) {
+  /* ---------- Card renderer (Camper Lab anatomy) ----------
+     opts.eager: load the primary image immediately (above-the-fold rows);
+     opts.priority: fetchpriority=high on the primary image (the LCP card). */
+  window.renderCard = function (p, opts) {
+    opts = opts || {};
     const soldout = p.badge === 'soldout';
     const badge = p.badge === 'new'
       ? '<span class="card__badge">New</span>'
@@ -471,6 +486,9 @@
     const dashes = imgs.length > 1
       ? `<div class="card__dashes"><i class="on"></i>${'<i></i>'.repeat(imgs.length - 1)}</div>`
       : '<div class="card__dashes"><i class="on"></i><i></i></div>';
+    const aLoading = opts.eager ? '' : ' loading="lazy"';
+    const aPriority = opts.priority ? ' fetchpriority="high"' : '';
+    const aDecoding = opts.priority ? '' : ' decoding="async"';
     // hover quick-shop row: colour variants (mirrors their size run)
     const quick = soldout ? '' : `
       <div class="card__quick">
@@ -481,8 +499,8 @@
       <a class="card ${soldout ? 'is-soldout' : ''} ${p.img2 ? '' : 'no-swap'} ${p.night ? 'card--night' : ''}" href="product.html" data-id="${p.id}">
         <div class="card__media">
           ${badge}
-          <img class="img-a" src="${p.img}" alt="${p.name}" loading="lazy">
-          ${p.img2 ? `<img class="img-b" src="${p.img2}" alt="" loading="lazy">` : ''}
+          <img class="img-a" src="${p.img}" alt="${p.name} — ${SERIES[p.series].name}"${aLoading}${aPriority}${aDecoding}${imgDims(p.img)}>
+          ${p.img2 ? `<img class="img-b" src="${p.img2}" alt="" loading="lazy" decoding="async" fetchpriority="low"${imgDims(p.img2)}>` : ''}
           ${p.night ? starfield() : ''}
         </div>
         ${dashes}
