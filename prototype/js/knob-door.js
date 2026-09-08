@@ -291,7 +291,8 @@
     }
     for (var t = 0; t < texts.length; t++) {
       var tx = texts[t];
-      var top = seg(p, tx.p0, tx.p0 + 0.04) * (1 - seg(p, tx.p1 - 0.05, tx.p1));
+      /* faster fade-in so captions read as cream, not washed mid-ramp */
+      var top = seg(p, tx.p0, tx.p0 + 0.025) * (1 - seg(p, tx.p1 - 0.04, tx.p1));
       tx.el.style.transform = 'translate3d(0,' + ((p - tx.p0) * tx.v * VH).toFixed(1) + 'px,0)';
       tx.el.style.opacity = top.toFixed(3);
       tx.el.style.visibility = top <= 0 ? 'hidden' : '';
