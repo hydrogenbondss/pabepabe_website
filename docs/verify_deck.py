@@ -10,20 +10,21 @@ from pptx.util import Emu
 
 ROOT = "/workspace"
 DECK = os.path.join(ROOT, "docs", "PabePabe-Redesign-Deck.pptx")
-EXPECT_SLIDES = 17
+EXPECT_SLIDES = 18
 PALETTE = {"0E1B3D", "12245A", "F5EFDD", "1A1A1A", "FFFFFF", "F5F4F2"}
 
 # source image hashes (originals + converted deck-assets)
 src_hashes = {}
 for base in ("docs/concept-frames", "docs/deck-assets", "prototype/preview-shots/v3",
-             "prototype/preview-shots/v3/compare", "audit-screenshots",
+             "prototype/preview-shots/v3/compare", "prototype/preview-shots/v5",
+             "prototype/preview-shots/lighthouse", "audit-screenshots",
              "audit-screenshots/references"):
     d = os.path.join(ROOT, base)
     if not os.path.isdir(d):
         continue
     for f in os.listdir(d):
         p = os.path.join(d, f)
-        if os.path.isfile(p):
+        if os.path.isfile(p) and f.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
             src_hashes[hashlib.sha1(open(p, "rb").read()).hexdigest()] = p
 
 prs = Presentation(DECK)

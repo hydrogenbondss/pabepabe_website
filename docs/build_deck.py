@@ -7,7 +7,6 @@ from pptx.util import Inches, Pt, Emu
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
-from pptx.enum.dml import MSO_LINE_DASH_STYLE
 
 ROOT = "/workspace"
 OUT = os.path.join(ROOT, "docs", "PabePabe-Redesign-Deck.pptx")
@@ -168,7 +167,7 @@ prs = Presentation()
 prs.slide_width = Inches(SLIDE_W)
 prs.slide_height = Inches(SLIDE_H)
 blank = prs.slide_layouts[6]
-TOTAL = 17
+TOTAL = 18
 
 
 def new_slide(dark=False):
@@ -186,18 +185,18 @@ add_text(s, 0.9, 2.28, 6.6, 1.15,
 add_text(s, 0.9, 3.48, 6.6, 0.55,
          [dict(text="A NEW DIGITAL FLAGSHIP", size=25, bold=True, color=CREAM, track=1.2)])
 hairline(s, 0.92, 4.32, 2.2, CREAM)
-add_text(s, 0.9, 4.52, 6.1, 0.8,
-         [dict(text="The Knob Door — a redesign concept for pabepabeofficial.com",
+add_text(s, 0.9, 4.52, 6.1, 0.9,
+         [dict(text="The Knob Door — a scroll-scrubbed journey into the new digital flagship.",
                size=13.5, color=CREAM, line=1.25)])
 add_text(s, 0.9, 6.28, 6.5, 0.7,
          [dict(text="Prepared by [Freelancer]", size=11.5, color=CREAM, space_after=4),
           dict(text="[email] · [phone] · September 2026", size=11.5, color=CREAM)])
-add_image(s, "docs/concept-frames/concept-1-knob-door.png", 7.35, 1.9, 5.35, 3.57, border=CREAM, border_w=1.0)
-caption(s, 7.35, 5.62, 5.35, "The Knob Door — the new site opens here.", color=CREAM)
-notes(s, "Introduce yourself and set the frame: this is the walkthrough of the new PabePabe flagship, "
-         "from what's wrong today to exactly how the swap works. Give the agenda in one breath — audit first, "
-         "then the concept, then the prototype, then the logistics. Keep this slide up while people settle; "
-         "the door image does the talking.")
+add_image(s, "prototype/preview-shots/v5/01-scene0-door.png", 7.35, 1.9, 5.35, 3.34, border=CREAM, border_w=1.0)
+caption(s, 7.35, 5.35, 5.35, "v5 — the door. Scroll to enter.", color=CREAM)
+notes(s, "Introduce yourself and set the frame: this is the walkthrough of the new PabePabe flagship — "
+         "audit first, then the Knob Door concept, then the finished v5 prototype, then logistics. Keep this "
+         "slide up while people settle; the door image does the talking. Mention they will open the live "
+         "preview themselves before the end.")
 
 # ---- 2 · What we're doing -------------------------------------------------
 s = new_slide()
@@ -347,62 +346,60 @@ notes(s, "Slow down — this is the moment the room came for. Walk it in the vis
          "gallery on top, shop underneath. If asked about practicality: the door is an overlay, never a wall. "
          "Returning visitors and Google arrive with the door already open.")
 
-# ---- 8 · Video slot -----------------------------------------------------------
+# ---- 8 · Journey film (still + live URL) -----------------------------------------
 s = new_slide(dark=True)
-header(s, "The concept — in motion", "The journey, in fifteen seconds", dark=True)
-add_rect(s, 2.17, 1.95, 9.0, 3.85, fill=NIGHT2, line=CREAM, line_w=1.25, dash=MSO_LINE_DASH_STYLE.DASH)
-add_text(s, 2.67, 2.95, 8.0, 1.9,
-         [dict(text="[VIDEO: knob-door-journey.mp4 — INSERT]", size=18, bold=True, color=CREAM,
-               align=PP_ALIGN.CENTER, space_after=14),
-          dict(text="A silent loop: the knob turns, the door opens, we fall through the night sky, and we land on the white grid.",
-               size=12.5, color=CREAM, align=PP_ALIGN.CENTER, line=1.3)],
-         anchor=MSO_ANCHOR.MIDDLE)
-add_text(s, 2.17, 6.05, 9.0, 0.6,
-         [dict(text="No audio anywhere on the site. Total passage under five seconds, always skippable, remembered for thirty days.",
-               size=11, color=CREAM, align=PP_ALIGN.CENTER, line=1.25)])
+header(s, "The concept — in motion", "The journey, in eighteen seconds", dark=True)
+add_image(s, "prototype/preview-shots/v5/03-door-ajar-transition.png",
+          1.55, 1.72, 10.2, 3.95, border=CREAM, border_w=1.0)
+add_text(s, 1.55, 5.82, 10.2, 1.0,
+         [dict(text="Watch: v5-journey.mp4 (18s)  ·  docs/v5-journey.mp4 travels with this deck",
+               size=13, bold=True, color=CREAM, align=PP_ALIGN.CENTER, space_after=6),
+          dict(text="Live preview — open during the meeting:",
+               size=12, color=CREAM, align=PP_ALIGN.CENTER, space_after=2),
+          dict(text="https://raw.githack.com/hydrogenbondss/pabepabe-preview/main/v5/index.html",
+               size=12, bold=True, color=CREAM, align=PP_ALIGN.CENTER)])
 footer(s, 8, TOTAL, dark=True)
-notes(s, "Play the video if it is embedded; if not, narrate the fifteen seconds while pointing back at the "
-         "three frames from the previous slide. The loop is silent by design — there is no audio anywhere on "
-         "the site. Total passage is under five seconds including hesitation, and there is always a visible "
-         "way in.")
+notes(s, "Play v5-journey.mp4 from the deck package (also at prototype/preview-shots/v5/). The still is the "
+         "door ajar mid-transition — then hand them the live URL so they can scroll the journey themselves. "
+         "Silent by design; always skippable; remembered for returning visitors.")
 
-# ---- 9 · How it will look — prototype vs reference ------------------------------
+# ---- 9 · How it will look — v5 journey frames ------------------------------------
 s = new_slide()
-header(s, "The prototype", "How it will look")
-add_text(s, MARGIN, 1.6, CONTENT_W, 0.3,
-         [dict(text="Real screens from the clickable preview, built with your actual products. Each pair: the Camper Lab reference above, the PabePabe prototype below.",
+header(s, "The prototype — v5", "How it will look")
+add_text(s, MARGIN, 1.55, CONTENT_W, 0.32,
+         [dict(text="Real screens from the finished v5 preview — the Knob Door journey, built with your actual products.",
                size=12, color=INK)])
-comp = [
-    ("prototype/preview-shots/v3/compare/01-home-hero.png", "HOME — THE HERO"),
-    ("prototype/preview-shots/v3/compare/03-plp.png", "COLLECTION — THE GRID"),
-    ("prototype/preview-shots/v3/compare/04-pdp.png", "PRODUCT — THE PAGE"),
+frames9 = [
+    ("prototype/preview-shots/v5/01-scene0-door.png", "01 — DOOR ARRIVAL"),
+    ("prototype/preview-shots/v5/03-door-ajar-transition.png", "02 — DOOR AJAR"),
+    ("prototype/preview-shots/v5/05-descent-a.png", "03 — DESCENT"),
+    ("prototype/preview-shots/v5/08-landing-seam.png", "04 — LANDING SEAM"),
+    ("prototype/preview-shots/v5/09-settled-grid.png", "05 — SETTLED GRID"),
+    ("prototype/preview-shots/v5/12-orbit-stars-hover.png", "06 — ORBIT STARS"),
 ]
-ch_ = 4.25
-cw_ = ch_ * (1440 / 1806.0)
-gap_ = 0.55
-total = 3 * cw_ + 2 * gap_
-x = (SLIDE_W - total) / 2.0
-for img, cap in comp:
-    add_image(s, img, x, 2.05, cw_, ch_, border=INK, border_w=0.5)
-    caption(s, x, 6.42, cw_, cap, align=PP_ALIGN.CENTER, size=10)
-    x += cw_ + gap_
+cw9, ch9, gapx, gapy = 3.55, 3.55 * (900 / 1440.0), 0.42, 0.28
+# 2 rows × 3 cols — fits above footer
+for i, (img, cap) in enumerate(frames9):
+    col, row = i % 3, i // 3
+    x9 = MARGIN + col * (cw9 + gapx)
+    y9 = 1.95 + row * (ch9 + 0.28 + gapy)
+    add_image(s, img, x9, y9, cw9, ch9, border=INK, border_w=0.5)
+    caption(s, x9, y9 + ch9 + 0.04, cw9, cap, align=PP_ALIGN.CENTER, size=9)
 footer(s, 9, TOTAL)
-notes(s, "These are real screens from the clickable prototype, set under the Camper Lab references that "
-         "defined the discipline. Read each pair top to bottom: the reference above, our design below. The "
-         "point is not imitation — it is that the prototype holds its own next to the sites the client "
-         "admires. Invite reactions to the grid especially; that calm is the Camper Lab discipline they "
-         "asked for.")
+notes(s, "Walk the six frames left to right, then the two shop moments below: door, ajar, descent, landing "
+         "seam, settled grid, orbit stars on hover. These are the finished v5 prototype — not a moodboard. "
+         "Invite them to open the live preview on the previous slide and scroll it themselves.")
 
-# ---- 10 · Before → after ---------------------------------------------------------
+# ---- 10 · Before → after (audit before · v5 after) --------------------------------
 s = new_slide()
-header(s, "The prototype", "Against today — before and after")
+header(s, "The prototype — v5", "Against today — before and after")
 pairs = [
-    ("audit-screenshots/desktop-home-top.png", "prototype/preview-shots/v3/d-home-1-hero.png",
-     "HOME — THE HERO"),
-    ("audit-screenshots/desktop-plp-top.png", "prototype/preview-shots/v3/d-plp-1.png",
+    ("audit-screenshots/desktop-home-top.png", "prototype/preview-shots/v5/01-scene0-door.png",
+     "HOME — THE DOOR"),
+    ("audit-screenshots/desktop-plp-top.png", "prototype/preview-shots/v5/09-settled-grid.png",
      "COLLECTION — THE GRID"),
-    ("audit-screenshots/desktop-pdp-top.png", "prototype/preview-shots/v3/d-pdp-1.png",
-     "PRODUCT — THE PAGE"),
+    ("audit-screenshots/desktop-pdp-top.png", "prototype/preview-shots/v5/12-orbit-stars-hover.png",
+     "PRODUCT — ORBIT STARS"),
 ]
 ih = 2.18
 iw = ih * 1.6
@@ -416,10 +413,9 @@ for i, (before, after, cap) in enumerate(pairs):
     add_image(s, after, x, 4.32, iw, ih, border=INK, border_w=0.5)
     caption(s, x, 6.54, iw, "AFTER — " + cap, align=PP_ALIGN.CENTER, size=8.5)
 footer(s, 10, TOTAL)
-notes(s, "Same pages, same products — the only thing that changed is the design. The top row is the store as "
-         "it ships today; the bottom row is the prototype. Let the product-page pair do the talking: the "
-         "variant chaos above, the calm replacement below. If the room is running long, this slide and the "
-         "previous one carry the whole argument.")
+notes(s, "Same brand, same products — the top row is the store as it ships today; the bottom row is v5. "
+         "The home pair is the whole argument: apologies and busy photography above, the Knob Door below. "
+         "Let the grid and orbit-stars pairs close the commercial case.")
 
 # ---- 11 · Art Stories --------------------------------------------------------------
 s = new_slide()
@@ -446,28 +442,51 @@ notes(s, "Art Stories is where the deep surrealism lives, so the shop can stay f
          "already numbered like exhibitions — this page simply treats them that way, and entries one through "
          "four are already written. It is also the press and search asset the current site does not have.")
 
-# ---- 12 · Mobile ---------------------------------------------------------------------
+# ---- 12 · Mobile (v5) ----------------------------------------------------------------
 s = new_slide()
 header(s, "Where most visitors arrive", "Mobile — designed for the phone, not shrunk")
 bullets(s, MARGIN, 1.95, 6.6, [
-    "Compress, don't port: the gate becomes a single tap, the descent becomes three still chapters. No pinned scroll scenes on phones.",
+    "The same Knob Door journey on a phone — door, descent, landing — compressed for the thumb.",
     "Navigation docks at the thumb, and the add-to-cart button never scrolls away.",
     "The menu becomes a gallery — imagery and series entry points, not three bare links.",
     "Every motion budget is halved, and everything is tested on a mid-tier Android — not just the latest flagship.",
 ], size=12.5, gap=13)
 ph_h = 4.5
 ph_w = ph_h * (780 / 1688.0)
-add_image(s, "prototype/preview-shots/v3/m-home-1-hero.png", 8.0, 1.85, ph_w, ph_h, border=INK, border_w=0.5)
-caption(s, 8.0, 6.42, ph_w, "HOME — THE GATE, ONE TAP", align=PP_ALIGN.CENTER, size=8.5)
-add_image(s, "prototype/preview-shots/v3/m-menu-open.png", 10.55, 1.85, ph_w, ph_h, border=INK, border_w=0.5)
-caption(s, 10.55, 6.42, ph_w, "THE MENU — A GALLERY", align=PP_ALIGN.CENTER, size=8.5)
+add_image(s, "prototype/preview-shots/v5/16-mobile-scene0.png", 8.0, 1.85, ph_w, ph_h, border=INK, border_w=0.5)
+caption(s, 8.0, 6.42, ph_w, "MOBILE — SCENE 0 DOOR", align=PP_ALIGN.CENTER, size=8.5)
+add_image(s, "prototype/preview-shots/v5/21-mobile-settled.png", 10.55, 1.85, ph_w, ph_h, border=INK, border_w=0.5)
+caption(s, 10.55, 6.42, ph_w, "MOBILE — SETTLED GRID", align=PP_ALIGN.CENTER, size=8.5)
 footer(s, 12, TOTAL)
-notes(s, "Most of their traffic arrives on phones, so this slide matters more than any desktop screen. The "
-         "rule is compress, don't port: the gate becomes one tap, the descent becomes three still chapters, "
-         "and the buy button never scrolls away. Everything is tested against a mid-tier Android, not just "
-         "the latest iPhone.")
+notes(s, "Most of their traffic arrives on phones, so this slide matters more than any desktop screen. Show "
+         "the v5 mobile door and the settled grid — same journey, compressed for the thumb. Everything is "
+         "tested against a mid-tier Android, not just the latest iPhone.")
 
-# ---- 13 · The voice --------------------------------------------------------------------
+# ---- 13 · Live preview + Lighthouse -----------------------------------------------
+s = new_slide()
+header(s, "Open it yourself", "Live preview · Lighthouse proof")
+add_rect(s, MARGIN, 1.85, 7.2, 2.35, fill=NIGHT)
+add_text(s, MARGIN + 0.35, 2.05, 6.5, 2.0,
+         [dict(text="LIVE PREVIEW — v5", size=12, bold=True, color=CREAM, caps=True, track=1.2, space_after=10),
+          dict(text="https://raw.githack.com/hydrogenbondss/pabepabe-preview/main/v5/index.html",
+               size=14, bold=True, color=CREAM, space_after=12, line=1.2),
+          dict(text="Open this URL in the meeting. Scroll the door → descent → shop. Journey film: docs/v5-journey.mp4 (18s).",
+               size=12, color=CREAM, line=1.25)],
+         anchor=MSO_ANCHOR.MIDDLE)
+add_text(s, MARGIN, 4.5, 7.2, 1.8,
+         [dict(text="MOBILE LIGHTHOUSE — EVERY PAGE", size=12, bold=True, color=NIGHT2, caps=True, track=0.8, space_after=10),
+          dict(text="Performance 98–100  ·  Accessibility 100  ·  Best Practices 100  ·  SEO 100",
+               size=14, bold=True, color=INK, space_after=10),
+          dict(text="Measured on the finished v5 preview (mobile emulation). Full reports live in prototype/preview-shots/lighthouse/.",
+               size=12, color=INK, line=1.25)])
+add_image(s, "prototype/preview-shots/lighthouse/summary.png", 8.15, 1.85, 4.55, 4.85, border=INK, border_w=0.5)
+caption(s, 8.15, 6.78, 4.55, "Lighthouse summary — mobile scores across pages", align=PP_ALIGN.CENTER, size=9)
+footer(s, 13, TOTAL)
+notes(s, "Hand them the URL and stop talking — let them scroll. When they ask about speed or polish, point "
+         "at the Lighthouse panel: 98–100 across Performance, Accessibility, Best Practices and SEO on every "
+         "page. The summary image is the receipts.")
+
+# ---- 14 · The voice --------------------------------------------------------------------
 s = new_slide(dark=True)
 header(s, "The voice", "How the new site speaks", dark=True)
 lines = [
@@ -484,12 +503,12 @@ hairline(s, 1.12, 5.42, 1.6, CREAM)
 add_text(s, 1.1, 5.62, 10.5, 0.9,
          [dict(text="The products are already funny, so the copy stays sober. No exclamation marks, no retail clichés — and every line already written, paste-ready, in the copy deck.",
                size=12.5, color=CREAM, line=1.3)])
-footer(s, 13, TOTAL, dark=True)
+footer(s, 14, TOTAL, dark=True)
 notes(s, "Read the lines aloud, slowly — they land better spoken. The principle: the products are already "
          "funny, so the copy stays sober; the wit is structural, never hype. Every line on the new site is "
          "already written to this standard, paste-ready in the copy deck.")
 
-# ---- 14 · What changes, summarized -------------------------------------------------------
+# ---- 15 · What changes, summarized -------------------------------------------------------
 s = new_slide()
 header(s, "The summary", "What changes, summarized")
 tbl_rows = [
@@ -558,12 +577,12 @@ for ri, (a, b, c_) in enumerate(tbl_rows, start=1):
 add_text(s, MARGIN, 6.35, CONTENT_W, 0.55,
          [dict(text="In parallel, the urgent fixes — the $0 product, stale pages, the typo'd URL, SEO basics — start on the live store immediately. They don't wait for the redesign.",
                size=11, bold=True, color=NIGHT2, line=1.2)])
-footer(s, 14, TOTAL)
+footer(s, 15, TOTAL)
 notes(s, "The whole project on one page — use it to recap before the logistics. The left column is what the "
          "audit found; the right column is what ships. If the room is tired, this slide plus the next two are "
          "the ones to keep.")
 
-# ---- 15 · How you get it ------------------------------------------------------------------
+# ---- 16 · How you get it ------------------------------------------------------------------
 s = new_slide()
 header(s, "The transfer", "How you get it")
 steps = [
@@ -582,13 +601,13 @@ add_rect(s, MARGIN, 5.95, CONTENT_W, 0.85, fill=NIGHT)
 add_text(s, MARGIN + 0.35, 5.95, CONTENT_W - 0.7, 0.85,
          [dict(text="A Shopify theme is only the design layer. Publishing swaps the wrapping — the products, cart, checkout, domain and customer accounts are never touched.",
                size=11.5, color=CREAM, line=1.25)], anchor=MSO_ANCHOR.MIDDLE)
-footer(s, 15, TOTAL)
+footer(s, 16, TOTAL)
 notes(s, "The anxiety slide, handled plainly. Access is revocable and never touches orders or customer data; "
          "the build happens on an unpublished theme; they preview on the real store before anything public "
          "changes. Publishing is one click and instant, and the old theme stays as a one-click rollback — the "
          "worst case is a few minutes of the old design.")
 
-# ---- 16 · What we need from you --------------------------------------------------------------
+# ---- 17 · What we need from you --------------------------------------------------------------
 s = new_slide()
 header(s, "The asks", "What we need from you")
 cols = [
@@ -612,27 +631,30 @@ for i, (t, big, d) in enumerate(cols):
 add_text(s, MARGIN, 6.15, CONTENT_W, 0.6,
          [dict(text="The critical path is the camera, not the code — the site launches with the photography that exists today and upgrades as each shoot lands.",
                size=11.5, bold=True, color=NIGHT2, line=1.25)])
-footer(s, 16, TOTAL)
+footer(s, 17, TOTAL)
 notes(s, "Three asks, in order of effort. Photography is the only true critical path: eight SKUs are ready "
          "today, thirteen need on-body frames, three need a reshoot — about two shoot days, phased so launch "
          "never waits on the camera. Then access, then sign-off on the direction, the prototype and the copy.")
 
-# ---- 17 · Close --------------------------------------------------------------------------------
+# ---- 18 · Close --------------------------------------------------------------------------------
 s = new_slide(dark=True)
 add_text(s, 1.42, 1.05, 10.5, 0.3,
          [dict(text="PABEPABE — A NEW DIGITAL FLAGSHIP", size=10.5, bold=True, color=CREAM,
                track=1.8, align=PP_ALIGN.CENTER)])
-add_text(s, 1.42, 2.15, 10.5, 2.3,
+add_text(s, 1.42, 2.0, 10.5, 2.0,
          [dict(text="Turn the knob on a giant door. Drift down through a night-blue sky where the objects float like Chagall dreamers. Land on a calm white shop floor, where those same objects stand still and sell.",
-               size=23, bold=True, color=CREAM, align=PP_ALIGN.CENTER, line=1.35)],
+               size=22, bold=True, color=CREAM, align=PP_ALIGN.CENTER, line=1.35)],
          anchor=MSO_ANCHOR.MIDDLE)
-hairline(s, (SLIDE_W - 1.6) / 2.0, 4.85, 1.6, CREAM)
-add_text(s, 1.42, 5.15, 10.5, 0.8,
-         [dict(text="Thank you.", size=13, bold=True, color=CREAM, align=PP_ALIGN.CENTER, space_after=6),
-          dict(text="[Freelancer] · [email] · [phone]", size=12, color=CREAM, align=PP_ALIGN.CENTER)])
-footer(s, 17, TOTAL, dark=True)
-notes(s, "End on the pitch, then stop talking. Leave the contact line up and invite questions. If they "
-         "approve in the room, the next step is the collaborator request landing in their Shopify admin.")
+hairline(s, (SLIDE_W - 1.6) / 2.0, 4.35, 1.6, CREAM)
+add_text(s, 1.42, 4.6, 10.5, 1.4,
+         [dict(text="Open the live preview:", size=12, bold=True, color=CREAM, align=PP_ALIGN.CENTER, space_after=6),
+          dict(text="https://raw.githack.com/hydrogenbondss/pabepabe-preview/main/v5/index.html",
+               size=13, bold=True, color=CREAM, align=PP_ALIGN.CENTER, space_after=10),
+          dict(text="Thank you.  ·  [Freelancer] · [email] · [phone]", size=12, color=CREAM, align=PP_ALIGN.CENTER)])
+footer(s, 18, TOTAL, dark=True)
+notes(s, "End on the pitch and the live URL, then stop talking. Leave the contact line up and invite "
+         "questions. If they approve in the room, the next step is the collaborator request landing in their "
+         "Shopify admin.")
 
 # ---------------------------------------------------------------- save
 prs.save(OUT)
