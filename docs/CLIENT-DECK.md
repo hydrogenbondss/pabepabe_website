@@ -1,12 +1,11 @@
 # PabePabe — Client Pitch Deck
 
 **Deliverable:** the meeting narrative, presented alongside the clickable prototype (the client opens it live).
-**Version:** v1.1 · **Date:** September 2026 · **Branch:** `cursor/pabepabe-preview-prototype-2ab4`
+**Version:** v5.0 · **Date:** September 2026 · **Branch:** `cursor/pabepabe-preview-prototype-2ab4`
 **Companions:** `PABEPABE-SITE-AUDIT.md` (the why) · `docs/ART-DIRECTION.md` (the concept) · `docs/AWARD-REFERENCES.md` + `docs/REFERENCE-TEARDOWN.md` (the proof) · `docs/COPY-DECK.md` (the voice) · `docs/PHOTOGRAPHY-BRIEF.md` (the ask)
 **Audience:** the owner. He sees only the perfected whole — no process, no alternatives, no maybes.
 
 **Live preview (v5):** https://raw.githack.com/hydrogenbondss/pabepabe-preview/main/v5/index.html
-**Journey film:** `docs/v5-journey.mp4` (18s) — also at `prototype/preview-shots/v5/v5-journey.mp4`
 
 ---
 
@@ -14,14 +13,14 @@
 
 Each slide below has four parts: the **title**, the **on-screen** bullets (1–3, all that appears besides the image), the **image(s)** to show (paths relative to repo root), and the **speaker notes** (what the presenter says — conversational, 2–4 sentences).
 
-The room is walked in the order the visitor walks the site: the door first, the sky second, the shop floor third. Hand over the live preview on Slide 8 / Slide 13. Total: 18 slides in the PowerPoint.
+The room is walked in the order the visitor walks the site: the door first, the sky second, the shop floor third. The live preview stays closed until Slide 13 / the close, when it is handed over. Total: 15 narrative beats (the PowerPoint is 18 slides including logistics).
 
 ## Production & layout notes
 
 - **Text slides:** ink `#1A1A1A` on white or sweep `#F5F4F2`. **Night slides** (concept frames, the close): star cream `#F5EFDD` on deep night `#0E1B3D`. Never grey text on white — on screen or in print.
 - Display lines in the Gallery face (Times-class serif); everything functional in the Shop face (grotesque). No emojis anywhere. No exclamation marks.
-- Images are inserted full-bleed where noted; compare pairs are shown as stacked before/after, reference on top.
-- The journey film ships with the deck as **`docs/v5-journey.mp4`**. Slide 8 shows a still from the ajar transition, captioned with the live URL and “Watch: v5-journey.mp4 (18s)”. Play the file in the meeting; do not leave an empty INSERT placeholder.
+- Images are inserted full-bleed where noted; compare pairs are shown as stacked before/after.
+- **Journey film (embedded in the PPTX):** `prototype/preview-shots/v5/v5-journey.mp4` (also shipped as `docs/v5-journey.mp4`). Eighteen seconds, silent: door → ajar → night-sky descent → landing → scroll-back reversal.
 
 ---
 
@@ -31,10 +30,10 @@ The room is walked in the order the visitor walks the site: the door first, the 
 - A website as good as the bags.
 - PabePabe — website redesign · September 2026
 
-**Image:** `docs/concept-frames/concept-1-knob-door.png` (full-bleed, night slide)
+**Image:** `prototype/preview-shots/v5/01-scene0-door.png` (full-bleed, night slide)
 
 **Speaker notes:**
-Thank you for the trust — and for the brief, which was the best kind: surprise me. What you're looking at is not the website. It's the feeling the website should give you. You make objects that sit between art and function; the site should live in the same place. Everything I show you today exists — you'll click through it yourself at the end.
+Thank you for the trust — and for the brief, which was the best kind: surprise me. What you're looking at is not a moodboard. It's the finished v5 preview: a rendered door in a night sky, with a tiny knob at the bottom centre that says scroll. Everything I show you today exists — you'll open it yourself at the end.
 
 ---
 
@@ -80,16 +79,16 @@ You pointed at JW Anderson, so we took it apart. The lesson is restraint: white 
 
 ---
 
-## Slide 5 — This direction fits PabePabe exactly
+## Slide 5 — The discipline fits PabePabe exactly
 
 **On screen:**
-- Camper Lab above, PabePabe below — the same skeleton, your world
+- After the night sky: white ground, ink type, visible prices
 - Campaign image, one line of type, one way in
 
-**Image:** `prototype/preview-shots/v5/09-settled-grid.png` (the calm shop floor after the dream lands)
+**Image:** `prototype/preview-shots/v5/09-settled-grid.png`
 
 **Speaker notes:**
-This is the shop floor the visitor lands on after the Knob Door journey — white ground, your products, Camper Lab discipline. Nothing about the objects had to be toned down: the leaf blower, the socket bag, all of it survives. The frame simply stops competing with the objects. This is the whole argument in one image.
+This is what you land on when the dream ends — the same objects, on the ground. Nothing about the products had to be toned down: the leaf blower, the socket bag, all of it survives. The frame simply stops competing with the objects. This is the whole commercial argument in one image.
 
 ---
 
@@ -97,28 +96,28 @@ This is the shop floor the visitor lands on after the Knob Door journey — whit
 
 **On screen:**
 - The site is the Gallery+Store rebuilt as a place you enter
-- A giant door in a night-blue void, hung with your signature object
-- One gesture: turn the knob
+- A rendered door in a night-blue void — continuous scroll, not a click-modal
+- Bottom centre: a tiny animated knob that says scroll
 
-**Image:** `docs/concept-frames/concept-1-knob-door.png`
-**Film:** `docs/v5-journey.mp4` (18s) — still on Slide 8 of the PowerPoint: `prototype/preview-shots/v5/03-door-ajar-transition.png`
+**Image:** `prototype/preview-shots/v5/01-scene0-door.png`
+**Video:** `prototype/preview-shots/v5/v5-journey.mp4` (also `docs/v5-journey.mp4`)
 
 **Speaker notes:**
-Here is the concept. The Staunton Street room is a gallery with a shop inside it — so the website becomes a place you enter. It opens on a door standing in a night sky, and the knob on that door is your knob: the actual product hardware, shot like jewelry. The visitor scrolls through it — one continuous journey, always skippable — and for returning visitors the door is already open.
+Here is the concept. The Staunton Street room is a gallery with a shop inside it — so the website becomes a place you enter. It opens on a door standing in a night sky. There is no modal to dismiss and no tutorial: you scroll, and the journey scrubs with you. Scroll up and it reverses. For returning visitors the journey is already skipped.
 
 ---
 
-## Slide 7 — Turn the knob. Enter the night sky
+## Slide 7 — Scroll through the door. Enter the night sky
 
 **On screen:**
-- A slow scroll-descent through a surrealist sky
-- The current exhibition floats highest — Collection 10, KNOB first
-- Dalí floats the products; Chagall lends the blue; Ernst sets the scale
+- Door ajar → a slow scroll-descent through a surrealist sky
+- Real product cutouts drift past — Collection 10, KNOB first
+- Orbit stars: a dizzy swirl around the night products
 
-**Image:** `docs/concept-frames/concept-2-descent.png` · prototype still: `prototype/preview-shots/v5/05-descent-a.png`
+**Images:** `prototype/preview-shots/v5/03-door-ajar-transition.png` · `prototype/preview-shots/v5/05-descent-a.png` · `prototype/preview-shots/v5/07-transformation.png`
 
 **Speaker notes:**
-Through the door, you fall — gently. The products drift past like Chagall dreamers, at impossible Ernst scales: a rainboot the size of a moon, a kalimba small as a star. Six to eight objects, no more, and the current show floats highest. One rule keeps it honest: the product itself is never warped, melted or recolored. The world dreams; the object stays true.
+Through the door, you fall — gently, and under your control. The products drift past like Chagall dreamers at impossible Ernst scales: a rainboot the size of a moon, a kalimba small as a star. Orbit stars swirl around them — the surrealist dizzy-swirl, not decoration. One rule keeps it honest: the product itself is never warped, melted or recolored. The world dreams; the object stays true.
 
 ---
 
@@ -129,7 +128,7 @@ Through the door, you fall — gently. The products drift past like Chagall drea
 - The floating products settle into their grid positions
 - One viewport later: pure commerce, white and calm
 
-**Image:** `docs/concept-frames/concept-3-landing.png` · prototype still: `prototype/preview-shots/v5/08-landing-seam.png` → `09-settled-grid.png`
+**Images:** `prototype/preview-shots/v5/08-landing-seam.png` · `prototype/preview-shots/v5/09-settled-grid.png`
 
 **Speaker notes:**
 Every dream ends on the shop floor. The white ground rises through the blue, the bags you drifted past settle into their places in the grid, and the night sky never appears behind a price. Gallery on top, store underneath — the exact structure of the room on Staunton Street. The descent is the merchandising.
@@ -141,28 +140,44 @@ Every dream ends on the shop floor. The white ground rises through the blue, the
 **On screen:**
 - White ground, ink type, visible prices — one grotesque voice
 - The series become the navigation: KNOB / Sound Objects / Rainboot / Socket
-- The only animation on a card: hover swaps packshot to on-body; night products get orbit stars
+- Orbit stars on hover; quick view and cart drawer after the landing
 
-**Images:** `prototype/preview-shots/v5/09-settled-grid.png` · `prototype/preview-shots/v5/12-orbit-stars-hover.png`
+**Images:** `prototype/preview-shots/v5/12-orbit-stars-hover.png` · `prototype/preview-shots/v5/13-quickview.png` · `prototype/preview-shots/v5/14-cart-after-add.png`
 
 **Speaker notes:**
-After the sky, total discipline. The grid is white, the type is one size, the prices are visible, and all 24 objects are finally organized as what they are — four series, not one flat list. Theatre returns only on hover: packshot to body, and on the night objects a surrealist orbit of stars. That one moment of motion is what makes the grid feel expensive.
+After the sky, total discipline. The grid is white, the type is one size, the prices are visible, and all 24 objects are finally organized as what they are — four series, not one flat list. The surrealism that remains is the orbit-star hover. Everything else is commerce: quick view, cart drawer, free-shipping bar — the wins that happen after you land.
 
 ---
 
-## Slide 10 — Against today
+## Slide 10 — The product page, treated as a gallery label
 
 **On screen:**
-- Before / after pairs: today's home, collection, product vs the v5 door, settled grid, orbit stars
+- Giant imagery, thumbnails, accordions — Details, Materials, Shipping & Returns
+- Dimensions and "what fits" stated like a museum caption
+- The price sits at the same size as the product name
 
-**Images:** audit befores · `prototype/preview-shots/v5/01-scene0-door.png` · `09-settled-grid.png` · `12-orbit-stars-hover.png`
+**Image:** `prototype/preview-shots/v3/compare/04-pdp.png`
 
 **Speaker notes:**
-Same brand, same products — the top row is the store as it ships today; the bottom row is v5. The home pair is the whole argument: apologies and busy photography above, the Knob Door below. Let the grid and orbit-stars pairs close the commercial case.
+The product page stops apologizing and starts captioning. Big photography, an honest account of what it is and what fits inside, and copy that states the joke straight — read the description on the right, we'll come back to that voice. Notice what isn't there: no urgency, no amplification, no five sold-out variants. Confidence is quiet.
 
 ---
 
-## Slide 11 — Art Stories: the brand world gets a room of its own
+## Slide 11 — And the unglamorous ninety percent
+
+**On screen:**
+- The cart becomes a drawer — no more full page reloads
+- Cross-sell the small objects; express payment buttons
+- Mobile carries the same Knob Door journey, compressed for the thumb
+
+**Images:** `prototype/preview-shots/v5/14-cart-after-add.png` · `prototype/preview-shots/v5/16-mobile-scene0.png` · `prototype/preview-shots/v5/21-mobile-settled.png`
+
+**Speaker notes:**
+Most of your traffic is mobile, and all of your money passes through the cart — both are afterthoughts today. The cart becomes a drawer that suggests the EarPod bag while you're already checking out. On phones, the same door → descent → grid journey is compressed for the thumb, with the navigation docked at the foot of the screen. The theatre never costs the shopper their bearings — or their bag.
+
+---
+
+## Slide 12 — Art Stories: the brand world gets a room of its own
 
 **On screen:**
 - The exhibition archive — collections numbered like shows, because they are
@@ -176,68 +191,44 @@ Your collections are numbered like exhibitions, so the site treats them that way
 
 ---
 
-## Slide 12 — Mobile is designed for the thumb
+## Slide 13 — Open it yourself
 
 **On screen:**
-- The same Knob Door journey on a phone — door, descent, landing
-- Navigation docks at the thumb; add-to-cart never scrolls away
+- Live preview — scroll the door yourself
+- Lighthouse mobile: Performance 98–100 · Accessibility 100 · Best Practices 100 · SEO 100
 
-**Images:** `prototype/preview-shots/v5/16-mobile-scene0.png` · `prototype/preview-shots/v5/21-mobile-settled.png`
+**Live URL:** https://raw.githack.com/hydrogenbondss/pabepabe-preview/main/v5/index.html
+**Image:** `prototype/preview-shots/lighthouse/summary.png`
 
 **Speaker notes:**
-Most of your traffic is mobile. Show the v5 mobile door and the settled grid — same journey, compressed for the thumb. The theatre never costs the shopper their bearings — or their bag.
+Hand them the URL and stop talking. Let them scroll the door → descent → shop. When they ask about speed or polish, point at the Lighthouse panel: 98–100 across every category on every page. The summary image is the receipts.
 
 ---
 
-## Slide 13 — Open it yourself (live preview + Lighthouse)
-
-**On screen:**
-- Live URL: https://raw.githack.com/hydrogenbondss/pabepabe-preview/main/v5/index.html
-- Watch: `docs/v5-journey.mp4` (18s)
-- Mobile Lighthouse: Performance 98–100 · Accessibility 100 · Best Practices 100 · SEO 100
-
-**Images:** `prototype/preview-shots/lighthouse/summary.png`
-
-**Speaker notes:**
-Hand them the URL and stop talking — let them scroll. When they ask about speed or polish, point at the Lighthouse panel: 98–100 across every category on every page. The summary image is the receipts.
-
----
-
-## Slide 14 — The copy stays sober
-
-**On screen:**
-- "The door knob, promoted to closure."
-- "Door not included."
-- "Your cart is empty. The objects are patient."
-- "Making strange things since 2018."
-
-**Speaker notes:**
-Every line on the site was rewritten on one principle: the products are already funny, so the copy plays the straight man. No exclamation marks, no "don't miss out", no emoji in the newsletter. Bad news — duties, preorders, restocks — is stated plainly, the way a gallery states it. It's the voice your typographic banners already had; we just gave it the whole site.
-
----
-
-## Slide 15 — What we need from you
+## Slide 14 — What we need from you
 
 **On screen:**
 - Photography: two shoot days — one packshot, one on-body. 8 of 24 SKUs are already covered
 - Access: a Shopify collaborator invite
 - Approval: this direction, today
 
+**Image:** `prototype/preview-shots/v5/12-orbit-stars-hover.png` (the hover the photography enables)
+
 **Speaker notes:**
-Three things. First, photography: the hover swap needs every bag shot on a body to one standard — eight SKUs are already covered by your existing campaign photography, and the rest phases into two shoot days. Second, a Shopify collaborator invite, so the rebuild happens on the real store. Third, your approval of the direction you've just seen.
+Three things. First, photography: the hover swap and orbit moments need every bag shot on a body to one standard — eight SKUs are already covered by your existing campaign photography, and the rest phases into two shoot days. Second, a Shopify collaborator invite, so the rebuild happens on the real store. Third, your approval of the direction you've just seen.
 
 ---
 
-## Slide 16 — The close
+## Slide 15 — The close
 
 **On screen:**
-- "The new PabePabe site is the Gallery+Store rebuilt as a place: you turn the knob on a giant door, drift down through a night-blue sky where the objects float like Chagall dreamers, and land on a calm white shop floor where those same objects stand still and sell."
-- Live preview URL repeated
+- "The new PabePabe site is the Gallery+Store rebuilt as a place: you scroll into a giant door, drift down through a night-blue sky where the objects float like Chagall dreamers, and land on a calm white shop floor where those same objects stand still and sell."
 
-**Image:** `docs/concept-frames/concept-1-knob-door.png` (bookend, night slide)
+**Live URL:** https://raw.githack.com/hydrogenbondss/pabepabe-preview/main/v5/index.html
+**Image:** `prototype/preview-shots/v5/01-scene0-door.png` (bookend, night slide)
 
 **Speaker notes:**
-That's the whole idea — the door, the sky, the shop floor. Every artist you named has one assigned job, so the surrealism is a system with rules, not decoration. And because the strangeness always happens around the product and never on it, the site can be as dreamlike as the gallery and as disciplined as the best shops on the internet at the same time. Here — open it yourself. The door is already open.
+That's the whole idea — the door, the sky, the shop floor. Continuous scroll, fully reversible. Every artist you named has one assigned job, so the surrealism is a system with rules, not decoration. And because the strangeness always happens around the product and never on it, the site can be as dreamlike as the gallery and as disciplined as the best shops on the internet at the same time. Here — open it yourself. The door is already waiting.
 
 ---
 
@@ -245,14 +236,13 @@ That's the whole idea — the door, the sky, the shop floor. Every artist you na
 
 **PabePabe — the new website. The pitch in one page.**
 
-PabePabe makes strange things, beautifully. The website should too. Today it runs on a free template from 2016: a bag is on sale for $0, the best campaign photograph has no button, and the words CAFA, Paris Fashion Week and Gallery+Store appear nowhere. We propose The Knob Door — the Staunton Street room rebuilt as a place. A giant door in a night-blue sky, hung with your own knob. Turn it, and drift down past the collection floating like Chagall dreamers at Ernst scales. Then the white floor rises, the bags settle into a calm grid, and the dream becomes a shop with Camper Lab discipline. Gallery on top, store underneath. The interface stays monochrome so the imagery can be insane; the copy stays sober because the products are already funny. Every artist you named has one job. The product is never touched.
+PabePabe makes strange things, beautifully. The website should too. Today it runs on a free template from 2016: a bag is on sale for $0, the best campaign photograph has no button, and the words CAFA, Paris Fashion Week and Gallery+Store appear nowhere. We propose The Knob Door — the Staunton Street room rebuilt as a place. A rendered door in a night-blue sky. Scroll — continuous, reversible, no modal — and drift down past the collection floating like Chagall dreamers at Ernst scales, with orbit stars swirling around them. Then the white floor rises, the bags settle into a calm grid, and the dream becomes a shop with Camper Lab discipline. Gallery on top, store underneath. The interface stays monochrome so the imagery can be insane; the copy stays sober because the products are already funny. Every artist you named has one job. The product is never touched.
 
-**Live preview:** https://raw.githack.com/hydrogenbondss/pabepabe-preview/main/v5/index.html
-**Journey film:** `docs/v5-journey.mp4` (18s)
+**Live preview.** https://raw.githack.com/hydrogenbondss/pabepabe-preview/main/v5/index.html · Journey film: `docs/v5-journey.mp4`
 
 **The ask.**
 1. **Photography** — two shoot days (one packshot, one on-body) to the standard in the photography brief; 8 of 24 SKUs are already covered by existing campaign assets.
 2. **Access** — a Shopify collaborator invite.
 3. **Approval** — this direction.
 
-*Presented September 2026. The prototype is the proof: turn the knob.*
+*Presented September 2026. The prototype is the proof: scroll the door.*

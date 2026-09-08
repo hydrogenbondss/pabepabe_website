@@ -318,77 +318,95 @@ notes(s, "The tone here is found, not accused — these are normal small-team ba
 
 # ---- 7 · The concept ---------------------------------------------------------
 s = new_slide(dark=True)
-header(s, "The concept", "The Knob Door", dark=True)
-add_text(s, MARGIN, 1.62, CONTENT_W, 0.35,
-         [dict(text="The Gallery+Store at 62B Staunton Street, rebuilt as a place you enter.",
-               size=13.5, color=CREAM)])
+header(s, "The concept", "The Knob Door — scroll to enter", dark=True)
+add_text(s, MARGIN, 1.55, CONTENT_W, 0.4,
+         [dict(text="One continuous, reversible scroll-scrubbed journey. Not a click-modal. Gallery on top, shop underneath.",
+               size=13, color=CREAM)])
 frames = [
-    ("docs/concept-frames/concept-1-knob-door.png", 0.6, 4.8,
-     "01 — TURN THE KNOB",
-     "One gesture, no tutorial. The knob on the door is the actual KNOB hardware, shot like jewelry."),
-    ("docs/concept-frames/concept-2-descent.png", 5.6, 2.13,
-     "02 — DESCEND",
-     "Products adrift among moon and stars at impossible scales — a Chagall dream, four viewports of fall."),
-    ("docs/concept-frames/concept-3-landing.png", 7.93, 4.8,
-     "03 — LAND ON THE SHOP FLOOR",
-     "The white grid rises to meet you. The same objects stand still, priced and ready. The sky never appears behind a price."),
+    ("prototype/preview-shots/v5/01-scene0-door.png", 0.6, 3.9,
+     "01 — THE DOOR",
+     "Rendered door in a night void. A tiny animated knob at the bottom centre says scroll."),
+    ("prototype/preview-shots/v5/05-descent-a.png", 4.72, 3.9,
+     "02 — THE DESCENT",
+     "Door ajar → night-sky fall past real product cutouts. Orbit stars swirl around the objects."),
+    ("prototype/preview-shots/v5/09-settled-grid.png", 8.84, 3.9,
+     "03 — THE SHOP FLOOR",
+     "White grid rises to meet you. Camper Lab discipline: prices visible, series as navigation."),
 ]
-fy, fh = 2.1, 3.2
-cap_boxes = [(0.6, 4.7), (5.27, 2.8), (7.93, 4.8)]
-for (img, x, w, t, d), (cx, cwd) in zip(frames, cap_boxes):
+fy, fh = 2.1, 2.44
+for img, x, w, t, d in frames:
     add_image(s, img, x, fy, w, fh, border=CREAM, border_w=0.75)
-    add_text(s, cx, 5.48, cwd, 0.28, [dict(text=t, size=11.5, bold=True, color=CREAM, caps=True, track=0.6,
-                                           align=PP_ALIGN.CENTER)])
-    add_text(s, cx, 5.78, cwd, 1.0, [dict(text=d, size=10, color=CREAM, align=PP_ALIGN.CENTER, line=1.15)])
+    add_text(s, x, 4.68, w, 0.28, [dict(text=t, size=11.5, bold=True, color=CREAM, caps=True, track=0.6,
+                                         align=PP_ALIGN.CENTER)])
+    add_text(s, x, 5.0, w, 1.2, [dict(text=d, size=10.5, color=CREAM, align=PP_ALIGN.CENTER, line=1.2)])
 footer(s, 7, TOTAL, dark=True)
-notes(s, "Slow down — this is the moment the room came for. Walk it in the visitor's order: turn the knob, "
-         "fall through the sky, land on the grid. The structure is literally their Staunton Street store — "
-         "gallery on top, shop underneath. If asked about practicality: the door is an overlay, never a wall. "
-         "Returning visitors and Google arrive with the door already open.")
+notes(s, "Slow down — this is the moment the room came for. Walk the visitor's order: the door, the sky, "
+         "the shop floor. Emphasize scroll-scrubbed and reversible — scroll up and you travel back through "
+         "the same scenes. No modal, no tutorial. Returning visitors and Google arrive with the journey "
+         "already skipped.")
 
-# ---- 8 · Journey film (still + live URL) -----------------------------------------
+# ---- 8 · Journey film (embedded) ---------------------------------------------
 s = new_slide(dark=True)
 header(s, "The concept — in motion", "The journey, in eighteen seconds", dark=True)
-add_image(s, "prototype/preview-shots/v5/03-door-ajar-transition.png",
-          1.55, 1.72, 10.2, 3.95, border=CREAM, border_w=1.0)
-add_text(s, 1.55, 5.82, 10.2, 1.0,
-         [dict(text="Watch: v5-journey.mp4 (18s)  ·  docs/v5-journey.mp4 travels with this deck",
-               size=13, bold=True, color=CREAM, align=PP_ALIGN.CENTER, space_after=6),
-          dict(text="Live preview — open during the meeting:",
-               size=12, color=CREAM, align=PP_ALIGN.CENTER, space_after=2),
-          dict(text="https://raw.githack.com/hydrogenbondss/pabepabe-preview/main/v5/index.html",
-               size=12, bold=True, color=CREAM, align=PP_ALIGN.CENTER)])
+vid_path = os.path.join(ROOT, "prototype/preview-shots/v5/v5-journey.mp4")
+poster_path = to_png(os.path.join(ROOT, "prototype/preview-shots/v5/03-door-ajar-transition.png"))
+assert os.path.isfile(vid_path), f"missing video: {vid_path}"
+vx, vy, vw, vh = 2.0, 1.72, 9.33, 4.2
+s.shapes.add_movie(vid_path, Inches(vx), Inches(vy), Inches(vw), Inches(vh),
+                   poster_frame_image=poster_path, mime_type="video/mp4")
+add_rect(s, vx, vy, vw, vh, fill=None, line=CREAM, line_w=1.0)
+add_text(s, 1.55, 6.05, 10.2, 0.7,
+         [dict(text="Embedded: prototype/preview-shots/v5/v5-journey.mp4  ·  also docs/v5-journey.mp4",
+               size=11.5, bold=True, color=CREAM, align=PP_ALIGN.CENTER, space_after=6),
+          dict(text="Live preview: https://raw.githack.com/hydrogenbondss/pabepabe-preview/main/v5/index.html",
+               size=12, color=CREAM, align=PP_ALIGN.CENTER)])
 footer(s, 8, TOTAL, dark=True)
-notes(s, "Play v5-journey.mp4 from the deck package (also at prototype/preview-shots/v5/). The still is the "
-         "door ajar mid-transition — then hand them the live URL so they can scroll the journey themselves. "
-         "Silent by design; always skippable; remembered for returning visitors.")
+notes(s, "Play the embedded film. Silent by design — door, ajar, night-sky descent, landing, then the "
+         "reversal back up. Hand them the live URL next so they can scroll it themselves. Always skippable; "
+         "remembered for returning visitors.")
 
 # ---- 9 · How it will look — v5 journey frames ------------------------------------
 s = new_slide()
 header(s, "The prototype — v5", "How it will look")
-add_text(s, MARGIN, 1.55, CONTENT_W, 0.32,
-         [dict(text="Real screens from the finished v5 preview — the Knob Door journey, built with your actual products.",
+add_text(s, MARGIN, 1.52, CONTENT_W, 0.3,
+         [dict(text="Real screens from the finished v5 preview — scroll-scrubbed journey, then Camper Lab commerce.",
                size=12, color=INK)])
 frames9 = [
-    ("prototype/preview-shots/v5/01-scene0-door.png", "01 — DOOR ARRIVAL"),
-    ("prototype/preview-shots/v5/03-door-ajar-transition.png", "02 — DOOR AJAR"),
+    ("prototype/preview-shots/v5/01-scene0-door.png", "01 — DOOR"),
+    ("prototype/preview-shots/v5/03-door-ajar-transition.png", "02 — AJAR"),
     ("prototype/preview-shots/v5/05-descent-a.png", "03 — DESCENT"),
-    ("prototype/preview-shots/v5/08-landing-seam.png", "04 — LANDING SEAM"),
-    ("prototype/preview-shots/v5/09-settled-grid.png", "05 — SETTLED GRID"),
-    ("prototype/preview-shots/v5/12-orbit-stars-hover.png", "06 — ORBIT STARS"),
+    ("prototype/preview-shots/v5/07-transformation.png", "04 — TRANSFORM"),
+    ("prototype/preview-shots/v5/08-landing-seam.png", "05 — LANDING"),
+    ("prototype/preview-shots/v5/09-settled-grid.png", "06 — SETTLED GRID"),
 ]
-cw9, ch9, gapx, gapy = 3.55, 3.55 * (900 / 1440.0), 0.42, 0.28
-# 2 rows × 3 cols — fits above footer
-for i, (img, cap) in enumerate(frames9):
-    col, row = i % 3, i // 3
-    x9 = MARGIN + col * (cw9 + gapx)
-    y9 = 1.95 + row * (ch9 + 0.28 + gapy)
+cw9, ch9, gap9 = 1.95, 1.95 * (900 / 1440.0), 0.18
+total9 = 6 * cw9 + 5 * gap9
+x9 = (SLIDE_W - total9) / 2.0
+y9 = 1.95
+for img, cap in frames9:
     add_image(s, img, x9, y9, cw9, ch9, border=INK, border_w=0.5)
-    caption(s, x9, y9 + ch9 + 0.04, cw9, cap, align=PP_ALIGN.CENTER, size=9)
+    caption(s, x9, y9 + ch9 + 0.06, cw9, cap, align=PP_ALIGN.CENTER, size=9)
+    x9 += cw9 + gap9
+add_text(s, MARGIN, 3.55, CONTENT_W, 0.28,
+         [dict(text="AFTER THE LANDING — CAMPER LAB DISCIPLINE", size=11.5, bold=True, color=NIGHT2, caps=True, track=0.6)])
+frames9b = [
+    ("prototype/preview-shots/v5/12-orbit-stars-hover.png", "ORBIT STARS ON HOVER"),
+    ("prototype/preview-shots/v5/13-quickview.png", "QUICK VIEW"),
+    ("prototype/preview-shots/v5/14-cart-after-add.png", "CART DRAWER"),
+    ("prototype/preview-shots/v3/compare/04-pdp.png", "PRODUCT PAGE"),
+]
+cw9b, ch9b, gap9b = 2.85, 2.85 * (900 / 1440.0), 0.28
+total9b = 4 * cw9b + 3 * gap9b
+x9b = (SLIDE_W - total9b) / 2.0
+y9b = 3.95
+for img, cap in frames9b:
+    add_image(s, img, x9b, y9b, cw9b, ch9b, border=INK, border_w=0.5)
+    caption(s, x9b, y9b + ch9b + 0.06, cw9b, cap, align=PP_ALIGN.CENTER, size=9.5)
+    x9b += cw9b + gap9b
 footer(s, 9, TOTAL)
-notes(s, "Walk the six frames left to right, then the two shop moments below: door, ajar, descent, landing "
-         "seam, settled grid, orbit stars on hover. These are the finished v5 prototype — not a moodboard. "
-         "Invite them to open the live preview on the previous slide and scroll it themselves.")
+notes(s, "Walk the six journey frames left to right: door → ajar → descent → transform → landing → grid. "
+         "Then the four ecommerce wins underneath — orbit stars, quick view, cart, product page. These are "
+         "finished v5 screens, not a moodboard. Invite them to open the live preview and scroll it.")
 
 # ---- 10 · Before → after (audit before · v5 after) --------------------------------
 s = new_slide()
@@ -398,8 +416,8 @@ pairs = [
      "HOME — THE DOOR"),
     ("audit-screenshots/desktop-plp-top.png", "prototype/preview-shots/v5/09-settled-grid.png",
      "COLLECTION — THE GRID"),
-    ("audit-screenshots/desktop-pdp-top.png", "prototype/preview-shots/v5/12-orbit-stars-hover.png",
-     "PRODUCT — ORBIT STARS"),
+    ("audit-screenshots/desktop-pdp-top.png", "prototype/preview-shots/v3/d-pdp-1.png",
+     "PRODUCT — THE PAGE"),
 ]
 ih = 2.18
 iw = ih * 1.6
@@ -413,9 +431,9 @@ for i, (before, after, cap) in enumerate(pairs):
     add_image(s, after, x, 4.32, iw, ih, border=INK, border_w=0.5)
     caption(s, x, 6.54, iw, "AFTER — " + cap, align=PP_ALIGN.CENTER, size=8.5)
 footer(s, 10, TOTAL)
-notes(s, "Same brand, same products — the top row is the store as it ships today; the bottom row is v5. "
-         "The home pair is the whole argument: apologies and busy photography above, the Knob Door below. "
-         "Let the grid and orbit-stars pairs close the commercial case.")
+notes(s, "Same brand, same products — the top row is the store as it ships today; the bottom row is the "
+         "redesign. The home pair is the whole argument: apologies and busy photography above, the Knob Door "
+         "below. Let the grid and product-page pairs close the commercial case.")
 
 # ---- 11 · Art Stories --------------------------------------------------------------
 s = new_slide()
@@ -642,7 +660,7 @@ add_text(s, 1.42, 1.05, 10.5, 0.3,
          [dict(text="PABEPABE — A NEW DIGITAL FLAGSHIP", size=10.5, bold=True, color=CREAM,
                track=1.8, align=PP_ALIGN.CENTER)])
 add_text(s, 1.42, 2.0, 10.5, 2.0,
-         [dict(text="Turn the knob on a giant door. Drift down through a night-blue sky where the objects float like Chagall dreamers. Land on a calm white shop floor, where those same objects stand still and sell.",
+         [dict(text="Scroll into a giant door. Drift down through a night-blue sky where the objects float like Chagall dreamers. Land on a calm white shop floor, where those same objects stand still and sell.",
                size=22, bold=True, color=CREAM, align=PP_ALIGN.CENTER, line=1.35)],
          anchor=MSO_ANCHOR.MIDDLE)
 hairline(s, (SLIDE_W - 1.6) / 2.0, 4.35, 1.6, CREAM)
