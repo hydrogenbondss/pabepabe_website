@@ -35,9 +35,9 @@
       var x = (rnd() * 100).toFixed(2);
       var y = (rnd() * 100).toFixed(2);
       if (sparkEvery && i % sparkEvery === sparkEvery - 1) {
-        var sw = (7 + rnd() * 6).toFixed(0);
+        var sw = (5 + rnd() * 4).toFixed(0);
         htmlOut += '<span class="dstar dstar--spark" style="left:' + x + '%;top:' + y +
-          '%;width:' + sw + 'px;height:' + sw + 'px;opacity:' + (0.5 + rnd() * 0.4).toFixed(2) + '">' + SPARK + '</span>';
+          '%;width:' + sw + 'px;height:' + sw + 'px;opacity:' + (0.28 + rnd() * 0.28).toFixed(2) + '">' + SPARK + '</span>';
         continue;
       }
       var tier = rnd();
@@ -108,7 +108,7 @@
   var transProduct = transformer && transformer.querySelector('.transformer__product');
 
   buildStars(starsFar, 70, 1010, { twinkle: true });
-  buildStars(starsNear, 40, 2020, { twinkle: true, sparkEvery: 9 });
+  buildStars(starsNear, 40, 2020, { twinkle: true, sparkEvery: 14 });
 
   /* the descent cast, read from data attributes */
   var floaters = Array.prototype.map.call(journey.querySelectorAll('.floater'), function (el) {
@@ -251,9 +251,9 @@
     doorAjar.style.opacity = ajarT.toFixed(3);
     door.style.opacity = doorOp.toFixed(3);
     door.style.visibility = doorOp <= 0 ? 'hidden' : '';
-    // the warm light spills as the door opens, washes past as you enter
-    glow.style.opacity = (0.9 * seg(p, 0.10, 0.19) * (1 - seg(p, 0.22, 0.30))).toFixed(3);
-    glow.style.transform = 'translate(-50%,-50%) scale(' + (0.5 + 1.3 * seg(p, 0.10, 0.27)).toFixed(3) + ')';
+    // cream spill as the door opens — quieter than before (no muddy wash)
+    glow.style.opacity = (0.55 * seg(p, 0.10, 0.19) * (1 - seg(p, 0.22, 0.30))).toFixed(3);
+    glow.style.transform = 'translate(-50%,-50%) scale(' + (0.5 + 1.15 * seg(p, 0.10, 0.27)).toFixed(3) + ')';
     if (doorRect) {
       var ax = KNOB_CLOSED[0] + (KNOB_AJAR[0] - KNOB_CLOSED[0]) * ajarT;
       var ay = KNOB_CLOSED[1] + (KNOB_AJAR[1] - KNOB_CLOSED[1]) * ajarT;
@@ -272,12 +272,12 @@
     skyB.style.transform = 'translate3d(0,' + skyY + 'px,0) scale(1.08)';
     skyB.style.opacity = seg(p, 0.48, 0.60).toFixed(3);
 
-    // the last stars fade; the grain lifts; the sky lightens to white
-    var starFade = 1 - seg(p, 0.76, 0.86);
+    // the last stars fade; the grain lifts; the sky lightens to white (smudge, not wipe)
+    var starFade = 1 - seg(p, 0.74, 0.88);
     starsFar.style.opacity = starFade.toFixed(3);
     starsNear.style.opacity = starFade.toFixed(3);
-    grain.style.opacity = (0.05 * (1 - seg(p, 0.78, 0.90))).toFixed(3);
-    veil.style.opacity = seg(p, 0.78, 0.92).toFixed(3);
+    grain.style.opacity = (0.045 * (1 - seg(p, 0.76, 0.92))).toFixed(3);
+    veil.style.opacity = (0.85 * seg(p, 0.76, 0.94)).toFixed(3);
 
     /* --- S2–S3: the descent cast drifts past at its own speeds --- */
     var castFade = 1 - seg(p, 0.78, 0.85);
