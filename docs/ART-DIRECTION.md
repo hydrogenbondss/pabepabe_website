@@ -1,8 +1,10 @@
 # PabePabe — Art Direction: "The Knob Door"
 
+> **Source of truth (Sept 2026):** [`MASTER-CREATIVE-DIRECTION.md`](./MASTER-CREATIVE-DIRECTION.md) is now the canonical creative lock (sections 01–24). Where this document conflicts with the master brief — especially homepage sequence (film act), palette emphasis (`#0E1B3D` Night Navy / `#F5EFDD` Warm Cream / near-black commerce), architecture (one source → one build → one deploy), or the hard no list — **the master wins**. This file remains valuable prototype specification and artist-mapping detail for the Knob Door world; treat it as superseded on conflicts, not deleted.
+
 **Version:** v1.0 · **Date:** September 2026 · **Branch:** `cursor/pabepabe-preview-prototype-2ab4`
-**Status:** Direction decided with the client. This document specifies — it does not propose. Where a design dispute arises, this document settles it.
-**Companions:** `PABEPABE-SITE-AUDIT.md` (why we rebuild) · `docs/AWARD-REFERENCES.md` (precedent research) · `docs/COPY-DECK.md` (voice) · `docs/PHOTOGRAPHY-BRIEF.md` (image standards)
+**Status:** Superseded on conflicts by master creative lock. Useful as deep prototype craft notes.
+**Companions:** `MASTER-CREATIVE-DIRECTION.md` (canonical) · `PHASE-0-CREATIVE-LOCK.md` · `PABEPABE-SITE-AUDIT.md` · `AWARD-REFERENCES.md` · `COPY-DECK.md` · `PHOTOGRAPHY-BRIEF.md`
 
 ---
 
