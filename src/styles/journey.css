@@ -1,0 +1,131 @@
+/* ============================================================
+   Homepage journey — one stage, one camera.
+   ============================================================ */
+html[data-page='home'] .announce { display: none; }
+html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: 0; }
+
+/* The journey overlaps the first shop frame (for the dock); it must never
+   swallow clicks meant for the shop underneath. */
+.journey { position: relative; z-index: 2; background: transparent; pointer-events: none; }
+.journey__stage { pointer-events: auto; }
+.journey__stage[style*='visibility: hidden'] { pointer-events: none; }
+.journey__stage {
+  --ground-edge: 100%;
+  position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden;
+  background: linear-gradient(var(--navy) var(--ground-edge), transparent var(--ground-edge));
+  color: var(--cream);
+  contain: strict;
+}
+
+.scene, .scene__layer, .scene__sky { position: absolute; inset: 0; }
+.scene { overflow: hidden; }
+.scene__sky { transform-origin: 50% 50%; will-change: transform; }
+.scene__sky img, .scene__sky picture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scene__sky-deep { opacity: 0; }
+
+/* door: a plane the camera travels through */
+.scene__door { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform; }
+.door__plate, .door__plate img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.door__plate img { object-fit: cover; }
+.door__plate--ajar { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.door__knob {
+  position: absolute; border-radius: 50%; background-repeat: no-repeat;
+  -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 71%);
+  mask-image: radial-gradient(circle, #000 58%, transparent 71%);
+  transform-origin: 50% 50%; transition: transform .6s var(--ease-out);
+}
+
+/* world planes */
+.obj { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform, opacity; visibility: hidden; }
+/* moonlit grade: products lit by the same night as the sky, not pasted on it */
+.obj img { width: 100%; height: 100%; object-fit: contain; filter: brightness(.84) saturate(.9) contrast(1.03) drop-shadow(0 28px 34px rgba(4, 10, 26, .5)); }
+.obj__label {
+  position: absolute; left: 50%; top: calc(100% + 14px); transform: translateX(-50%);
+  white-space: nowrap; color: var(--cream-soft); opacity: 0; font-size: 9.5px;
+}
+.obj__ring {
+  position: absolute; left: 50%; top: 52%; width: 150%; height: 38%;
+  border: 1px solid rgba(245, 239, 221, .38); border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-12deg); pointer-events: none;
+}
+.obj .orbit__star { width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; }
+
+.wstar { position: absolute; left: 0; top: 0; width: 10px; height: 10px; color: var(--cream); visibility: hidden; will-change: transform; }
+.wstar svg { width: 100%; height: 100%; }
+
+.wtitle { position: absolute; left: 0; top: 0; display: grid; justify-items: center; gap: 10px; text-align: center; color: var(--cream); visibility: hidden; will-change: transform, opacity; }
+.wtitle .serif { font-size: clamp(34px, 5vw, 76px); line-height: .98; }
+.wtitle--line .serif { font-size: clamp(26px, 3.4vw, 52px); font-style: italic; }
+.wtitle .mono { color: var(--cream-soft); }
+
+/* film slot */
+.film { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.film__frame {
+  --feather: 100%;
+  position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; overflow: hidden;
+  transform-origin: 50% 50%; background: var(--navy);
+  -webkit-mask-image: radial-gradient(ellipse 71% 71% at 50% 50%, #000 var(--feather), transparent 100%);
+  mask-image: radial-gradient(ellipse 71% 71% at 50% 50%, #000 var(--feather), transparent 100%);
+}
+.film__frame > img, .film__frame > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.film[data-layer='first'] .film__plate--first,
+.film[data-layer='video'] .film__video,
+.film[data-layer='last'] .film__plate--last { opacity: 1; }
+.film__note {
+  position: absolute; left: var(--pad); bottom: 22px; color: var(--cream-soft);
+  font-size: 9.5px; max-width: 34ch;
+}
+.journey[data-act='entry'] .film__note, .journey[data-act='exit'] .film__note { opacity: 0; }
+
+/* controls */
+.journey__knob-hit { position: absolute; border-radius: 50%; cursor: pointer; z-index: 4; }
+.journey__knob-hit:focus-visible { outline: 1px solid var(--cream); outline-offset: 4px; }
+.journey__hint {
+  position: absolute; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: grid; justify-items: center; gap: 10px; color: var(--cream); z-index: 4; pointer-events: none;
+}
+.journey__hint svg { width: 26px; height: 26px; }
+.journey__hint .mono { color: var(--cream-soft); font-size: 9.5px; }
+.journey__skip {
+  position: absolute; right: var(--pad); bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 4;
+  color: var(--cream-soft); font-size: 9.5px; padding: 6px 0;
+  transition: color var(--dur-ui);
+}
+.journey__skip:hover, .journey__skip:focus-visible { color: var(--cream); }
+.journey[data-act='exit'] .journey__skip { opacity: 0; pointer-events: none; }
+
+/* subtle grain — film stock, not noise */
+.journey__grain {
+  position: absolute; inset: -40px; pointer-events: none; z-index: 5; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); } 20% { transform: translate(-14px, 8px); } 40% { transform: translate(10px, -12px); }
+  60% { transform: translate(-6px, 16px); } 80% { transform: translate(16px, 4px); } 100% { transform: translate(0, 0); }
+}
+
+/* the shop sits under the stage's final viewport (margin set by JS) */
+.shop-open { position: relative; z-index: 1; }
+
+/* ---------- static journey: reduced motion / no JS ---------- */
+html:not(.js) .journey__stage, .journey-static .journey__stage {
+  position: relative; height: auto; contain: none; overflow: visible; background: var(--navy);
+}
+html:not(.js) .scene, .journey-static .scene { position: relative; height: 100vh; height: 100svh; }
+html:not(.js) .scene__door, .journey-static .scene__door { inset: 0; width: 100% !important; height: 100% !important; transform: none !important; visibility: visible !important; }
+html:not(.js) .door__plate--ajar, html:not(.js) .door__plate--light,
+.journey-static .door__plate--ajar, .journey-static .door__plate--light,
+.journey-static .door__knob, .journey-static .scene__layer, .journey-static .journey__hint,
+.journey-static .journey__knob-hit, .journey-static .journey__grain, html:not(.js) .journey__grain,
+html:not(.js) .journey__hint { display: none; }
+.journey-static .film { position: relative; visibility: visible; pointer-events: auto; aspect-ratio: 16 / 9; max-height: 100vh; }
+.journey-static .film__frame { width: 100% !important; height: 100% !important; -webkit-mask-image: none; mask-image: none; }
+.journey-static .film__note { position: absolute; }
+.journey-static .journey__skip { position: absolute; top: calc(100svh - 44px); bottom: auto; }
+.film__play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
+  padding: 14px 20px; border: 1px solid var(--cream); color: var(--cream); background: rgba(14, 27, 61, .4);
+}
+html:not(.js) .film { display: none; }
+.journey-static ~ .shop-open, html:not(.js) .shop-open { margin-top: 0 !important; }

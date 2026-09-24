@@ -13,6 +13,14 @@
 | [`V5-GAP-ANALYSIS.md`](./V5-GAP-ANALYSIS.md) | Honest map of v5 preview vs master |
 | [`PHASE-ROADMAP.md`](./PHASE-ROADMAP.md) | Phase 0→5 acceptance gates |
 
+## Production build
+
+| Doc | Role |
+|---|---|
+| [`PRODUCTION-ARCHITECTURE.md`](./PRODUCTION-ARCHITECTURE.md) | How the site is built: data, pages, journey, star, deploy, tests |
+| [`FILM-INTEGRATION.md`](./FILM-INTEGRATION.md) | Delivering and switching on the campaign film |
+| [`OPEN-DECISIONS.md`](./OPEN-DECISIONS.md) | Decisions waiting on people, with the working defaults |
+
 ## Earlier prototype notes (reference; superseded on conflict)
 
 | Doc | Role |

@@ -1,0 +1,30 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="announce" data-announce aria-live="off"><!-- @render announcements --></div>
+<header class="header" data-header>
+  <div class="header__bar wrap">
+    <a class="header__logo" href="/" aria-label="PabePabe — home">
+      <img class="header__logo-img header__logo-img--ink" src="/assets/brand/logo-night.webp" alt="PabePabe" width="348" height="89">
+      <img class="header__logo-img header__logo-img--cream" src="/assets/brand/logo-cream.webp" alt="" aria-hidden="true" width="348" height="89">
+    </a>
+    <nav class="header__nav" aria-label="Primary">
+      <ul>
+        <li><a class="ui" href="/collection.html" {{current:shop}}>Shop</a></li>
+        <li><a class="ui" href="/series.html" {{current:series}}>Series</a></li>
+        <li><a class="ui" href="/art-stories.html" {{current:stories}}>Art Stories</a></li>
+        <li><a class="ui" href="/about.html" {{current:about}}>About</a></li>
+      </ul>
+    </nav>
+    <div class="header__util">
+      <button class="ui header__search" type="button" data-open="search" aria-controls="search" aria-expanded="false">
+        <span class="header__util-label">Search</span>
+        <svg class="header__util-icon" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="5.8" cy="5.8" r="4.3" stroke="currentColor" stroke-width="1.2"/><path d="M9 9l4 4" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <button class="ui header__cart" type="button" data-open="cart" aria-controls="cart" aria-expanded="false">
+        <span class="header__util-label">Cart</span><span class="header__count" data-cart-count aria-label="items in cart">0</span>
+      </button>
+      <button class="icon-btn header__menu" type="button" data-open="menu" aria-controls="menu" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 1h16M0 9h16" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+    </div>
+  </div>
+</header>

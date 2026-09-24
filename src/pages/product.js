@@ -1,0 +1,226 @@
+import '../app/main.js';
+import { getProduct, related, catalogMeta } from '../lib/catalog.js';
+import { renderCard, stateLabel } from '../components/card.js';
+import { orbitMarkup, startStars } from '../components/star.js';
+import { addAndOpen } from '../app/cart-drawer.js';
+import { formatPrice, html, raw } from '../lib/format.js';
+import { SITE } from '../data/site.js';
+
+const params = new URLSearchParams(location.search);
+const product = getProduct(params.get('id') ?? '');
+const main = document.querySelector('[data-pdp]');
+
+const FRAME_LABEL = { object: 'Object', body: 'Body', world: 'World' };
+
+function variantStatus(p, v) {
+  if (!v.available) return 'Sold out';
+  if (v.preorder) return `Preorder${v.shipWindow ? ` · ships ${v.shipWindow}` : ''}`;
+  if (p.leadTime) return p.leadTime;
+  return 'Available · ships from Hong Kong';
+}
+
+function buyLabel(v) {
+  if (!v.available) return 'Sold out';
+  if (v.preorder) return 'Preorder';
+  return 'Add to cart';
+}
+
+function defaultVariant(p) {
+  const fromUrl = p.variants.find(v => String(v.id) === params.get('variant'));
+  return fromUrl ?? p.variants.find(v => v.available && !v.preorder) ?? p.variants.find(v => v.available) ?? p.variants[0];
+}
+
+function frame(img, i, p) {
+  return html`
+    <figure class="pdp__frame pdp__frame--${img.kind}" ${raw(i === 0 ? 'data-lead' : '')}>
+      <img src="${img.src}" srcset="${img.srcset}" sizes="${i === 0 ? '(max-width: 900px) 88vw, 58vw' : '(max-width: 900px) 88vw, 29vw'}" width="${img.w}" height="${img.h}"
+        alt="${i === 0 ? `${p.name}` : `${p.name}, view ${i + 1}`}" ${raw(i === 0 ? 'fetchpriority="high"' : 'loading="lazy"')} decoding="async">
+      <figcaption class="pdp__frame-label mono">${FRAME_LABEL[img.kind] ?? ''} — ${String(i + 1).padStart(2, '0')}</figcaption>
+      ${raw(i === 0 && p.notable ? orbitMarkup(p.id) : '')}
+    </figure>`;
+}
+
+function specRows(p) {
+  const d = p.details;
+  const rows = [
+    ['Exhibition', `${p.collection.number} — ${p.collection.title}`],
+    ['Series', p.series.name],
+    ['Dimensions', d.dimensions],
+    ['Expands', d.expands],
+    ['Materials', d.materials],
+    ['Closure', d.closure],
+    ['Strap', d.strap],
+    ['Handle', d.handle],
+    ['Fits', d.fits],
+    ['Weight', d.weight],
+    ['Note', d.note],
+  ].filter(([, v]) => v);
+  return rows.map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`).join('');
+}
+
+function render(p) {
+  const v = defaultVariant(p);
+  const legend = p.optionNames.join(' / ');
+  main.innerHTML = html`
+    <article class="pdp">
+      <div class="pdp__gallery" data-gallery>${raw(p.images.gallery.map((img, i) => frame(img, i, p)).join(''))}</div>
+      <div class="pdp__info">
+        <nav class="pdp__crumbs mono" aria-label="Breadcrumb">
+          <a href="/collection.html">Objects</a><span aria-hidden="true">/</span>
+          <a href="/collection.html?series=${p.series.id}">${p.series.name}</a><span aria-hidden="true">/</span>
+          <a href="/collection.html?collection=${p.collection.id}">${p.collection.number}</a>
+        </nav>
+        <div>
+          <h1 class="pdp__title">${p.name}</h1>
+          <p class="pdp__line">${p.line}</p>
+        </div>
+        <div class="pdp__priceRow">
+          <span class="pdp__price" data-price>${formatPrice(v.priceCents)}</span>
+          <span class="mono pdp__stock" data-stock>${variantStatus(p, v)}</span>
+        </div>
+        <fieldset class="options" data-options>
+          <legend class="mono"><span>${legend}</span><span class="muted">${stateLabel(p)}</span></legend>
+          <div class="options__list">
+            ${raw(p.variants.map(opt => html`
+              <label class="option${opt.available ? '' : ' option--out'}${opt.preorder ? ' option--pre' : ''}">
+                <input type="radio" name="variant" value="${opt.id}" ${raw(opt.id === v.id ? 'checked' : '')}
+                  aria-label="${opt.name}${opt.available ? (opt.preorder ? ', preorder' : '') : ', sold out'}">
+                <span>${opt.name}</span>
+              </label>`).join(''))}
+          </div>
+        </fieldset>
+        <div class="pdp__buy" data-buy>
+          <button class="btn btn--full" type="button" data-add ${raw(v.available ? '' : 'disabled')}>${buyLabel(v)}</button>
+          <p class="mono pdp__note" data-buy-note>${v.available ? 'Checkout on pabepabeofficial.com. Duties may apply outside Hong Kong.' : 'This object has left the room. Restocks are announced on the mailing list.'}</p>
+        </div>
+        <p class="pdp__desc">${p.description}</p>
+        <div>
+          <details class="acc" open>
+            <summary class="ui">Details</summary>
+            <div class="acc__body"><dl class="spec">${raw(specRows(p))}</dl></div>
+          </details>
+          <details class="acc">
+            <summary class="ui">Materials &amp; care</summary>
+            <div class="acc__body">
+              <p>Leather is a natural material. Grain and tone vary from piece to piece, and the surface develops a patina with use — this is the point, not a flaw.</p>
+              <p>Keep it dry. If it gets wet, pat with a soft cloth and air-dry away from direct heat. Store stuffed, in its dust bag, away from direct sunlight.</p>
+              <p>Treat it as leather, not as the object it resembles.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary class="ui">Shipping &amp; returns</summary>
+            <div class="acc__body">
+              <p>Dispatched from Hong Kong and tracked worldwide. Orders delivered outside Hong Kong may be subject to import duties and taxes, payable by the recipient.</p>
+              <p><a class="link" href="/about.html#shipping">Full shipping and returns policy</a></p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </article>
+    <div class="pdp__dashes dashes" aria-hidden="true" data-dashes>${raw(p.images.gallery.map((_, i) => `<i${i === 0 ? ' class="is-on"' : ''}></i>`).join(''))}</div>
+    <div class="buybar" data-buybar>
+      <div><div class="buybar__name">${p.name}</div><div class="mono" data-buybar-meta>${v.name} · ${formatPrice(v.priceCents)}</div></div>
+      <button class="btn" type="button" data-add ${raw(v.available ? '' : 'disabled')}>${buyLabel(v)}</button>
+    </div>`;
+
+  let selected = v;
+  const lead = main.querySelector('[data-lead] img');
+  const leadOriginal = { src: lead.src, srcset: lead.srcset, w: lead.width, h: lead.height };
+
+  function select(variant) {
+    selected = variant;
+    main.querySelector('[data-price]').textContent = formatPrice(variant.priceCents);
+    main.querySelector('[data-stock]').textContent = variantStatus(p, variant);
+    main.querySelectorAll('[data-add]').forEach(b => {
+      b.disabled = !variant.available;
+      b.textContent = buyLabel(variant);
+    });
+    main.querySelector('[data-buy-note]').textContent = variant.available
+      ? 'Checkout on pabepabeofficial.com. Duties may apply outside Hong Kong.'
+      : 'This object has left the room. Restocks are announced on the mailing list.';
+    main.querySelector('[data-buybar-meta]').textContent = `${variant.name} · ${formatPrice(variant.priceCents)}`;
+    const img = variant.image ?? leadOriginal;
+    lead.srcset = img.srcset;
+    lead.src = img.src;
+    const q = new URLSearchParams(location.search);
+    q.set('variant', variant.id);
+    history.replaceState(null, '', `?${q}`);
+  }
+
+  main.querySelector('[data-options]').addEventListener('change', e => {
+    const next = p.variants.find(o => String(o.id) === e.target.value);
+    if (next) select(next);
+  });
+
+  main.addEventListener('click', e => {
+    if (!e.target.closest('[data-add]') || !selected.available) return;
+    addAndOpen(p.id, selected.id);
+  });
+
+  /* phone gallery: dashes follow the swipe */
+  const gallery = main.querySelector('[data-gallery]');
+  const dashes = [...main.querySelectorAll('[data-dashes] i')];
+  gallery.addEventListener('scroll', () => {
+    const i = Math.round(gallery.scrollLeft / (gallery.firstElementChild.offsetWidth + 1));
+    dashes.forEach((d, k) => d.classList.toggle('is-on', k === i));
+  }, { passive: true });
+
+  /* buy bar appears once the main button leaves the viewport */
+  const buybar = main.querySelector('[data-buybar]');
+  new IntersectionObserver(([entry]) => buybar.classList.toggle('is-on', !entry.isIntersecting && entry.boundingClientRect.top < 0))
+    .observe(main.querySelector('[data-buy]'));
+
+  startStars(main);
+}
+
+function renderRelated(p) {
+  const list = related(p);
+  const section = document.querySelector('[data-related]');
+  section.querySelector('[data-related-grid]').innerHTML = list.map((r, i) => renderCard(r, { index: i, sizes: '(max-width: 760px) 50vw, 33vw' })).join('');
+  section.querySelector('[data-related-link]').href = `/collection.html?series=${p.series.id}`;
+  section.hidden = false;
+  startStars(section);
+}
+
+function renderMeta(p) {
+  document.title = `${p.name} — ${p.series.name} — PabePabe`;
+  document.querySelector('meta[name=description]').content = `${p.line} ${p.details.dimensions ?? ''}`.trim();
+  document.querySelector('[data-canonical]').href = `${SITE.url}${p.href}`;
+  const ld = document.createElement('script');
+  ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.name,
+    brand: { '@type': 'Brand', name: 'PabePabe' },
+    description: p.description,
+    image: p.images.gallery.slice(0, 4).map(i => new URL(i.src, location.origin).href),
+    offers: p.variants.map(v => ({
+      '@type': 'Offer',
+      name: v.name,
+      price: (v.priceCents / 100).toFixed(2),
+      priceCurrency: catalogMeta.currency,
+      availability: `https://schema.org/${!v.available ? 'SoldOut' : v.preorder ? 'PreOrder' : 'InStock'}`,
+    })),
+  });
+  document.head.append(ld);
+}
+
+function renderMissing() {
+  document.title = 'Object not found — PabePabe';
+  main.innerHTML = html`
+    <div class="page-head">
+      <p class="page-head__eyebrow mono"><span>404</span><span>Object</span></p>
+      <h1 class="page-head__title serif">This object does not exist. Yet.</h1>
+      <p class="page-head__lede">It may have been renamed, or it may still be a drawing. The rest of the room is open.</p>
+      <p><a class="btn" href="/collection.html">See every object</a></p>
+    </div>`;
+}
+
+if (product) {
+  render(product);
+  renderRelated(product);
+  renderMeta(product);
+} else {
+  renderMissing();
+}

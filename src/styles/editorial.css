@@ -1,0 +1,47 @@
+/* Series index, Art Stories, About — exhibition literature. */
+
+.series-page { border-top: 1px solid var(--rule); }
+.series-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); border-bottom: 1px solid var(--rule); }
+.series-block__text { padding: clamp(24px, 3vw, 44px) var(--pad); display: grid; align-content: start; gap: 14px; border-right: 1px solid var(--rule); }
+.series-block__text .serif { font-size: var(--t-title-s); }
+.series-block__meta { display: flex; gap: 14px; color: var(--ink-soft); }
+.series-block .grid { border: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .series-block { grid-template-columns: 1fr; }
+  .series-block__text { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .series-block .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Art Stories: an archive on the night ground */
+.archive { background: var(--navy); color: var(--cream); }
+.archive .page-head__eyebrow, .archive .muted { color: var(--cream-soft); }
+.archive-entry { display: grid; grid-template-columns: 5em minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(16px, 3vw, 48px); padding: clamp(32px, 5vw, 72px) var(--pad); border-top: 1px solid var(--cream-rule); scroll-margin-top: calc(var(--head-h) + 12px); }
+.archive-entry__n { color: var(--cream-soft); }
+.archive-entry__text { display: grid; gap: 14px; align-content: start; max-width: 52ch; }
+.archive-entry__text h2 { font-size: var(--t-title-s); }
+.archive-entry__text p { color: var(--cream-soft); }
+.archive-entry__text .archive-entry__lede { color: var(--cream); font-size: var(--t-lede); line-height: 1.4; }
+.archive-entry__text a { color: var(--cream); justify-self: start; }
+.archive-entry__img { aspect-ratio: 4 / 5; overflow: hidden; background: rgba(245, 239, 221, .05); }
+.archive-entry__img img { width: 100%; height: 100%; object-fit: cover; }
+.archive-entry__objects { display: flex; gap: 8px; flex-wrap: wrap; }
+.archive-entry__objects a { font-family: var(--mono); font-size: var(--t-micro); text-transform: uppercase; letter-spacing: .04em; border: 1px solid var(--cream-rule); padding: 5px 8px; }
+.archive-entry__objects a:hover { border-color: var(--cream); }
+.archive__outro { padding: 72px var(--pad); border-top: 1px solid var(--cream-rule); display: grid; gap: 20px; justify-items: start; }
+.archive__outro .serif { font-size: var(--t-title-s); font-style: italic; }
+/* tiny irregular marks — editorial areas only */
+.marks { display: inline-block; width: 44px; height: 10px; color: var(--cream-soft); }
+@media (max-width: 860px) {
+  .archive-entry { grid-template-columns: 1fr; }
+  .archive-entry__img { order: -1; }
+}
+
+/* About */
+.prose { max-width: 62ch; display: grid; gap: 18px; font-size: 16px; line-height: 1.6; }
+.prose h2 { font-family: var(--serif); font-size: var(--t-title-s); line-height: 1; margin-top: 24px; }
+.prose h3 { font-size: var(--t-ui); font-weight: 600; letter-spacing: .07em; text-transform: uppercase; margin-top: 8px; }
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(24px, 5vw, 80px); padding: 0 var(--pad) 80px; }
+.about__img { position: sticky; top: calc(var(--head-h) + 20px); align-self: start; }
+.about__img img { width: 100%; }
+.about section { scroll-margin-top: calc(var(--head-h) + 12px); }
+@media (max-width: 860px) { .about { grid-template-columns: 1fr; } .about__img { position: static; } }

@@ -1,0 +1,156 @@
+import { test, expect } from '@playwright/test';
+import snapshot from '../../src/data/catalog.snapshot.json' with { type: 'json' };
+
+const HANDLES = snapshot.products.map(p => p.handle);
+
+test.describe('product routes', () => {
+  for (const handle of HANDLES) {
+    test(`PDP resolves: ${handle}`, async ({ page }) => {
+      const errors = [];
+      page.on('pageerror', e => errors.push(e.message));
+      await page.goto(`/product.html?id=${handle}`);
+      await expect(page.locator('.pdp__title')).toBeVisible();
+      await expect(page.locator('[data-price]')).toHaveText(/^HK\$\d/);
+      await expect(page.locator('.pdp__frame img').first()).toHaveJSProperty('complete', true);
+      expect(await page.locator('input[name=variant]').count()).toBeGreaterThan(0);
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test('unknown product shows a real not-found state', async ({ page }) => {
+    await page.goto('/product.html?id=not-a-bag');
+    await expect(page.getByRole('heading', { name: /does not exist/i })).toBeVisible();
+  });
+});
+
+test.describe('collection', () => {
+  test('cards resolve to their own product', async ({ page }) => {
+    await page.goto('/collection.html');
+    const cards = page.locator('.card');
+    await expect(cards).toHaveCount(HANDLES.length);
+    const first = cards.nth(3);
+    const id = await first.getAttribute('data-product');
+    await first.locator('.card__link').click();
+    await expect(page).toHaveURL(new RegExp(`id=${id}`));
+    await expect(page.locator('.pdp__title')).toBeVisible();
+  });
+
+  test('filters, sorts and deep-links', async ({ page }) => {
+    await page.goto('/collection.html');
+    await page.getByRole('button', { name: /^Sound Objects/ }).click();
+    await expect(page).toHaveURL(/series=sound/);
+    await expect(page.locator('.page-head__title')).toHaveText('Sound Objects');
+    const n = await page.locator('.card').count();
+    expect(n).toBeGreaterThan(3);
+
+    await page.locator('[data-sort]').selectOption('price-asc');
+    await expect(page).toHaveURL(/sort=price-asc/);
+    const prices = await page.locator('.card__price').allTextContents();
+    const values = prices.map(p => Number(p.replace(/[^\d]/g, '')));
+    expect(values).toEqual([...values].sort((a, b) => a - b));
+
+    await page.reload();
+    await expect(page.locator('.card')).toHaveCount(n);
+    await expect(page.locator('[data-sort]')).toHaveValue('price-asc');
+  });
+
+  test('empty state and reset', async ({ page }) => {
+    await page.goto('/collection.html?series=scenario&price=under-1000');
+    await expect(page.locator('[data-empty]')).toBeVisible();
+    await page.locator('[data-empty] [data-reset]').click();
+    await expect(page.locator('.card')).toHaveCount(HANDLES.length);
+  });
+
+  test('collection (exhibition) view', async ({ page }) => {
+    await page.goto('/collection.html?collection=sound-practice');
+    await expect(page.locator('.page-head__title')).toHaveText('Sound Practice');
+  });
+});
+
+test.describe('cart and checkout handoff', () => {
+  test('add, adjust, persist, hand off to Shopify', async ({ page }) => {
+    await page.goto('/product.html?id=ocarina-bag');
+    const variant = await page.locator('input[name=variant]:checked').inputValue();
+    await page.locator('.pdp__buy [data-add]').click();
+    const cart = page.getByRole('dialog', { name: 'Cart' });
+    await expect(cart).toBeVisible();
+    await expect(cart.locator('.cart-line')).toHaveCount(1);
+
+    await cart.getByRole('button', { name: /Increase quantity/ }).click();
+    await expect(cart.locator('.qty span')).toHaveText('2');
+    await expect(page.locator('[data-cart-count]').first()).toHaveText('2');
+
+    const href = await cart.locator('[data-checkout]').getAttribute('href');
+    expect(href).toBe(`https://pabepabeofficial.com/cart/${variant}:2?ref=pabepabe-site`);
+
+    await page.keyboard.press('Escape');
+    await expect(cart).toBeHidden();
+
+    await page.goto('/collection.html');
+    await expect(page.locator('[data-cart-count]').first()).toHaveText('2');
+    await page.locator('[data-open=cart]').first().click();
+    await page.getByRole('dialog', { name: 'Cart' }).getByRole('button', { name: 'Remove' }).click();
+    await expect(page.locator('[data-cart-empty]')).toBeVisible();
+  });
+
+  test('sold-out variants cannot be added', async ({ page }) => {
+    await page.goto('/product.html?id=horn-bag');
+    await expect(page.locator('.pdp__buy [data-add]')).toBeDisabled();
+    await expect(page.locator('.pdp__buy [data-add]')).toHaveText('Sold out');
+  });
+
+  test('variant selection deep-links and updates price', async ({ page }) => {
+    await page.goto('/product.html?id=knob-bag-large');
+    const pre = page.locator('.option', { hasText: 'Black' }).filter({ has: page.locator('input[aria-label*="preorder"]') });
+    await pre.click();
+    await expect(page.locator('[data-stock]')).toHaveText(/Preorder/);
+    await expect(page.locator('.pdp__buy [data-add]')).toHaveText('Preorder');
+    const url = page.url();
+    expect(url).toMatch(/variant=\d+/);
+    await page.goto(url);
+    await expect(page.locator('[data-stock]')).toHaveText(/Preorder/);
+  });
+});
+
+test.describe('search and navigation', () => {
+  test('search finds objects and synonyms', async ({ page }) => {
+    await page.goto('/collection.html');
+    await page.locator('[data-open=search]').first().click();
+    const input = page.getByLabel('Search the objects');
+    await expect(input).toBeFocused();
+    await input.fill('boot');
+    await expect(page.locator('[data-search-results] .card').first()).toBeVisible();
+    await input.fill('zzzz');
+    await expect(page.locator('[data-search-meta]')).toHaveText(/Nothing found/);
+  });
+
+  test('every internal link resolves @layout', async ({ page, request }) => {
+    const seen = new Set();
+    for (const path of ['/', '/collection.html', '/series.html', '/art-stories.html', '/about.html', '/product.html?id=knob-bag-large']) {
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+      const hrefs = await page.$$eval('a[href]', as => as.map(a => a.getAttribute('href')));
+      for (const href of hrefs) {
+        if (!href.startsWith('/') || href.startsWith('//')) continue;
+        const clean = href.split('#')[0];
+        if (!clean || seen.has(clean)) continue;
+        seen.add(clean);
+        const res = await request.get(clean);
+        expect(res.status(), clean).toBe(200);
+      }
+    }
+    expect(seen.size).toBeGreaterThan(20);
+  });
+
+  test('pages render without errors or horizontal overflow @layout', async ({ page }) => {
+    for (const path of ['/collection.html', '/series.html', '/art-stories.html', '/about.html', '/product.html?id=lyre-bag', '/404.html']) {
+      const errors = [];
+      page.on('pageerror', e => errors.push(e.message));
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow, path).toBeLessThanOrEqual(1);
+      expect(errors, path).toEqual([]);
+    }
+  });
+});

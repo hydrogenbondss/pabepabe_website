@@ -1,0 +1,49 @@
+/* PabePabe design tokens — docs/VISUAL-SYSTEM.md is the source.
+   Products supply the colour. The interface frames them. */
+:root {
+  /* core palette */
+  --navy: #0E1B3D;
+  --cream: #F5EFDD;
+  --ink: #141414;               /* near black: commerce interface */
+
+  /* derived only by opacity/mix — no new hues */
+  --cream-deep: #ECE4CD;        /* product tile ground */
+  --ink-soft: rgba(20, 20, 20, .62);
+  --rule: rgba(20, 20, 20, .16);
+  --rule-strong: rgba(20, 20, 20, .5);
+  --cream-soft: rgba(245, 239, 221, .66);
+  --cream-rule: rgba(245, 239, 221, .22);
+
+  /* type */
+  --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --serif: 'Instrument Serif', 'Times New Roman', serif;
+
+  --t-micro: 10.5px;            /* metadata, labels */
+  --t-ui: 12.5px;               /* nav, buttons, filters */
+  --t-body: 14px;
+  --t-lede: clamp(17px, 1.6vw, 21px);
+  --t-title: clamp(40px, 6.4vw, 96px);     /* serif exhibition titles */
+  --t-title-s: clamp(30px, 3.6vw, 52px);
+
+  /* space */
+  --pad: clamp(16px, 2.2vw, 32px);
+  --gap: clamp(12px, 1.4vw, 20px);
+  --head-h: 56px;
+  --announce-h: 30px;
+
+  /* motion: physical, slow, intentional */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --dur-ui: .22s;
+  --dur-slow: .7s;
+
+  --z-header: 50;
+  --z-overlay: 80;
+  --z-drawer: 90;
+  --z-toast: 100;
+}
+
+@media (max-width: 760px) {
+  :root { --head-h: 52px; }
+}

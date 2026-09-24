@@ -1,0 +1,318 @@
+{
+  "world/door-ajar": {
+    "sizes": {
+      "1400": [
+        1400,
+        781
+      ],
+      "2400": [
+        2400,
+        1340
+      ],
+      "m": [
+        1101,
+        1536
+      ]
+    }
+  },
+  "world/door-closed": {
+    "sizes": {
+      "1400": [
+        1400,
+        781
+      ],
+      "2400": [
+        2400,
+        1340
+      ],
+      "m": [
+        1101,
+        1536
+      ]
+    }
+  },
+  "world/sky-deep": {
+    "sizes": {
+      "base": [
+        1536,
+        1024
+      ]
+    }
+  },
+  "world/sky": {
+    "sizes": {
+      "m": [
+        1024,
+        1536
+      ],
+      "base": [
+        1536,
+        1024
+      ]
+    }
+  },
+  "cutouts/kalimba": {
+    "sizes": {
+      "base": [
+        386,
+        340
+      ]
+    }
+  },
+  "cutouts/knob-hardware": {
+    "sizes": {
+      "base": [
+        300,
+        298
+      ]
+    }
+  },
+  "cutouts/knob-large": {
+    "sizes": {
+      "base": [
+        721,
+        1387
+      ]
+    }
+  },
+  "cutouts/knob-mini": {
+    "sizes": {
+      "base": [
+        444,
+        459
+      ]
+    }
+  },
+  "cutouts/lyre": {
+    "sizes": {
+      "base": [
+        564,
+        604
+      ]
+    }
+  },
+  "cutouts/ocarina": {
+    "sizes": {
+      "base": [
+        566,
+        474
+      ]
+    }
+  },
+  "cutouts/rainboot": {
+    "sizes": {
+      "base": [
+        568,
+        507
+      ]
+    }
+  },
+  "cutouts/socket": {
+    "sizes": {
+      "base": [
+        562,
+        466
+      ]
+    }
+  },
+  "editorial/editorial-tiles": {
+    "sizes": {
+      "800": [
+        800,
+        1200
+      ],
+      "1600": [
+        1024,
+        1536
+      ]
+    }
+  },
+  "editorial/editorial-wall": {
+    "sizes": {
+      "800": [
+        800,
+        1000
+      ],
+      "1600": [
+        1024,
+        1280
+      ]
+    }
+  },
+  "editorial/hero-campaign": {
+    "sizes": {
+      "800": [
+        800,
+        1200
+      ],
+      "1600": [
+        1024,
+        1536
+      ]
+    }
+  },
+  "editorial/story-store": {
+    "sizes": {
+      "800": [
+        800,
+        624
+      ],
+      "1600": [
+        1400,
+        1092
+      ]
+    }
+  },
+  "body/knob-bag-large-b": {
+    "sizes": {
+      "600": [
+        600,
+        900
+      ],
+      "1200": [
+        821,
+        1231
+      ]
+    }
+  },
+  "body/knob-bag-large-c": {
+    "sizes": {
+      "600": [
+        600,
+        900
+      ],
+      "1200": [
+        821,
+        1231
+      ]
+    }
+  },
+  "body/knob-bag-large-d": {
+    "sizes": {
+      "600": [
+        600,
+        900
+      ],
+      "1200": [
+        881,
+        1321
+      ]
+    }
+  },
+  "body/knob-bag-small-b": {
+    "sizes": {
+      "600": [
+        600,
+        751
+      ],
+      "1200": [
+        960,
+        1202
+      ]
+    }
+  },
+  "body/lyre-bag-b": {
+    "sizes": {
+      "600": [
+        600,
+        800
+      ],
+      "1200": [
+        1024,
+        1365
+      ]
+    }
+  },
+  "body/ocarina-bag-b": {
+    "sizes": {
+      "600": [
+        600,
+        800
+      ],
+      "1200": [
+        1024,
+        1365
+      ]
+    }
+  },
+  "body/on-off-b": {
+    "sizes": {
+      "600": [
+        600,
+        800
+      ],
+      "1200": [
+        1024,
+        1365
+      ]
+    }
+  },
+  "body/rainboot-earpod-b": {
+    "sizes": {
+      "600": [
+        600,
+        860
+      ],
+      "1200": [
+        1024,
+        1467
+      ]
+    }
+  },
+  "body/socket-boston-large-b": {
+    "sizes": {
+      "600": [
+        600,
+        900
+      ],
+      "1200": [
+        1024,
+        1536
+      ]
+    }
+  },
+  "body/socket-boston-small-b": {
+    "sizes": {
+      "600": [
+        600,
+        900
+      ],
+      "1200": [
+        1024,
+        1536
+      ]
+    }
+  },
+  "brand/flower-cream": {
+    "sizes": {
+      "base": [
+        128,
+        80
+      ]
+    }
+  },
+  "brand/flower-night": {
+    "sizes": {
+      "base": [
+        128,
+        80
+      ]
+    }
+  },
+  "brand/logo-cream": {
+    "sizes": {
+      "base": [
+        1024,
+        263
+      ]
+    }
+  },
+  "brand/logo-night": {
+    "sizes": {
+      "base": [
+        1024,
+        263
+      ]
+    }
+  }
+}

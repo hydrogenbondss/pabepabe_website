@@ -1,0 +1,31 @@
+name: Catalog sync
+
+# Pulls prices, variants and availability from Shopify and opens a PR when
+# anything changed. Merging the PR deploys the new snapshot.
+on:
+  schedule:
+    - cron: '0 20 * * *' # 04:00 Hong Kong
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run sync:catalog
+      - run: npm test
+      - uses: peter-evans/create-pull-request@v6
+        with:
+          branch: chore/catalog-sync
+          commit-message: 'Sync catalog from Shopify'
+          title: 'Sync catalog from Shopify'
+          body: 'Automated nightly sync of prices, variants, availability and product photography.'

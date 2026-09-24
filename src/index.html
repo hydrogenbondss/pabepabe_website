@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-page="home">
+<head>
+<!-- @include head -->
+<title>PabePabe — Functional Surrealism</title>
+<meta name="description" content="PabePabe makes everyday objects into sculptural leather bags. Door knobs, rain boots, sockets and instruments — designed in Hong Kong since 2018.">
+<link rel="preload" as="image" href="/assets/world/door-closed-2400.webp" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/world/door-closed-m.webp" media="(max-width: 760px)" fetchpriority="high">
+<script>
+  /* Returning visitors and ?journey=0 start in the shop; ?journey=1 forces the door. */
+  (function () {
+    var q = new URLSearchParams(location.search), d = document.documentElement, seen = 0;
+    try { seen = +localStorage.getItem('pabe:journey:seen') || 0; } catch (e) {}
+    var returning = seen && Date.now() - seen < 2592e6;
+    if (q.get('journey') === '0' || (returning && q.get('journey') !== '1') || location.hash) d.classList.add('journey-skip');
+  })();
+</script>
+<script type="module" src="/pages/home.js"></script>
+</head>
+<body>
+<!-- @include header -->
+<main id="main">
+
+  <!-- ACT I–III: one stage, one camera. Door → dream world → campaign film. -->
+  <section class="journey" id="journey" aria-label="Entrance" data-journey>
+    <div class="journey__stage" data-stage>
+      <div class="scene" data-scene aria-hidden="true">
+        <div class="scene__sky" data-sky>
+          <picture>
+            <source media="(max-width: 760px)" srcset="/assets/world/sky-m.webp">
+            <img src="/assets/world/sky.webp" alt="" width="1536" height="1024" decoding="async">
+          </picture>
+          <img class="scene__sky-deep" data-sky-deep src="/assets/world/sky-deep.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+        </div>
+        <div class="scene__layer" data-stars></div>
+        <div class="scene__layer" data-objects></div>
+        <div class="scene__door" data-door>
+          <picture class="door__plate door__plate--light" data-door-light>
+            <source media="(max-width: 760px)" srcset="/assets/world/door-ajar-m.webp">
+            <img src="/assets/world/door-ajar-1400.webp" alt="" width="1400" height="781" decoding="async">
+          </picture>
+          <picture class="door__plate door__plate--ajar" data-door-ajar>
+            <source media="(max-width: 760px)" srcset="/assets/world/door-ajar-m.webp">
+            <img src="/assets/world/door-ajar-2400.webp" alt="" width="2400" height="1340" decoding="async">
+          </picture>
+          <picture class="door__plate door__plate--closed" data-door-closed>
+            <source media="(max-width: 760px)" srcset="/assets/world/door-closed-m.webp">
+            <img src="/assets/world/door-closed-2400.webp" alt="A door standing alone in a night sky, slightly open, light behind it" width="2400" height="1340" fetchpriority="high" decoding="async">
+          </picture>
+          <span class="door__knob" data-knob></span>
+        </div>
+      </div>
+
+      <!-- ACT III: the campaign film slot (src/experience/film-slot.js) -->
+      <div class="film" data-film>
+        <div class="film__frame" data-film-frame>
+          <img class="film__plate film__plate--first" data-film-first alt="" decoding="async">
+          <video class="film__video" data-film-video muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="PabePabe campaign film"></video>
+          <img class="film__plate film__plate--last" data-film-last alt="" decoding="async">
+        </div>
+        <p class="film__note mono" data-film-note hidden>Campaign film in production — development plate, not footage</p>
+      </div>
+
+      <button class="journey__knob-hit" type="button" data-enter aria-label="Enter — turn the knob"></button>
+      <div class="journey__hint" data-hint aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width=".8" opacity=".5"/><g data-hint-turn><circle cx="14" cy="14" r="7" fill="currentColor"/><path d="M14 14V8.5" stroke="#0E1B3D" stroke-width="1.8" stroke-linecap="round"/></g></svg>
+        <span class="mono">Scroll to enter</span>
+      </div>
+      <a class="journey__skip mono" href="#shop" data-skip>Skip to the shop</a>
+      <div class="journey__grain" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ACT IV: the shop. The campaign's final frame docks into this frame. -->
+  <section class="shop-open" id="shop" aria-labelledby="shop-open-title" data-shop-open>
+    <div class="shop-open__dock" data-film-dock>
+      <img data-dock-img alt="" decoding="async" loading="lazy">
+    </div>
+    <div class="shop-open__text">
+      <p class="mono shop-open__eyebrow"><span>Collection 10 — Living/Room</span><span>Now showing</span></p>
+      <h1 class="serif shop-open__title" id="shop-open-title">Household objects, rehomed as bags.</h1>
+      <div class="shop-open__object" data-dock-product></div>
+      <p class="shop-open__links"><a class="btn" href="/collection.html">Shop all objects</a><a class="link ui" href="/collection.html?collection=living-room">See Collection 10</a></p>
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="new-title">
+    <div class="section-head"><h2 id="new-title">New in the room</h2><a class="link ui" href="/collection.html?sort=newest">Everything new</a></div>
+    <div class="grid" data-home-new></div>
+  </section>
+
+  <section class="home-section notable" aria-labelledby="notable-title">
+    <div class="section-head notable__head">
+      <h2 id="notable-title">Currently notable</h2>
+      <p class="mono muted">The stars arrive when an object is in demand. They leave when it calms down.</p>
+    </div>
+    <div class="grid grid--3" data-home-notable></div>
+  </section>
+
+  <section class="home-section series-index" aria-labelledby="series-title">
+    <div class="section-head"><h2 id="series-title">The series</h2><a class="link ui" href="/series.html">All series</a></div>
+    <ol class="series-index__list" data-home-series></ol>
+  </section>
+
+  <section class="gallery-store" aria-labelledby="gallery-title">
+    <picture class="gallery-store__img">
+      <img src="/assets/editorial/story-store-1600.webp" srcset="/assets/editorial/story-store-800.webp 800w, /assets/editorial/story-store-1600.webp 1400w" sizes="(max-width: 860px) 100vw, 50vw" width="1400" height="1092" alt="A KNOB bag resting in a yellow bowl at the Gallery+Store" loading="lazy" decoding="async">
+    </picture>
+    <div class="gallery-store__text">
+      <p class="mono">Gallery+Store — Central, Hong Kong</p>
+      <h2 class="serif" id="gallery-title">Part exhibition space, part shop.</h2>
+      <p>The Gallery+Store sits at G/F 62B Staunton Street, Central. We lend the room to artists for shows; the bags live among the work, priced and on the wall. Open Tuesday to Sunday, 14:00–19:00. Walk-ins welcome.</p>
+      <p class="muted">The door knob on the door is, as far as we know, just a door knob.</p>
+      <a class="link ui" href="/about.html#visit">Visit</a>
+    </div>
+  </section>
+
+  <section class="home-section stories-teaser" aria-labelledby="stories-title">
+    <div class="section-head"><h2 id="stories-title">Art Stories</h2><a class="link ui" href="/art-stories.html">The exhibition archive</a></div>
+    <div class="stories-teaser__list" data-home-stories></div>
+  </section>
+</main>
+<!-- @include footer -->
+<!-- @include overlays -->
+</body>
+</html>

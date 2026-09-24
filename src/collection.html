@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-page="shop">
+<head>
+<!-- @include head -->
+<title>Objects — PabePabe</title>
+<meta name="description" content="Every PabePabe object currently in production: door knobs, rain boots, sockets and instruments, remade as leather bags in Hong Kong.">
+<script type="module" src="/pages/collection.js"></script>
+</head>
+<body>
+<!-- @include header -->
+<main id="main">
+  <header class="page-head" data-collection-head>
+    <p class="page-head__eyebrow mono"><span>Objects</span></p>
+    <h1 class="page-head__title serif">All objects</h1>
+    <p class="page-head__lede">Every object currently in production. Each one a bag, however it appears.</p>
+  </header>
+
+  <div class="filters" data-filters>
+    <div class="filters__bar wrap" role="toolbar" aria-label="Filter by series">
+      <div data-series-chips style="display:contents"></div>
+      <span class="filters__sep" aria-hidden="true"></span>
+      <div class="filters__right">
+        <button class="chip" type="button" data-toggle-panel aria-expanded="false" aria-controls="filter-panel">Filter</button>
+        <label class="visually-hidden" for="sort">Sort</label>
+        <select class="select" id="sort" data-sort></select>
+        <span class="mono filters__count" data-count role="status"></span>
+      </div>
+    </div>
+    <div class="filters__panel wrap" id="filter-panel" data-panel>
+      <fieldset class="filters__group"><legend class="mono">Price</legend><div data-price-chips style="display:contents"></div></fieldset>
+      <fieldset class="filters__group"><legend class="mono">Availability</legend>
+        <button class="chip" type="button" data-available aria-pressed="false">Hide sold out</button>
+      </fieldset>
+      <fieldset class="filters__group"><legend class="mono">Reset</legend>
+        <button class="chip" type="button" data-reset>Clear all</button>
+      </fieldset>
+    </div>
+  </div>
+
+  <section class="grid" data-grid aria-label="Objects" aria-live="polite"></section>
+  <div class="empty" data-empty hidden>
+    <p class="lede">An empty room. Even for us, this is too minimal — try removing a filter.</p>
+    <button class="btn btn--line" type="button" data-reset>Clear filters</button>
+  </div>
+  <noscript><p class="empty lede">Filtering needs JavaScript. <a class="link" href="https://pabepabeofficial.com/collections/all">Browse every object on the store</a>.</p></noscript>
+</main>
+<!-- @include footer -->
+<!-- @include overlays -->
+</body>
+</html>
