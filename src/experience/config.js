@@ -32,15 +32,17 @@ const OBJECTS = {
   ocarina: cutout('ocarina', 'ocarina-bag', 'Ocarina Bag'),
   socket: cutout('socket', 'socket-boston-large', 'Socket Boston Large'),
   'knob-mini': cutout('knob-mini', 'knob-mini', 'KNOB Mini'),
+  /* Unlisted installation piece. No Shopify page — world object only.
+     Source: references/pb14-products/flute-boston/cream/IMG_5061.png */
+  'flute-boston': cutout('flute-boston', null, 'Flute Boston'),
 };
 
-/* Sparse star marks in depth. Scarcity: a handful, never a particle field. */
+/* One principal illustrated star. Not a field. */
 const STARS_DESKTOP = [
-  [-0.9, -0.34, 1.5, 12], [0.95, -0.28, 2.2, 9], [-0.62, 0.3, 2.8, 8], [0.7, 0.36, 3.4, 11],
-  [-0.3, -0.42, 4.1, 7], [0.4, -0.4, 4.8, 9], [-0.8, 0.1, 5.4, 10],
+  [0.34, -0.30, 2.42, 132],
 ];
 const STARS_MOBILE = [
-  [-0.3, -0.32, 1.6, 10], [0.28, -0.22, 2.4, 8], [-0.24, 0.3, 3.2, 9], [0.26, 0.34, 4.0, 8],
+  [0.28, -0.04, 2.4, 52],
 ];
 
 export const COMPOSITIONS = {
@@ -48,32 +50,29 @@ export const COMPOSITIONS = {
     segments: { door: 240, world: 340, entry: 90, film: 300, exit: 120 },
     worldDepth: 3.6, // camera travel through the world, after the door
     objects: [
-      { key: 'knob-large', x: -0.42, y: 0.02, z: 1.9, size: 0.5, orbit: true },
-      { key: 'lyre', x: 0.46, y: -0.1, z: 2.45, size: 0.34 },
-      { key: 'rainboot', x: -0.38, y: 0.2, z: 2.95, size: 0.3 },
-      { key: 'ocarina', x: 0.42, y: 0.14, z: 3.45, size: 0.34, ring: true },
-      { key: 'socket', x: -0.46, y: -0.08, z: 3.95, size: 0.32 },
-      { key: 'knob-mini', x: 0.34, y: -0.16, z: 4.35, size: 0.24 },
+      /* Cream monolith. Low, large, planted — architecture, not a floater. */
+      { key: 'flute-boston', x: 0.26, y: 0.06, z: 2.08, size: 0.56 },
+      /* Existing KNOB, passing close on the left as the camera moves on. */
+      { key: 'knob-large', x: -0.62, y: 0.06, z: 3.35, size: 0.62 },
+      { key: 'ocarina', x: 0.26, y: -0.02, z: 4.45, size: 0.24 },
     ],
     stars: STARS_DESKTOP,
     titles: [
-      { z: 1.45, x: 0, y: -0.2, kind: 'exhibition' },
-      { z: 3.1, x: 0, y: 0.26, kind: 'line' },
+      { z: 2.36, x: -0.58, y: -0.08, kind: 'poster', anchor: 'left' },
+      { z: 4.15, x: 0.12, y: 0.18, kind: 'editorial', anchor: 'left' },
     ],
   },
   mobile: {
     segments: { door: 170, world: 230, entry: 70, film: 240, exit: 100 },
     worldDepth: 3.0,
     objects: [
-      { key: 'knob-large', x: -0.1, y: 0.0, z: 1.9, size: 0.4, orbit: true },
-      { key: 'rainboot', x: 0.11, y: 0.1, z: 2.65, size: 0.22 },
-      { key: 'ocarina', x: -0.11, y: -0.08, z: 3.4, size: 0.24, ring: true },
-      { key: 'socket', x: 0.11, y: 0.05, z: 4.1, size: 0.22 },
+      { key: 'flute-boston', x: 0.0, y: 0.1, z: 2.04, size: 0.42 },
+      { key: 'knob-large', x: -0.08, y: 0.04, z: 3.4, size: 0.42 },
     ],
     stars: STARS_MOBILE,
     titles: [
-      { z: 1.4, x: 0, y: -0.24, kind: 'exhibition' },
-      { z: 3.0, x: 0, y: 0.3, kind: 'line' },
+      { z: 2.18, x: 0, y: -0.36, kind: 'poster', anchor: 'center' },
+      { z: 3.7, x: 0, y: 0.16, kind: 'editorial', anchor: 'center' },
     ],
   },
 };

@@ -51,6 +51,14 @@
       ]
     }
   },
+  "cutouts/flute-boston": {
+    "sizes": {
+      "base": [
+        422,
+        665
+      ]
+    }
+  },
   "cutouts/kalimba": {
     "sizes": {
       "base": [

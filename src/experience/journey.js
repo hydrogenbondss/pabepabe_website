@@ -20,6 +20,40 @@ const bell = (v, a, b, c, d) => smooth(range(v, a, b)) * (1 - smooth(range(v, c,
 
 const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pabe-star"/></svg>';
 
+/* Door camera. td 0→1 maps onto depth, ending just past the door plane (z = 1).
+   Immediate slope (first scroll moves), a hesitation, then a rush through. */
+function doorDepth(td) {
+  if (td < 0.16) {
+    const u = td / 0.16;
+    return 0.14 * (0.78 * u + 0.22 * u * u);
+  }
+  if (td < 0.34) {
+    const u = (td - 0.16) / 0.18;
+    return 0.14 + 0.08 * smooth(u);
+  }
+  const u = (td - 0.34) / 0.66;
+  return 0.22 + 0.86 * (u ** 1.55);
+}
+
+/* Settle into the first world frame, then travel. f(0) = 0, f(1) = 1. */
+function worldFraction(tw) {
+  const settle = 0.24;
+  if (tw <= settle) {
+    const u = tw / settle;
+    return 0.07 * (1 - (1 - u) ** 2);
+  }
+  const u = (tw - settle) / (1 - settle);
+  return 0.07 + 0.93 * (u * u * (1.15 - 0.15 * u));
+}
+
+/* One illustrated star: a slow wobble, then a pause, then it continues. */
+function starWobble(t, z) {
+  const period = 9.2;
+  const local = ((t * 0.85 + z) % period + period) % period;
+  const moving = local < 6.1 ? local : local < 7.7 ? 6.1 : local - 1.6;
+  return Math.sin(moving * 0.42) * 8.5 + Math.sin(moving * 0.16 + z) * 3.2;
+}
+
 export function initJourney({ root, film: filmConfig, product, onShop }) {
   const html = document.documentElement;
   const stage = root.querySelector('[data-stage]');
@@ -48,7 +82,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   const query = new URLSearchParams(location.search);
   const entryMechanism = ['push', 'object'].includes(query.get('entry')) ? query.get('entry') : filmConfig.entry.mechanism;
 
-  let mobile, comp, film, seg, vw, vh, cover, gapOff, knob, objects, stars, titles, entryObject;
+  let mobile, phone, layout, comp, film, seg, vw, vh, cover, gapOff, knob, objects, stars, titles, entryObject;
   let target = 0;
   let current = 0;
   let raf = 0;
@@ -101,9 +135,9 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     titles = comp.titles.map(t => {
       const node = document.createElement('div');
       node.className = `wtitle wtitle--${t.kind}`;
-      node.innerHTML = t.kind === 'exhibition'
-        ? '<span class="mono">Now showing</span><span class="serif">Collection 10 —<br>Living/Room</span>'
-        : '<span class="serif">Household objects,<br>rehomed as bags.</span>';
+      node.innerHTML = t.kind === 'poster'
+        ? '<span class="mono wtitle__meta">Collection 10</span><span class="wtitle__poster">Living<br>Room</span>'
+        : '<span class="serif wtitle__editorial">Household objects,<br>rehomed as bags.</span>';
       el.stars.append(node);
       return { ...t, node };
     });
@@ -126,10 +160,16 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   function measure() {
     vw = window.innerWidth;
     vh = window.innerHeight;
-    const nextMobile = vw <= 760;
-    const rebuild = nextMobile !== mobile || !comp;
-    mobile = nextMobile;
-    comp = COMPOSITIONS[mobile ? 'mobile' : 'desktop'];
+    /* Phones use the cropped door plate. Portrait tablets share the phone
+       world (fewer, larger objects) but keep the wide door plate. */
+    const nextPhone = vw <= 760;
+    const nextLayout = (nextPhone || (vw < 1100 && vh > vw)) ? 'mobile' : 'desktop';
+    const rebuild = nextLayout !== layout || !comp;
+    const doorModeChanged = nextPhone !== phone;
+    phone = nextPhone;
+    layout = nextLayout;
+    mobile = phone;
+    comp = COMPOSITIONS[layout];
     if (!film) film = new FilmSlot(el.film, filmConfig, { mobile });
 
     const s = { ...comp.segments };
@@ -164,7 +204,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     if (rebuild) {
       buildMask();
       buildWorld();
-    }
+    } else if (doorModeChanged) buildMask();
     readScroll();
   }
 
@@ -204,18 +244,14 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     const tx = range(p, ...seg.exit);
     root.dataset.act = tx > 0 ? 'exit' : tf > 0 ? 'film' : te > 0 ? 'entry' : tw > 0 ? 'world' : 'door';
 
-    /* camera */
-    const doorZ = td < 0.55 ? 0.26 * smooth(td / 0.55) : 0.26 + 0.74 * ((td - 0.55) / 0.45) ** 1.6;
-    /* f(0)=0, f(1)=1, slope 1.25 → 0.5: enters the world at door speed, slows into the film */
-    const worldZ = comp.worldDepth * tw * (1.25 - 0.25 * tw * tw);
+    /* camera — weight, hesitation, rush through the plane, then settle */
+    const doorZ = doorDepth(td);
+    const worldZ = comp.worldDepth * worldFraction(tw);
     const entryZ = entryMechanism === 'push' ? 3 * inOut(te) : 0;
     const camZ = doorZ + worldZ + entryZ;
-    const aim = smooth(range(td, 0.12, 0.8));
-    const still = html.classList.contains('reduce-motion') ? 0 : 1;
-    const swayX = still * (Math.sin(t * 0.21) * 3 + Math.sin(t * 0.07 + 1) * 5) * (0.4 + 0.6 * smooth(tw));
-    const swayY = still * (Math.sin(t * 0.17 + 2) * 2 + Math.sin(t * 0.05) * 3);
-    const camX = gapOff.x * aim + swayX;
-    const camY = gapOff.y * aim + swayY;
+    const aim = smooth(range(td, 0.08, 0.7));
+    const camX = gapOff.x * aim;
+    const camY = gapOff.y * aim;
 
     /* ACT I — door */
     const dzDoor = 1 - doorZ;
@@ -225,9 +261,9 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       const s = 1 / dzDoor;
       const [sx, sy] = project(0, 0, camX, camY, dzDoor);
       el.door.style.transform = `translate3d(${(sx - cover.w / 2).toFixed(2)}px, ${(sy - cover.h / 2).toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
-      /* a short swing beat, not a long dissolve (two leaf positions would ghost) */
-      el.closed.style.opacity = (1 - smooth(range(td, 0.4, 0.47))).toFixed(3);
-      el.light.style.opacity = (1 - smooth(range(td, 0.6, 0.88))).toFixed(3);
+      /* swing as the rush starts, so the world is seen through the gap */
+      el.closed.style.opacity = (1 - smooth(range(td, 0.36, 0.42))).toFixed(3);
+      el.light.style.opacity = (1 - smooth(range(td, 0.34, 0.42))).toFixed(3);
       el.knob.style.opacity = el.closed.style.opacity;
       const turn = -16 * smooth(range(td, 0, 0.12)) + knobHover;
       el.knob.style.transform = `rotate(${turn.toFixed(2)}deg)`;
@@ -261,10 +297,9 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
         continue;
       }
       o.node.style.visibility = 'visible';
-      const bob = still * Math.sin(t * 0.4 + o.seed) * 4;
-      const [sx, sy] = project(gapOff.x + o.x * vh, gapOff.y + o.y * vh + bob, camX, camY, dz);
-      const rot = still * Math.sin(t * 0.3 + o.seed) * 1.6;
-      o.node.style.transform = `translate3d(${(sx - o.w / 2).toFixed(1)}px, ${(sy - o.h / 2).toFixed(1)}px, 0) scale(${(1 / dz).toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
+      const [sx, sy] = project(gapOff.x + o.x * vh, gapOff.y + o.y * vh, camX, camY, dz);
+      o.node.style.transform = `translate3d(${(sx - o.w / 2).toFixed(1)}px, ${(sy - o.h / 2).toFixed(1)}px, 0) scale(${(1 / dz).toFixed(4)})`;
+      o.node.style.zIndex = String(Math.round(1000 - dz * 40));
       o.node.style.opacity = alpha.toFixed(3);
       o.label.style.opacity = bell(dz, 1.5, 1.1, 0.75, 0.5).toFixed(3);
       if (o.orbit) stepOrbit(o.orbit, t, dt);
@@ -276,19 +311,23 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       if (dz <= 0.3 || dz > 7) { s.node.style.visibility = 'hidden'; continue; }
       s.node.style.visibility = 'visible';
       const [sx, sy] = project(gapOff.x + s.x * vw, gapOff.y + s.y * vh, camX, camY, dz);
-      const size = clamp(s.size / dz, 4, 26);
-      s.node.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${(t * 6 + s.z * 40).toFixed(1)}deg)`;
+      const size = clamp(s.size / dz, 36, 200);
+      s.node.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${starWobble(t, s.z).toFixed(2)}deg)`;
       s.node.style.width = s.node.style.height = `${size.toFixed(1)}px`;
       s.node.style.opacity = (worldFade * smooth(range(dz, 7, 5)) * (1 - smooth(range(dz, 0.7, 0.3)))).toFixed(3);
     }
 
     for (const ti of titles) {
       const dz = ti.z - camZ;
-      const a = worldFade * bell(dz, 2.6, 1.8, 0.95, 0.55);
+      const a = worldFade * (ti.kind === 'poster'
+        ? bell(dz, 2.3, 1.5, 0.92, 0.52)
+        : bell(dz, 1.5, 1.12, 0.78, 0.48));
       if (a < 0.005) { ti.node.style.visibility = 'hidden'; continue; }
       ti.node.style.visibility = 'visible';
       const [sx, sy] = project(gapOff.x + ti.x * vh, gapOff.y + ti.y * vh, camX, camY, dz);
-      ti.node.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%) scale(${clamp(1 / dz, 0.55, 1.7).toFixed(3)})`;
+      const anchor = ti.anchor === 'left' ? 'translate(0, -50%)' : 'translate(-50%, -50%)';
+      ti.node.style.transformOrigin = ti.anchor === 'left' ? '0 50%' : '50% 50%';
+      ti.node.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) ${anchor} scale(${clamp(1 / dz, 0.7, 1.35).toFixed(3)})`;
       ti.node.style.opacity = a.toFixed(3);
     }
 
@@ -444,7 +483,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
 
   el.knobHit.addEventListener('pointerenter', () => { knobHover = -10; });
   el.knobHit.addEventListener('pointerleave', () => { knobHover = 0; });
-  el.knobHit.addEventListener('click', () => scrollToProgress(seg.world[0] + (seg.world[1] - seg.world[0]) * 0.08));
+  el.knobHit.addEventListener('click', () => scrollToProgress(seg.world[0] + (seg.world[1] - seg.world[0]) * 0.05));
   el.skip.addEventListener('click', e => {
     e.preventDefault();
     markSeen();

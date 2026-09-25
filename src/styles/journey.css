@@ -32,13 +32,13 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: 0; }
   position: absolute; border-radius: 50%; background-repeat: no-repeat;
   -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 71%);
   mask-image: radial-gradient(circle, #000 58%, transparent 71%);
-  transform-origin: 50% 50%; transition: transform .6s var(--ease-out);
+  transform-origin: 50% 50%;
 }
 
 /* world planes */
 .obj { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform, opacity; visibility: hidden; }
 /* moonlit grade: products lit by the same night as the sky, not pasted on it */
-.obj img { width: 100%; height: 100%; object-fit: contain; filter: brightness(.84) saturate(.9) contrast(1.03) drop-shadow(0 28px 34px rgba(4, 10, 26, .5)); }
+.obj img { width: 100%; height: 100%; object-fit: contain; filter: brightness(.84) saturate(.9) contrast(1.03) drop-shadow(0 16px 8px rgba(4, 10, 26, .48)); }
 .obj__label {
   position: absolute; left: 50%; top: calc(100% + 14px); transform: translateX(-50%);
   white-space: nowrap; color: var(--cream-soft); opacity: 0; font-size: 9.5px;
@@ -51,12 +51,23 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: 0; }
 .obj .orbit__star { width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; }
 
 .wstar { position: absolute; left: 0; top: 0; width: 10px; height: 10px; color: var(--cream); visibility: hidden; will-change: transform; }
-.wstar svg { width: 100%; height: 100%; }
+.wstar svg { width: 100%; height: 100%; display: block; }
 
-.wtitle { position: absolute; left: 0; top: 0; display: grid; justify-items: center; gap: 10px; text-align: center; color: var(--cream); visibility: hidden; will-change: transform, opacity; }
-.wtitle .serif { font-size: clamp(34px, 5vw, 76px); line-height: .98; }
-.wtitle--line .serif { font-size: clamp(26px, 3.4vw, 52px); font-style: italic; }
-.wtitle .mono { color: var(--cream-soft); }
+.wtitle { position: absolute; left: 0; top: 0; display: grid; justify-items: start; gap: 12px; text-align: left; color: var(--cream); visibility: hidden; will-change: transform, opacity; }
+.wtitle--poster { justify-items: start; }
+.wtitle__meta { color: var(--cream-soft); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+.wtitle__poster {
+  font-family: var(--sans); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(88px, 12vw, 176px); line-height: .74; letter-spacing: -.055em;
+}
+.wtitle__editorial {
+  font-weight: 400; font-style: normal; letter-spacing: .01em;
+  font-size: clamp(30px, 3.4vw, 54px); line-height: 1.12; max-width: 14ch;
+}
+@media (max-width: 760px) {
+  .wtitle__poster { font-size: clamp(58px, 16.5vw, 72px); }
+  .wtitle__editorial { font-size: clamp(26px, 6.4vw, 36px); }
+}
 
 /* film slot */
 .film { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }

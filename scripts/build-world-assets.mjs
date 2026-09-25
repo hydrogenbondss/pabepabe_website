@@ -65,6 +65,9 @@ const FLOOR_CLEANUP = {
   lyre: [110, 16, 0.3],
   'knob-mini': [100, 18, 0.25],
   kalimba: [100, 18, 0.25],
+  /* Cream leather sits near the default floor threshold. The source PNG
+     is already keyed (references/pb14-products/flute-boston/cream/IMG_5061.png). */
+  'flute-boston': [255, 0, 0],
 };
 
 async function removeFloor(file, name) {

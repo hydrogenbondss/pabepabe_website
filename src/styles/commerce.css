@@ -56,7 +56,7 @@
 
 /* ---------- surreal star orbit (merchandising) ---------- */
 .orbit { position: absolute; inset: 0; z-index: 2; pointer-events: none; color: var(--navy); }
-.orbit__star { position: absolute; left: 0; top: 0; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; will-change: transform; }
+.orbit__star { position: absolute; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; will-change: transform; }
 .orbit__star svg { width: 100%; height: 100%; }
 .orbit__star.is-behind { z-index: -1; }
 .orbit--world { color: var(--cream); }
