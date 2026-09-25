@@ -1,134 +1,169 @@
 # Phase Roadmap — Acceptance Gates
 
-**Canonical:** [`MASTER-CREATIVE-DIRECTION.md`](./MASTER-CREATIVE-DIRECTION.md) §§22–24  
-**Rule:** Do **not** advance until the current phase passes its acceptance criteria.  
-**Working rule:** Prefer restraint over effects; preserve PabePabe personality without sacrificing usability.
+**Canonical rule:** Do not advance until the current phase passes its acceptance criteria.
+**Creative rule:** Prefer PabePabe-specific decisions over generic “cool website” conventions.
 
 ---
 
 ## PHASE 0 — Creative Lock
 
-**Status:** Documentation package in progress / ready for human acknowledgement.
+**Status:** Existing Phase 0 documentation remains the foundation.
 
-### Deliver
+Deliver:
+- Homepage visual direction
+- Experience sequence
+- Film treatment
+- Transition principles
+- Star system
+- Typography
+- Palette
+- Motion rules
+- No-go list
 
-- Homepage visual direction  
-- Exact experience sequence  
-- Film treatment  
-- First-frame transition principles  
-- Final-frame transition principles  
-- Star system  
-- Typography  
-- Palette  
-- Motion rules  
-- No-go list  
+---
+
+## PHASE 1B — Signature Experience Direction
+
+**Status:** CURRENT.
+
+This is the creative gate immediately before broad visual implementation.
+
+### Source of truth
+
+- PHASE-1B-SIGNATURE-DIRECTION.md
+- PB14-CAMPAIGN-DIRECTION.md
+
+### Locked principles
+
+- The website is the first PabePabe object.
+- Surrealism comes primarily from PabePabe products, not digital effects.
+- One physical impossibility per composition.
+- Ordinary environment + one wrong thing + beautiful composition.
+- Door → world must feel like physical traversal.
+- World becomes larger, quieter and more architectural.
+- Camera-led motion; fewer constantly moving objects.
+- Typography becomes composition and architecture.
+- Star becomes sparse, hand-drawn and secondary.
+- PB14 campaign is real photography, not a fake web film.
+- Commerce becomes calmer without becoming generic.
 
 ### Acceptance
 
-- [x] Master brief in repo as source of truth  
-- [x] Actionable Phase 0 package docs exist  
-- [ ] Humans acknowledge open decisions (film assets / match-cut / scarcity SKUs)  
-- [ ] Explicit go to Phase 1  
+- [ ] Door threshold feels spatial, not like a crossfade.
+- [ ] First world composition is already fully authored.
+- [ ] World feels grand rather than cute.
+- [ ] At least one PB14 product is integrated as a physically believable but conceptually wrong object.
+- [ ] Typography has a visible point of view.
+- [ ] Star feels illustrated rather than UI-generated.
+- [ ] No generic “award-site” effects have been introduced.
+- [ ] Existing commerce and routing remain functional.
+- [ ] Desktop and mobile are both composed intentionally.
 
-**No major code implementation until this is coherent.**
-
-Docs: `PHASE-0-CREATIVE-LOCK.md`, `HOMEPAGE-SEQUENCE.md`, `FILM-TREATMENT.md`, `STAR-SYSTEM.md`, `VISUAL-SYSTEM.md`, `V5-GAP-ANALYSIS.md`.
+Do not proceed into broad page redesign until this gate passes.
 
 ---
 
 ## PHASE 1 — Technical Foundation
 
-### Deliver
+Deliver:
+- Canonical production codebase
+- Clean product data model
+- Routing
+- Asset structure
+- Reusable components
+- Responsive foundation
+- Deployment pipeline
 
-- Canonical production codebase  
-- Clean product data model  
-- Routing  
-- Asset structure  
-- Reusable components  
-- Responsive foundation  
-- Deployment pipeline  
+Acceptance:
 
-### Acceptance
+The project can be developed without depending on the old v5 loader architecture.
 
-The project can be developed **without depending on the old v5 loader architecture** (`boot.js` rehydrate, pinned CDN HTML, mystery CSS/JS bundles, disconnected Vercel core behaviour).
+LOCKED requirement:
 
-**LOCKED requirement:** one source → one build → one deploy.
+**one source → one build → one deploy**
 
 ---
 
 ## PHASE 2 — Homepage Experience
 
-### Build
+Build:
 
 **door → dream → film → shop**
 
-### Acceptance
+Acceptance:
 
-Transitions feel like **one continuous piece**.  
-Film feels native (not an inserted player).  
-Mobile preserves the same narrative with phone-specific composition.
+- Transitions feel like one continuous piece.
+- Campaign film feels native to the journey rather than inserted.
+- Final campaign frame can resolve naturally into commerce.
+- Mobile preserves the same narrative with phone-specific composition.
 
-Blocked if campaign film assets are missing — scaffold only with explicit human approval; do not fake Act III with `v5-journey.mp4`.
+The real campaign film is not available yet. Scaffold only with explicit approval; never use v5-journey.mp4 as the campaign.
 
 ---
 
 ## PHASE 3 — Commerce
 
-### Build
+Build:
+- Collection
+- Filtering / sorting
+- PDPs
+- Variants
+- Cart
+- Checkout handoff
+- Related products
+- Stock states
 
-- Collection  
-- Filtering / sorting  
-- PDPs  
-- Variants  
-- Cart  
-- Checkout handoff  
-- Related products  
-- Stock states  
+Acceptance:
 
-### Acceptance
-
-Every shopping path works independently.  
-Product routing is data-driven (no hardcoded single-product pages).
+Every shopping path works independently and product routing is data-driven.
 
 ---
 
 ## PHASE 4 — Visual Personality
 
-### Add
+Add:
+- Final star artwork + scarcity
+- Editorial typography
+- OBJECT / BODY / WORLD photography language
+- Art Stories as exhibition archive
+- 404 world moment
+- Micro-interactions
+- Final graphic vocabulary
 
-- Surreal stars (scarcity + wobble)  
-- Editorial moments  
-- Micro-interactions  
-- Refined copy  
-- Photography treatments (OBJECT / BODY / WORLD)  
-- Remaining graphic vocabulary  
-
-No feature added merely because it looks impressive.
-
----
-
-## PHASE 5 — Full QA
-
-### Test
-
-First visit · returning visit · deep links · mouse scroll · trackpad · mobile · tablet · desktop · reduced motion · slow network · all product pages · cart · filters · navigation · broken links · performance · accessibility  
-
-### Finished only when (§23)
-
-| Gate | Standard |
-|---|---|
-| **BRAND** | Unmistakably PabePabe |
-| **EXPERIENCE** | Homepage is one continuous journey |
-| **FILM** | Native to the site, not inserted |
-| **COMMERCE** | Frictionless shopping |
-| **PERSONALITY** | Own graphic / copy language |
-| **RESTRAINT** | Nothing exists only to show off tech |
-| **MEMORABILITY** | Visitor remembers entrance, world, film, strange products |
+No feature is added merely because it looks technically impressive.
 
 ---
 
-## Out of scope reminders
+## PHASE 5 — Full QA / Production Hardening
 
-- Phase 0: no Shopify theme build, no reinvented brand direction, no flashy effect pass.  
-- Do not polish around architectural problems — fix Phase 1 foundation first.  
-- Do not reinterpret the brand during implementation.
+Test:
+
+- First visit
+- Returning visit
+- Deep links
+- Mouse scroll
+- Trackpad
+- Desktop
+- Tablet
+- Mobile
+- Reduced motion
+- Slow network
+- Product pages
+- Filters
+- Cart
+- Navigation
+- Broken links
+- Performance
+- Accessibility
+- Visual regression
+
+### Final standard
+
+**BRAND:** unmistakably PabePabe  
+**EXPERIENCE:** one continuous journey  
+**FILM:** native to the site  
+**COMMERCE:** frictionless  
+**PERSONALITY:** own graphic / copy / motion language  
+**RESTRAINT:** no effect exists only to show off technology  
+**MEMORABILITY:** visitor remembers the entrance, world, film and objects  
+**CALLING CARD:** another designer could see the work and want to know who made it
