@@ -35,10 +35,14 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: 0; }
   transform-origin: 50% 50%;
 }
 
-/* world planes */
+/* world planes: architecture, objects, type and the star share one depth order */
+.scene__world { position: absolute; inset: 0; isolation: isolate; }
+.arch { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; visibility: hidden; }
 .obj { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform, opacity; visibility: hidden; }
 /* moonlit grade: products lit by the same night as the sky, not pasted on it */
 .obj img { width: 100%; height: 100%; object-fit: contain; filter: brightness(.84) saturate(.9) contrast(1.03) drop-shadow(0 16px 8px rgba(4, 10, 26, .48)); }
+/* resting on the ledge: its shadows are cast by the architecture */
+.obj--rest img { filter: brightness(.84) saturate(.9) contrast(1.03); }
 .obj__label {
   position: absolute; left: 50%; top: calc(100% + 14px); transform: translateX(-50%);
   white-space: nowrap; color: var(--cream-soft); opacity: 0; font-size: 9.5px;
@@ -54,18 +58,19 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: 0; }
 .wstar svg { width: 100%; height: 100%; display: block; }
 
 .wtitle { position: absolute; left: 0; top: 0; display: grid; justify-items: start; gap: 12px; text-align: left; color: var(--cream); visibility: hidden; will-change: transform, opacity; }
-.wtitle--poster { justify-items: start; }
-.wtitle__meta { color: var(--cream-soft); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+/* poster type is sized in world units (font-size set by the journey) */
+.wtitle--poster { justify-items: start; gap: .05em; }
+.wtitle__meta { color: var(--cream-soft); font-size: .048em; letter-spacing: .18em; text-transform: uppercase; }
 .wtitle__poster {
   font-family: var(--sans); font-weight: 700; text-transform: uppercase;
-  font-size: clamp(88px, 12vw, 176px); line-height: .74; letter-spacing: -.055em;
+  font-size: 1em; line-height: .74; letter-spacing: -.055em;
 }
 .wtitle__editorial {
   font-weight: 400; font-style: normal; letter-spacing: .01em;
   font-size: clamp(30px, 3.4vw, 54px); line-height: 1.12; max-width: 14ch;
 }
 @media (max-width: 760px) {
-  .wtitle__poster { font-size: clamp(58px, 16.5vw, 72px); }
+  .wtitle__meta { font-size: .1em; }
   .wtitle__editorial { font-size: clamp(26px, 6.4vw, 36px); }
 }
 
@@ -127,9 +132,10 @@ html:not(.js) .scene, .journey-static .scene { position: relative; height: 100vh
 html:not(.js) .scene__door, .journey-static .scene__door { inset: 0; width: 100% !important; height: 100% !important; transform: none !important; visibility: visible !important; }
 html:not(.js) .door__plate--ajar, html:not(.js) .door__plate--light,
 .journey-static .door__plate--ajar, .journey-static .door__plate--light,
-.journey-static .door__knob, .journey-static .scene__layer, .journey-static .journey__hint,
+.journey-static .door__knob, .journey-static .journey__hint,
 .journey-static .journey__knob-hit, .journey-static .journey__grain, html:not(.js) .journey__grain,
 html:not(.js) .journey__hint { display: none; }
+.journey__still { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--navy); }
 .journey-static .film { position: relative; visibility: visible; pointer-events: auto; aspect-ratio: 16 / 9; max-height: 100vh; }
 .journey-static .film__frame { width: 100% !important; height: 100% !important; -webkit-mask-image: none; mask-image: none; }
 .journey-static .film__note { position: absolute; }

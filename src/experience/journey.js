@@ -6,8 +6,9 @@
  * is the plane z = 1. Screen position = centre + (world − camera) / distance.
  * No section fades: the viewer travels.
  */
-import { DOOR, COMPOSITIONS, OBJECTS, FOG, DAMPING, JOURNEY_SEEN_KEY } from './config.js';
+import { DOOR, COMPOSITIONS, OBJECTS, FOG, ARCH_FOG, DAMPING, JOURNEY_SEEN_KEY } from './config.js';
 import { FilmSlot } from './film-slot.js';
+import { buildArchitecture, renderArchitecture } from './architecture.js';
 import { orbitMarkup, stepOrbit } from '../components/star.js';
 import { setHeaderOver } from '../app/header.js';
 
@@ -35,32 +36,30 @@ function doorDepth(td) {
   return 0.22 + 0.86 * (u ** 1.55);
 }
 
-/* Settle into the first world frame, then travel. f(0) = 0, f(1) = 1. */
-function worldFraction(tw) {
-  const settle = 0.24;
-  if (tw <= settle) {
-    const u = tw / settle;
-    return 0.07 * (1 - (1 - u) ** 2);
+/* Settle into the first world frame, then travel. f(0) = 0, f(1) = 1.
+   `share` is the part of the world depth covered while settling. */
+const SETTLE_AT = 0.24;
+function worldFraction(tw, share) {
+  if (tw <= SETTLE_AT) {
+    const u = tw / SETTLE_AT;
+    return share * (1 - (1 - u) ** 2);
   }
-  const u = (tw - settle) / (1 - settle);
-  return 0.07 + 0.93 * (u * u * (1.15 - 0.15 * u));
+  const u = (tw - SETTLE_AT) / (1 - SETTLE_AT);
+  return share + (1 - share) * (u * u * (1.15 - 0.15 * u));
 }
 
-/* One illustrated star: a slow wobble, then a pause, then it continues. */
-function starWobble(t, z) {
-  const period = 9.2;
-  const local = ((t * 0.85 + z) % period + period) % period;
-  const moving = local < 6.1 ? local : local < 7.7 ? 6.1 : local - 1.6;
-  return Math.sin(moving * 0.42) * 8.5 + Math.sin(moving * 0.16 + z) * 3.2;
-}
+/* Every world plane stacks by camera distance, architecture included. */
+const depthIndex = dz => String(Math.max(1, Math.round(20000 - dz * 1000)));
 
 export function initJourney({ root, film: filmConfig, product, onShop }) {
   const html = document.documentElement;
   const stage = root.querySelector('[data-stage]');
   const $ = s => root.querySelector(s);
   const el = {
+    scene: $('[data-scene]'),
     sky: $('[data-sky]'),
     skyDeep: $('[data-sky-deep]'),
+    world: $('[data-world]'),
     stars: $('[data-stars]'),
     objects: $('[data-objects]'),
     door: $('[data-door]'),
@@ -82,7 +81,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   const query = new URLSearchParams(location.search);
   const entryMechanism = ['push', 'object'].includes(query.get('entry')) ? query.get('entry') : filmConfig.entry.mechanism;
 
-  let mobile, phone, layout, comp, film, seg, vw, vh, cover, gapOff, knob, objects, stars, titles, entryObject;
+  let mobile, phone, layout, comp, film, seg, vw, vh, cover, gapOff, knob, objects, stars, titles, entryObject, arch;
   let target = 0;
   let current = 0;
   let raf = 0;
@@ -118,13 +117,21 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       const w = (h * def.w) / def.h;
       fig.style.width = `${w}px`;
       fig.style.height = `${h}px`;
-      fig.innerHTML = `<img src="${def.src}" alt="" width="${def.w}" height="${def.h}" decoding="async" loading="lazy">`
+      if (o.rest) fig.classList.add('obj--rest');
+      fig.innerHTML = `<img src="${def.src}" alt="" width="${def.w}" height="${def.h}" decoding="async" loading="${o.rest ? 'eager' : 'lazy'}">`
         + (o.orbit ? orbitMarkup(`world-${o.key}`, { variant: 'world' }) : '')
         + (o.ring ? '<span class="obj__ring"></span>' : '')
-        + `<figcaption class="obj__label mono">No. ${String(i + 1).padStart(2, '0')} — ${def.label}</figcaption>`;
+        + (o.rest ? '' : `<figcaption class="obj__label mono">No. ${String(i + 1).padStart(2, '0')} — ${def.label}</figcaption>`);
       el.objects.append(fig);
-      return { ...o, def, node: fig, orbit: fig.querySelector('[data-orbit]'), label: fig.querySelector('.obj__label'), ring: fig.querySelector('.obj__ring'), w, h, seed: i * 1.7 };
+      return { ...o, def, node: fig, orbit: fig.querySelector('[data-orbit]'), label: fig.querySelector('.obj__label'), ring: fig.querySelector('.obj__ring'), w, h, fog: o.rest ? ARCH_FOG : FOG };
     });
+    const rest = objects.find(o => o.rest);
+    arch = comp.architecture && rest
+      ? buildArchitecture(el.objects, comp.architecture, {
+        src: rest.def.src, x: rest.x, z: rest.z, height: rest.size,
+        halfWidth: (rest.size * rest.def.w) / rest.def.h / 2, depth: 0.06,
+      })
+      : null;
     stars = comp.stars.map(([x, y, z, size]) => {
       const node = document.createElement('span');
       node.className = 'wstar';
@@ -205,6 +212,8 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       buildMask();
       buildWorld();
     } else if (doorModeChanged) buildMask();
+    /* world-sized type, so it scales with the camera exactly like the wall that hides it */
+    for (const ti of titles) if (ti.size) ti.node.style.fontSize = `${(ti.size * vh).toFixed(1)}px`;
     readScroll();
   }
 
@@ -246,7 +255,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
 
     /* camera — weight, hesitation, rush through the plane, then settle */
     const doorZ = doorDepth(td);
-    const worldZ = comp.worldDepth * worldFraction(tw);
+    const worldZ = comp.worldDepth * worldFraction(tw, comp.settle);
     const entryZ = entryMechanism === 'push' ? 3 * inOut(te) : 0;
     const camZ = doorZ + worldZ + entryZ;
     const aim = smooth(range(td, 0.08, 0.7));
@@ -289,47 +298,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     el.skyDeep.style.opacity = smooth(range(tw, 0.5, 1)).toFixed(3);
     el.sky.style.opacity = (tf > 0 || tx > 0) ? '0' : '1';
 
-    for (const o of objects) {
-      const dz = o.z - camZ;
-      const alpha = worldFade * smooth(range(dz, FOG.far, FOG.farFull)) * (1 - smooth(range(dz, FOG.near, FOG.nearGone)));
-      if (dz <= FOG.nearGone || alpha < 0.005) {
-        o.node.style.visibility = 'hidden';
-        continue;
-      }
-      o.node.style.visibility = 'visible';
-      const [sx, sy] = project(gapOff.x + o.x * vh, gapOff.y + o.y * vh, camX, camY, dz);
-      o.node.style.transform = `translate3d(${(sx - o.w / 2).toFixed(1)}px, ${(sy - o.h / 2).toFixed(1)}px, 0) scale(${(1 / dz).toFixed(4)})`;
-      o.node.style.zIndex = String(Math.round(1000 - dz * 40));
-      o.node.style.opacity = alpha.toFixed(3);
-      o.label.style.opacity = bell(dz, 1.5, 1.1, 0.75, 0.5).toFixed(3);
-      if (o.orbit) stepOrbit(o.orbit, t, dt);
-      if (o.ring) o.ring.style.transform = `translate(-50%, -50%) rotate(${(-12 + Math.sin(t * 0.2 + o.seed) * 6).toFixed(2)}deg)`;
-    }
-
-    for (const s of stars) {
-      const dz = s.z - camZ;
-      if (dz <= 0.3 || dz > 7) { s.node.style.visibility = 'hidden'; continue; }
-      s.node.style.visibility = 'visible';
-      const [sx, sy] = project(gapOff.x + s.x * vw, gapOff.y + s.y * vh, camX, camY, dz);
-      const size = clamp(s.size / dz, 36, 200);
-      s.node.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${starWobble(t, s.z).toFixed(2)}deg)`;
-      s.node.style.width = s.node.style.height = `${size.toFixed(1)}px`;
-      s.node.style.opacity = (worldFade * smooth(range(dz, 7, 5)) * (1 - smooth(range(dz, 0.7, 0.3)))).toFixed(3);
-    }
-
-    for (const ti of titles) {
-      const dz = ti.z - camZ;
-      const a = worldFade * (ti.kind === 'poster'
-        ? bell(dz, 2.3, 1.5, 0.92, 0.52)
-        : bell(dz, 1.5, 1.12, 0.78, 0.48));
-      if (a < 0.005) { ti.node.style.visibility = 'hidden'; continue; }
-      ti.node.style.visibility = 'visible';
-      const [sx, sy] = project(gapOff.x + ti.x * vh, gapOff.y + ti.y * vh, camX, camY, dz);
-      const anchor = ti.anchor === 'left' ? 'translate(0, -50%)' : 'translate(-50%, -50%)';
-      ti.node.style.transformOrigin = ti.anchor === 'left' ? '0 50%' : '50% 50%';
-      ti.node.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) ${anchor} scale(${clamp(1 / dz, 0.7, 1.35).toFixed(3)})`;
-      ti.node.style.opacity = a.toFixed(3);
-    }
+    renderWorld(camX, camY, camZ, worldFade, t, dt);
 
     /* ACT III — film. Load ahead, from any direction (reloads, fast flicks, scrolling back up). */
     if (film.enabled && (tw > 0.4 || te > 0 || tf > 0 || tx > 0)) film.preload();
@@ -343,6 +312,62 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     setHeaderOver(!done && shopTop > 60);
     if (!seen && (tw > 0.15 || done)) markSeen();
     if (done) onShop?.();
+  }
+
+  function renderWorld(camX, camY, camZ, worldFade, t, dt) {
+    if (arch) {
+      const P = (x, y, z) => project(gapOff.x + x * vh, gapOff.y + y * vh, camX, camY, Math.max(z - camZ, 0.012));
+      const cam = { x: (camX - gapOff.x) / vh, y: (camY - gapOff.y) / vh, z: camZ };
+      const dz = arch.wall.z - camZ;
+      renderArchitecture(arch, P, cam, worldFade * smooth(range(dz, ARCH_FOG.far, ARCH_FOG.farFull)), depthIndex);
+    }
+
+    for (const o of objects) {
+      const dz = o.z - camZ;
+      const { far, farFull, near, nearGone } = o.fog;
+      const alpha = worldFade * smooth(range(dz, far, farFull)) * (1 - smooth(range(dz, near, nearGone)));
+      if (dz <= nearGone || alpha < 0.005) {
+        o.node.style.visibility = 'hidden';
+        continue;
+      }
+      o.node.style.visibility = 'visible';
+      const [sx, sy] = project(gapOff.x + o.x * vh, gapOff.y + o.y * vh, camX, camY, dz);
+      o.node.style.transform = `translate3d(${(sx - o.w / 2).toFixed(1)}px, ${(sy - o.h / 2).toFixed(1)}px, 0) scale(${(1 / dz).toFixed(4)})`;
+      o.node.style.zIndex = depthIndex(dz);
+      o.node.style.opacity = alpha.toFixed(3);
+      if (o.label) o.label.style.opacity = bell(dz, 1.5, 1.1, 0.75, 0.5).toFixed(3);
+      if (o.orbit) stepOrbit(o.orbit, t, dt);
+    }
+
+    /* the star is fixed in the sky; only the camera moves it */
+    for (const s of stars) {
+      const dz = s.z - camZ;
+      if (dz <= 0.3 || dz > 7) { s.node.style.visibility = 'hidden'; continue; }
+      s.node.style.visibility = 'visible';
+      const [sx, sy] = project(gapOff.x + s.x * vw, gapOff.y + s.y * vh, camX, camY, dz);
+      const size = clamp(s.size / dz, 36, 200);
+      s.node.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%) rotate(-9deg)`;
+      s.node.style.width = s.node.style.height = `${size.toFixed(1)}px`;
+      s.node.style.zIndex = depthIndex(dz);
+      s.node.style.opacity = (worldFade * smooth(range(dz, 7, 5)) * (1 - smooth(range(dz, 0.7, 0.3)))).toFixed(3);
+    }
+
+    for (const ti of titles) {
+      const dz = ti.z - camZ;
+      const a = worldFade * (ti.kind === 'poster'
+        ? bell(dz, 1.95, 1.45, 0.92, 0.52)
+        : bell(dz, 1.5, 1.12, 0.78, 0.48));
+      if (a < 0.005) { ti.node.style.visibility = 'hidden'; continue; }
+      ti.node.style.visibility = 'visible';
+      const [sx, sy] = project(gapOff.x + ti.x * vh, gapOff.y + ti.y * vh, camX, camY, dz);
+      const anchor = ti.anchor === 'left' ? 'translate(0, -50%)' : 'translate(-50%, -50%)';
+      /* world-sized type takes the true perspective scale so walls occlude it correctly */
+      const scale = ti.size ? 1 / dz : clamp(1 / dz, 0.7, 1.35);
+      ti.node.style.transformOrigin = ti.anchor === 'left' ? '0 50%' : '50% 50%';
+      ti.node.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) ${anchor} scale(${scale.toFixed(4)})`;
+      ti.node.style.zIndex = depthIndex(dz);
+      ti.node.style.opacity = a.toFixed(3);
+    }
   }
 
   function renderFilm(te, tf, tx, t) {
@@ -443,11 +468,22 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
 
   /* ---------- static (reduced motion) ---------- */
 
+  /* the settled first world frame, as one composed still under the door */
+  function renderStill() {
+    const still = document.createElement('div');
+    still.className = 'journey__still';
+    still.setAttribute('aria-hidden', 'true');
+    still.append(el.sky.cloneNode(true), el.world);
+    el.scene.after(still);
+    renderWorld(gapOff.x, gapOff.y, doorDepth(1) + comp.worldDepth * comp.settle, 1, 0, 0);
+  }
+
   function renderStaticJourney() {
     html.classList.add('journey-static');
     root.style.height = '';
     shopOpen.style.marginTop = '';
     setHeaderOver(false);
+    renderStill();
     if (film.enabled) film.renderStatic();
     else el.film.hidden = true;
   }

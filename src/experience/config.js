@@ -37,41 +37,88 @@ const OBJECTS = {
   'flute-boston': cutout('flute-boston', null, 'Flute Boston'),
 };
 
-/* One principal illustrated star. Not a field. */
+/* One principal illustrated star, far off in the opening. Not a field.
+   [x (vw), y (vh), z, size] */
 const STARS_DESKTOP = [
-  [0.34, -0.30, 2.42, 132],
+  [-1.07, 0.69, 4.6, 150],
 ];
 const STARS_MOBILE = [
-  [0.28, -0.04, 2.4, 52],
+  [-1.15, 0.19, 4.6, 120],
 ];
+
+/* The object that rests on the ledge sits a little in front of the wall, on
+   the ledge's top (y), so its base and the ledge project together. */
+function resting(arch, { key, x, size, gap }) {
+  return { key, x, y: arch.ledge.y - size / 2, z: arch.wall.z - gap, size, rest: true };
+}
+
+/* Architecture. The wall edge is traced with the wall on the right-hand side
+   of travel (screen y points down); `close` walks around the wall back to
+   the start, off frame. Tones are ambient + gain × moonlight. */
+const ARCH_TONES = {
+  faceTone: { ambient: 0.3, gain: 0.6 },
+  returnTone: { ambient: 0.08, gain: 1.15 },
+  topTone: { ambient: 0.2, gain: 0.95 },
+  lipTone: { ambient: 0.22, gain: 0.6 },
+};
+
+/* Desktop: the right jamb of an arch too large for the frame. It springs
+   into the soffit and leaves at the top; the ledge grows out of its face. */
+const ARCH_DESKTOP = {
+  ...ARCH_TONES,
+  wall: {
+    z: 2.52, depth: 0.55,
+    edge: [[0.4, 5], [0.34, 1.6], [0.24, 0.85], [0.165, 0.36], [0.145, 0.02], [0.11, -0.24],
+      [0.0, -0.44], [-0.2, -0.6], [-0.38, -0.86], [-0.5, -1.4], [-0.6, -5]],
+    close: [[9, -5], [9, 5]],
+  },
+  ledge: { y: 0.363, from: 0.19, to: 0.66, depth: 0.12, peak: 0.42, fullness: 1.1, lip: 0.036 },
+};
+
+/* Phone: the haunch of the same arch, cropped. The wall fills the lower
+   right; its edge sweeps up through the frame beside the type. */
+const ARCH_MOBILE = {
+  ...ARCH_TONES,
+  wall: {
+    z: 2.5, depth: 0.5,
+    edge: [[-0.62, 5], [-0.5, 1.2], [-0.36, 0.52], [-0.24, 0.26], [-0.12, 0.12], [-0.03, 0.0], [0.05, -0.14],
+      [0.13, -0.3], [0.24, -0.44], [0.42, -0.56], [0.8, -0.7], [3, -1.1]],
+    close: [[6, -1.1], [6, 5]],
+  },
+  ledge: { y: 0.463, from: -0.2, to: 0.27, depth: 0.1, peak: 0.46, fullness: 1.1, lip: 0.032 },
+};
 
 export const COMPOSITIONS = {
   desktop: {
     segments: { door: 240, world: 340, entry: 90, film: 300, exit: 120 },
     worldDepth: 3.6, // camera travel through the world, after the door
+    settle: 0.07, // share of worldDepth covered while settling into the first frame
+    architecture: ARCH_DESKTOP,
     objects: [
-      /* Cream monolith. Low, large, planted — architecture, not a floater. */
-      { key: 'flute-boston', x: 0.26, y: 0.06, z: 2.08, size: 0.56 },
-      /* Existing KNOB, passing close on the left as the camera moves on. */
+      resting(ARCH_DESKTOP, { key: 'flute-boston', x: 0.36, size: 0.4, gap: 0.085 }),
+      /* Existing KNOB, seen beyond the arch as the camera moves on. */
       { key: 'knob-large', x: -0.62, y: 0.06, z: 3.35, size: 0.62 },
       { key: 'ocarina', x: 0.26, y: -0.02, z: 4.45, size: 0.24 },
     ],
     stars: STARS_DESKTOP,
     titles: [
-      { z: 2.36, x: -0.58, y: -0.08, kind: 'poster', anchor: 'left' },
+      /* inside the arch, behind the jamb: the camera slides the wall off it */
+      { z: 2.74, x: -0.85, y: -0.19, size: 0.34, kind: 'poster', anchor: 'left' },
       { z: 4.15, x: 0.12, y: 0.18, kind: 'editorial', anchor: 'left' },
     ],
   },
   mobile: {
     segments: { door: 170, world: 230, entry: 70, film: 240, exit: 100 },
     worldDepth: 3.0,
+    settle: 0.07,
+    architecture: ARCH_MOBILE,
     objects: [
-      { key: 'flute-boston', x: 0.0, y: 0.1, z: 2.04, size: 0.42 },
+      resting(ARCH_MOBILE, { key: 'flute-boston', x: 0.04, size: 0.3, gap: 0.07 }),
       { key: 'knob-large', x: -0.08, y: 0.04, z: 3.4, size: 0.42 },
     ],
     stars: STARS_MOBILE,
     titles: [
-      { z: 2.18, x: 0, y: -0.36, kind: 'poster', anchor: 'center' },
+      { z: 2.7, x: -0.29, y: -0.33, size: 0.149, kind: 'poster', anchor: 'left' },
       { z: 3.7, x: 0, y: 0.16, kind: 'editorial', anchor: 'center' },
     ],
   },
@@ -83,6 +130,10 @@ export { OBJECTS };
 /* Tight on purpose: one or two objects are present at a time, and they
    leave before they grow past their source resolution. */
 export const FOG = { far: 1.75, farFull: 1.3, near: 0.62, nearGone: 0.42 };
+
+/* Architecture, and whatever rests on it, comes out of the night earlier
+   (it is seen through the door gap) and leaves by passing the frame edge. */
+export const ARCH_FOG = { far: 2.7, farFull: 1.7, near: 0.3, nearGone: 0.18 };
 
 /* Scroll damping: fraction of the remaining distance covered per 1/60 s.
    Lower = heavier camera. */
