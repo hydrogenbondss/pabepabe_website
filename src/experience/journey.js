@@ -6,7 +6,7 @@
  * is the plane z = 1. Screen position = centre + (world − camera) / distance.
  * No section fades: the viewer travels.
  */
-import { DOOR, COMPOSITIONS, OBJECTS, FOG, ARCH_FOG, PLATE_FOG, DAMPING, JOURNEY_SEEN_KEY } from './config.js';
+import { DOOR, COMPOSITIONS, OBJECTS, FOG, ARCH_FOG, DAMPING, JOURNEY_SEEN_KEY } from './config.js';
 import { FilmSlot } from './film-slot.js';
 import { buildArchitecture, renderArchitecture } from './architecture.js';
 import { orbitMarkup, stepOrbit } from '../components/star.js';
@@ -51,20 +51,13 @@ function worldCamera(tw, keys) {
   return { x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), z: lerp(a.z, b.z, u) };
 }
 
-/* Entry camera (the 'push' entry). No cut and no overlay: the camera keeps
-   the velocity the world ended with and eases to rest exactly one unit in
-   front of the film's first frame, which hangs in the world at that depth.
-   p(u) = end + v·(u − u²/2): same speed at u = 0, at rest at u = 1. */
-function entryCamera(te, keys, ratio) {
-  const end = worldCamera(1, keys);
-  const e = 1e-4;
-  const before = worldCamera(1 - e, keys);
-  const k = ratio * (te - te * te / 2);
-  return {
-    x: end.x + ((end.x - before.x) / e) * k,
-    y: end.y + ((end.y - before.y) / e) * k,
-    z: end.z + ((end.z - before.z) / e) * k,
-  };
+/* Rotation of the page plane about an in-plane line through q along u. */
+function hinge(q, u, deg) {
+  return new DOMMatrix().translate(q.x, q.y).rotateAxisAngle(u.x, u.y, 0, deg).translate(-q.x, -q.y);
+}
+/* +1 or −1: the sign that sends `probe` away from the viewer. */
+function awayFrom(q, u, probe) {
+  return hinge(q, u, 10).transformPoint(new DOMPoint(probe.x, probe.y, 0)).z < 0 ? 1 : -1;
 }
 
 /* One illustrated star: a slow wobble, then a pause, then it continues. */
@@ -101,6 +94,10 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     film: $('[data-film]'),
     filmFrame: $('[data-film-frame]'),
   };
+  el.shade = document.createElement('div');
+  el.shade.className = 'scene__shade';
+  el.shade.dataset.shade = '';
+  el.scene.append(el.shade);
   const shopOpen = document.querySelector('[data-shop-open]');
   const dock = document.querySelector('[data-film-dock]');
   const dockImg = document.querySelector('[data-dock-img]');
@@ -108,7 +105,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   const query = new URLSearchParams(location.search);
   const entryMechanism = ['push', 'object'].includes(query.get('entry')) ? query.get('entry') : filmConfig.entry.mechanism;
 
-  let mobile, phone, layout, comp, film, seg, vw, vh, cover, gapOff, knob, objects, stars, titles, entryObject, arch, plate;
+  let mobile, phone, layout, comp, film, seg, vw, vh, cover, gapOff, knob, objects, stars, titles, entryObject, arch, plate, surface;
   let target = 0;
   let current = 0;
   let raf = 0;
@@ -174,14 +171,18 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       return { ...t, node };
     });
 
-    /* the film's first frame, as a plane in the world (push entry) */
+    /* the film's first frame, behind the world surface (push entry) */
+    plate?.node.remove();
+    plate?.behind.remove();
     plate = null;
-    if (entryMechanism === 'push' && film.enabled) {
+    if (entryMechanism === 'push' && film.enabled && arch) {
       const node = document.createElement('figure');
       node.className = 'wplate';
       node.innerHTML = `<img src="${film.sources.firstFrame}" alt="" decoding="async">`;
-      el.objects.append(node);
-      plate = { node };
+      const behind = document.createElement('div');
+      behind.className = 'surface-behind';
+      el.scene.before(behind, node);
+      plate = { node, behind };
     }
 
     /* object-fill entry uses its own, larger copy of the object */
@@ -247,12 +248,8 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       buildMask();
       buildWorld();
     } else if (doorModeChanged) buildMask();
-    if (plate) {
-      /* one viewport at distance 1, centred where the entry camera comes to rest */
-      const end = entryCamera(1, comp.path.keys, entryRatio());
-      Object.assign(plate, { x: end.x, y: end.y, z: end.z + 1 });
-      Object.assign(plate.node.style, { width: `${vw}px`, height: `${vh}px` });
-    }
+    if (surface) dropSurface();
+    if (plate) Object.assign(plate.node.style, { width: `${vw}px`, height: `${vh}px` });
     readScroll();
   }
 
@@ -297,9 +294,12 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     const tx = range(p, ...seg.exit);
     root.dataset.act = tx > 0 ? 'exit' : tf > 0 ? 'film' : te > 0 ? 'entry' : tw > 0 ? 'world' : 'door';
 
-    /* camera — weight, hesitation, rush through the plane, then on through the world into the film */
+    /* camera — weight, hesitation, rush through the plane, then into the world.
+       In the entry the world holds where the camera left it; the camera's
+       travel from there on is carried by the surface (renderSurface). */
     const aim = smooth(range(td, 0.08, 0.7));
-    const wc = plate && te > 0 ? entryCamera(te, comp.path.keys, entryRatio())
+    const folding = plate && te > 0;
+    const wc = folding ? worldCamera(1, comp.path.keys)
       : tw > 0 ? worldCamera(tw, comp.path.keys) : null;
     const doorZ = doorDepth(td);
     const camZ = wc ? wc.z : doorZ;
@@ -336,14 +336,17 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     el.hintTurn.style.transformOrigin = '14px 14px';
 
     /* ACT II — world */
-    /* with the push entry nothing fades: the world passes behind the camera */
-    const worldFade = plate ? (tf > 0 || tx > 0 ? 0 : 1) : 1 - smooth(range(te, 0.55, 1));
-    const skyScale = 1.06 + camZ * 0.012;
-    el.sky.style.transform = `translate3d(${(-camX * 0.02).toFixed(1)}px, ${(-camY * 0.02 - camZ * 4).toFixed(1)}px, 0) scale(${skyScale.toFixed(4)})`;
-    el.skyDeep.style.opacity = smooth(range(tw, 0.5, 1)).toFixed(3);
-    el.sky.style.opacity = (tf > 0 || tx > 0) ? '0' : '1';
-
-    renderWorld(camX, camY, camZ, worldFade, t, dt);
+    if (folding && !surface) {
+      renderSky(camX, camY, camZ, 1, 1);
+      renderWorld(camX, camY, camZ, 1, t, 0);
+      buildSurface(camX, camY, camZ);
+    } else if (!folding) {
+      if (surface) dropSurface();
+      const worldFade = plate ? 1 : 1 - smooth(range(te, 0.55, 1));
+      renderSky(camX, camY, camZ, tw, (tf > 0 || tx > 0) ? 0 : 1);
+      renderWorld(camX, camY, camZ, worldFade, t, dt);
+    }
+    renderSurface(te, tf, tx);
 
     /* ACT III — film. Load ahead, from any direction (reloads, fast flicks, scrolling back up). */
     if (film.enabled && (tw > 0.4 || te > 0 || tf > 0 || tx > 0)) film.preload();
@@ -357,6 +360,138 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     setHeaderOver(!done && shopTop > 60);
     if (!seen && (tw > 0.15 || done)) markSeen();
     if (done) onShop?.();
+  }
+
+  function renderSky(camX, camY, camZ, tw, alpha) {
+    const skyScale = 1.06 + camZ * 0.012;
+    el.sky.style.transform = `translate3d(${(-camX * 0.02).toFixed(1)}px, ${(-camY * 0.02 - camZ * 4).toFixed(1)}px, 0) scale(${skyScale.toFixed(4)})`;
+    el.skyDeep.style.opacity = smooth(range(tw, 0.5, 1)).toFixed(3);
+    el.sky.style.opacity = String(alpha);
+  }
+
+  const clipPath = pts => `path("M${pts.map(p => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')}Z")`;
+
+  /* ---------- entry: the world becomes the surface that opens ----------
+     The world as last rendered is one painted surface. It leans as that one
+     sheet, then parts on the arch — wall and return one piece, sky and star
+     the other — about the arch's chord. Not a centre split. The navy slate
+     waits behind. */
+  function buildSurface(camX, camY, camZ) {
+    const w = comp.architecture.wall;
+    const projectAt = z => ([x, y]) => {
+      const [sx, sy] = project(gapOff.x + x * vh, gapOff.y + y * vh, camX, camY, Math.max(z - camZ, 0.012));
+      return { x: sx, y: sy };
+    };
+    const front = arch.edge.map(projectAt(w.z));
+    const back = arch.edge.map(projectAt(w.z + w.depth));
+    const seen = front.filter(q => q.x >= -80 && q.x <= vw + 80 && q.y >= -80 && q.y <= vh + 80);
+    const span = seen.length >= 2 ? seen : front;
+    const A = span[0], B = span[span.length - 1];
+    const len = Math.hypot(B.x - A.x, B.y - A.y) || 1;
+    const u = { x: (B.x - A.x) / len, y: (B.y - A.y) / len };
+    const H = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+    let n = { x: -u.y, y: u.x };
+    const rest = objects.find(o => o.rest);
+    const [rx, ry] = project(gapOff.x + rest.x * vh, gapOff.y + rest.y * vh, camX, camY, rest.z - camZ);
+    if ((rx - H.x) * n.x + (ry - H.y) * n.y < 0) n = { x: -n.x, y: -n.y };
+    const sideOf = p => (p.x - H.x) * n.x + (p.y - H.y) * n.y;
+    /* the whole plaster: face, the return that shows as the cream edge, and
+       the swell. The seam sits on the outer edge, against the sky. */
+    const outer = front.map((f, i) => (sideOf(back[i]) < sideOf(f) ? back[i] : f));
+    const wallPts = [...outer, ...w.close.map(projectAt(w.z))];
+    const frame = [{ x: 0, y: 0 }, { x: vw, y: 0 }, { x: vw, y: vh }, { x: 0, y: vh }];
+    const onSide = sign => frame.filter(p => sign * sideOf(p) >= -4);
+
+    const leaf = el.scene.cloneNode(true);
+    leaf.removeAttribute('data-scene');
+    el.scene.before(leaf);
+    for (const node of [leaf, el.scene]) node.classList.add('scene--leaf');
+
+    const e = 1e-4;
+    const m0 = ((worldCamera(1, comp.path.keys).z - worldCamera(1 - e, comp.path.keys).z) / e) * entryRatio();
+    const at = k => ({ x: H.x + n.x * k, y: H.y + n.y * k });
+    surface = {
+      leaf, shadeSky: leaf.querySelector('[data-shade]'), shadeWall: el.shade,
+      d0: w.z - camZ, m0, H, u, n,
+      wallClip: clipPath(wallPts),
+      skyClip: `path(evenodd, "M0 0H${vw}V${vh}H0Z${wallPts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('')}Z")`,
+      wallPts: [...outer, ...onSide(1)],
+      skyPts: [...outer, ...onSide(-1)],
+      frame,
+      openSky: awayFrom(H, u, at(-100)),
+      openWall: awayFrom(H, u, at(100)),
+    };
+  }
+
+  function dropSurface() {
+    surface.leaf.remove();
+    el.scene.classList.remove('scene--leaf', 'scene--off');
+    Object.assign(el.scene.style, { transform: '', clipPath: '', visibility: '' });
+    el.shade.style.opacity = '0';
+    surface = null;
+  }
+
+  /* camera travel through the entry: leaves the world at its own speed,
+     comes to rest one unit in front of the first frame */
+  function entryTravel(te) {
+    const S = comp.surface;
+    return S.travel * ((surface.m0 / S.travel) * te * (1 - te) ** 2 + inOut(range(te, S.lead, 1)));
+  }
+
+  function renderSurface(te, tf, tx) {
+    if (!plate) return;
+    const inEntry = surface && tf <= 0 && tx <= 0;
+    if (!inEntry) {
+      plate.node.style.visibility = plate.behind.style.visibility = 'hidden';
+      if (surface) {
+        el.scene.classList.add('scene--off');
+        surface.leaf.classList.add('scene--off');
+      }
+      return;
+    }
+    el.scene.classList.remove('scene--off');
+    surface.leaf.classList.remove('scene--off');
+    const S = comp.surface;
+    const c = entryTravel(te);
+    plate.node.style.visibility = plate.behind.style.visibility = 'visible';
+    plate.node.style.transform = `scale(${(1 / (1 + S.travel - c)).toFixed(5)})`;
+
+    /* approach, but stop short of the wall — it leaves by folding, not by
+       passing through the lens */
+    const near = Math.min(c, surface.d0 * 0.42);
+    const s = surface.d0 / Math.max(surface.d0 - near, 1e-3);
+    const pitch = S.pitch.deg * smooth(range(te, ...S.pitch.range)) * surface.openWall;
+    const openOf = part => part.deg * inOut(range(te, ...part.range));
+    const skyOpen = openOf(S.sky);
+    const wallOpen = openOf(S.wall);
+    const split = Math.max(skyOpen, wallOpen) > 0.8;
+    /* once the fold is obvious, each piece follows through off the frame */
+    const depart = (sign, part) => {
+      const k = Math.max(0, inOut(range(te, ...part.range)) - 0.42) / 0.58;
+      const d = k * k * 1.05 * Math.max(vw, vh);
+      return new DOMMatrix().translate(surface.n.x * sign * d, surface.n.y * sign * d);
+    };
+    const lens = new DOMMatrix().translate(vw / 2, vh / 2).scale(s)
+      .multiply(new DOMMatrix([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -1 / S.perspective, 0, 0, 0, 1]))
+      .translate(-vw / 2, -vh / 2);
+    const fold = deg => hinge(surface.H, surface.u, deg);
+    const sides = [
+      [surface.leaf, surface.shadeSky, surface.skyPts, depart(-1, S.sky).multiply(fold(pitch + skyOpen * surface.openSky)), skyOpen],
+      [el.scene, surface.shadeWall, surface.wallPts, depart(1, S.wall).multiply(fold(pitch + wallOpen * surface.openWall)), wallOpen],
+    ];
+    for (const [node, shade, pts, R, open] of sides) {
+      const M = lens.multiply(R);
+      const bounds = split ? pts : surface.frame;
+      const q = bounds.map(p => M.transformPoint(new DOMPoint(p.x, p.y, 0))).map(p => [p.x / p.w, p.y / p.w]);
+      const inFrame = Math.max(...q.map(p => p[0])) > 0 && Math.min(...q.map(p => p[0])) < vw
+        && Math.max(...q.map(p => p[1])) > 0 && Math.min(...q.map(p => p[1])) < vh;
+      node.classList.toggle('scene--off', !inFrame);
+      node.style.clipPath = split ? (node === el.scene ? surface.wallClip : surface.skyClip) : '';
+      if (!inFrame) continue;
+      node.style.transform = M.toString();
+      /* a heavy surface turning away from the moon loses its light */
+      shade.style.opacity = clamp(Math.sin(Math.min(open, 70) * Math.PI / 180) * 0.34, 0, 0.3).toFixed(3);
+    }
   }
 
   function renderWorld(camX, camY, camZ, worldFade, t, dt) {
@@ -394,19 +529,6 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       s.node.style.width = s.node.style.height = `${size.toFixed(1)}px`;
       s.node.style.zIndex = depthIndex(dz);
       s.node.style.opacity = (worldFade * smooth(range(dz, 7, 5)) * (1 - smooth(range(dz, 0.7, 0.3)))).toFixed(3);
-    }
-
-    if (plate) {
-      const dz = plate.z - camZ;
-      const a = worldFade * smooth(range(dz, PLATE_FOG.far, PLATE_FOG.farFull));
-      if (dz <= 0.05 || a < 0.005) plate.node.style.visibility = 'hidden';
-      else {
-        plate.node.style.visibility = 'visible';
-        const [sx, sy] = project(gapOff.x + plate.x * vh, gapOff.y + plate.y * vh, camX, camY, dz);
-        plate.node.style.transform = `translate3d(${(sx - vw / 2).toFixed(2)}px, ${(sy - vh / 2).toFixed(2)}px, 0) scale(${(1 / dz).toFixed(5)})`;
-        plate.node.style.zIndex = depthIndex(dz);
-        plate.node.style.opacity = a.toFixed(3);
-      }
     }
 
     for (const ti of titles) {

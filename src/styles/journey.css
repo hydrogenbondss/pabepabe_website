@@ -66,8 +66,15 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: 0; }
   .wtitle__editorial { font-size: clamp(26px, 6.4vw, 36px); }
 }
 
-/* the film's first frame as a plane in the world: the same image, framed the
-   same way as the film slot, so arriving at it is arriving in the film */
+/* entry: the painted world as one surface, then two leaves parted on the arch.
+   Descendants set their own visibility, so culling has to win over them. */
+.scene--leaf { transform-origin: 0 0; will-change: transform; backface-visibility: hidden; pointer-events: none; }
+.scene--off, .scene--off * { visibility: hidden !important; }
+.surface-behind { position: absolute; inset: 0; background: var(--navy); visibility: hidden; }
+.scene__shade { position: absolute; inset: 0; background: #040916; opacity: 0; pointer-events: none; }
+
+/* the film's first frame, waiting behind the surface: the same image, framed
+   the same way as the film slot, so arriving at it is arriving in the film */
 .wplate { position: absolute; left: 0; top: 0; margin: 0; overflow: hidden; background: var(--navy); transform-origin: 50% 50%; will-change: transform; visibility: hidden; }
 .wplate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 

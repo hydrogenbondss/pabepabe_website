@@ -45,7 +45,7 @@ export const SERIES = [
     id: 'furniture',
     name: 'Furniture Print',
     line: 'A chair and a table, flattened for travel.',
-    subline: 'From Collection 10: Living/Room.',
+    subline: 'From the current exhibition.',
     world: null,
     confirm: true,
   },

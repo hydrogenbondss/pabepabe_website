@@ -91,59 +91,70 @@ const ARCH_MOBILE = {
 
 /* World camera, keyed on world progress (0…1): x/y in vh from the door gap,
    z absolute. It starts where the door leaves it, pushes in close past the
-   resting object (discovery), eases back and left into the still, holds,
-   then travels on. It does not stop at the end: the entry carries the same
-   velocity on to the film's first frame (journey.js, entryCamera).
+   resting object (discovery), eases back and left into the still, then keeps
+   drifting forward. It does not stop: the entry carries that velocity on
+   while the world itself becomes the surface that opens (journey.js).
    `still` is the key the reduced-motion frame is taken from. */
 const PATH_DESKTOP = {
   keys: [
     { at: 0, x: 0, y: 0, z: 1.08 },
-    { at: 0.16, x: 0.16, y: 0.06, z: 1.88, ease: 'out' },
-    { at: 0.34, x: -0.05, y: -0.02, z: 1.45, ease: 'inOut' },
-    { at: 0.44, x: -0.06, y: -0.02, z: 1.5, ease: 'linear' },
-    { at: 1, x: -0.25, y: 0, z: 4.68, ease: 'in' },
+    { at: 0.284, x: 0.16, y: 0.06, z: 1.88, ease: 'out' },
+    { at: 0.61, x: -0.05, y: -0.02, z: 1.45, ease: 'inOut' },
+    { at: 1, x: -0.07, y: -0.02, z: 1.6, ease: 'linear' },
   ],
   still: 2,
 };
 const PATH_MOBILE = {
   keys: [
     { at: 0, x: 0, y: 0, z: 1.08 },
-    { at: 0.16, x: 0.05, y: 0.19, z: 1.95, ease: 'out' },
-    { at: 0.34, x: 0.02, y: 0, z: 1.34, ease: 'inOut' },
-    { at: 0.44, x: 0.02, y: 0, z: 1.39, ease: 'linear' },
-    { at: 1, x: -0.05, y: 0, z: 4.08, ease: 'in' },
+    { at: 0.264, x: 0.05, y: 0.19, z: 1.95, ease: 'out' },
+    { at: 0.557, x: 0.02, y: 0, z: 1.34, ease: 'inOut' },
+    { at: 1, x: 0.02, y: 0, z: 1.46, ease: 'linear' },
   ],
   still: 2,
 };
 
+/* Entry: the frozen world is one painted surface. `pitch` leans that whole
+   surface (entry-progress range and degrees). Then it parts on the arch —
+   `sky` and `wall` swing back about the arch's chord, the wall later and
+   less, and leave the frame. The camera travels `travel` z and comes to rest
+   one unit in front of the first frame. Phone: shorter, and the sky side
+   does most of the opening. */
+const SURFACE_DESKTOP = {
+  travel: 1.25, lead: 0.1, perspective: 780,
+  pitch: { range: [0.02, 0.2], deg: 7 },
+  sky: { range: [0.16, 0.58], deg: 64 },
+  wall: { range: [0.26, 0.68], deg: 52 },
+};
+const SURFACE_MOBILE = {
+  travel: 1.05, lead: 0.06, perspective: 640,
+  pitch: { range: [0.02, 0.14], deg: 4 },
+  sky: { range: [0.1, 0.46], deg: 68 },
+  wall: { range: [0.2, 0.48], deg: 32 },
+};
+
 export const COMPOSITIONS = {
   desktop: {
-    segments: { door: 240, world: 340, entry: 160, film: 300, exit: 120 },
+    segments: { door: 240, world: 190, entry: 300, film: 300, exit: 120 },
     path: PATH_DESKTOP,
+    surface: SURFACE_DESKTOP,
     architecture: ARCH_DESKTOP,
     objects: [
       resting(ARCH_DESKTOP, { key: 'flute-boston', x: 0.36, size: 0.4, gap: 0.042 }),
-      /* Existing KNOB, seen beyond the arch as the camera moves on. */
-      { key: 'knob-large', x: -0.62, y: 0.06, z: 3.35, size: 0.62 },
-      { key: 'ocarina', x: 0.26, y: -0.02, z: 4.45, size: 0.24 },
     ],
     stars: STARS_DESKTOP,
-    titles: [
-      { z: 4.15, x: 0.12, y: 0.18, kind: 'editorial', anchor: 'left' },
-    ],
+    titles: [],
   },
   mobile: {
-    segments: { door: 170, world: 230, entry: 120, film: 240, exit: 100 },
+    segments: { door: 170, world: 140, entry: 200, film: 240, exit: 100 },
     path: PATH_MOBILE,
+    surface: SURFACE_MOBILE,
     architecture: ARCH_MOBILE,
     objects: [
       resting(ARCH_MOBILE, { key: 'flute-boston', x: 0.04, size: 0.3, gap: 0.036 }),
-      { key: 'knob-large', x: -0.08, y: 0.04, z: 3.4, size: 0.42 },
     ],
     stars: STARS_MOBILE,
-    titles: [
-      { z: 3.7, x: 0, y: 0.16, kind: 'editorial', anchor: 'center' },
-    ],
+    titles: [],
   },
 };
 
@@ -153,11 +164,6 @@ export { OBJECTS };
 /* Tight on purpose: one or two objects are present at a time, and they
    leave before they grow past their source resolution. */
 export const FOG = { far: 1.75, farFull: 1.3, near: 0.62, nearGone: 0.42 };
-
-/* The film's first frame hangs at the end of the world and comes out of the
-   night like everything else; it never fades on the way in, so the frame the
-   camera arrives at is exactly the frame the film starts on. */
-export const PLATE_FOG = { far: 4.6, farFull: 3.2 };
 
 /* Architecture, and whatever rests on it, comes out of the night earlier
    (it is seen through the door gap) and leaves by passing the frame edge. */

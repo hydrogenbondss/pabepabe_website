@@ -221,7 +221,8 @@ export function searchProducts(query) {
   const terms = normalise(query).split(/\s+/).filter(Boolean);
   if (!terms.length) return [];
   const scored = PRODUCTS.map(p => {
-    const hay = normalise([p.name, p.series.name, p.collection.title, p.line, p.variants.map(v => v.name).join(' ')].join(' '));
+    const collectionName = p.collection.named === false ? '' : p.collection.title;
+    const hay = normalise([p.name, p.series.name, collectionName, p.line, p.variants.map(v => v.name).join(' ')].join(' '));
     let score = 0;
     for (const t of terms) {
       const alt = SYNONYMS[t];

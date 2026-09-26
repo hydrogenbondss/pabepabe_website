@@ -43,9 +43,15 @@ function renderHead() {
   let lede = 'Every object currently in production. Each one a bag, however it appears.';
   if (state.collection) {
     const c = COLLECTION_BY_ID[state.collection];
-    eyebrow = [c.number, c.status];
-    title = c.title;
-    lede = c.line;
+    if (c.named === false) {
+      eyebrow = [c.status];
+      title = c.line;
+      lede = c.text[0];
+    } else {
+      eyebrow = [c.number, c.status];
+      title = c.title;
+      lede = c.line;
+    }
   } else if (state.series.length === 1) {
     const s = SERIES_BY_ID[state.series[0]];
     eyebrow = ['Series', s.subline];

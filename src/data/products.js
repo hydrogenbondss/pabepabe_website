@@ -339,7 +339,7 @@ export const PRODUCTS = [
     series: 'furniture',
     collection: 'living-room',
     line: 'A chair or a table, printed on a bag that carries everything.',
-    description: 'From Living/Room: a net carry-all printed with a chair or a table, in case the room needs to travel. Polyester body, leather strap, room for the week’s shopping.',
+    description: 'A net carry-all printed with a chair or a table, in case the room needs to travel. Polyester body, leather strap, room for the week’s shopping.',
     details: { dimensions: 'L40 × W9 × H50 cm', materials: 'Polyester, split leather strap' },
     images: {
       card: ['0', '1'],

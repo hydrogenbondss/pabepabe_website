@@ -13,7 +13,7 @@ export const COLLECTIONS = [
     status: 'Now showing',
     line: 'Household objects, rehomed as bags.',
     text: [
-      'A door knob promoted to closure. A chair and a table, printed flat and carried. Living/Room is the current exhibition — the KNOB series in leather, suede and canvas, sized for the daily inventory.',
+      'A door knob promoted to closure. A chair and a table, printed flat and carried. The current exhibition is the KNOB series in leather, suede and canvas, sized for the daily inventory.',
       'Every piece opens, closes and carries. The room it lives in is up to you.',
     ],
     image: 'editorial/editorial-tiles',
