@@ -1,5 +1,5 @@
 /**
- * The homepage journey: DOOR → DREAM WORLD → CAMPAIGN FILM → SHOP.
+ * The homepage journey: DOOR → PLACE → DISCOVERY → WORLD BENDS → CAMPAIGN → SHOP.
  *
  * One scroll progress (damped, so the camera has weight) drives one
  * perspective camera. Everything on stage is a plane at a depth z; the door
@@ -147,7 +147,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
         + (o.ring ? '<span class="obj__ring"></span>' : '')
         + (o.rest ? '' : `<figcaption class="obj__label mono">No. ${String(i + 1).padStart(2, '0')} — ${def.label}</figcaption>`);
       el.objects.append(fig);
-      return { ...o, def, node: fig, orbit: fig.querySelector('[data-orbit]'), label: fig.querySelector('.obj__label'), ring: fig.querySelector('.obj__ring'), w, h, fog: o.rest ? ARCH_FOG : FOG };
+      return { ...o, def, node: fig, orbit: fig.querySelector('[data-orbit]'), label: fig.querySelector('.obj__label'), ring: fig.querySelector('.obj__ring'), w, h, fog: o.reveal || (o.rest ? ARCH_FOG : FOG) };
     });
     const rest = objects.find(o => o.rest);
     arch = comp.architecture && rest
@@ -365,7 +365,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   function renderSky(camX, camY, camZ, tw, alpha) {
     const skyScale = 1.06 + camZ * 0.012;
     el.sky.style.transform = `translate3d(${(-camX * 0.02).toFixed(1)}px, ${(-camY * 0.02 - camZ * 4).toFixed(1)}px, 0) scale(${skyScale.toFixed(4)})`;
-    el.skyDeep.style.opacity = smooth(range(tw, 0.5, 1)).toFixed(3);
+    el.skyDeep.style.opacity = smooth(range(tw, 0.04, 0.32)).toFixed(3);
     el.sky.style.opacity = String(alpha);
   }
 
@@ -391,8 +391,10 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     const u = { x: (B.x - A.x) / len, y: (B.y - A.y) / len };
     const H = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
     let n = { x: -u.y, y: u.x };
-    const rest = objects.find(o => o.rest);
-    const [rx, ry] = project(gapOff.x + rest.x * vh, gapOff.y + rest.y * vh, camX, camY, rest.z - camZ);
+    /* a point on the plaster, so the place opens along the arch even though
+       the bag stands in the opening, not on the wall */
+    const [ax, ay] = comp.architecture.anchor;
+    const [rx, ry] = project(gapOff.x + ax * vh, gapOff.y + ay * vh, camX, camY, w.z - camZ);
     if ((rx - H.x) * n.x + (ry - H.y) * n.y < 0) n = { x: -n.x, y: -n.y };
     const sideOf = p => (p.x - H.x) * n.x + (p.y - H.y) * n.y;
     /* the whole plaster: face, the return that shows as the cream edge, and
@@ -499,7 +501,14 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       const P = (x, y, z) => project(gapOff.x + x * vh, gapOff.y + y * vh, camX, camY, Math.max(z - camZ, 0.012));
       const cam = { x: (camX - gapOff.x) / vh, y: (camY - gapOff.y) / vh, z: camZ };
       const dz = arch.wall.z - camZ;
-      renderArchitecture(arch, P, cam, worldFade * smooth(range(dz, ARCH_FOG.far, ARCH_FOG.farFull)), depthIndex);
+      const placed = objects.find(o => o.rest);
+      let restAlpha = 0;
+      if (placed) {
+        const rdz = placed.z - camZ;
+        const { far, farFull, near, nearGone } = placed.fog;
+        restAlpha = worldFade * smooth(range(rdz, far, farFull)) * (1 - smooth(range(rdz, near, nearGone)));
+      }
+      renderArchitecture(arch, P, cam, worldFade * smooth(range(dz, ARCH_FOG.far, ARCH_FOG.farFull)), depthIndex, restAlpha);
     }
 
     for (const o of objects) {

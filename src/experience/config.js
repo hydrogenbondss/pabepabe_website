@@ -37,34 +37,39 @@ const OBJECTS = {
   'flute-boston': cutout('flute-boston', null, 'Flute Boston'),
 };
 
-/* One principal illustrated star, far off in the opening. Not a field.
-   [x (vw), y (vh), z, size] */
+/* One yellow star, in the night beyond the arch — above the recess, not
+   beside the bag. [x (vw), y (vh), z, size] */
 const STARS_DESKTOP = [
-  [-1.07, 0.69, 4.6, 150],
+  [-0.14, -0.46, 5.1, 96],
 ];
 const STARS_MOBILE = [
-  [-1.15, 0.19, 4.6, 120],
+  [-0.22, -0.62, 4.9, 78],
 ];
 
-/* The object that rests on the ledge sits a little in front of the wall, on
-   the ledge's top (y), so its base and the ledge project together. */
-function resting(arch, { key, x, size, gap }) {
-  return { key, x, y: arch.ledge.y - size / 2, z: arch.wall.z - gap, size, rest: true };
+/* The bag stands on the floor, a little in front of the pier, and stays out
+   of the fog until the camera has already entered the place. */
+const REVEAL = { far: 1.12, farFull: 0.9, near: 0.2, nearGone: 0.1 };
+function standing(arch, { key, x, size, inset }) {
+  return {
+    key, x, y: arch.floor.y - size / 2, z: arch.wall.z - inset, size,
+    rest: true, reveal: REVEAL,
+  };
 }
 
 /* Architecture. The wall edge is traced with the wall on the right-hand side
    of travel (screen y points down); `close` walks around the wall back to
-   the start, off frame. Tones are ambient + gain × moonlight. */
+   the start, off frame. Tones are ambient + gain × moonlight.
+   `floor` is the ground plane (y down). `recess` is the shadowed continuation
+   of the building through the opening: its top is where the night begins.
+   `anchor` is a point on the plaster, used to fold the place the right way. */
 const ARCH_TONES = {
   faceTone: { ambient: 0.3, gain: 0.6 },
   returnTone: { ambient: 0.08, gain: 1.15 },
 };
 
-/* The seat (`ledge`): the face swells out by `depth` along a tapered curve,
-   rolls over a `shoulder` and meets the face again `drop` below its top. */
-
 /* Desktop: the right jamb of an arch too large for the frame. It springs
-   into the soffit and leaves at the top; the seat swells out of its face. */
+   into the soffit, plants in the floor, and leaves the frame. The recess is
+   the same passage, further back — not a second arch. */
 const ARCH_DESKTOP = {
   ...ARCH_TONES,
   wall: {
@@ -73,11 +78,20 @@ const ARCH_DESKTOP = {
       [0.0, -0.44], [-0.2, -0.6], [-0.38, -0.86], [-0.5, -1.4], [-0.6, -5]],
     close: [[9, -5], [9, 5]],
   },
-  ledge: { y: 0.363, from: 0.2, to: 0.58, depth: 0.075, peak: 0.42, fullness: 2.2, shoulder: 0.02, drop: 0.13 },
+  floor: { y: 0.42, x0: -3.2, x1: 4.6 },
+  /* the other side of the passage: a plain dark mass, mostly off the left,
+     so the Art Nouveau pier stays the only monument. Edge travels downward
+     with the mass on its left. */
+  recess: {
+    z: 3.28, depth: 0.26,
+    edge: [[-1.0, -8], [-1.05, 8]],
+    close: [[-9, 6], [-9, -6]],
+  },
+  anchor: [1.4, 0],
 };
 
-/* Phone: the haunch of the same arch, cropped. The wall fills the lower
-   right; its edge sweeps up through the frame beside the type. */
+/* Phone: quieter. The same arch, less of the recess, a shorter ground.
+   Tablet portrait uses this composition. */
 const ARCH_MOBILE = {
   ...ARCH_TONES,
   wall: {
@@ -86,30 +100,38 @@ const ARCH_MOBILE = {
       [0.13, -0.3], [0.24, -0.44], [0.42, -0.56], [0.8, -0.7], [3, -1.1]],
     close: [[6, -1.1], [6, 5]],
   },
-  ledge: { y: 0.463, from: -0.17, to: 0.24, depth: 0.065, peak: 0.47, fullness: 2.2, shoulder: 0.018, drop: 0.11 },
+  floor: { y: 0.4, x0: -2.6, x1: 3.4 },
+  recess: {
+    z: 3.15, depth: 0.36,
+    edge: [[-0.55, -6], [-0.62, 0.1], [-0.7, 6]],
+    close: [[-7, 6], [-7, -6]],
+  },
+  anchor: [1.1, 0.1],
 };
 
 /* World camera, keyed on world progress (0…1): x/y in vh from the door gap,
-   z absolute. It starts where the door leaves it, pushes in close past the
-   resting object (discovery), eases back and left into the still, then keeps
-   drifting forward. It does not stop: the entry carries that velocity on
-   while the world itself becomes the surface that opens (journey.js).
-   `still` is the key the reduced-motion frame is taken from. */
+   z absolute. It leaves the door aimed through the gap, drifts into the
+   passage (architecture and night, the bag still in fog), then lets the bag
+   resolve without closing in on it, and keeps drifting. The entry carries
+   that velocity on while the place itself becomes the surface (journey.js).
+   `still` is the reduced-motion frame: the place, bag present, not cropped. */
 const PATH_DESKTOP = {
   keys: [
     { at: 0, x: 0, y: 0, z: 1.08 },
-    { at: 0.284, x: 0.16, y: 0.06, z: 1.88, ease: 'out' },
-    { at: 0.61, x: -0.05, y: -0.02, z: 1.45, ease: 'inOut' },
-    { at: 1, x: -0.07, y: -0.02, z: 1.6, ease: 'linear' },
+    { at: 0.24, x: -0.16, y: -0.06, z: 1.22, ease: 'out' },
+    { at: 0.48, x: -0.11, y: -0.02, z: 1.32, ease: 'inOut' },
+    { at: 0.74, x: -0.02, y: 0.02, z: 1.5, ease: 'inOut' },
+    { at: 0.9, x: -0.08, y: 0, z: 1.44, ease: 'inOut' },
+    { at: 1, x: -0.05, y: 0, z: 1.52, ease: 'linear' },
   ],
-  still: 2,
+  still: 4,
 };
 const PATH_MOBILE = {
   keys: [
     { at: 0, x: 0, y: 0, z: 1.08 },
-    { at: 0.264, x: 0.05, y: 0.19, z: 1.95, ease: 'out' },
-    { at: 0.557, x: 0.02, y: 0, z: 1.34, ease: 'inOut' },
-    { at: 1, x: 0.02, y: 0, z: 1.46, ease: 'linear' },
+    { at: 0.42, x: -0.05, y: -0.04, z: 1.24, ease: 'out' },
+    { at: 0.78, x: 0.01, y: 0.02, z: 1.44, ease: 'inOut' },
+    { at: 1, x: 0, y: 0.01, z: 1.5, ease: 'linear' },
   ],
   still: 2,
 };
@@ -140,7 +162,7 @@ export const COMPOSITIONS = {
     surface: SURFACE_DESKTOP,
     architecture: ARCH_DESKTOP,
     objects: [
-      resting(ARCH_DESKTOP, { key: 'flute-boston', x: 0.36, size: 0.4, gap: 0.042 }),
+      standing(ARCH_DESKTOP, { key: 'flute-boston', x: 0.02, size: 0.17, inset: 0.16 }),
     ],
     stars: STARS_DESKTOP,
     titles: [],
@@ -151,7 +173,7 @@ export const COMPOSITIONS = {
     surface: SURFACE_MOBILE,
     architecture: ARCH_MOBILE,
     objects: [
-      resting(ARCH_MOBILE, { key: 'flute-boston', x: 0.04, size: 0.3, gap: 0.036 }),
+      standing(ARCH_MOBILE, { key: 'flute-boston', x: -0.12, size: 0.125, inset: 0.12 }),
     ],
     stars: STARS_MOBILE,
     titles: [],

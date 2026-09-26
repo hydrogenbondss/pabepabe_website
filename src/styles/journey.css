@@ -41,7 +41,7 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: 0; }
 .obj { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform, opacity; visibility: hidden; }
 /* moonlit grade: products lit by the same night as the sky, not pasted on it */
 .obj img { width: 100%; height: 100%; object-fit: contain; filter: brightness(.84) saturate(.9) contrast(1.03) drop-shadow(0 16px 8px rgba(4, 10, 26, .48)); }
-/* resting on the ledge: its shadows are cast by the architecture */
+/* standing in the place: its contact is drawn with the floor */
 .obj--rest img { filter: brightness(.84) saturate(.9) contrast(1.03); }
 .obj__label {
   position: absolute; left: 50%; top: calc(100% + 14px); transform: translateX(-50%);
