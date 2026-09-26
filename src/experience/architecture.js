@@ -1,6 +1,6 @@
 /**
- * The dream architecture: one wall with an Art Nouveau edge, and one shallow
- * ledge that grows out of its face for an object to rest on.
+ * The dream architecture: one wall with an Art Nouveau edge, whose plaster
+ * swells out into a seat for an object to rest in.
  *
  * All geometry is in world space (config.js) and is re-projected by the
  * journey camera every frame, so parallax, occlusion and the widening wall
@@ -8,6 +8,8 @@
  * navy and cream, shaded once by a single moon (LIGHT).
  */
 const NAVY = [14, 27, 61];
+/* the middle of the ramp is stone, not a straight navy/cream mix (which reads lilac) */
+const STONE = [124, 125, 121];
 const CREAM = [245, 239, 221];
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -25,7 +27,8 @@ const RAY = LIGHT.map(c => -c);
 
 export function tone(t) {
   const k = Math.min(1, Math.max(0, t));
-  return `rgb(${NAVY.map((c, i) => Math.round(c + (CREAM[i] - c) * k)).join(',')})`;
+  const [a, b, u] = k < 0.5 ? [NAVY, STONE, k * 2] : [STONE, CREAM, k * 2 - 1];
+  return `rgb(${a.map((c, i) => Math.round(c + (b[i] - c) * u)).join(',')})`;
 }
 
 /* value of a surface with normal n under the moon */
@@ -110,16 +113,18 @@ export function buildArchitecture(layer, spec, rest) {
   /* ---- wall: face, return (its thickness), the shadows that fall on it ---- */
   const wallSvg = el('svg', { class: 'arch arch--wall', 'aria-hidden': 'true' }, layer);
   const defs = el('defs', {}, wallSvg);
-  const soft = el('filter', { id: `arch-soft-${uid}`, x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
-  el('feGaussianBlur', { stdDeviation: '5' }, soft);
   const sil = el('filter', { id: `arch-sil-${uid}`, x: '-10%', y: '-10%', width: '120%', height: '120%' }, defs);
   el('feFlood', { 'flood-color': tone(0.02) }, sil);
   el('feComposite', { in2: 'SourceAlpha', operator: 'in' }, sil);
   el('feGaussianBlur', { stdDeviation: '2.4' }, sil);
   const faceClip = el('clipPath', { id: `arch-face-${uid}` }, defs);
   const faceClipPath = el('path', {}, faceClip);
-  const aboveClip = el('clipPath', { id: `arch-above-${uid}` }, defs);
-  const aboveClipPath = el('path', {}, aboveClip);
+  /* the cast fades out as it comes down to the seat, instead of a cut line */
+  const fade = el('linearGradient', { id: `arch-fade-${uid}`, gradientUnits: 'userSpaceOnUse', x1: '0', x2: '0' }, defs);
+  el('stop', { offset: '0', 'stop-color': '#fff' }, fade);
+  el('stop', { offset: '1', 'stop-color': '#000' }, fade);
+  const above = el('mask', { id: `arch-above-${uid}`, maskUnits: 'userSpaceOnUse', x: '-20000', y: '-20000', width: '40000', height: '40000' }, defs);
+  el('rect', { x: '-20000', y: '-20000', width: '40000', height: '40000', fill: `url(#arch-fade-${uid})` }, above);
 
   /* the return is split into runs of one flat value step each, so the light
      turning around the arch reads as a few planes, not a gradient */
@@ -148,11 +153,12 @@ export function buildArchitecture(layer, spec, rest) {
   const face = el('path', { fill: tone(faceTone) }, wallSvg);
   const onFace = el('g', { 'clip-path': `url(#arch-face-${uid})` }, wallSvg);
   el('rect', { x: '-20000', y: '-20000', width: '40000', height: '40000', fill: `url(#arch-grain-${uid})` }, onFace);
-  const ledgeShadow = el('path', { fill: tone(0.015), opacity: '.62', filter: `url(#arch-soft-${uid})` }, onFace);
-  const castGroup = el('g', { 'clip-path': `url(#arch-above-${uid})` }, onFace);
+  const castGroup = el('g', { mask: `url(#arch-above-${uid})` }, onFace);
   const cast = el('image', { href: rest.src, preserveAspectRatio: 'none', filter: `url(#arch-sil-${uid})`, opacity: '.58' }, castGroup);
 
-  /* ---- ledge: lit top, its lip, and the object's contact on it ---- */
+  /* ---- the swelling: the wall's own plaster bulging out into a seat.
+     No front edge: its top rolls over a shoulder and curves back down into
+     the face, tapering to nothing at both ends. ---- */
   const ledgeSvg = el('svg', { class: 'arch arch--ledge', 'aria-hidden': 'true' }, layer);
   const ldefs = el('defs', {}, ledgeSvg);
   const contactSoft = el('filter', { id: `arch-contact-${uid}`, x: '-30%', y: '-60%', width: '160%', height: '220%' }, ldefs);
@@ -167,14 +173,17 @@ export function buildArchitecture(layer, spec, rest) {
   for (let i = 0; i <= N; i++) {
     const u = i / N;
     const x = ledge.from + (ledge.to - ledge.from) * u;
-    front.push([x, wall.z - ledge.depth * ledgeShape(u, ledge.peak, ledge.fullness)]);
+    const s = ledgeShape(u, ledge.peak, ledge.fullness);
+    front.push([x, wall.z - ledge.depth * s, s]);
   }
-  const lip = el('path', { fill: tone(shade([0, 0, -1], spec.lipTone)) }, ledgeSvg);
-  const top = el('path', { fill: tone(shade([0, -1, 0], spec.topTone)) }, ledgeSvg);
+  /* value steps just either side of the face, so it reads as the same plaster */
+  const corbel = el('path', { fill: tone(faceTone - 0.025) }, ledgeSvg);
+  const shoulder = el('path', { fill: tone(faceTone + 0.02) }, ledgeSvg);
+  const top = el('path', { fill: tone(faceTone) }, ledgeSvg);
   const onTop = el('g', { 'clip-path': `url(#arch-top-${uid})` }, ledgeSvg);
   const band = el('path', { fill: tone(0.02), opacity: '.5', filter: `url(#arch-contact-${uid})` }, onTop);
-  const contact = el('path', { fill: tone(0.0), opacity: '.62', filter: `url(#arch-contact-${uid})` }, onTop);
-  const occlusion = el('path', { fill: tone(0.0), opacity: '.85', filter: `url(#arch-tight-${uid})` }, onTop);
+  const contact = el('path', { fill: tone(0.04), opacity: '.5', filter: `url(#arch-contact-${uid})` }, onTop);
+  const occlusion = el('path', { fill: tone(0.04), opacity: '.78', filter: `url(#arch-tight-${uid})` }, onTop);
 
   /* shadow geometry, fixed by the light: how far a point travels to reach the wall */
   const gap = (wall.z - rest.z) * Z_VH;
@@ -183,8 +192,8 @@ export function buildArchitecture(layer, spec, rest) {
   const foot = rest.halfWidth * 0.9;
 
   return {
-    wall, ledge, rest, edge, returns, face, faceClipPath, aboveClipPath, ledgeShadow, cast, castOff, foot, grain,
-    front, lip, top, topClipPath, band, contact, occlusion,
+    wall, ledge, rest, edge, returns, face, faceClipPath, fade, cast, castOff, foot, grain,
+    front, corbel, shoulder, top, topClipPath, band, contact, occlusion,
     svgs: [wallSvg, ledgeSvg], wallSvg, ledgeSvg,
   };
 }
@@ -226,18 +235,9 @@ export function renderArchitecture(a, P, cam, alpha, zIndex) {
   const g = 0.7 / Math.max(dzWall, 0.012);
   a.grain.setAttribute('patternTransform', `translate(${ox.toFixed(1)} ${oy.toFixed(1)}) scale(${g.toFixed(4)})`);
 
-  /* the ledge's shadow on the wall below it */
-  const sh = [];
-  for (const [x] of a.front) sh.push(P(x, ledge.y, wall.z));
-  for (let i = a.front.length - 1; i >= 0; i--) {
-    const [x, z] = a.front[i];
-    const reach = ((wall.z - z) * Z_VH) / RAY[2];
-    sh.push(P(x + RAY[0] * reach, ledge.y + ledge.lip + RAY[1] * reach, wall.z));
-  }
-  a.ledgeShadow.setAttribute('d', path(sh));
-
   /* the object's silhouette, cast onto the wall above the ledge */
-  a.aboveClipPath.setAttribute('d', path([[-9, -9], [9, -9], [9, ledge.y], [-9, ledge.y]].map(([x, y]) => P(x, y, wall.z))));
+  a.fade.setAttribute('y1', P(rest.x, ledge.y - 0.08, wall.z)[1].toFixed(1));
+  a.fade.setAttribute('y2', P(rest.x, ledge.y, wall.z)[1].toFixed(1));
   const [cx0, cy0] = P(rest.x - rest.halfWidth + a.castOff[0], ledge.y - rest.height + a.castOff[1], wall.z);
   const [cx1, cy1] = P(rest.x + rest.halfWidth + a.castOff[0], ledge.y + a.castOff[1], wall.z);
   a.cast.setAttribute('x', cx0.toFixed(1));
@@ -253,10 +253,15 @@ export function renderArchitecture(a, P, cam, alpha, zIndex) {
   const topPath = path(topPts);
   a.top.setAttribute('d', topPath);
   a.topClipPath.setAttribute('d', topPath);
-  /* the lip: the ledge's thin front edge, following its curve */
-  a.lip.setAttribute('d', path([
+  /* shoulder rolls over; the corbel curves back into the face below */
+  const inset = (z, k) => z + (wall.z - z) * k;
+  a.shoulder.setAttribute('d', path([
     ...a.front.map(([x, z]) => P(x, ledge.y, z)),
-    ...a.front.slice().reverse().map(([x, z]) => P(x, ledge.y + ledge.lip, z)),
+    ...a.front.slice().reverse().map(([x, z, s]) => P(x, ledge.y + ledge.shoulder * s, inset(z, 0.2))),
+  ]));
+  a.corbel.setAttribute('d', path([
+    ...a.front.map(([x, z, s]) => P(x, ledge.y + ledge.shoulder * s, inset(z, 0.2))),
+    ...a.front.slice().reverse().map(([x, , s]) => P(x, ledge.y + ledge.drop * s, wall.z)),
   ]));
 
   /* contact: occlusion where the base meets the ledge, soft ellipse, cast band */

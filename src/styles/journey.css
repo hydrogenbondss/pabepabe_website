@@ -54,7 +54,7 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: 0; }
 }
 .obj .orbit__star { width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; }
 
-.wstar { position: absolute; left: 0; top: 0; width: 10px; height: 10px; color: var(--cream); visibility: hidden; will-change: transform; }
+.wstar { position: absolute; left: 0; top: 0; width: 10px; height: 10px; color: var(--star); visibility: hidden; will-change: transform; }
 .wstar svg { width: 100%; height: 100%; display: block; }
 
 .wtitle { position: absolute; left: 0; top: 0; display: grid; justify-items: start; gap: 12px; text-align: left; color: var(--cream); visibility: hidden; will-change: transform, opacity; }

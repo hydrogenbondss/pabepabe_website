@@ -58,12 +58,13 @@ function resting(arch, { key, x, size, gap }) {
 const ARCH_TONES = {
   faceTone: { ambient: 0.3, gain: 0.6 },
   returnTone: { ambient: 0.08, gain: 1.15 },
-  topTone: { ambient: 0.2, gain: 0.95 },
-  lipTone: { ambient: 0.22, gain: 0.6 },
 };
 
+/* The seat (`ledge`): the face swells out by `depth` along a tapered curve,
+   rolls over a `shoulder` and meets the face again `drop` below its top. */
+
 /* Desktop: the right jamb of an arch too large for the frame. It springs
-   into the soffit and leaves at the top; the ledge grows out of its face. */
+   into the soffit and leaves at the top; the seat swells out of its face. */
 const ARCH_DESKTOP = {
   ...ARCH_TONES,
   wall: {
@@ -72,7 +73,7 @@ const ARCH_DESKTOP = {
       [0.0, -0.44], [-0.2, -0.6], [-0.38, -0.86], [-0.5, -1.4], [-0.6, -5]],
     close: [[9, -5], [9, 5]],
   },
-  ledge: { y: 0.363, from: 0.19, to: 0.66, depth: 0.12, peak: 0.42, fullness: 1.1, lip: 0.036 },
+  ledge: { y: 0.363, from: 0.2, to: 0.58, depth: 0.075, peak: 0.42, fullness: 2.2, shoulder: 0.02, drop: 0.13 },
 };
 
 /* Phone: the haunch of the same arch, cropped. The wall fills the lower
@@ -85,17 +86,46 @@ const ARCH_MOBILE = {
       [0.13, -0.3], [0.24, -0.44], [0.42, -0.56], [0.8, -0.7], [3, -1.1]],
     close: [[6, -1.1], [6, 5]],
   },
-  ledge: { y: 0.463, from: -0.2, to: 0.27, depth: 0.1, peak: 0.46, fullness: 1.1, lip: 0.032 },
+  ledge: { y: 0.463, from: -0.17, to: 0.24, depth: 0.065, peak: 0.47, fullness: 2.2, shoulder: 0.018, drop: 0.11 },
+};
+
+/* World camera, keyed on world progress (0…1): x/y in vh from the door gap,
+   z absolute. It starts where the door leaves it, pushes in close past the
+   resting object (discovery), eases back and left into the still where the
+   type comes out from behind the wall, holds, then travels on.
+   The poster is only revealed (`reveal`, world progress) once the object
+   has been passed, so the rush in never flashes it.
+   `still` is the key the reduced-motion frame is taken from. */
+const PATH_DESKTOP = {
+  keys: [
+    { at: 0, x: 0, y: 0, z: 1.08 },
+    { at: 0.16, x: 0.16, y: 0.06, z: 1.88, ease: 'out' },
+    { at: 0.34, x: -0.05, y: -0.02, z: 1.45, ease: 'inOut' },
+    { at: 0.44, x: -0.06, y: -0.02, z: 1.5, ease: 'linear' },
+    { at: 1, x: -0.25, y: 0, z: 4.68, ease: 'in' },
+  ],
+  reveal: [0.17, 0.3],
+  still: 2,
+};
+const PATH_MOBILE = {
+  keys: [
+    { at: 0, x: 0, y: 0, z: 1.08 },
+    { at: 0.16, x: 0.05, y: 0.19, z: 1.95, ease: 'out' },
+    { at: 0.34, x: 0.02, y: 0, z: 1.34, ease: 'inOut' },
+    { at: 0.44, x: 0.02, y: 0, z: 1.39, ease: 'linear' },
+    { at: 1, x: -0.05, y: 0, z: 4.08, ease: 'in' },
+  ],
+  reveal: [0.17, 0.3],
+  still: 2,
 };
 
 export const COMPOSITIONS = {
   desktop: {
     segments: { door: 240, world: 340, entry: 90, film: 300, exit: 120 },
-    worldDepth: 3.6, // camera travel through the world, after the door
-    settle: 0.07, // share of worldDepth covered while settling into the first frame
+    path: PATH_DESKTOP,
     architecture: ARCH_DESKTOP,
     objects: [
-      resting(ARCH_DESKTOP, { key: 'flute-boston', x: 0.36, size: 0.4, gap: 0.085 }),
+      resting(ARCH_DESKTOP, { key: 'flute-boston', x: 0.36, size: 0.4, gap: 0.042 }),
       /* Existing KNOB, seen beyond the arch as the camera moves on. */
       { key: 'knob-large', x: -0.62, y: 0.06, z: 3.35, size: 0.62 },
       { key: 'ocarina', x: 0.26, y: -0.02, z: 4.45, size: 0.24 },
@@ -103,22 +133,21 @@ export const COMPOSITIONS = {
     stars: STARS_DESKTOP,
     titles: [
       /* inside the arch, behind the jamb: the camera slides the wall off it */
-      { z: 2.74, x: -0.85, y: -0.19, size: 0.34, kind: 'poster', anchor: 'left' },
+      { z: 2.74, x: -0.79, y: -0.19, size: 0.34, kind: 'poster', anchor: 'left' },
       { z: 4.15, x: 0.12, y: 0.18, kind: 'editorial', anchor: 'left' },
     ],
   },
   mobile: {
     segments: { door: 170, world: 230, entry: 70, film: 240, exit: 100 },
-    worldDepth: 3.0,
-    settle: 0.07,
+    path: PATH_MOBILE,
     architecture: ARCH_MOBILE,
     objects: [
-      resting(ARCH_MOBILE, { key: 'flute-boston', x: 0.04, size: 0.3, gap: 0.07 }),
+      resting(ARCH_MOBILE, { key: 'flute-boston', x: 0.04, size: 0.3, gap: 0.036 }),
       { key: 'knob-large', x: -0.08, y: 0.04, z: 3.4, size: 0.42 },
     ],
     stars: STARS_MOBILE,
     titles: [
-      { z: 2.7, x: -0.29, y: -0.33, size: 0.149, kind: 'poster', anchor: 'left' },
+      { z: 2.7, x: -0.25, y: -0.33, size: 0.149, kind: 'poster', anchor: 'left' },
       { z: 3.7, x: 0, y: 0.16, kind: 'editorial', anchor: 'center' },
     ],
   },

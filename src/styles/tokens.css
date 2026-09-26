@@ -14,6 +14,10 @@
   --cream-soft: rgba(245, 239, 221, .66);
   --cream-rule: rgba(245, 239, 221, .22);
 
+  /* the one extra hue: the star, yellow like a real one */
+  --star: #F2CD5C;              /* on the navy night */
+  --star-deep: #CC9412;         /* on cream, where pale yellow would vanish */
+
   /* type */
   --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
