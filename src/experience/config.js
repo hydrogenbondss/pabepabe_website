@@ -91,10 +91,9 @@ const ARCH_MOBILE = {
 
 /* World camera, keyed on world progress (0…1): x/y in vh from the door gap,
    z absolute. It starts where the door leaves it, pushes in close past the
-   resting object (discovery), eases back and left into the still where the
-   type comes out from behind the wall, holds, then travels on.
-   The poster is only revealed (`reveal`, world progress) once the object
-   has been passed, so the rush in never flashes it.
+   resting object (discovery), eases back and left into the still, holds,
+   then travels on. It does not stop at the end: the entry carries the same
+   velocity on to the film's first frame (journey.js, entryCamera).
    `still` is the key the reduced-motion frame is taken from. */
 const PATH_DESKTOP = {
   keys: [
@@ -104,7 +103,6 @@ const PATH_DESKTOP = {
     { at: 0.44, x: -0.06, y: -0.02, z: 1.5, ease: 'linear' },
     { at: 1, x: -0.25, y: 0, z: 4.68, ease: 'in' },
   ],
-  reveal: [0.17, 0.3],
   still: 2,
 };
 const PATH_MOBILE = {
@@ -115,13 +113,12 @@ const PATH_MOBILE = {
     { at: 0.44, x: 0.02, y: 0, z: 1.39, ease: 'linear' },
     { at: 1, x: -0.05, y: 0, z: 4.08, ease: 'in' },
   ],
-  reveal: [0.17, 0.3],
   still: 2,
 };
 
 export const COMPOSITIONS = {
   desktop: {
-    segments: { door: 240, world: 340, entry: 90, film: 300, exit: 120 },
+    segments: { door: 240, world: 340, entry: 160, film: 300, exit: 120 },
     path: PATH_DESKTOP,
     architecture: ARCH_DESKTOP,
     objects: [
@@ -132,13 +129,11 @@ export const COMPOSITIONS = {
     ],
     stars: STARS_DESKTOP,
     titles: [
-      /* inside the arch, behind the jamb: the camera slides the wall off it */
-      { z: 2.74, x: -0.79, y: -0.19, size: 0.34, kind: 'poster', anchor: 'left' },
       { z: 4.15, x: 0.12, y: 0.18, kind: 'editorial', anchor: 'left' },
     ],
   },
   mobile: {
-    segments: { door: 170, world: 230, entry: 70, film: 240, exit: 100 },
+    segments: { door: 170, world: 230, entry: 120, film: 240, exit: 100 },
     path: PATH_MOBILE,
     architecture: ARCH_MOBILE,
     objects: [
@@ -147,7 +142,6 @@ export const COMPOSITIONS = {
     ],
     stars: STARS_MOBILE,
     titles: [
-      { z: 2.7, x: -0.25, y: -0.33, size: 0.149, kind: 'poster', anchor: 'left' },
       { z: 3.7, x: 0, y: 0.16, kind: 'editorial', anchor: 'center' },
     ],
   },
@@ -159,6 +153,11 @@ export { OBJECTS };
 /* Tight on purpose: one or two objects are present at a time, and they
    leave before they grow past their source resolution. */
 export const FOG = { far: 1.75, farFull: 1.3, near: 0.62, nearGone: 0.42 };
+
+/* The film's first frame hangs at the end of the world and comes out of the
+   night like everything else; it never fades on the way in, so the frame the
+   camera arrives at is exactly the frame the film starts on. */
+export const PLATE_FOG = { far: 4.6, farFull: 3.2 };
 
 /* Architecture, and whatever rests on it, comes out of the night earlier
    (it is seen through the door gap) and leaves by passing the frame edge. */

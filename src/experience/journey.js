@@ -6,7 +6,7 @@
  * is the plane z = 1. Screen position = centre + (world − camera) / distance.
  * No section fades: the viewer travels.
  */
-import { DOOR, COMPOSITIONS, OBJECTS, FOG, ARCH_FOG, DAMPING, JOURNEY_SEEN_KEY } from './config.js';
+import { DOOR, COMPOSITIONS, OBJECTS, FOG, ARCH_FOG, PLATE_FOG, DAMPING, JOURNEY_SEEN_KEY } from './config.js';
 import { FilmSlot } from './film-slot.js';
 import { buildArchitecture, renderArchitecture } from './architecture.js';
 import { orbitMarkup, stepOrbit } from '../components/star.js';
@@ -51,6 +51,22 @@ function worldCamera(tw, keys) {
   return { x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), z: lerp(a.z, b.z, u) };
 }
 
+/* Entry camera (the 'push' entry). No cut and no overlay: the camera keeps
+   the velocity the world ended with and eases to rest exactly one unit in
+   front of the film's first frame, which hangs in the world at that depth.
+   p(u) = end + v·(u − u²/2): same speed at u = 0, at rest at u = 1. */
+function entryCamera(te, keys, ratio) {
+  const end = worldCamera(1, keys);
+  const e = 1e-4;
+  const before = worldCamera(1 - e, keys);
+  const k = ratio * (te - te * te / 2);
+  return {
+    x: end.x + ((end.x - before.x) / e) * k,
+    y: end.y + ((end.y - before.y) / e) * k,
+    z: end.z + ((end.z - before.z) / e) * k,
+  };
+}
+
 /* One illustrated star: a slow wobble, then a pause, then it continues. */
 function starWobble(t, z) {
   const period = 9.2;
@@ -92,7 +108,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   const query = new URLSearchParams(location.search);
   const entryMechanism = ['push', 'object'].includes(query.get('entry')) ? query.get('entry') : filmConfig.entry.mechanism;
 
-  let mobile, phone, layout, comp, film, seg, vw, vh, cover, gapOff, knob, objects, stars, titles, entryObject, arch;
+  let mobile, phone, layout, comp, film, seg, vw, vh, cover, gapOff, knob, objects, stars, titles, entryObject, arch, plate;
   let target = 0;
   let current = 0;
   let raf = 0;
@@ -153,12 +169,20 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     titles = comp.titles.map(t => {
       const node = document.createElement('div');
       node.className = `wtitle wtitle--${t.kind}`;
-      node.innerHTML = t.kind === 'poster'
-        ? '<span class="mono wtitle__meta">Collection 10</span><span class="wtitle__poster">Living<br>Room</span>'
-        : '<span class="serif wtitle__editorial">Household objects,<br>rehomed as bags.</span>';
+      node.innerHTML = '<span class="serif wtitle__editorial">Household objects,<br>rehomed as bags.</span>';
       el.stars.append(node);
       return { ...t, node };
     });
+
+    /* the film's first frame, as a plane in the world (push entry) */
+    plate = null;
+    if (entryMechanism === 'push' && film.enabled) {
+      const node = document.createElement('figure');
+      node.className = 'wplate';
+      node.innerHTML = `<img src="${film.sources.firstFrame}" alt="" decoding="async">`;
+      el.objects.append(node);
+      plate = { node };
+    }
 
     /* object-fill entry uses its own, larger copy of the object */
     entryObject = null;
@@ -223,8 +247,12 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       buildMask();
       buildWorld();
     } else if (doorModeChanged) buildMask();
-    /* world-sized type, so it scales with the camera exactly like the wall that hides it */
-    for (const ti of titles) if (ti.size) ti.node.style.fontSize = `${(ti.size * vh).toFixed(1)}px`;
+    if (plate) {
+      /* one viewport at distance 1, centred where the entry camera comes to rest */
+      const end = entryCamera(1, comp.path.keys, entryRatio());
+      Object.assign(plate, { x: end.x, y: end.y, z: end.z + 1 });
+      Object.assign(plate.node.style, { width: `${vw}px`, height: `${vh}px` });
+    }
     readScroll();
   }
 
@@ -236,6 +264,11 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   }
 
   /* ---------- scroll ---------- */
+
+  /* entry scroll length relative to the world's, so velocity carries across */
+  function entryRatio() {
+    return (seg.entry[1] - seg.entry[0]) / (seg.world[1] - seg.world[0]);
+  }
 
   function journeyTop() {
     return root.getBoundingClientRect().top + window.scrollY;
@@ -264,12 +297,12 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     const tx = range(p, ...seg.exit);
     root.dataset.act = tx > 0 ? 'exit' : tf > 0 ? 'film' : te > 0 ? 'entry' : tw > 0 ? 'world' : 'door';
 
-    /* camera — weight, hesitation, rush through the plane, then settle */
-    const entryZ = entryMechanism === 'push' ? 3 * inOut(te) : 0;
+    /* camera — weight, hesitation, rush through the plane, then on through the world into the film */
     const aim = smooth(range(td, 0.08, 0.7));
-    const wc = tw > 0 ? worldCamera(tw, comp.path.keys) : null;
+    const wc = plate && te > 0 ? entryCamera(te, comp.path.keys, entryRatio())
+      : tw > 0 ? worldCamera(tw, comp.path.keys) : null;
     const doorZ = doorDepth(td);
-    const camZ = (wc ? wc.z : doorZ) + entryZ;
+    const camZ = wc ? wc.z : doorZ;
     const camX = gapOff.x * aim + (wc ? wc.x * vh : 0);
     const camY = gapOff.y * aim + (wc ? wc.y * vh : 0);
 
@@ -303,13 +336,14 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     el.hintTurn.style.transformOrigin = '14px 14px';
 
     /* ACT II — world */
-    const worldFade = 1 - smooth(range(te, 0.55, 1));
+    /* with the push entry nothing fades: the world passes behind the camera */
+    const worldFade = plate ? (tf > 0 || tx > 0 ? 0 : 1) : 1 - smooth(range(te, 0.55, 1));
     const skyScale = 1.06 + camZ * 0.012;
     el.sky.style.transform = `translate3d(${(-camX * 0.02).toFixed(1)}px, ${(-camY * 0.02 - camZ * 4).toFixed(1)}px, 0) scale(${skyScale.toFixed(4)})`;
     el.skyDeep.style.opacity = smooth(range(tw, 0.5, 1)).toFixed(3);
     el.sky.style.opacity = (tf > 0 || tx > 0) ? '0' : '1';
 
-    renderWorld(camX, camY, camZ, worldFade, t, dt, smooth(range(tw, ...comp.path.reveal)));
+    renderWorld(camX, camY, camZ, worldFade, t, dt);
 
     /* ACT III — film. Load ahead, from any direction (reloads, fast flicks, scrolling back up). */
     if (film.enabled && (tw > 0.4 || te > 0 || tf > 0 || tx > 0)) film.preload();
@@ -325,7 +359,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     if (done) onShop?.();
   }
 
-  function renderWorld(camX, camY, camZ, worldFade, t, dt, reveal = 1) {
+  function renderWorld(camX, camY, camZ, worldFade, t, dt) {
     if (arch) {
       const P = (x, y, z) => project(gapOff.x + x * vh, gapOff.y + y * vh, camX, camY, Math.max(z - camZ, 0.012));
       const cam = { x: (camX - gapOff.x) / vh, y: (camY - gapOff.y) / vh, z: camZ };
@@ -362,17 +396,27 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       s.node.style.opacity = (worldFade * smooth(range(dz, 7, 5)) * (1 - smooth(range(dz, 0.7, 0.3)))).toFixed(3);
     }
 
+    if (plate) {
+      const dz = plate.z - camZ;
+      const a = worldFade * smooth(range(dz, PLATE_FOG.far, PLATE_FOG.farFull));
+      if (dz <= 0.05 || a < 0.005) plate.node.style.visibility = 'hidden';
+      else {
+        plate.node.style.visibility = 'visible';
+        const [sx, sy] = project(gapOff.x + plate.x * vh, gapOff.y + plate.y * vh, camX, camY, dz);
+        plate.node.style.transform = `translate3d(${(sx - vw / 2).toFixed(2)}px, ${(sy - vh / 2).toFixed(2)}px, 0) scale(${(1 / dz).toFixed(5)})`;
+        plate.node.style.zIndex = depthIndex(dz);
+        plate.node.style.opacity = a.toFixed(3);
+      }
+    }
+
     for (const ti of titles) {
       const dz = ti.z - camZ;
-      const a = worldFade * (ti.kind === 'poster'
-        ? bell(dz, 1.95, 1.45, 1.2, 1.0) * reveal
-        : bell(dz, 1.5, 1.12, 0.78, 0.48));
+      const a = worldFade * bell(dz, 1.5, 1.12, 0.78, 0.48);
       if (a < 0.005) { ti.node.style.visibility = 'hidden'; continue; }
       ti.node.style.visibility = 'visible';
       const [sx, sy] = project(gapOff.x + ti.x * vh, gapOff.y + ti.y * vh, camX, camY, dz);
       const anchor = ti.anchor === 'left' ? 'translate(0, -50%)' : 'translate(-50%, -50%)';
-      /* world-sized type takes the true perspective scale so walls occlude it correctly */
-      const scale = ti.size ? 1 / dz : clamp(1 / dz, 0.7, 1.35);
+      const scale = clamp(1 / dz, 0.7, 1.35);
       ti.node.style.transformOrigin = ti.anchor === 'left' ? '0 50%' : '50% 50%';
       ti.node.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) ${anchor} scale(${scale.toFixed(4)})`;
       ti.node.style.zIndex = depthIndex(dz);
@@ -386,7 +430,8 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       el.film.style.visibility = 'hidden';
       return;
     }
-    if (te <= 0) {
+    /* push: during the entry the first frame is the plane in the world */
+    if (te <= 0 || (plate && tf <= 0 && tx <= 0)) {
       el.film.style.visibility = 'hidden';
       if (entryObject) entryObject.node.style.visibility = 'hidden';
       film.setActive(false);
@@ -426,13 +471,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     /* ENTRY — the world becomes the film */
     film.show('first');
     film.setActive(false);
-    if (entryMechanism === 'push') {
-      const dz = lerp(4.2, 1, inOut(te));
-      const s = 1 / dz;
-      frame.style.transform = `scale(${s.toFixed(4)})`;
-      frame.style.opacity = smooth(range(te, 0, 0.3)).toFixed(3);
-      frame.style.setProperty('--feather', `${lerp(30, 100, smooth(range(te, 0.2, 0.95))).toFixed(1)}%`);
-    } else if (entryObject) {
+    if (entryObject) {
       const dz = lerp(3.4, 0.07, inOut(te) ** 1.2);
       const o = entryObject;
       o.node.style.visibility = 'visible';

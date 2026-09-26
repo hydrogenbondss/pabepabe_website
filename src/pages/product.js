@@ -43,7 +43,7 @@ function frame(img, i, p) {
 function specRows(p) {
   const d = p.details;
   const rows = [
-    ['Exhibition', `${p.collection.number} — ${p.collection.title}`],
+    ['Exhibition', p.collection.named === false ? '' : `${p.collection.number} — ${p.collection.title}`],
     ['Series', p.series.name],
     ['Dimensions', d.dimensions],
     ['Expands', d.expands],
@@ -67,8 +67,8 @@ function render(p) {
       <div class="pdp__info">
         <nav class="pdp__crumbs mono" aria-label="Breadcrumb">
           <a href="/collection.html">Objects</a><span aria-hidden="true">/</span>
-          <a href="/collection.html?series=${p.series.id}">${p.series.name}</a><span aria-hidden="true">/</span>
-          <a href="/collection.html?collection=${p.collection.id}">${p.collection.number}</a>
+          <a href="/collection.html?series=${p.series.id}">${p.series.name}</a>${raw(p.collection.named === false ? '' : html`<span aria-hidden="true">/</span>
+          <a href="/collection.html?collection=${p.collection.id}">${p.collection.number}</a>`)}
         </nav>
         <div>
           <h1 class="pdp__title">${p.name}</h1>

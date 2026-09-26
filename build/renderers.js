@@ -15,7 +15,7 @@ export const renderers = {
     SERIES.map(s => `<li><a href="/collection.html?series=${e(s.id)}">${e(s.name)}</a></li>`).join(''),
 
   collectionsNav: () =>
-    COLLECTIONS.filter(c => !c.confirm)
+    COLLECTIONS.filter(c => !c.confirm && c.named !== false)
       .map(c => `<li><a href="/collection.html?collection=${e(c.id)}"><span class="mono">${e(c.number)}</span> ${e(c.title)}</a></li>`)
       .join(''),
 

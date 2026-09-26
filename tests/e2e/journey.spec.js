@@ -41,6 +41,20 @@ test.describe('homepage journey', () => {
     expect(earlier).toBeLessThan(mid);
   });
 
+  test('the camera travels on into the film’s first frame, with no overlay on the way', async ({ page }) => {
+    await page.goto('/?journey=1');
+    const [a, b] = await page.evaluate(() => window.__journey.segments.entry);
+    await goToProgress(page, a + (b - a) * 0.5);
+    await expect(page.locator('[data-film]')).toHaveCSS('visibility', 'hidden');
+    await expect(page.locator('.wplate')).toBeVisible();
+    await goToProgress(page, b - 0.0005);
+    const r = await page.locator('.wplate').boundingBox();
+    const vp = page.viewportSize();
+    expect(Math.abs(r.x)).toBeLessThan(vp.width * 0.01);
+    expect(Math.abs(r.width - vp.width)).toBeLessThan(vp.width * 0.01);
+    expect(Math.abs(r.height - vp.height)).toBeLessThan(vp.height * 0.01);
+  });
+
   test('pending film is labelled as a development plate', async ({ page }) => {
     await page.goto('/?journey=1');
     await expect(page.locator('[data-film-note]')).toHaveText(/not footage/i);

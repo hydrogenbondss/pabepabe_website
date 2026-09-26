@@ -5,6 +5,9 @@
 export const COLLECTIONS = [
   {
     id: 'living-room',
+    /* the current collection has no public name: number/title are internal
+       until it does, and are not shown where it is presented as current */
+    named: false,
     number: 'Collection 10',
     title: 'Living/Room',
     status: 'Now showing',

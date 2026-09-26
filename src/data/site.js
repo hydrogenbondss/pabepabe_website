@@ -12,7 +12,6 @@ export const SITE = {
   freeShippingThresholdCents: 150000, // confirm
   announcements: [
     'Ships worldwide from Hong Kong. Import duties may apply.',
-    'Collection 10 — Living/Room. Now showing.',
     'Gallery+Store, 62B Staunton St, Central. Tue–Sun 14:00–19:00',
   ],
   gallery: {

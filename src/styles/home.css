@@ -11,11 +11,6 @@
 .shop-open__dock { position: relative; margin: var(--pad); margin-right: 0; background: var(--cream-deep); overflow: hidden; }
 .shop-open__dock img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .shop-open__text { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 28px; padding: var(--pad) var(--pad) clamp(28px, 5vw, 64px) clamp(24px, 4vw, 64px); }
-.shop-open__poster {
-  position: absolute; left: -.03em; top: 8px; margin: 0; pointer-events: none;
-  font-family: var(--sans); font-weight: 700; text-transform: uppercase; color: var(--ink);
-  font-size: clamp(72px, 7.6vw, 118px); line-height: .74; letter-spacing: -.055em;
-}
 .shop-open__eyebrow { display: flex; gap: 16px; color: var(--ink-soft); flex-wrap: wrap; }
 .shop-open__title { font-size: clamp(28px, 2.5vw, 42px); max-width: 16ch; line-height: 1.12; font-weight: 400; outline: none; }
 .shop-open__links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
@@ -28,7 +23,6 @@
   .shop-open { grid-template-columns: 1fr; min-height: 0; }
   .shop-open__dock { aspect-ratio: 4 / 5; margin: var(--pad) var(--pad) 0; }
   .shop-open__text { padding: 22px var(--pad) 44px; }
-  .shop-open__poster { display: none; }
 }
 
 .home-section { border-bottom: 1px solid var(--rule); }

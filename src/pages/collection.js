@@ -82,7 +82,7 @@ function tilesFor(list) {
     seen.add(ref);
     tiles.push(renderTile({
       image: assetImage(ref),
-      eyebrow: p.collection.number !== p.collection.title ? `${p.collection.number} — ${p.collection.title}` : p.collection.title,
+      eyebrow: p.collection.named === false ? '' : p.collection.number !== p.collection.title ? `${p.collection.number} — ${p.collection.title}` : p.collection.title,
       title: p.series.line,
       href: `/collection.html?series=${p.series.id}`,
       alt: `${p.series.name}, photographed`,

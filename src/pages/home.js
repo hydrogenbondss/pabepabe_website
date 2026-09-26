@@ -41,8 +41,8 @@ document.querySelector('[data-home-stories]').innerHTML = collectionsWithProduct
   return html`
     <a class="story-card" href="/art-stories.html#${c.id}">
       ${raw(img ? html`<img src="${img.src}" srcset="${img.srcset}" sizes="(max-width: 760px) 100vw, 50vw" width="${img.w}" height="${img.h}" alt="" loading="lazy">` : '')}
-      <span class="mono">${c.number} · ${c.status}</span>
-      <span class="serif story-card__title">${c.title}</span>
+      <span class="mono">${c.named === false ? c.status : `${c.number} · ${c.status}`}</span>
+      ${raw(c.named === false ? '' : html`<span class="serif story-card__title">${c.title}</span>`)}
       <span class="story-card__line">${c.line}</span>
     </a>`;
 }).join('');
