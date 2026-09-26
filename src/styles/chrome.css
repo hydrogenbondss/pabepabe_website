@@ -72,7 +72,6 @@
 .news button { padding: 0 4px 0 16px; }
 .news__msg { min-height: 1.5em; margin-top: 10px; }
 .footer__base { display: flex; align-items: center; gap: 28px; padding-block: 20px; border-top: 1px solid var(--cream-rule); color: var(--cream-soft); flex-wrap: wrap; }
-.footer__base img { width: 38px; filter: invert(1) sepia(.2); opacity: .8; }
 @media (max-width: 860px) { .footer__grid { grid-template-columns: 1fr 1fr; } .footer__news { grid-column: 1 / -1; } }
 
 /* ---------- scrim, drawer, search, menu ---------- */
