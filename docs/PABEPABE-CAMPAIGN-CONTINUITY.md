@@ -13,7 +13,7 @@
 
 ## 1. Continuity law (one sentence)
 
-**One trip: empty architectural Dream World, fold as only wrongness, then campaign with three honest products in locked order — Mini croc → Lychee black → Flute Boston — then quiet shop. Product photographs are truth; AI may stage atmosphere only; no product in Dream World.**
+**One trip: empty architectural Dream World, fold as only wrongness, then campaign with honest product references after the fold, then quiet shop. Product photographs are truth; AI may stage atmosphere only; no product in Dream World. Exact campaign encounter order is a separate campaign-direction decision, to be locked at GATE 02.**
 
 ---
 
@@ -24,7 +24,7 @@
 | Gate | Deliverable | Approves | Blocks if missing |
 |---|---|---|---|
 | **01** | **Dream World still + fold handoff** (16:9 empty architectural place; no product; fold = only wrongness; handoff into campaign) | Creative + stakeholder | All film / Runway / web scrub |
-| **02** | **Keyframes / boards** (post-fold Mini → Lychee → Flute → Reality endframe) | Creative | Runway spend |
+| **02** | **Keyframes / boards** (post-fold campaign product sequence + Reality endframe; exact encounter order to be locked at this gate) | Creative | Runway spend |
 | **03** | **Runway takes** (refs = PB14 大图; freeze QA pass) | Creative + fidelity QA | Final edit |
 | **04** | **Final edit** (grade, first/last frame lock, seam still) | Creative + eng seam check | Web wiring |
 | **05** | **Web scroll** (GSAP scrub on `#journey`, Skip, gate) | Eng + creative spot-check | Public theatre |
@@ -35,12 +35,12 @@ Handoff note: Phase spend order follows `S-TIER-PHASES.md`. Existing door mask t
 
 ## 3. Product continuity
 
-### Cast order (user lock)
+### Campaign cast (product truth; encounter order not locked in this PR)
 
-1. Mini Door-Lock **鳄鱼纹黑色** — open  
-2. Lychee KNOB **solid black** (Large preferred; Small solid black alt) — escalate  
-3. Flute Boston — **one** lead colorway (black croc **or** cream — decision open) — climax  
-4. Mini Script — **SHOP** primarily  
+- Mini Door-Lock **鳄鱼纹黑色** — campaign candidate  
+- Lychee KNOB **solid black** (Large preferred; Small solid black alt) — campaign candidate  
+- Flute Boston — **one** lead colorway (black croc **or** cream — decision open) — campaign candidate  
+- Mini Script — **SHOP** primarily  
 
 ### Identity must not drift
 

@@ -84,7 +84,7 @@ One film. Starts when the fold has handed into real campaign space (person, buil
 | Scroll = timeline | Down = forward · stop = freeze · up = rewind |
 | Skip | Jumps to SHOP. Always available. |
 | Bags in film | Allowed **only** with **real packshot** references. Kill morphs, interpolations, sticker composites. Product fidelity and packshot truth matter here. |
-| Cast | Keep valid campaign cast (e.g. Mini Door-Lock croc → Lychee KNOB → Flute Boston per transition map). Do not delete cast because it once sat in a dream sequence — it lives **after** the fold. |
+| Cast | Keep the valid campaign product cast after the fold (Mini Door-Lock croc, Lychee KNOB, Flute Boston, plus any approved supporting products). Exact encounter order is a separate campaign-direction decision; this file does not re-lock it. |
 | Kill | Door-open bag-morph (`door-open.mp4`) stays dead evidence. Never again. |
 
 World may carry architectural atmosphere. Product stays true. No melt, warp, recolor, duotone, glitch, morph on the bag.

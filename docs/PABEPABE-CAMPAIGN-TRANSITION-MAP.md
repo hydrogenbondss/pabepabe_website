@@ -5,7 +5,7 @@
 **Law:** `ART-DIRECTION.md` v3.1 · `JOURNEY-PLAN.md`  
 **Journey:** DOOR → EMPTY PASSAGE → PIER / FOLD → CAMPAIGN → SHOP  
 
-**Hierarchy lock (campaign product sequence after the fold — supersedes older Flute/Lychee-first cast order):**
+**Campaign product sequence (current planning reference; not a lock in this PR):**
 
 ```
 Dream World (empty passage — no product)
@@ -147,7 +147,7 @@ Mini Script = primarily SHOP (not a film transition beat).
 
 ## Note on older docs
 
-`CAMPAIGN-AD-PLAN.md` beat timing may still show Lychee before Mini in an older sheet — **this map overrides encounter order** to **Mini → Lychee → Flute** inside campaign. Timing tables must be rewritten at GATE 02 — do not execute old beat sheet order. Products never appear in Dream World.
+`CAMPAIGN-AD-PLAN.md` may use a different **working sequence** for campaign planning. This map currently uses **Mini → Lychee → Flute** as its planning reference, but that sequence is **not locked by this PR**. Final campaign encounter order is to be decided at GATE 02. Products never appear in Dream World.
 
 Historical LAND accents → Mini foreshadow language in older papers is **superseded** by empty passage → fold → campaign.
 

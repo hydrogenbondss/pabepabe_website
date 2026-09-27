@@ -93,11 +93,11 @@ Assume **12.0 s** master. Scroll maps linearly: `t = scrollProgress × 12s`.
 | **9.5–11.0** | **Settle / empty ground energy** | Campaign grades down: night cool → sweep light. Bags come to rest on **empty ground / product-on-ground** — Camperlab quiet, not sky orbit. Negative space grows for shop chrome. | Full cast grounded |
 | **11.0–12.0** | **SHOP seam** | Endframe crop/light ≈ first shop paint (featured row / split panels). White/sweep `#F5F4F2` family. No “video ends” card. | Packshot energy |
 
-### Cast order (locked for this plan)
+### Cast order (current working plan; not re-locked by this Dream World correction)
 
 1. **Empty Dream World + fold (no product)** → 2. **Lychee KNOB** → 3. **Croc Mini** (+ optional Script Mini) → 4. **Flute Boston** → 5. **Grounded settle → shop**.
 
-**Note on encounter order:** `PABEPABE-CAMPAIGN-TRANSITION-MAP.md` may override to **Mini → Lychee → Flute** for campaign product sequence. Timing tables must align at GATE 02 — products still begin **only after the fold**. Rationale for either order: brand/texture/Sound climax in campaign, then commerce quiet.
+**Campaign-order status:** The timing above is a **current working sequence for planning**, not a new creative lock from this Dream World correction. The final encounter order will be decided at **GATE 02**. This PR does not choose or re-lock a campaign product order; products still begin **only after the fold**.
 
 ---
 
