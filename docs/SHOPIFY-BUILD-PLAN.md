@@ -48,7 +48,7 @@ No access to Orders, Customers, or Settings beyond custom data is requested. The
 | | **A. Custom theme on Dawn** ✅ recommended | **B. Premium theme (Prestige, ~$400) + customization** |
 |---|---|---|
 | Cost | $0 — Dawn is free and maintained by Shopify | ~$400 one-time, plus paid-app likelihood |
-| The gate & descent | Custom either way — no theme on earth ships the Knob Door | Custom either way |
+| The homepage journey | Custom either way — no theme ships DOOR → EMPTY PASSAGE → PIER / FOLD → CAMPAIGN → SHOP | Custom either way |
 | Commerce patterns (filters, hover swap, quick view, sticky add-to-cart, cart drawer) | Dawn covers most natively or via free first-party apps; the rest are small custom pieces | Ships more of these built-in |
 | Fit to the art direction | Clean baseline — we add exactly what the design specifies | We pay for features, then restyle or strip them to meet the "zero intensity in commerce" rules |
 | Code quality | The prototype's CSS/JS ports directly into a lean, known structure | Heavy vendor JS to work around; overrides pile up |
@@ -58,13 +58,13 @@ No access to Orders, Customers, or Settings beyond custom data is requested. The
 
 Reasoning, plainly:
 
-1. **The signature work is custom no matter what.** The Knob Door gate and the parallax descent are the heart of the redesign, and they must be hand-built in either scenario. A premium theme buys us nothing there.
+1. **The signature work is custom no matter what.** The approved homepage journey — DOOR → EMPTY PASSAGE → PIER / FOLD → CAMPAIGN → SHOP — is the heart of the redesign, and it must be hand-built in either scenario. A premium theme buys us nothing there. An earlier prototype used a Knob Door and floating cutouts; that is not what to build.
 2. **The shop side is deliberately simple.** The art direction (§8, zoned intensity) specifies a calm, white, Camperlab-style commerce zone with almost no moving parts. Prestige's selling points — animation-rich merchandising chrome — are largely things this design explicitly forbids. Paying $400 for features we would then disable is backwards.
 3. **Dawn is free, fast, and officially maintained.** It is an Online Store 2.0 theme, which means **JSON templates**: every page type (home, collection, product, page) is a configurable list of sections, so the prototype's modules map one-to-one onto custom sections we can reorder, show, or hide from the visual editor — the client gains a store they can rearrange without touching code.
 4. **The prototype's code ports over.** The preview was built as plain HTML/CSS/JS precisely so this step is mechanical: HTML becomes Liquid sections and snippets, the stylesheet becomes theme assets, the gate/descent JavaScript (GSAP ScrollTrigger + Lenis) ships as deferred theme assets. No rewrite, no translation loss between "the thing the client approved" and "the thing that ships."
 5. **The decision is reversible until launch.** Shopify lets a premium theme be installed and customized free of charge — payment is only due if we publish it. If the Dawn build hits an unforeseen wall, Prestige remains a fallback that costs nothing to evaluate.
 
-**Working name in the theme library:** `PabePabe 2026 — Knob Door`.
+**Working name in the theme library:** `PabePabe 2026`.
 
 ---
 
@@ -74,8 +74,8 @@ How each approved prototype feature becomes a Shopify reality. Complexity: **S**
 
 | Prototype feature | Shopify implementation | Complexity |
 |---|---|---|
-| **Knob Door gate** | Custom section on the homepage template (`index.json`); the prototype's pre-paint decision script ports verbatim into the theme head (returning-visitor memory via localStorage, deep-link bypass, reduced-motion path). Knob macro photo already exists in the KNOB mini asset set. | **L** |
-| **Descent parallax** | Custom section: five parallax layers + ground plane, GSAP ScrollTrigger + Lenis shipped as theme assets, `scrub: 1.2`, transforms/opacity only. Floating cutouts masked from existing sweep packshots. Mobile gets the art direction's §7.7 fallback: three static chapters, no pinned scroll. | **L** |
+| **Homepage journey (Dream World)** | Custom homepage journey: DOOR → EMPTY PASSAGE → PIER / FOLD → CAMPAIGN → SHOP. Dream World contains no product. The fold is the only wrongness. | **L** |
+| **Campaign → Shop handoff** | The real campaign begins after the Dream World fold, then releases into conventional commerce. Products first appear in the campaign. | **L** |
 | **Mega menu** | Custom header section reading Shopify Navigation menus restructured by series (KNOB / Sound Objects / Rainboot / Socket); menu tile images stored as collection metafields. | **M** |
 | **Hover swap (packshot → on-body)** | Product-card snippet swaps to the product's second media item (or an explicit `hover_image` metafield) on hover — 200ms, the only animation allowed on a card. Works sitewide on day one via the interim second image (§5). | **S** |
 | **Quick view** | Custom modal snippet on the card; pulls product data from Shopify's product JSON endpoint and reuses the PDP variant-picker markup. | **M** |
@@ -92,7 +92,7 @@ How each approved prototype feature becomes a Shopify reality. Complexity: **S**
 | Related products | Dawn's native recommendations section, styled to the grid. | **S** |
 | Footer | Deep Night ground, four columns per COPY-DECK §7.2, one Mucha hairline, `© 2026`. | **S** |
 
-**The honest summary of this table:** two L items (the gate and the descent — the art piece), a handful of M items, and everything else is configuration. The build risk lives exactly where the design value lives, and nowhere else.
+**The honest summary of this table:** the homepage journey and campaign handoff are the two L items carrying the signature experience; everything else is configuration or smaller custom work. The build risk lives exactly where the design value lives, and nowhere else.
 
 ---
 
@@ -125,8 +125,7 @@ Per PHOTOGRAPHY-BRIEF: **8 SKUs ready · 13 need on-body frames · 3 need a full
 
 ### Launches on day one, no new photos required
 
-- **The gate** — the door's knob is the actual KNOB hardware macro, and usable macro frames already exist in the KNOB mini set.
-- **The descent** — floating cutouts are masked from existing sweep packshots (ART-DIRECTION §6.2); the current exhibition (KNOB) has the strongest packshot coverage in the catalog.
+- **Dream world photography** — none. The Dream World contains no product.
 - **Mega menu, cart drawer, filters, search, sticky ATC, Art Stories, badges, favicon, all P0 cleanup** — code, configuration, and existing campaign imagery.
 - **True packshot → on-body hover on the 8 ready SKUs** (KNOB Small, KNOB Large, Horn, Lyre, Ocarina, Shaker, Socket Boston L + S) — the 2023/2024 campaign assets are on-standard now; re-crop to 4:5 and ship.
 - **Hover everywhere else via the interim state** (PHOTOGRAPHY-BRIEF §5.2): a consistent 45° packshot or styled flat-lay as every other card's second image. The interaction works sitewide from day one; cards upgrade to true on-body as each SKU is shot. What we refuse to ship is the current random mixing.
@@ -150,7 +149,7 @@ A sequence, not a schedule — each step gates the next, and the client approves
 
 1. **Access + backup.** Collaborator access granted (§1.1); live theme duplicated as `Boundless — LIVE BACKUP (do not edit)`.
 2. **Track A — P0 cleanup on the live store** (§4). Starts immediately, independent of the redesign.
-3. **Track B — build the new theme.** Add Dawn to the theme library (unpublished), rename `PabePabe 2026 — Knob Door`, and build: port the prototype into sections and JSON templates, configure navigation/metafields/Search & Discovery, load copy from COPY-DECK and imagery per §5.
+3. **Track B — build the new theme.** Add Dawn to the theme library (unpublished), rename `PabePabe 2026`, and build: port the prototype into sections and JSON templates, configure navigation/metafields/Search & Discovery, load copy from COPY-DECK and imagery per §5.
 4. **Preview link to the client.** Shopify generates a shareable preview link for the unpublished theme — the client clicks through the real store (real products, real cart) on phone and desktop. Nothing public changes.
 5. **Revisions.** Feedback rounds happen against the preview link until the client approves.
 6. **Pre-publish checklist.** Redirects live and tested · analytics snippets ready · alt text swept · policies created and linked · `© 2026` · performance budgets verified (§7).
@@ -165,11 +164,11 @@ A Shopify store is the products, the cart, the checkout, the domain, and the cus
 
 ## 7. Risks & honest constraints
 
-**Gate/descent performance on mobile — the one real technical risk.**
-The art direction sets hard budgets and they are treated as launch criteria, not aspirations: **LCP ≤ 2.5s · INP ≤ 200ms · CLS ≤ 0.1 · gate interactive within 1.5s of first paint · total gate passage ≤ 5s.** The mitigations are already designed in: transforms-and-opacity-only animation, statically rendered hero, everything below the fold lazy-loaded, images served as WebP from Shopify's CDN, and the mobile translation that *compresses rather than ports* — three static chapters or one muted ≤6s loop, no pinned scroll scenes, halved durations, tested on a mid-tier Android rather than a flagship. If a budget can't be met on real devices, the design degrades gracefully to its reduced-motion states — the shop is never held hostage by the sky.
+**Homepage journey performance on mobile — the one real technical risk.**
+The art direction sets hard budgets and they are treated as launch criteria, not aspirations: **LCP ≤ 2.5s · INP ≤ 200ms · CLS ≤ 0.1 · journey interactive within 1.5s of first paint · total journey passage ≤ 5s.** The mitigations are already designed in: transforms-and-opacity-only animation, statically rendered hero, everything below the fold lazy-loaded, images served as WebP from Shopify's CDN, and the mobile translation that *compresses rather than ports* — three static chapters or one muted ≤6s loop, no pinned scroll scenes, halved durations, tested on a mid-tier Android rather than a flagship. If a budget can't be met on real devices, the design degrades gracefully to its reduced-motion states — the shop is never held hostage by the introductory journey.
 
-**The gate adds one gesture for first-time visitors — acknowledged.**
-That is the concept, and the safeguards are specified: an always-visible "Enter the Gallery" control, ESC to bypass, returning visitors remembered for 30 days, deep links arriving with the door open, and crawlers never blocked (the gate is an overlay, never a wall). First impressions get theatre; everything after the first visit is a fast, ordinary, excellent shop.
+**The homepage journey adds one gesture for first-time visitors — acknowledged.**
+That is the introductory journey, and the safeguards are specified: an always-visible "Enter the Gallery" control, ESC to bypass, returning visitors remembered for 30 days, deep links arriving with the door open, and crawlers never blocked (the gate is an overlay, never a wall). First impressions get theatre; everything after the first visit is a fast, ordinary, excellent shop.
 
 **App costs: target $0/month.**
 Filters and predictive search come from Shopify's free first-party Search & Discovery app; chat, if kept, is Shopify Inbox (free). Reviews are **not** in the launch scope (Shopify's own reviews app was retired in 2024; if reviews are wanted later, Judge.me has a capable free tier). Avoiding the premium theme saves ~$400. Every third-party app injects JavaScript into every page — app discipline is part of the performance budget, so nothing is installed without a reason.
