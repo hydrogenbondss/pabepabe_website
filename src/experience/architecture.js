@@ -20,8 +20,6 @@ const LIGHT = (() => {
   const n = Math.hypot(...v);
   return v.map(c => c / n);
 })();
-/* where a ray from the moon travels: right, down, into the wall */
-const RAY = LIGHT.map(c => -c);
 
 export function tone(t) {
   const k = Math.min(1, Math.max(0, t));
@@ -110,9 +108,8 @@ function plaster() {
 /**
  * @param layer  element that holds the world planes
  * @param spec   COMPOSITIONS[layout].architecture
- * @param rest   the object standing on the floor: { x, halfWidth, height, z }
  */
-export function buildArchitecture(layer, spec, rest) {
+export function buildArchitecture(layer, spec) {
   const { wall, floor, recess } = spec;
   const uid = Math.random().toString(36).slice(2, 7);
 
@@ -175,10 +172,6 @@ export function buildArchitecture(layer, spec, rest) {
      the recess. Not a shelf. ---- */
   const floorSvg = el('svg', { class: 'arch arch--floor', 'aria-hidden': 'true' }, layer);
   const fdefs = el('defs', {}, floorSvg);
-  const floorSoft = el('filter', { id: `arch-floor-${uid}`, x: '-40%', y: '-80%', width: '180%', height: '260%' }, fdefs);
-  el('feGaussianBlur', { stdDeviation: '2.6' }, floorSoft);
-  const floorTight = el('filter', { id: `arch-foot-${uid}`, x: '-40%', y: '-80%', width: '180%', height: '260%' }, fdefs);
-  el('feGaussianBlur', { stdDeviation: '1.1' }, floorTight);
   const floorClip = el('clipPath', { id: `arch-floorclip-${uid}` }, fdefs);
   const floorClipPath = el('path', {}, floorClip);
   const floorGrain = el('pattern', { id: `arch-fgrain-${uid}`, patternUnits: 'userSpaceOnUse', width: '256', height: '256' }, fdefs);
@@ -190,14 +183,11 @@ export function buildArchitecture(layer, spec, rest) {
   const onFloor = el('g', { 'clip-path': `url(#arch-floorclip-${uid})` }, floorSvg);
   el('rect', { x: '-20000', y: '-20000', width: '40000', height: '40000', fill: `url(#arch-fgrain-${uid})` }, onFloor);
   const join = el('path', { fill: tone(0.05), opacity: '0.55' }, floorSvg);
-  const foot = rest.halfWidth * 0.92;
-  const contact = el('path', { fill: tone(0.04), opacity: '0.55', filter: `url(#arch-floor-${uid})` }, floorSvg);
-  const occlusion = el('path', { fill: tone(0.03), opacity: '0.8', filter: `url(#arch-foot-${uid})` }, floorSvg);
 
   return {
-    wall, floor, recess, rest, edge, returns, face, faceClipPath, grain, joinX,
+    wall, floor, recess, edge, returns, face, faceClipPath, grain, joinX,
     recessSvg, recessFace, recessReturn, recessClipPath, recessGrain, recessEdge,
-    floorSvg, ground, deep, floorClipPath, floorGrain, join, contact, occlusion, foot,
+    floorSvg, ground, deep, floorClipPath, floorGrain, join,
     svgs: [recessSvg, wallSvg, floorSvg], wallSvg,
   };
 }
@@ -209,8 +199,8 @@ export function buildArchitecture(layer, spec, rest) {
  * @param alpha  fog × world fade
  * @param zIndex dz → stacking order shared with the other world planes
  */
-export function renderArchitecture(a, P, cam, alpha, zIndex, restAlpha = 0) {
-  const { wall, floor, recess, rest } = a;
+export function renderArchitecture(a, P, cam, alpha, zIndex) {
+  const { wall, floor, recess } = a;
   const dzBack = wall.z + wall.depth - cam.z;
   const hide = () => { for (const svg of a.svgs) svg.style.visibility = 'hidden'; };
   if (dzBack < 0.03 || alpha < 0.005) { hide(); return; }
@@ -269,23 +259,6 @@ export function renderArchitecture(a, P, cam, alpha, zIndex, restAlpha = 0) {
   const [fx, fy] = P(0, floor.y, wall.z);
   const fg = 0.62 / Math.max(dzWall, 0.012);
   a.floorGrain.setAttribute('patternTransform', `translate(${fx.toFixed(1)} ${fy.toFixed(1)}) scale(${fg.toFixed(4)})`);
-  /* just in front of the pier, behind whatever stands on it */
+  /* just in front of the pier */
   show(a.floorSvg, dzWall - 0.02, 0.001);
-
-  const ellipse = (rx, rz, dx, dz) => {
-    const pts = [];
-    for (let i = 0; i < 24; i++) {
-      const t = (i / 24) * Math.PI * 2;
-      pts.push(P(rest.x + dx + Math.cos(t) * rx, floor.y, rest.z + dz + Math.sin(t) * rz));
-    }
-    return path(pts);
-  };
-  /* moon is upper left: the contact stretches away from it, along the floor */
-  const castX = RAY[0] * a.foot * 0.45;
-  const castZ = Math.abs(RAY[2]) * 0.03;
-  const shown = restAlpha > 0.03;
-  a.contact.setAttribute('d', shown ? ellipse(a.foot * 1.25, 0.05, castX, castZ) : '');
-  a.occlusion.setAttribute('d', shown ? ellipse(a.foot * 0.95, 0.022, 0, -0.01) : '');
-  a.contact.setAttribute('opacity', (0.5 * restAlpha).toFixed(3));
-  a.occlusion.setAttribute('opacity', (0.78 * restAlpha).toFixed(3));
 }

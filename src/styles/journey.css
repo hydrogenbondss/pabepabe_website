@@ -35,14 +35,12 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: 0; }
   transform-origin: 50% 50%;
 }
 
-/* world planes: architecture, objects, type and the star share one depth order */
+/* world planes: architecture (and any optional overlays) share one depth order */
 .scene__world { position: absolute; inset: 0; isolation: isolate; }
 .arch { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; visibility: hidden; }
 .obj { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform, opacity; visibility: hidden; }
-/* moonlit grade: products lit by the same night as the sky, not pasted on it */
+/* moonlit grade: cutouts lit by the same night as the sky (object-entry only) */
 .obj img { width: 100%; height: 100%; object-fit: contain; filter: brightness(.84) saturate(.9) contrast(1.03) drop-shadow(0 16px 8px rgba(4, 10, 26, .48)); }
-/* standing in the place: its contact is drawn with the floor */
-.obj--rest img { filter: brightness(.84) saturate(.9) contrast(1.03); }
 .obj__label {
   position: absolute; left: 50%; top: calc(100% + 14px); transform: translateX(-50%);
   white-space: nowrap; color: var(--cream-soft); opacity: 0; font-size: 9.5px;
@@ -53,9 +51,6 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: 0; }
   transform: translate(-50%, -50%) rotate(-12deg); pointer-events: none;
 }
 .obj .orbit__star { width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; }
-
-.wstar { position: absolute; left: 0; top: 0; width: 10px; height: 10px; color: var(--star); visibility: hidden; will-change: transform; }
-.wstar svg { width: 100%; height: 100%; display: block; }
 
 .wtitle { position: absolute; left: 0; top: 0; display: grid; justify-items: start; gap: 12px; text-align: left; color: var(--cream); visibility: hidden; will-change: transform, opacity; }
 .wtitle__editorial {

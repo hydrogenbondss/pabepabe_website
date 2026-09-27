@@ -1,10 +1,11 @@
 /**
- * The homepage journey: DOOR → PLACE → DISCOVERY → WORLD BENDS → CAMPAIGN → SHOP.
+ * The homepage journey: DOOR → PLACE → WORLD BENDS → CAMPAIGN → SHOP.
  *
  * One scroll progress (damped, so the camera has weight) drives one
  * perspective camera. Everything on stage is a plane at a depth z; the door
  * is the plane z = 1. Screen position = centre + (world − camera) / distance.
- * No section fades: the viewer travels.
+ * No section fades: the viewer travels. The dream world is empty architecture;
+ * the one wrongness is the fold onto the campaign scaffold.
  */
 import { DOOR, COMPOSITIONS, OBJECTS, FOG, ARCH_FOG, DAMPING, JOURNEY_SEEN_KEY } from './config.js';
 import { FilmSlot } from './film-slot.js';
@@ -18,8 +19,6 @@ const smooth = t => t * t * (3 - 2 * t);
 const inOut = t => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const range = (t, a, b) => clamp((t - a) / (b - a));
 const bell = (v, a, b, c, d) => smooth(range(v, a, b)) * (1 - smooth(range(v, c, d)));
-
-const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pabe-star"/></svg>';
 
 /* Door camera. td 0→1 maps onto depth, ending just past the door plane (z = 1).
    Immediate slope (first scroll moves), a hesitation, then a rush through. */
@@ -60,14 +59,6 @@ function awayFrom(q, u, probe) {
   return hinge(q, u, 10).transformPoint(new DOMPoint(probe.x, probe.y, 0)).z < 0 ? 1 : -1;
 }
 
-/* One illustrated star: a slow wobble, then a pause, then it continues. */
-function starWobble(t, z) {
-  const period = 9.2;
-  const local = ((t * 0.85 + z) % period + period) % period;
-  const moving = local < 6.1 ? local : local < 7.7 ? 6.1 : local - 1.6;
-  return Math.sin(moving * 0.42) * 8.5 + Math.sin(moving * 0.16 + z) * 3.2;
-}
-
 /* Every world plane stacks by camera distance, architecture included. */
 const depthIndex = dz => String(Math.max(1, Math.round(20000 - dz * 1000)));
 
@@ -105,7 +96,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   const query = new URLSearchParams(location.search);
   const entryMechanism = ['push', 'object'].includes(query.get('entry')) ? query.get('entry') : filmConfig.entry.mechanism;
 
-  let mobile, phone, layout, comp, film, seg, vw, vh, cover, gapOff, knob, objects, stars, titles, entryObject, arch, plate, surface;
+  let mobile, phone, layout, comp, film, seg, vw, vh, cover, gapOff, knob, objects, titles, entryObject, arch, plate, surface;
   let target = 0;
   let current = 0;
   let raf = 0;
@@ -141,28 +132,17 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       const w = (h * def.w) / def.h;
       fig.style.width = `${w}px`;
       fig.style.height = `${h}px`;
-      if (o.rest) fig.classList.add('obj--rest');
-      fig.innerHTML = `<img src="${def.src}" alt="" width="${def.w}" height="${def.h}" decoding="async" loading="${o.rest ? 'eager' : 'lazy'}">`
+      fig.innerHTML = `<img src="${def.src}" alt="" width="${def.w}" height="${def.h}" decoding="async" loading="lazy">`
         + (o.orbit ? orbitMarkup(`world-${o.key}`, { variant: 'world' }) : '')
         + (o.ring ? '<span class="obj__ring"></span>' : '')
-        + (o.rest ? '' : `<figcaption class="obj__label mono">No. ${String(i + 1).padStart(2, '0')} — ${def.label}</figcaption>`);
+        + `<figcaption class="obj__label mono">No. ${String(i + 1).padStart(2, '0')} — ${def.label}</figcaption>`;
       el.objects.append(fig);
-      return { ...o, def, node: fig, orbit: fig.querySelector('[data-orbit]'), label: fig.querySelector('.obj__label'), ring: fig.querySelector('.obj__ring'), w, h, fog: o.reveal || (o.rest ? ARCH_FOG : FOG) };
+      return { ...o, def, node: fig, orbit: fig.querySelector('[data-orbit]'), label: fig.querySelector('.obj__label'), ring: fig.querySelector('.obj__ring'), w, h, fog: o.reveal || FOG };
     });
-    const rest = objects.find(o => o.rest);
-    arch = comp.architecture && rest
-      ? buildArchitecture(el.objects, comp.architecture, {
-        src: rest.def.src, x: rest.x, z: rest.z, height: rest.size,
-        halfWidth: (rest.size * rest.def.w) / rest.def.h / 2, depth: 0.06,
-      })
+    /* Architecture stands alone — no product has to rest on it. */
+    arch = comp.architecture
+      ? buildArchitecture(el.objects, comp.architecture)
       : null;
-    stars = comp.stars.map(([x, y, z, size]) => {
-      const node = document.createElement('span');
-      node.className = 'wstar';
-      node.innerHTML = STAR_SVG;
-      el.stars.append(node);
-      return { x, y, z, size, node };
-    });
     titles = comp.titles.map(t => {
       const node = document.createElement('div');
       node.className = `wtitle wtitle--${t.kind}`;
@@ -373,8 +353,8 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
 
   /* ---------- entry: the world becomes the surface that opens ----------
      The world as last rendered is one painted surface. It leans as that one
-     sheet, then parts on the arch — wall and return one piece, sky and star
-     the other — about the arch's chord. Not a centre split. The navy slate
+     sheet, then parts on the arch — wall and return one piece, sky the
+     other — about the arch's chord. Not a centre split. The navy slate
      waits behind. */
   function buildSurface(camX, camY, camZ) {
     const w = comp.architecture.wall;
@@ -391,8 +371,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     const u = { x: (B.x - A.x) / len, y: (B.y - A.y) / len };
     const H = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
     let n = { x: -u.y, y: u.x };
-    /* a point on the plaster, so the place opens along the arch even though
-       the bag stands in the opening, not on the wall */
+    /* a point on the plaster, so the place opens along the arch */
     const [ax, ay] = comp.architecture.anchor;
     const [rx, ry] = project(gapOff.x + ax * vh, gapOff.y + ay * vh, camX, camY, w.z - camZ);
     if ((rx - H.x) * n.x + (ry - H.y) * n.y < 0) n = { x: -n.x, y: -n.y };
@@ -501,14 +480,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       const P = (x, y, z) => project(gapOff.x + x * vh, gapOff.y + y * vh, camX, camY, Math.max(z - camZ, 0.012));
       const cam = { x: (camX - gapOff.x) / vh, y: (camY - gapOff.y) / vh, z: camZ };
       const dz = arch.wall.z - camZ;
-      const placed = objects.find(o => o.rest);
-      let restAlpha = 0;
-      if (placed) {
-        const rdz = placed.z - camZ;
-        const { far, farFull, near, nearGone } = placed.fog;
-        restAlpha = worldFade * smooth(range(rdz, far, farFull)) * (1 - smooth(range(rdz, near, nearGone)));
-      }
-      renderArchitecture(arch, P, cam, worldFade * smooth(range(dz, ARCH_FOG.far, ARCH_FOG.farFull)), depthIndex, restAlpha);
+      renderArchitecture(arch, P, cam, worldFade * smooth(range(dz, ARCH_FOG.far, ARCH_FOG.farFull)), depthIndex);
     }
 
     for (const o of objects) {
@@ -526,18 +498,6 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       o.node.style.opacity = alpha.toFixed(3);
       if (o.label) o.label.style.opacity = bell(dz, 1.5, 1.1, 0.75, 0.5).toFixed(3);
       if (o.orbit) stepOrbit(o.orbit, t, dt);
-    }
-
-    for (const s of stars) {
-      const dz = s.z - camZ;
-      if (dz <= 0.3 || dz > 7) { s.node.style.visibility = 'hidden'; continue; }
-      s.node.style.visibility = 'visible';
-      const [sx, sy] = project(gapOff.x + s.x * vw, gapOff.y + s.y * vh, camX, camY, dz);
-      const size = clamp(s.size / dz, 36, 200);
-      s.node.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${starWobble(t, s.z).toFixed(2)}deg)`;
-      s.node.style.width = s.node.style.height = `${size.toFixed(1)}px`;
-      s.node.style.zIndex = depthIndex(dz);
-      s.node.style.opacity = (worldFade * smooth(range(dz, 7, 5)) * (1 - smooth(range(dz, 0.7, 0.3)))).toFixed(3);
     }
 
     for (const ti of titles) {
@@ -648,7 +608,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
 
   /* ---------- static (reduced motion) ---------- */
 
-  /* the settled first world frame, as one composed still under the door */
+  /* the settled empty place, as one composed still under the door */
   function renderStill() {
     const still = document.createElement('div');
     still.className = 'journey__still';

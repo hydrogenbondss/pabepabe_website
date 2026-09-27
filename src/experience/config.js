@@ -25,6 +25,8 @@ function cutout(name, product, label) {
   return { src: `/assets/cutouts/${name}.webp`, w, h, product, label };
 }
 
+/* Cutouts available to the object-entry film mechanism (?entry=object).
+   The dream world itself is empty architecture — no product stands in it. */
 const OBJECTS = {
   'knob-large': cutout('knob-large', 'knob-bag-large', 'KNOB Bag Large'),
   lyre: cutout('lyre', 'lyre-bag', 'Lyre Bag'),
@@ -32,29 +34,7 @@ const OBJECTS = {
   ocarina: cutout('ocarina', 'ocarina-bag', 'Ocarina Bag'),
   socket: cutout('socket', 'socket-boston-large', 'Socket Boston Large'),
   'knob-mini': cutout('knob-mini', 'knob-mini', 'KNOB Mini'),
-  /* Unlisted installation piece. No Shopify page — world object only.
-     Source: references/pb14-products/flute-boston/cream/IMG_5061.png */
-  'flute-boston': cutout('flute-boston', null, 'Flute Boston'),
 };
-
-/* One yellow star, in the night beyond the arch — above the recess, not
-   beside the bag. [x (vw), y (vh), z, size] */
-const STARS_DESKTOP = [
-  [-0.14, -0.46, 5.1, 96],
-];
-const STARS_MOBILE = [
-  [-0.22, -0.62, 4.9, 78],
-];
-
-/* The bag stands on the floor, a little in front of the pier, and stays out
-   of the fog until the camera has already entered the place. */
-const REVEAL = { far: 1.12, farFull: 0.9, near: 0.2, nearGone: 0.1 };
-function standing(arch, { key, x, size, inset }) {
-  return {
-    key, x, y: arch.floor.y - size / 2, z: arch.wall.z - inset, size,
-    rest: true, reveal: REVEAL,
-  };
-}
 
 /* Architecture. The wall edge is traced with the wall on the right-hand side
    of travel (screen y points down); `close` walks around the wall back to
@@ -111,10 +91,10 @@ const ARCH_MOBILE = {
 
 /* World camera, keyed on world progress (0…1): x/y in vh from the door gap,
    z absolute. It leaves the door aimed through the gap, drifts into the
-   passage (architecture and night, the bag still in fog), then lets the bag
-   resolve without closing in on it, and keeps drifting. The entry carries
-   that velocity on while the place itself becomes the surface (journey.js).
-   `still` is the reduced-motion frame: the place, bag present, not cropped. */
+   empty passage, and settles on the pier, floor and recess before the fold.
+   The entry carries that velocity on while the place itself becomes the
+   surface (journey.js). `still` is the reduced-motion frame: the empty
+   place, not cropped. */
 const PATH_DESKTOP = {
   keys: [
     { at: 0, x: 0, y: 0, z: 1.08 },
@@ -161,10 +141,8 @@ export const COMPOSITIONS = {
     path: PATH_DESKTOP,
     surface: SURFACE_DESKTOP,
     architecture: ARCH_DESKTOP,
-    objects: [
-      standing(ARCH_DESKTOP, { key: 'flute-boston', x: 0.02, size: 0.17, inset: 0.16 }),
-    ],
-    stars: STARS_DESKTOP,
+    objects: [],
+    stars: [],
     titles: [],
   },
   mobile: {
@@ -172,10 +150,8 @@ export const COMPOSITIONS = {
     path: PATH_MOBILE,
     surface: SURFACE_MOBILE,
     architecture: ARCH_MOBILE,
-    objects: [
-      standing(ARCH_MOBILE, { key: 'flute-boston', x: -0.12, size: 0.125, inset: 0.12 }),
-    ],
-    stars: STARS_MOBILE,
+    objects: [],
+    stars: [],
     titles: [],
   },
 };
@@ -187,8 +163,8 @@ export { OBJECTS };
    leave before they grow past their source resolution. */
 export const FOG = { far: 1.75, farFull: 1.3, near: 0.62, nearGone: 0.42 };
 
-/* Architecture, and whatever rests on it, comes out of the night earlier
-   (it is seen through the door gap) and leaves by passing the frame edge. */
+/* Architecture comes out of the night earlier (it is seen through the door
+   gap) and leaves by passing the frame edge. */
 export const ARCH_FOG = { far: 2.7, farFull: 1.7, near: 0.3, nearGone: 0.18 };
 
 /* Scroll damping: fraction of the remaining distance covered per 1/60 s.
