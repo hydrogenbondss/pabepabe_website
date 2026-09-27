@@ -1,4 +1,6 @@
 # Award References — Fashion & E-Commerce (2024–2026)
+> **STATUS — SUPERSEDED RESEARCH:** This document retains gate / sky-descent precedents as research provenance. They are not the current PabePabe direction. The approved journey is DOOR → EMPTY PASSAGE → PIER / FOLD → CAMPAIGN → SHOP.
+
 **Research for the pabepabeofficial.com redesign: immersive surrealist entrance → scroll-driven parallax → utilitarian shop grid.**
 
 Scope: Awwwards (SOTD + e-commerce), FWA, CSSDA, Webby Awards, ADC/D&AD honorees in fashion/retail, 2024–2026, plus deep-dives on the client's named references. Companion to `REFERENCE-TEARDOWN.md` (which covers JW Anderson / Jacquemus / Coperni from direct observation) — this doc focuses on *award-recognized* work and the immersion-vs-commerce question.
@@ -80,7 +82,7 @@ Also relevant (shop-grid reference, client-named): **Camperlab** ([camperlab.com
 
 ## 3. Entrance Gates & Scroll-Storytelling That Hands Off to a Shop
 
-The client wants an interactive "gate" → surrealist scroll dimension → conventional shop. Four concrete precedents:
+The research below is retained as reference provenance for interactive gate / sky-descent precedents. **It is superseded as the current PabePabe direction.** The approved journey is DOOR → EMPTY PASSAGE → PIER / FOLD → CAMPAIGN → SHOP.
 
 ### 3.1 Lacoste Virtual Store (Emperia) — the canonical gate
 [Webby Winner 2023, Metaverse](https://luxus-plus.com/en/lacoste-x-emperia-big-winner-in-the-metaverse-category-at-the-2023-webby-awards/) · [Emperia project page](https://emperiavr.com/project/lacoste/)
