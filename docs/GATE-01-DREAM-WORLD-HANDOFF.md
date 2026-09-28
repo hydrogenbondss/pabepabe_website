@@ -198,12 +198,9 @@ Not the locked solution. Kept as the attempt that failed:
 - **No product**
 - Hold / breathe only (micro light settle OK) — no camera swing
 
-### Exact end state (LOCKED intent)
+### Exact end state
 
-- Place has parted along the pier
-- Handoff plane opens onto **campaign** space (person / real building energy)
-- Products may begin only **after** this handoff
-- One continuous trip — no title card, no “video starts” interstitial, no second portal ceremony
+The parted-plane ending below is the **rejected device**, not the locked solution. What stays locked is in the reset: the campaign world occupies the newly exposed reality because the place changed physical state. Products may begin only after that. One continuous trip — no title card, no “video starts” interstitial, no second portal ceremony.
 
 ### Camera through the fold (LOCKED intent)
 
