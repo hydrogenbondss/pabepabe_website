@@ -180,6 +180,8 @@ Do **not** solve “prestige” with bunker concrete, empty Ando museum void, or
 
 The spatial wrongness **is** the fold. It is the **only** surreal mechanism.
 
+> **Supersession (28 September 2026):** Device descriptions below — hinge, sheet that rotates, leaf, parting plane, or any other identifiable moving object — are **historical attempts, now rejected as the solution**. What remains locked: the fold is the **only** spatial wrongness, and it is **physical / spatial**, not a digital effect. See **FOLD INTERPRETATION RESET — v0.2**.
+
 ### Physical rule (LOCKED)
 
 The place behaves as though it can:
@@ -231,6 +233,65 @@ Do **not** solve the fold with:
 - Sky-float / floating merch
 - Hard cut that abandons the place without sheet mechanics
 - Engineering mask-door theatre sold as the fold
+
+---
+
+## FOLD INTERPRETATION RESET — v0.2
+
+**Date:** 28 September 2026  
+**Status:** Art-direction correction. **UNAPPROVED** as a solved fold. Not a build ticket. No final mechanism prescribed.
+
+The project kept interpreting **FOLD** as a mechanical device. Repeated tests failed and stay as **historical evidence** only (not art approval; not ranked):
+
+- hinged room
+- rigid leaf
+- curtain / screen
+- translating envelope
+- spatial reorientation
+
+The repeated failure is conceptual: a discrete architectural object moving against another world reads as a stage, door, screen, slab, shell, shutter, or prop.
+
+**Keep the word and law FOLD.** Redefine the visual requirement as:
+
+The place experiences a physical change of spatial continuity without presenting an identifiable mechanism that behaves like a door, screen, wall, slab, shell, shutter, or moving architectural object.
+
+The viewer should experience the space itself creasing, compressing, or turning inside its own continuity, rather than an architectural object moving.
+
+| Phase | Requirement |
+|---|---|
+| **Beginning** | A real, empty architectural place. |
+| **During** | Spatial relationships become subtly impossible. Possible behaviours — **OPEN examples, not a chosen solution**: continuity compressing toward the pier; architectural depth folding onto itself; one plane appearing to continue behind another; occlusion changing perceived depth; floor/wall/recess relationships becoming spatially impossible while remaining materially believable; the campaign world becoming visible through the changing spatial continuity. |
+| **End** | The campaign world occupies the newly exposed reality. The transition should feel like the place changed its physical state, not like something opened. |
+
+**New Gate 01 question:** Can we make the fold perceptible without making its mechanism identifiable?
+
+### LOCKED
+
+- Fold remains the sole spatial wrongness.
+- Dream World remains empty architecture.
+- The fold is physical / spatial rather than a digital effect.
+- Camera remains physically restrained / essentially locked.
+- No product or campaign material appears before the fold.
+- No door/screen/slab/shell mechanism is acceptable.
+
+### REJECTED MECHANISM FAMILIES
+
+- hinged wall
+- hinged room half
+- folding screen
+- sliding shell
+- rotating bay / slab
+- other obvious movable architectural object
+
+### OPEN
+
+Do **not** choose among these. Do **not** add a new hinge, leaf, shell, or panel spec.
+
+- exact physical manifestation of the spatial crease
+- exact architectural continuity strategy
+- exact Dream → Campaign reveal
+- whether the fold occurs through occlusion, compression, overlap, or another physical continuity event
+- how the campaign world is introduced without looking like a backdrop
 
 ---
 
