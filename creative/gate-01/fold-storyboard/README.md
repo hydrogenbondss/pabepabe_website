@@ -1,20 +1,36 @@
-# Gate 01 — Fold Storyboard Test
+# **FAILED — MECHANISM TEST**
+
+This packet failed the physical fold mechanism test. The generated stills do **not** show the required rigid architectural fold.
+
+**Failure mode (observed):**
+- **F1** = gap
+- **F2** = elastic/wave deformation
+- **F3** = broken hole + rubble
+- **F4** = portal/opening to street
+
+This is **not** the required fold. The folding surface must behave as rigid mass on a hinge (one rotation around the pier edge, no bend, no stretch, no crack, no rubble, no portal). Image files in this folder are retained as a failed record only — they are not deleted, not regenerated, and not claimed as a new storyboard.
+
+The replacement mechanics proof lives in `creative/gate-01/fold-animatic/` (greybox rigid hinge animatic). A2-3 remains unapproved. No architectural direction chosen.
+
+---
+
+# Gate 01 — Fold Storyboard Test (FAILED RECORD)
 
 **Date generated:** 28 September 2026  
-**Status:** EXPLORATION · **UNAPPROVED** · not ranked · fold not approved  
+**Status:** **FAILED — MECHANISM TEST** · EXPLORATION · **UNAPPROVED** · not ranked · fold not approved  
 **Generator:** Runway `generate_image` (model id `nano-banana-pro` / task type `gemini_image`) for F1–F4; F0 is a byte-identical source copy  
 **Shared settings (F1–F4):** ratio `16:9`, imageSize `2K`, count `1` per state; reference = A2-3 still (`taskId` `90dbecde-a286-4fff-87d8-814216ac10ad`)  
 **Post-processing:** none on any original (bytes saved as downloaded from Runway; F0 is an unchanged `cp` of the source PNG)
 
-This folder holds a five-frame static fold storyboard test (F0–F4) derived from the working Round 3 still A2-3. **A2-3 is a working hypothesis only** (clearest stepped stone/plaster seam) and is **not formally approved**. This fold test is **UNAPPROVED**. The five states are **not ranked**, not scored, and not declared to have passed the physical hypothesis under test.
+This folder holds a five-frame static fold storyboard test (F0–F4) derived from the working Round 3 still A2-3. **A2-3 is a working hypothesis only** (clearest stepped stone/plaster seam) and is **not formally approved**. This fold test is **UNAPPROVED** and **FAILED**. The five states are **not ranked**, not scored, and did not pass the physical hypothesis under test.
 
 Round 1, Round 2, and Round 3 assets under `creative/gate-01/round-1/`, `round-2/`, and `round-3/` are unchanged.
 
 ---
 
-## Hypothesis under test (UNAPPROVED)
+## Hypothesis under test (UNAPPROVED — FAILED)
 
-These five physical questions are under test only. They are **not** answered successfully by this packet:
+These five physical questions are under test only. They were **not** answered successfully by this packet:
 
 1. Is the folding surface the built sheet of wall + pier + floor (not a graphic overlay)?
 2. Is the hinge/seam the existing stepped stone-to-plaster relationship on the pier (no new line)?
@@ -35,7 +51,7 @@ These five physical questions are under test only. They are **not** answered suc
 | **Model / settings** | none — byte-identical `cp`; verified with `cmp` against source |
 | **Filename** | `F0/gate01-fold-F0-01.png` |
 | **Post-processing** | none |
-| **Status** | **UNAPPROVED** |
+| **Status** | **UNAPPROVED** · retained failed-record still |
 
 ---
 
@@ -50,7 +66,7 @@ These five physical questions are under test only. They are **not** answered suc
 | **Model / settings** | `nano-banana-pro` (`gemini-3-pro-image`); aspect `16:9`; imageSize `2K`; count `1`; output 2752×1536 PNG |
 | **Filename** | `F1/gate01-fold-F1-01.png` |
 | **Post-processing** | none |
-| **Status** | **UNAPPROVED** |
+| **Status** | **FAILED** (observed: gap) · **UNAPPROVED** |
 
 **Exact generation prompt:**
 
@@ -71,7 +87,7 @@ The existing place begins to behave incorrectly while staying physically credibl
 | **Model / settings** | `nano-banana-pro` (`gemini-3-pro-image`); aspect `16:9`; imageSize `2K`; count `1`; output 2752×1536 PNG |
 | **Filename** | `F2/gate01-fold-F2-01.png` |
 | **Post-processing** | none |
-| **Status** | **UNAPPROVED** |
+| **Status** | **FAILED** (observed: elastic/wave deformation) · **UNAPPROVED** |
 
 **Exact generation prompt:**
 
@@ -92,7 +108,7 @@ The same architectural mass starts to rotate and bend as one physical constructi
 | **Model / settings** | `nano-banana-pro` (`gemini-3-pro-image`); aspect `16:9`; imageSize `2K`; count `1`; output 2752×1536 PNG |
 | **Filename** | `F3/gate01-fold-F3-01.png` |
 | **Post-processing** | none |
-| **Status** | **UNAPPROVED** |
+| **Status** | **FAILED** (observed: broken hole + rubble) · **UNAPPROVED** |
 
 **Exact generation prompt:**
 
@@ -113,7 +129,7 @@ The same built sheet has clearly separated along the existing stone-to-plaster r
 | **Model / settings** | `nano-banana-pro` (`gemini-3-pro-image`); aspect `16:9`; imageSize `2K`; count `1`; output 2752×1536 PNG |
 | **Filename** | `F4/gate01-fold-F4-01.png` |
 | **Post-processing** | none |
-| **Status** | **UNAPPROVED** |
+| **Status** | **FAILED** (observed: portal/opening to street) · **UNAPPROVED** |
 
 **Exact generation prompt:**
 
@@ -130,4 +146,4 @@ The same room has physically given way along that opening. Beyond the separation
 | **File** | `GATE-01-FOLD-STORYBOARD.jpg` |
 | **Order** | F0 F1 F2 F3 F4 |
 | **Labels** | F0, F1, F2, F3, F4 only |
-| **Notes** | Plain strip built from local copies via Pillow; originals and Round 3 source untouched. No scores, no wordmark, no ranking. |
+| **Notes** | Plain strip built from local copies via Pillow; originals and Round 3 source untouched. No scores, no wordmark, no ranking. Failed mechanism record only. |
