@@ -1,6 +1,6 @@
 # UNAPPROVED — MECHANISM TEST ONLY
 
-Status: **PASS**
+Status: **FAILED — MECHANISM NOT YET SOLVED**
 
 Deterministic rigid-quad test of an architectural-curtain fold. No Runway. No photograph. No beauty pass. Not approved for campaign use.
 
@@ -90,6 +90,6 @@ Read with the Read tool:
 - **F3** — wide center opening; campaign volume (floor + rear + sides) visible through the center; wings remain as multi-plane architecture on both sides; no single door leaf in the opening.
 - **F4** — center cleared; outer returns folded back; dream-world wings intact on both sides; campaign occupies the revealed central space.
 
-Verdict: the stills read as **one place changing configuration** — center separation, both sides move, each side is multiple rigid planes (pleat), architecture folds away from center, campaign is a volume behind. Does not read as double doors, French doors, sliding panels, shutters, or one swinging wall.
+Verdict: the stills read as a folding screen. F0 is a flat rectangle split down the middle, not a room with floor, ceiling, and depth. F1–F4 open that rectangle from the center like double doors or a book. Floor and ceiling show up as small flaps. The beige volume appears in the gap, but the event is still a pair of leaves parting.
 
-**PASS**
+**FAILED — MECHANISM NOT YET SOLVED**
