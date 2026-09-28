@@ -1,6 +1,6 @@
 # Gate 01 — Fold Animatic (Greybox Mechanics Proof)
 
-**Status:** Mechanism passes the 8 acceptance tests below · **UNAPPROVED** as art  
+**Status:** **FAILED — MECHANISM NOT YET SOLVED** · **UNAPPROVED** as art  
 **A2-3:** not approved · no architectural direction chosen  
 **Source format:** Python + Pillow (`fold-test.py`) — Blender CLI was not available on this machine  
 **Outputs:** `F0.png`–`F4.png`, `fold-test.mp4` (~5.0s, 24 fps, silent), `GATE-01-FOLD-ANIMATIC-CONTACT-SHEET.jpg`
@@ -17,7 +17,7 @@ python3 fold-test.py
 
 ## Hinge
 
-**Which edge:** the pier’s **right vertical edge** in world space, fixed at `(x=0, z=4)` — the geometric join where the folding sheet meets the static pier. No glowing line, crack, or drawn seam.
+**Intended edge:** the pier’s right vertical edge at `(x=0, z=4)`, with one `rot_y` on the sheet. **What the stills show:** a black vertical stroke in the back wall, and a left-hand pier that does not join the moving panel. That stroke reads as a drawn line, not as structural mass.
 
 ## Rigid plane (what rotates)
 
@@ -32,7 +32,7 @@ Both share a single `rot_y` around the hinge. **No** scale animation, bend, latt
 
 ## Campaign handoff
 
-A flat pale-daylight block (`CAMPAIGN` color) sits **behind** the closed sheet (further in +Z). When the sheet is closed it is fully occluded. It becomes visible only because the rigid sheet rotates aside around the hinge — not through a portal, hole, dissolve, or break.
+A flat pale block sits behind the closed sheet. In F3 and F4 it appears as a rectangle inside the remaining back opening. That reads as a window, not as a world uncovered because a sheet moved aside.
 
 ---
 
@@ -54,16 +54,16 @@ Video: F0 hold → F1 hold → single ease-in-out rotation through F2–F4 → s
 
 | # | Test | Answer |
 |---|---|---|
-| 1 | What the architectural sheet is | **PASS** — the light-grey wall plane (+ attached floor flap) reading as one box assembly |
-| 2 | The hinge | **PASS** — vertical edge where that sheet meets the pier |
-| 3 | Which portion rotates | **PASS** — only the sheet assembly; pier/floor/side masses stay |
-| 4 | Rotating portion stays rigid | **PASS** — boxes keep dimensions; no bend |
-| 5 | Nothing stretches or breaks | **PASS** — no stretch, crack, rubble, hole |
-| 6 | Original room stays understandable | **PASS** — floor, pier, passage masses remain readable in all five stills |
-| 7 | Campaign revealed because sheet moved aside | **PASS** — pale daylight plane appears in the gap in F3–F4; hidden in F0–F2; not a portal |
-| 8 | One continuous physical event | **PASS** — single hinge rotation; no teleport cuts in the mp4 |
+| 1 | What the architectural sheet is | **PARTIAL** — F3 shows a light panel swinging; F0–F2 read as a static back wall |
+| 2 | The hinge | **FAIL** — black stroke in the back wall; the pier does not read as the hinge |
+| 3 | Which portion rotates | **PARTIAL** — the panel and floor flap move in F3–F4 |
+| 4 | Rotating portion stays rigid | **PASS** — the panel keeps a straight box edge; no wave or stretch |
+| 5 | Nothing stretches or breaks | **PASS** — no rubble, crack, or melt |
+| 6 | Original room stays understandable | **PARTIAL** — floor and side masses remain; F2 is not distinct from F0 |
+| 7 | Campaign revealed because sheet moved aside | **FAIL** — pale rectangle sits in the back opening like a window |
+| 8 | One continuous physical event | **PARTIAL** — the mp4 is one rotation; the stills do not show the hinge before the swing |
 
-**Overall:** mechanism **passes**. Still **UNAPPROVED** as art. Not a design direction.
+**Overall:** **FAILED — MECHANISM NOT YET SOLVED.** Criteria 2 and 7 fail. Still **UNAPPROVED** as art. Not a design direction.
 
 ---
 
