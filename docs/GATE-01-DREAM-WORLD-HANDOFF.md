@@ -182,9 +182,9 @@ The spatial wrongness **is** the fold. It is the **only** surreal mechanism.
 
 > **Supersession (28 September 2026):** Device descriptions below — hinge, sheet that rotates, leaf, parting plane, or any other identifiable moving object — are **historical attempts, now rejected as the solution**. What remains locked: the fold is the **only** spatial wrongness, and it is **physical / spatial**, not a digital effect. See **FOLD INTERPRETATION RESET — v0.2**.
 
-### Physical rule (LOCKED)
+### Historical device (rejected)
 
-The place behaves as though it can:
+Not the locked solution. Kept as the attempt that failed:
 
 1. **Freeze** into **one physical sheet**
 2. **Lean**
