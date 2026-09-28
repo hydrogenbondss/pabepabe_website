@@ -174,7 +174,7 @@ Do **not** solve “prestige” with bunker concrete, empty Ando museum void, or
 
 ---
 
-## FOLD — PHYSICAL TRANSITION RULE
+## FOLD — PHYSICAL TRANSFORMATION RULE
 
 **Fold law:** **LOCKED**. **Fold storyboard / art:** **OPEN** / **MISSING**.
 
