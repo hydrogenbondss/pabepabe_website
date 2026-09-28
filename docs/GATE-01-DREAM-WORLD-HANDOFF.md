@@ -1,341 +1,391 @@
 # Gate 01 — Dream World Still + Fold Handoff
 
-**Version:** v0.1  
+**Version:** v0.2  
 **Date:** 28 September 2026  
-**Status:** Production handoff for **GATE 01** — not visual approval  
-**Branch / commit context:** `cursor/pabepabe-master-roadmap` (execution map)
+**Status:** Production brief for **GATE 01** — not visual approval  
+**Branch context:** `cursor/pabepabe-master-roadmap`
 
-This document is an **operational production handoff**. It does **not** override `ART-DIRECTION.md` v3.1 (PR #9 / `split/creative-specs`) or `docs/MASTER-CREATIVE-ROADMAP.md`. Creative law stays in those sources; this file sequences Gate 01 delivery only.
+This document is the **single executable Gate 01 production brief** for an external image / film designer. It does **not** override `ART-DIRECTION.md` v3.1 (PR #9 / `split/creative-specs`) or `docs/MASTER-CREATIVE-ROADMAP.md`. Creative law stays in those sources; this file sequences Gate 01 delivery only.
 
 **Locked journey:** DOOR → EMPTY PASSAGE → PIER / FOLD → CAMPAIGN → SHOP  
 
-**Status vocabulary:** APPROVED · EXISTING BUT NOT APPROVED · MISSING · BLOCKED · LOCKED · TENTATIVE · OPEN · REQUIRED · PROPOSED · HISTORICAL  
+**Status vocabulary:** **LOCKED** · **OPEN** · **DOWNSTREAM** · **REQUIRED** · **MISSING** · **PROPOSED** · **EXISTING BUT NOT APPROVED** · **HISTORICAL** · **BLOCKED**
 
-Do **not** claim award-winning or S-tier as achieved.
-
----
-
-## Authority & scope
-
-| Item | Status |
-|---|---|
-| Journey shape | **LOCKED** |
-| Empty Dream World law (no product / accent / Locklight / yellow designed star / floating bag / foreshadowing) | **LOCKED** |
-| Fold law (freeze → lean → part along pier; only spatial wrongness) | **LOCKED** |
-| Campaign begins after fold | **LOCKED** |
-| Dream World final visual plate | **OPEN** — not approved |
-| Fold storyboard / fold art | **OPEN** — law locked; boards not approved |
-| Campaign encounter order | **OPEN** — **GATE 02** (do not silent-lock) |
-| Website / GSAP / scrub / Shopify / Runway spend | **Out of scope** for this handoff |
-
-**Technical scaffolds (NOT visual approval):** prototype `0896743`, `10d9560`; production `c2f972e`. CSS/DOM empty-passage ports are craft only.
+Do **not** claim award-winning or S-tier as achieved. Do **not** invent a new visual identity. Do **not** turn provisional production assumptions into creative law.
 
 ---
 
-## A. Dream World still / plate family
+## PURPOSE
 
-### Counts (do not invent)
+Gate 01 produces two things only:
+
+1. **One approved Dream World still / plate family** — empty architectural place; Frame 0 / poster.
+2. **Fold storyboard / handoff** — freeze → lean → part along the pier → believable campaign-entry plane.
+
+Everything else (campaign keyframes, encounter order, Runway, scrub, GSAP, Shopify) is **DOWNSTREAM** / **BLOCKED** until Gate 01 passes.
+
+This brief exists so a designer can execute without guessing, and so a stakeholder can reject an asset immediately against the acceptance test below.
+
+---
+
+## GATE 01 DEFINITION OF DONE
+
+Gate 01 **passes** only when **both** are accepted:
+
+| Deliverable | Definition of done | Status now |
+|---|---|---|
+| Dream World still / plate family | One approved 16:9 (~2K) empty architectural still (or constructed-set equivalent of the same brief) usable as Frame 0 / poster | **MISSING** |
+| Fold storyboard / handoff | Boards covering freeze → lean → part along the pier + campaign-entry frame; fold reads as physical sheet mechanics; no product; no second wrongness | **MISSING** |
+
+**Exploration counts (verified — do not invent):**
 
 | Role | Count | Status |
 |---|---|---|
-| **REQUIRED approved delivery** | **One** approved Dream World still / plate family (16:9, ~2K) used as Frame 0 / poster | **MISSING** — not in repo |
-| **REQUIRED Gate 01 companion** | Fold storyboard / handoff covering freeze → lean → part + campaign entry plane | **MISSING** — not approved |
-| **Exploration Round 1** | **4** stills of the same empty-passage / pier / fold brief | Generate → contact sheet → pick one or none |
+| **REQUIRED approved delivery** | **One** Dream World still / plate family | **MISSING** |
+| **REQUIRED companion** | Fold storyboard (freeze → lean → part + campaign entry) | **MISSING** |
+| **Exploration Round 1** | **4** stills of the same empty-passage / pier brief | Generate → contact sheet → pick one or none |
 | **Exploration Round 2** | Optional **+4** only if Round 1 is close | Cap total exploration **8** |
 | **Hard stop** | After 8 fails → stop generating → constructed-set photograph of the **same** brief | Fallback **REQUIRED** if generation dies |
 
-Sources: `S-TIER-PHASES.md` Phase 1 · `JOURNEY-PLAN.md` · `MASTER-CREATIVE-ROADMAP.md` Phase 1 · `PABEPABE-ASSET-SPEC.md` (poster REQUIRED, absent).
+Sources: `S-TIER-PHASES.md` Phase 1 · `JOURNEY-PLAN.md` · `MASTER-CREATIVE-ROADMAP.md` Phase 1 / 1B · `PABEPABE-ASSET-SPEC.md` (poster REQUIRED, absent).
 
 Round 1–2 stills are **exploration**, not four separately approved masters. Stakeholder picks **one direction / family** (or none). Stills do **not** ship to site until that pick.
 
-### What each exploration plate depicts
+**Out of scope for Gate 01 (DOWNSTREAM):** campaign keyframes, product encounter order, Runway spend, scrub / GSAP wiring, Shopify, shop seam stills, mobile video encodes.
 
-All Round 1–2 stills share one brief (variations, not four different worlds):
+**Technical scaffolds are NOT visual approval:** prototype `0896743`, `10d9560`; production `c2f972e`.
 
-| Beat covered | Depicts |
+---
+
+## DREAM WORLD — REQUIRED VISUAL CHARACTER
+
+**Status:** Creative character **LOCKED** by `ART-DIRECTION.md` v3.1 + `JOURNEY-PLAN.md`. Final plate **OPEN** (not approved).
+
+The Dream World is an **empty architectural place** — photograph-grade constructed set / studio / generation that begins plausible and almost ordinary.
+
+| Requirement | Spec | Label |
+|---|---|---|
+| Place type | Empty physical architectural interior / passage | **LOCKED** |
+| Occupancy feel | Slightly oversized; already inhabited by the viewer (already inside or at the entrance) | **LOCKED** |
+| Spatial logic | Threshold / passage / pier / arch | **LOCKED** |
+| Material arc | Navy → stone → cream plaster | **LOCKED** |
+| Floor | Present; continues through the opening where pier/arch sits | **LOCKED** |
+| Light | Cool still night via **architectural lighting / darkness** — not an illustrated night-sky device | **LOCKED** |
+| Door / threshold | May sit in frame as threshold into empty architecture; closed or barely ajar **without** warm Narnia spill as hero light | **LOCKED** |
+| Brand in frame | Header logo is enough; almost no copy (Skip only when UI exists) | **LOCKED** |
+| Surreal behaviour in Frame 0 | **None.** Place stays ordinary-enough until the fold | **LOCKED** |
+| Product | **None** | **LOCKED** |
+
+Beats the still must support (one place family — not four different worlds):
+
+| Beat | Depicts |
 |---|---|
-| **DOOR** | Physical threshold into the place — already inside or at the entrance. Real architectural door/passage, not a painted fantasy portal plate. |
+| **DOOR** | Physical threshold into the place — already inside or at the entrance. Real architectural door/passage, not a painted fantasy portal. |
 | **EMPTY PASSAGE** | Empty physical architectural interior. Plausible, almost ordinary. Slightly too large. Floor present. Shadowed recess OK. |
 | **PIER** | Pier / arch mass and curve in depth — spatial tension site for the later fold. Floor continues through the opening. |
-| **Pre-fold hold** | Place stays plausible. **No** surreal behaviour yet. Fold is authored in Phase 1B boards, not painted as a second magic into Frame 0. |
+| **Pre-fold hold** | Place stays plausible. Fold is authored in boards, not painted as magic into Frame 0. |
 
-Optional exploration boards may also sketch fold mechanics (`JOURNEY-PLAN`: “stills or boards covering empty place + fold”), but **approved Frame 0** remains the empty place; fold art is the Phase 1B deliverable.
+Atmosphere = architectural night through plaster, floor, pier, and light — art-object / surreal fashion world via **architecture**, not neon, glow, particles, or glossy SaaS UI language.
 
-### Camera / framing
+Colour continuity tokens (cite only — do not invent campaign hexes): Deep Night / navy `#0E1B3D`, Star Cream `#F5EFDD` (`ART-DIRECTION.md` §8 · Continuity §6). Warmth is reserved for late campaign settle / shop — **not** painted into the empty origin.
 
-| Spec | Value | Status |
+---
+
+## DREAM WORLD — HARD NEGATIVES
+
+**Status:** **LOCKED** kills. Immediate reject if present.
+
+### Product / foreshadowing (LOCKED — zero tolerance)
+
+- Any PabePabe product, bag, cutout, or floating merch
+- Product fragments, hardware accents, Locklight, yellow designed star
+- Substitute product props or product-specific foreshadowing
+- Text labels / metaphor captions on the origin
+- Magritte furniture collage (sphere / cone / stairs) as set law
+
+### Worldbuilding / sky (LOCKED)
+
+- Painted fantasy sky, moon, stars, clouds, or “floating world”
+- Painted sky plates (`sky.webp`, `sky-m`, `sky-deep`, `sky-backdrop*`) sold as Dream World night
+- Sparkle-sky / Chagall float / floating bags
+- Night treated as an illustrated night-sky device (night via architectural darkness is allowed)
+
+### Treatment / spectacle (LOCKED)
+
+- Cyberpunk, neon, psychedelic, glossy futuristic treatment
+- Particle effects, glow, WebGL spectacle, generic AI surrealism
+- Website-effect language that depends on CSS tricks to appear expensive
+- Generic luxury-site conventions as the whole idea
+
+### Vibe kills / historical plates (EXISTING BUT NOT APPROVED / HISTORICAL — do not sell as origin)
+
+| Class | Examples | Label |
 |---|---|---|
-| Aspect | **16:9 horizontal** master | **LOCKED** |
-| Resolution class | ~2K | **LOCKED** intent |
-| Camera | Standing eye-level ≈ **1.55 m**, ≈ **35 mm**, lock-off / camera weight | **LOCKED** |
-| Forbidden camera | Overhead / CCTV / looking down | **LOCKED** kill |
-| Mobile | Optional soft recrop from the **same** still — **no** second 3:4 master | **LOCKED** |
+| Phase 1a bunker | `campaign/phase1/` contact sheet | **HISTORICAL** vibe kill |
+| Phase 1b void | `campaign/phase1b/` empty Ando / portrait galleries | **HISTORICAL** vibe kill |
+| Live portal plate | `door-threshold.webp` and painterly Narnia glow | **EXISTING BUT NOT APPROVED** |
+| Painted door / sky journey plates | `door-closed-*`, `door-ajar-*`, journey `sky*` | **EXISTING BUT NOT APPROVED** |
+| Bag-morph evidence | `door-open.mp4` | **HISTORICAL** — never revive |
+| Aesop / hotel doorway | Cream quiet hotel door as the whole trip | **LOCKED** kill |
+| 62B street documentary | Staunton as homepage world | **LOCKED** kill |
+| Product-accent LAND | Locklight / hardware foreshadow before fold | **HISTORICAL** — superseded by v3.1 |
 
-### Composition
+Scaffold commits mistaken for approval: prototype `0896743` / `10d9560`; production `c2f972e` — **NOT APPROVED**.
+
+---
+
+## COMPOSITION / CAMERA
+
+| Spec | Value | Label | Source |
+|---|---|---|---|
+| Master aspect | **16:9 horizontal** | **LOCKED** | `ART-DIRECTION.md` §3 · `S-TIER-PHASES.md` · Asset Spec |
+| Resolution class | ~2K | **LOCKED** intent | Same |
+| Eye level | ≈ **1.55 m** standing | **LOCKED** | `ART-DIRECTION.md` §3 · `CAMPAIGN-AD-PLAN.md` §5 · `PABEPABE-RUNWAY-PREPRODUCTION.md` §2 |
+| Focal language | ≈ **35 mm** | **LOCKED** | Same |
+| Camera weight | Lock-off / physical; not floating | **LOCKED** | `ART-DIRECTION.md` §3 · Journey Plan |
+| Forbidden camera | Overhead / CCTV / looking down | **LOCKED** kill | Same |
+| Desktop presentation | 16:9 master fills first paint (primary authoring surface) | **LOCKED** | `JOURNEY-PLAN.md` When/Where |
+| Mobile | Optional soft recrop from the **same** still — **no** second 3:4 master | **LOCKED** principle | `ART-DIRECTION.md` §3 · Asset Spec §5 · Motion Spec §7 |
+| Exact mobile crop rectangle | Numbers not locked in authority docs | **OPEN** — specify crop or alternate framing **with** the still delivery; do not invent a crop box here | — |
+
+**Composition rules (LOCKED):**
 
 - One photograph-grade place filling the viewport.
-- Navy → stone → cream plaster.
-- Floor through the opening; shadowed recess; pier/arch mass and curve.
-- Door may sit in frame as threshold into empty architecture — closed or barely ajar **without** warm Narnia spill as hero light.
-- Night via **architectural lighting / darkness**, not painted sky artwork.
-- Header logo is enough brand. Almost no copy (Skip control only when UI exists).
-
-### Spatial continuity between plates
-
-- Exploration stills must read as the **same place family** (same camera height/FOV family, plaster/light DNA, pier location language).
-- Winning plate becomes film Frame 0 / poster; fold boards must continue that room identity into the freeze/lean/part event.
-- Campaign space begins **after** the fold — person, real building, products — not as a second Dream World room with merch.
-
-### Product visibility
-
-| Zone | Products |
-|---|---|
-| Dream World (door / empty passage / pier / fold) | **None.** Zero bags, cutouts, hardware teasers, Locklight, yellow designed star, substitute props, product-derived foreshadowing. |
-| Campaign (after fold) | Bags OK only with real packshot refs — **GATE 02+**; blocked this gate. |
-
-### Lighting / material / atmosphere
-
-- Cool still night interior.
-- Warmth reserved for late campaign settle / shop — not painted into empty origin.
-- Tactile plaster, floor, pier — art-object / surreal fashion world via **architecture**, not neon, glow, particles, or glossy SaaS UI language.
-- Atmosphere = architectural night, not fantasy sky plate.
-
-### Surreal behaviour
-
-- **None** until the fold.
-- The place itself stays plausible and almost ordinary.
-- Surrealism = the fold’s physical relationship (sheet freeze / lean / part), not UI decoration.
-
-### Must remain empty / restrained
-
-- Empty room: no furniture collage, no merch, no labels.
-- No second wrongness mechanism.
-- No bunker concrete / empty Ando museum void / Aesop cream hotel doorway as the whole trip.
-- No sparkle-sky / Chagall float / floating bags.
-
-### Explicitly forbidden (Dream World)
-
-1. Any product, cutout, hardware accent, Locklight, yellow designed star, floating bag, or product-derived cue.  
-2. Selling Phase 1a bunker or Phase 1b portrait as origin.  
-3. Live `door-threshold.webp` / painterly portal / Narnia glow as new Dream World origin.  
-4. Painted sky plates (`sky.webp`, `sky-m`, `sky-deep`, etc.) as Dream World night.  
-5. 3:4 master; shipping stills to site before pick.  
-6. Reviving `door-open.mp4`, product-accent LAND, door-swing as primary surreal beat.  
-7. Neon cyberpunk, particles/glows, WebGL spectacle for its own sake, generic luxury-site conventions.
+- Pier / arch mass and curve in depth where the fold will later occur.
+- Floor through the opening; shadowed recess OK.
+- Exploration stills must read as the **same place family** (same camera height / FOV family, plaster / light DNA, pier location language).
 
 ---
 
-## B. Fold handoff
+## ARCHITECTURE / MATERIAL / LIGHT
 
-**Law:** **LOCKED**. **Storyboard / art:** **OPEN** / **MISSING**.
-
-### Exact start state
-
-- Approved (or candidate) Dream World plate family at lock-off.
-- Empty architectural place; cool night; pier/arch in depth; floor continuous.
-- **No product.** Place still reads as ordinary-enough architecture.
-- Hold/breathe only (micro light settle OK). No camera swing.
-
-### Exact end state
-
-- Place has parted along the pier.
-- Handoff plane opens onto **campaign** space (person, real building energy) — products may begin only **after** this handoff.
-- One continuous trip: no title card, no “video starts” interstitial, no second portal ceremony.
-
-### What visually folds / opens / bends / reveals
-
-| Step | Action |
-|---|---|
-| 1 | Place **freezes** into **one physical sheet** |
-| 2 | Sheet **leans** |
-| 3 | Sheet **parts along the pier** |
-| 4 | Opening reveals campaign entry plane |
-
-That is the **only** surreal mechanism.
-
-### Camera relationship
-
-- Maintain Dream World camera height / FOV family through the hold into the fold (`Continuity`: camera family locked from Dream World through hold).
-- Lock-off preference on Frame 0; fold is a **spatial** event of the place/sheet — not a door-swing ceremony, not CSS scale-as-dolly, not mask-slit revival.
-
-### Direction of movement
-
-- Along the **pier** parting axis (place sheet leans then parts).
-- Campaign space is revealed **through** that parting — not a sky descent, not a bag morph through the door.
-
-### Timing intention
-
-| Source | Timing | Status |
+| Element | Rule | Label |
 |---|---|---|
-| `CAMPAIGN-AD-PLAN.md` beat sheet (12 s master assumption) | Hold ~0.0–1.5 s; fold ~1.5–3.5 s | **PROPOSED / TENTATIVE** — creative placeholders until film lock |
-| Motion / experience scaffold VH / scene ranges | Engineering placeholders | **TENTATIVE** — not fold art approval |
+| Architecture | Plausible physical interior — passage / threshold / pier / arch spatial logic | **LOCKED** |
+| Scale | Slightly too large; already inside | **LOCKED** |
+| Materials | Tactile plaster, stone, floor, pier — readable as built matter | **LOCKED** |
+| Material colour arc | Navy → stone → cream plaster | **LOCKED** |
+| Continuity tokens | Deep Night `#0E1B3D` · Star Cream `#F5EFDD` (site / chrome continuity — not a mandate to paint literal hex swatches into the plate) | **LOCKED** tokens |
+| Light | Cool still architectural night; darkness as environment | **LOCKED** |
+| Warmth | Reserved for late campaign settle / shop — not Frame 0 hero light | **LOCKED** |
+| Exact set composition (door/pier placement, plaster grain, fixture design) | Resolved by Round 1–2 exploration / constructed-set shoot against this brief | **OPEN** within locked brief |
+
+Do **not** solve “prestige” with bunker concrete, empty Ando museum void, or Aesop cream hotel doorway as the whole trip.
+
+---
+
+## FOLD — PHYSICAL TRANSITION RULE
+
+**Fold law:** **LOCKED**. **Fold storyboard / art:** **OPEN** / **MISSING**.
+
+The spatial wrongness **is** the fold. It is the **only** surreal mechanism.
+
+### Physical rule (LOCKED)
+
+The place behaves as though it can:
+
+1. **Freeze** into **one physical sheet**
+2. **Lean**
+3. **Separate / part** along the architectural mass (along the **pier**)
+4. Open a handoff plane onto **campaign** space
+
+### Exact start state (LOCKED intent)
+
+- Candidate or approved Dream World plate at lock-off
+- Empty architectural place; cool night; pier/arch in depth; floor continuous
+- **No product**
+- Hold / breathe only (micro light settle OK) — no camera swing
+
+### Exact end state (LOCKED intent)
+
+- Place has parted along the pier
+- Handoff plane opens onto **campaign** space (person / real building energy)
+- Products may begin only **after** this handoff
+- One continuous trip — no title card, no “video starts” interstitial, no second portal ceremony
+
+### Camera through the fold (LOCKED intent)
+
+- Maintain Dream World camera height / FOV family through hold into fold
+- Fold is a **spatial** event of the place / sheet — not a door-swing ceremony, not CSS scale-as-dolly, not mask-slit revival
+
+### Timing (PROPOSED — do not treat as fold-art law)
+
+| Source | Timing | Label |
+|---|---|---|
+| `CAMPAIGN-AD-PLAN.md` beat sheet (12 s master assumption) | Hold ~0.0–1.5 s; fold ~1.5–3.5 s | **PROPOSED / OPEN** until film lock |
+| Motion / experience scaffold VH / scene ranges | Engineering placeholders | **DOWNSTREAM** — not fold art approval |
 | Fold storyboard dwell / ease | Not authored | **MISSING** |
 
-Do not treat scaffold CSS/JS timings as approved fold choreography.
+### Forbidden fold solutions (LOCKED kills)
 
-### What information must survive the handoff
+Do **not** solve the fold with:
 
-- Room identity / plaster / cool light DNA into campaign open (cool continuity).
-- Pier geometry as the parting seam language.
-- Frame 0 empty still as scrub poster / reduced-motion / pre-decode reference.
-- Camera height family.
-- Product absence until **after** fold completes.
-
-### What must NOT happen
-
-- Second surreal mechanism.
-- Product reveal, Locklight, or accent as the fold.
-- Door-swing or Narnia gold-spill as primary beat.
-- Bag morph (`door-open.mp4`).
-- Sky-float / floating merch.
-- Hard cut that abandons the place without sheet mechanics.
-- Treating engineering mask-door theatre as the fold.
+- Generic dissolve
+- Digital warp / portal / liquid transition
+- Glitch
+- Magical particle effect
+- Second surreal mechanism
+- Product reveal, Locklight, or accent as the fold
+- Door-swing or Narnia gold-spill as primary beat
+- Bag morph (`door-open.mp4`)
+- Sky-float / floating merch
+- Hard cut that abandons the place without sheet mechanics
+- Engineering mask-door theatre sold as the fold
 
 ---
 
-## C. Campaign sequence (context only — not Gate 01 production)
+## FOLD STORYBOARD REQUIREMENT
 
-**Status:** **BLOCKED** until GATE 01 passes and **GATE 02** decides encounter order.  
-Do not produce campaign keyframes, Runway takes, or scrub film in this gate.
+**Status:** **REQUIRED** · **MISSING** · Gate 01 companion to the still.
 
-### Proposed keyframe order — PROPOSED / OPEN
+Deliver a storyboard / keyframe sequence that covers at minimum:
 
-Source docs disagree. Record both; **approve neither**.
+| Board | Content | Label |
+|---|---|---|
+| **First frame before fold** | Exact Frame 0 family — empty place, lock-off, no product | **REQUIRED** |
+| **Intermediate fold state(s)** | Freeze into one sheet → lean (readable as physical mass, not digital warp) | **REQUIRED** |
+| **Final fold handoff frame** | Part along the pier; seam / parting axis clear | **REQUIRED** |
+| **Campaign-entry frame** | Believable first frame of campaign space (person / real building energy). **No product required on this board** if product order is still OPEN — but the plane must read as live-action campaign reality, not a second Dream World room | **REQUIRED** |
+
+**Rules for boards:**
+
+- Continue the winning plate’s room identity (plaster / cool light DNA / pier geometry) into the fold event.
+- Define the **physical condition** that transforms into the campaign world — not a metaphor caption.
+- No product in Dream World boards; product fidelity begins in Campaign (**DOWNSTREAM** / Gate 02+) and must follow real packshot truth (`PABEPABE-PRODUCT-VISUAL-PROFILES.md` · Production Rules).
+- Optional exploration may sketch fold mechanics early (`JOURNEY-PLAN`: “stills or boards covering empty place + fold”), but **approved Frame 0** remains the empty place; fold art is the Phase 1B deliverable.
+
+---
+
+## DREAM → CAMPAIGN HANDOFF
+
+**Campaign begins only after the fold.** Real building / person / product reality belongs to **Campaign**, not Dream World.
+
+| Rule | Label |
+|---|---|
+| Final Dream World handoff must define a believable first frame + physical condition that transforms into campaign world | **LOCKED** |
+| Product fidelity begins in Campaign; packshot truth required | **LOCKED** (execution in Gate 02+) |
+| Exact campaign product encounter order | **OPEN** — **GATE 02** — do **not** silent-lock |
+
+### Proposed encounter orders — record both; approve neither
 
 | Proposal | Order | Source | Label |
 |---|---|---|---|
-| A | Empty Dream World + fold → **Lychee KNOB** → **Croc Mini** (+ optional Script Mini) → **Flute Boston** → settle → shop | `CAMPAIGN-AD-PLAN.md` beat sheet | **PROPOSED / OPEN** |
-| B | Empty Dream World + fold → **Mini croc** → **Lychee black** → **Flute Boston** → Reality → shop | `PABEPABE-CAMPAIGN-CONTINUITY.md` / Transition Map / Runway preproduction hierarchy | **PROPOSED / OPEN** |
+| A | Empty Dream World + fold → **Lychee KNOB** → **Croc Mini** (+ optional Script Mini) → **Flute Boston** → settle → shop | `CAMPAIGN-AD-PLAN.md` beat sheet / cast order | **PROPOSED / OPEN** |
+| B | Empty Dream World + fold → **Mini croc** → **Lychee black** → **Flute Boston** → Reality → shop | `PABEPABE-CAMPAIGN-CONTINUITY.md` · Transition Map · `PABEPABE-RUNWAY-PREPRODUCTION.md` hierarchy | **PROPOSED / OPEN** |
 
 **Do not silent-lock Mini→Lychee→Flute or Lychee→Mini→Flute.** Alignment is **GATE 02**.
 
-### Still OPEN for art direction (GATE 02+ — not Gate 01 blockers)
+### What must survive the handoff (LOCKED intent)
 
-- Encounter order (above).
-- Flute Boston lead colorway (black croc vs cream).
-- Lychee lead size (Large vs Small solid black).
-- Optional Script inclusion in film (handoff recommends skip).
-- Reality→Shop bridge product (Lychee safe vs Flute if merchandised).
-- Merch ingest of Flute Boston + PB14 crocs.
+- Room identity / plaster / cool light DNA into campaign open
+- Pier geometry as parting seam language
+- Frame 0 empty still as scrub poster / reduced-motion / pre-decode reference
+- Camera height family
+- Product absence until **after** fold completes
 
-### Dependencies between keyframes
+### Medium split (context)
 
-- Frame 0 empty plate + fold handoff **before** any campaign bag beat.
-- Each bag beat needs PB14 packshot truth; no morph / sticker / generate-from-nothing.
-- One lead colorway per silhouette in master film.
-- Endframe crop/light family must grade into shop first paint.
-- Scrub implementation only after Phase 1 still **and** campaign film pass.
-
-### Real campaign footage vs designed web treatment
-
-| Shot / role | Medium |
-|---|---|
-| Dream World Frame 0 / poster | Designed still (photo / generation / constructed set) — Gate 01 |
-| Fold event | Authored boards → later film treatment of sheet mechanics — Gate 01 boards; film later |
-| Person + real building + products | Real campaign footage / Runway with packshot refs — **GATE 02–03**; **BLOCKED** now |
-| Shop | Conventional still commerce (packshots) — not Gate 01 |
+| Shot / role | Medium | Gate |
+|---|---|---|
+| Dream World Frame 0 / poster | Designed still (photo / generation / constructed set) | **Gate 01** |
+| Fold event | Authored boards → later film treatment of sheet mechanics | **Gate 01** boards; film later |
+| Person + real building + products | Real campaign footage / Runway with packshot refs | **GATE 02–03** · **BLOCKED** now |
+| Shop | Conventional still commerce | **DOWNSTREAM** |
 
 ---
 
-## D. Production status
+## DELIVERABLES
 
-### Required Gate 01 assets
+| # | Deliverable | Spec | Label |
+|---|---|---|---|
+| 1 | **16:9 Dream World still candidate(s)** | Round 1 = 4; optional Round 2 +4 (cap 8); contact sheet; pick one or none | Exploration → then one approved family |
+| 2 | **Approved Frame 0 / poster** | One 16:9 ~2K empty architectural plate family | **REQUIRED** · **MISSING** |
+| 3 | **Desktop presentation target** | 16:9 master as first-paint / homepage-size proof | **LOCKED** requirement |
+| 4 | **Mobile crop / alternate framing** | Soft recrop from same still; **exact crop numbers OPEN** — deliver crop note with the still | Principle **LOCKED**; numbers **OPEN** |
+| 5 | **Fold storyboard / keyframe sequence** | Freeze → lean → part + campaign entry | **REQUIRED** · **MISSING** |
+| 6 | **First frame before fold** | Matches Frame 0 family | **REQUIRED** |
+| 7 | **Intermediate fold state(s)** | Physical sheet mechanics readable | **REQUIRED** |
+| 8 | **Final fold handoff frame** | Part along pier | **REQUIRED** |
+| 9 | **Campaign-entry frame** | Believable live-action campaign plane | **REQUIRED** |
+| 10 | **Colour / material / lighting continuity note** | Cool architectural night; navy→stone→cream; tokens `#0E1B3D` / `#F5EFDD` for continuity only; warmth deferred | **REQUIRED** with delivery |
 
-| Asset | Status |
-|---|---|
-| Approved Dream World still / plate family (16:9, ~2K, empty architecture) | **MISSING** |
-| Fold storyboard / handoff (freeze → lean → part along pier → campaign entry) | **MISSING** |
-| Exploration Round 1 contact sheet (4 stills) | **MISSING** (not yet produced) |
+**Do not deliver in Gate 01:** campaign bag keyframes, Runway takes, scrub encodes, shop seam masters, encounter-order lock.
 
-### Campaign items (do not produce in Gate 01)
+**Production path (sequence):**
 
-| Asset | Status |
-|---|---|
-| Campaign keyframes / boards | **BLOCKED** (GATE 02) |
-| Campaign master video / encodes | **BLOCKED** |
-| Endframe → shop seam still | **BLOCKED** (needs film) |
-| Runway / production tool spend | **BLOCKED** |
-
-### Audited on-disk files — EXISTING BUT NOT APPROVED / HISTORICAL
-
-Do **not** treat these as Gate 01 approvals. Scaffolds and kill-evidence only.
-
-#### Preview repo — `prototype/assets/journey/` (HISTORICAL painted plates)
-
-| Path | Note |
-|---|---|
-| `door-closed-*.webp`, `door-ajar-*.webp` | Painted door plates — **EXISTING BUT NOT APPROVED** |
-| `sky.webp`, `sky-m.webp`, `sky-deep.webp` | Painted sky — **EXISTING BUT NOT APPROVED**; not Dream World night |
-
-#### Preview repo — `prototype/assets/campaign/`
-
-| Path | Note |
-|---|---|
-| `door-closed.png`, `door-ajar.png`, `door-empty-*.png` | Historical door studies — **EXISTING BUT NOT APPROVED** |
-| `sky-backdrop.png` | Sky backdrop — **EXISTING BUT NOT APPROVED** |
-| `door-open.mp4` | Bag-morph kill evidence — **HISTORICAL**; never revive |
-| `phase1/phase1-01.png` … `phase1-08.png`, `pick.html` | Bunker / vibe-kill contact sheet — **HISTORICAL** |
-| `phase1b/*` | Empty Ando / portrait void — **HISTORICAL** (present on prototype `HEAD`; may be absent in a dirty working tree — still not approved) |
-| `qa/door-00.png` … `door-99.png` | Door scrub QA stills — **EXISTING BUT NOT APPROVED** |
-
-#### Preview repo — `prototype/assets/img/` (selected)
-
-| Path | Note |
-|---|---|
-| `door-threshold.webp`, `door-closed.webp`, `door-ajar.webp`, mobile variants | Frozen live theatre plate / door craft — **EXISTING BUT NOT APPROVED** as v3.1 origin |
-| `sky-backdrop*.webp` | Sky — **EXISTING BUT NOT APPROVED** |
-| `hero-campaign.*`, editorial, product packshots, cutouts | Shop / legacy / product truth corpus — **not** Dream World Frame 0 |
-
-#### Production — `/Users/jeffreytse/pabepabe-production` (read-only audit)
-
-| Path | Note |
-|---|---|
-| `public/assets/world/door-*.webp`, `sky*.webp` | Same historical painted family as prototype journey — **EXISTING BUT NOT APPROVED** |
-| `public/assets/film/dev/plate-*.webp`, `plate-*.mp4` | Tiny scaffold / adapter placeholders (~10 KB posters) — **EXISTING BUT NOT APPROVED** |
-| `public/assets/cutouts/*`, `public/assets/products/*` | Product/cutout commerce assets — **not** Dream World |
-| `references/pb14-products/` | Packshot refs for **campaign after fold** — useful later; **not** Gate 01 Dream World plates |
-
-#### Commits mistaken for visual approval
-
-| Ref | Classification |
-|---|---|
-| Prototype `0896743`, `10d9560` | Technical scaffold — **NOT APPROVED** |
-| Production `c2f972e` | Technical scaffold — **NOT APPROVED** |
-
-**Verdict:** No Gate 01–approved Dream World plate or fold handoff exists on disk.
+1. Confirm path — Generate Round 1 **or** constructed-set shoot **or** reject brief (`S-TIER-PHASES.md` approval gate).
+2. Round 1 — 4 × 16:9 stills. Contact sheet only. No site swap. No Runway campaign film.
+3. Stakeholder pick — one family or none; optional Round 2; or constructed set after 8 fails.
+4. Lock candidate Frame 0 — still no product.
+5. Phase 1B fold boards — freeze → lean → part → campaign entry.
+6. Gate 01 pass — stop. Campaign work remains **BLOCKED**.
 
 ---
 
-## Gate 01 production sequence
+## ACCEPTANCE / REJECTION TEST
 
-1. **Confirm path** — Generate Round 1 stills **or** skip generation and shoot constructed set of the same brief **or** reject brief (`S-TIER-PHASES.md`). Campaign casting decisions are **not** required to start.
-2. **Round 1** — Produce **4 × 16:9** empty-passage / pier stills (~2K). Contact sheet only. No site swap. No Runway campaign film.
-3. **Stakeholder pick** — One direction / family, or none. If close only: Round 2 **+4** (cap **8**). If all fail: constructed-set photo of the same brief.
-4. **Lock candidate Frame 0** — Approved empty architectural plate family (or constructed-set equivalent). Still **no product**.
-5. **Phase 1B fold boards** — Storyboard freeze → lean → part along pier → campaign entry plane. No second wrongness. No product as the fold.
-6. **GATE 01 pass** — Empty plate family + fold handoff both accepted.
-7. **Stop** — Campaign keyframes, encounter order, Runway, scrub wiring remain **BLOCKED** until GATE 02+.
+Reject immediately if the asset:
 
----
-
-## Decisions that block Gate 01 start
-
-Only decisions that affect Dream World still or fold handoff production:
-
-| Decision | Need before Round 1? |
+| Fail condition | Why |
 |---|---|
-| Generate Round 1 vs constructed-set shoot vs reject brief | **Yes** — stakeholder path choice (`S-TIER-PHASES.md`) |
-| Exact final set composition (door/pier placement, plaster, light) | **No** — resolved by Round 1–2 exploration / shoot against locked brief |
-| Campaign encounter order, Flute colorway, Lychee size, Script, merch | **No** — **GATE 02+**; do not block Dream World stills |
+| Looks like a **website effect** rather than a physical place | Spectacle must be authored place, not CSS craft |
+| Depends on **CSS tricks** to appear expensive | S-tier ≠ polish on a bad plate |
+| Contains **prohibited product / worldbuilding foreshadowing** | Empty-place law |
+| Reads as a **painted fantasy environment** | Dream World is architectural, not illustration sky |
+| Uses **generic AI-surreal** imagery | Plastic / stock surrealism kill |
+| Makes the fold feel **digital** rather than physical | Fold law = sheet freeze / lean / part |
+| Cannot plausibly **hand off into live-action campaign** footage | Handoff plane must be believable |
+| Requires **additional visual explanation** to understand the concept | Must read without captions |
+
+**Pass (positive) — Dream World still:** stakeholder believes a photographer stood in an empty architectural place; cool night; navy→stone→cream; pier/arch OK; no product; not bunker / empty Ando / Aesop hotel door / portal plate; prints at homepage size.
+
+**Pass (positive) — Fold boards:** fold reads as one physical sheet event along the pier; no second wrongness; no product reveal as the fold; campaign-entry frame is a credible continuity into real building / person space.
 
 ---
 
-## Source hierarchy (read order)
+## SOURCE AUTHORITY
 
-1. `docs/MASTER-CREATIVE-ROADMAP.md` (this branch) — execution map; **TENTATIVE** where marked  
-2. Creative law via `git show split/creative-specs:docs/…` — especially `ART-DIRECTION.md` v3.1, `JOURNEY-PLAN.md`, `S-TIER-PHASES.md`, continuity / ad plan / asset / production / handoff / profiles / runway  
-3. On-disk asset audit (preview + production) — classify; never treat scaffolds as approved  
+Read order for disputes:
+
+1. `ART-DIRECTION.md` **v3.1** via `git show split/creative-specs:docs/…` (PR #9) — settles creative law  
+2. `JOURNEY-PLAN.md` · `S-TIER-PHASES.md` — beats, counts, spend gates  
+3. `docs/MASTER-CREATIVE-ROADMAP.md` (this branch) — execution map; **TENTATIVE** where marked  
+4. Continuity / Ad Plan / Asset Spec / Motion Spec / Runway Preproduction / Creative Production Rules / Creative Handoff / Product Visual Profiles — companions; encounter order disagreements stay **OPEN**  
+5. On-disk asset audit (preview + production) — classify only; never treat scaffolds as approved  
+
+**This handoff (v0.2)** sequences Gate 01 delivery. It does not invent identity. Historical LAND / Locklight / product-accent / sky-float / door-open material is **superseded** unless a current authority document explicitly reinstates it.
+
+**Opened for this rewrite:** `ART-DIRECTION.md`, `JOURNEY-PLAN.md`, `S-TIER-PHASES.md`, `PABEPABE-CAMPAIGN-CONTINUITY.md`, `PABEPABE-ASSET-SPEC.md`, `PABEPABE-CREATIVE-PRODUCTION-RULES.md`, `PABEPABE-CREATIVE-HANDOFF.md`, `PABEPABE-PRODUCT-VISUAL-PROFILES.md`, `PABEPABE-MOTION-SPEC.md`, `CAMPAIGN-AD-PLAN.md`, `PABEPABE-RUNWAY-PREPRODUCTION.md`, `MASTER-CREATIVE-ROADMAP.md`, prior `GATE-01-DREAM-WORLD-HANDOFF.md` v0.1.
 
 ---
 
-*Gate 01 handoff v0.1 — production sequencing only. Not visual approval. Not a new identity.*
+## OPEN ITEMS
+
+### Blocks Gate 01 start
+
+| Item | Need | Label |
+|---|---|---|
+| Stakeholder path: **Approve Phase 1** (generate Round 1) **vs** skip generation / shoot constructed set **vs** reject brief | Yes — per `S-TIER-PHASES.md` approval gate | **OPEN** · blocks spend |
+
+Exact final set composition within the locked brief does **not** block start — Round 1–2 / shoot resolves it.
+
+### Does not block Gate 01 (DOWNSTREAM / GATE 02+)
+
+| Item | Label |
+|---|---|
+| Campaign product encounter order (Proposal A vs B) | **OPEN** · **GATE 02** |
+| Flute Boston lead colorway (black croc vs cream pebble) | **OPEN** · **GATE 02+** |
+| Lychee lead size (Large vs Small solid black) | **OPEN** · **GATE 02+** |
+| Optional Script inclusion in film | **OPEN** · **GATE 02+** |
+| Reality → Shop bridge product | **OPEN** · **GATE 02+** |
+| Merch ingest of Flute Boston + PB14 crocs | **OPEN** · **GATE 02+** |
+| Fold dwell / ease and film timing beyond Ad Plan placeholders | **OPEN** · film lock later |
+| Exact mobile crop rectangle numbers | **OPEN** · deliver with still |
+
+### Technical opens (DOWNSTREAM — not Gate 01 design law)
+
+Scrub height VH · mobile video fallback · gate-write / Skip UI · seam treatment · minify cleanup · asset quarantine under `_killed/` · GSAP install — all **DOWNSTREAM**.
+
+---
+
+*Gate 01 handoff v0.2 — executable production brief only. Not visual approval. Not a new identity. Does not override ART-DIRECTION v3.1 or the master roadmap.*
