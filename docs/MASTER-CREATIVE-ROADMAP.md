@@ -113,7 +113,7 @@ Phase statuses are honest. Creative law content is written in PR #9; PR #9 is **
 
 | Field | Content |
 |---|---|
-| **Status** | **BLOCKED** on active GATE 01 work — not started as approved visual |
+| **Status** | **CURRENT** (GATE 01). Visual direction not approved. Not a finished plate. |
 | **Deliverable** | One approved Dream World still / plate family (16:9, empty architectural place; no product) |
 | **Goal** | Author frame 0 as photograph-grade place — not CSS polish on a scaffold |
 | **Inputs** | Art law v3.1; Phase 1 brief (round 1 = 4 stills, optional round 2 +4, cap 8, ~250 credit hard cap for stills); constructed-set fallback if generation dies |
@@ -122,11 +122,11 @@ Phase statuses are honest. Creative law content is written in PR #9; PR #9 is **
 | **Fail criteria** | Any product/accent in frame; vibe-kill plates sold as origin; 3:4 master; shipping stills to site before pick |
 | **Unlocks** | Fold handoff completion toward GATE 01 pass (with Phase 1B) |
 
-#### PHASE 1B — FOLD / TRANSIT DESIGN
+#### PHASE 1B — FOLD / TRANSFORMATION DESIGN
 
 | Field | Content |
 |---|---|
-| **Status** | **BLOCKED** / not approved — fold **law** LOCKED; fold **storyboard/art** OPEN |
+| **Status** | **CURRENT** (GATE 01). Fold **law** LOCKED; fold **storyboard/art** OPEN |
 | **Deliverable** | Fold storyboard / handoff: freeze into one physical sheet → lean → part along the pier; handoff into campaign space |
 | **Goal** | Make the only wrongness readable, physical, and filmable as the bridge out of Dream World |
 | **Inputs** | Approved or candidate Dream World plate family; fold law from ART-DIRECTION / JOURNEY-PLAN |
