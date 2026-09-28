@@ -59,7 +59,23 @@ Every family must later be assessed against the same qualities. Assessment may b
 - **Ability to hold 2–4 campaign encounters** — Enough spatial variety or depth for multiple quiet product occupations without changing identity.
 - **Potential for a clean final endframe** — A last view that can resolve calmly without relying on logo architecture or showroom finish.
 
-Apply these qualities equally when reviewing Archive / Records, Service / Back-of-House, Garment / Textile Workspace, and Civic / Institutional. They are criteria for later judgment, not a scorecard for this document.
+Descriptive notes only. No scores. No order of preference.
+
+### A — Archive / Records
+
+The function is filing, storing, and retrieving. Specificity comes from shelves, cabinets, and the residual order of records. After hours, the emptiness reads as a closed procedure. The long passage can be photographed quietly. Wrong-occupant positions sit in storage, on a work surface, or as a carry item left in the aisle. Object language meets containers and tools of record-keeping. A person could return to retrieve or file without breaking the room. Depth along the passage can hold several quiet encounters and a calm last view down the stacks.
+
+### B — Service / Back-of-House
+
+The function is delivery, holding, and utility work out of public view. Specificity comes from service doors, carts, thresholds, and practical surfaces. After hours, the space reads as between shifts. Photography can stay observational and close to the work. Wrong-occupant positions include hardware, utility fixtures, service containers, and maintenance objects. A worker could pass through without turning the frame into a showroom. A corridor plus a workroom can carry several encounters and end on a plain service threshold.
+
+### C — Garment / Textile Workspace
+
+The function is making, sorting, moving, and holding soft goods. Specificity comes from tables, racks, and wear from handling. After hours, the room still implies the last process that stopped. The camera can sit at table or rack height. Wrong-occupant positions sit on a work surface, a rack, or among tools and carry items. A person at a table remains plausible if casting opens later. Tables, racks, and circulation can separate several encounters and resolve on a still work surface.
+
+### D — Civic / Institutional
+
+The function is an everyday public or institutional use — waiting, learning, administering, gathering. Specificity comes from architectural mass tied to that use. After hours, the building keeps its purpose while empty. Photography can use the mass without spectacle. Wrong-occupant positions appear at doors, desks, fixtures, and ordinary civic hardware. A person belongs to the building’s normal day if one is needed later. Distinct rooms or a deep public interior can hold several encounters and a quiet final view of the working interior.
 
 ---
 
