@@ -66,7 +66,7 @@
           <img class="unified-door__master" data-door-master src="/assets/world/door-master.webp" alt="" width="2752" height="1536" decoding="async" fetchpriority="high">
           <img class="unified-door__leaf" data-door-leaf src="/assets/world/door-leaf.webp" alt="" width="2752" height="1536" decoding="async">
           <img class="unified-door__hardware" data-door-hardware src="/assets/cutouts/knob-hardware-hires.png" alt="" aria-hidden="true" width="98" height="98" decoding="async" draggable="false">
-          <button class="journey__knob-hit unified-door__hit" data-enter type="button" aria-label="Enter the PabePabe world — turn the knob."></button>
+          <button class="journey__knob-hit unified-door__hit" data-enter type="button" aria-label="Enter"></button>
         </div>
       </div>
 
@@ -93,17 +93,17 @@
       </div>
 
       <div class="journey__hint" data-hint aria-hidden="true">
-        <p class="journey__invitation">Turn the knob.</p>
         <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width=".8" opacity=".5"/><g data-hint-turn><circle cx="14" cy="14" r="7" fill="currentColor"/><path d="M14 14V8.5" stroke="#0E1B3D" stroke-width="1.8" stroke-linecap="round"/></g></svg>
         <span class="mono">Scroll to enter</span>
       </div>
       <a class="journey__skip ui" href="#shop" data-skip>Skip to the shop</a>
+      <!-- @include storytelling-scenes -->
       <div class="journey__grain" aria-hidden="true"></div>
     </div>
   </section>
 
   <!-- ACT IV: the shop. The campaign's final frame docks into this frame. -->
-  <section class="shop-open" id="shop" aria-labelledby="shop-open-title" data-shop-open>
+  <section class="shop-open" id="shop" aria-labelledby="shop-open-title" data-shop-open data-story-section="return">
     <div class="shop-open__dock" data-film-dock>
       <div class="dock-still" data-dock-still>
         <div class="seq__fit" data-dock-fit>
@@ -123,12 +123,12 @@
     </div>
   </section>
 
-  <section class="home-section" aria-labelledby="new-title">
+  <section class="home-section" aria-labelledby="new-title" data-story-section="commerce">
     <div class="section-head"><div><h2 class="commerce-intro__title" id="new-title">The objects</h2><p class="body-copy shop-open__copy">Made for the things that refuse to stay ordinary.</p></div><a class="link ui" href="/collection.html?sort=newest">Everything new</a></div>
     <div class="grid product-grid" data-home-new></div>
   </section>
 
-  <section class="home-section notable" aria-labelledby="notable-title">
+  <section class="home-section notable" aria-labelledby="notable-title" data-story-section="commerce">
     <div class="section-head notable__head">
       <div><h2 id="notable-title">Currently notable</h2>
       <p class="body-copy">The stars arrive when an object is in demand. They leave when it calms down.</p></div>
@@ -136,12 +136,12 @@
     <div class="grid grid--3" data-home-notable></div>
   </section>
 
-  <section class="home-section series-index" aria-labelledby="series-title">
+  <section class="home-section series-index" aria-labelledby="series-title" data-story-section="series">
     <div class="section-head"><div><p class="mono">Families of objects</p><h2 id="series-title">The series</h2></div><a class="link ui" href="/series.html">All series</a></div>
     <ol class="series-index__list" data-home-series></ol>
   </section>
 
-  <section class="gallery-store" data-gallery-store data-gallery-state="closed" data-reduced-motion="false" aria-labelledby="gallery-title">
+  <section class="gallery-store" data-gallery-store data-gallery-state="closed" data-reduced-motion="false" data-story-section="gallery" aria-labelledby="gallery-title">
     <picture class="gallery-store__img">
       <img src="/assets/editorial/story-store-1600.webp" srcset="/assets/editorial/story-store-800.webp 800w, /assets/editorial/story-store-1600.webp 1400w" sizes="(max-width: 860px) 100vw, 50vw" width="1400" height="1092" alt="A KNOB bag resting in a yellow bowl at the Gallery+Store" loading="lazy" decoding="async">
     </picture>
@@ -158,7 +158,7 @@
     </div>
   </section>
 
-  <section class="home-section stories-teaser" aria-labelledby="stories-title">
+  <section class="home-section stories-teaser" aria-labelledby="stories-title" data-story-section="stories">
     <div class="section-head"><h2 id="stories-title">Art Stories</h2><a class="link ui" href="/art-stories.html">The exhibition archive</a></div>
     <div class="stories-teaser__list" data-home-stories></div>
   </section>

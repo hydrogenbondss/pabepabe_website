@@ -1,0 +1,219 @@
+/* PabePabe commerce brand update.
+   Load after chrome.css, commerce.css, and home.css. */
+
+.card__name,
+.card__title,
+.shop-open__product-name,
+.buybar__name {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -.012em;
+  line-height: 1.12;
+}
+
+.card__price,
+.pdp__price,
+.shop-open__price,
+.buybar__meta {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.01em;
+  line-height: 1.15;
+}
+
+.card__line {
+  max-width: 27ch;
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.38;
+}
+
+.pdp__eyebrow {
+  margin-bottom: 12px;
+  color: var(--ink-soft);
+}
+
+.pdp__title {
+  font-family: var(--sans);
+  font-size: clamp(22px, 2.25vw, 30px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.04;
+}
+
+.pdp__statement {
+  max-width: 16ch;
+  margin-top: 12px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(32px, 3.15vw, 48px);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: .92;
+  text-wrap: balance;
+}
+
+.pdp__description {
+  max-width: 48ch;
+  color: var(--ink);
+}
+
+.pdp__priceRow {
+  min-height: 48px;
+}
+
+.pdp__price {
+  font-size: 16px;
+}
+
+.pdp__stock {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.pdp__info .btn {
+  min-height: 52px;
+}
+
+html[data-page='home'] .announce {
+  display: block;
+}
+
+.announce {
+  height: 30px;
+  background: var(--navy);
+  color: var(--cream);
+  border-bottom: 1px solid rgba(245, 239, 221, .16);
+}
+
+.announce > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding-inline: var(--pad);
+  transform: none;
+  opacity: 1;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+  line-height: 1;
+}
+
+.announce > span > span,
+.announce > span > a,
+.announce > span > a > span {
+  position: static;
+  inset: auto;
+  display: inline;
+  padding: 0;
+  opacity: 1;
+  transform: none;
+  white-space: normal;
+  overflow: visible;
+}
+
+.announce a {
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 239, 221, .55);
+  text-underline-offset: .28em;
+  transition: text-decoration-color var(--dur-ui) var(--ease);
+}
+
+.announce a:hover,
+.announce a:focus-visible {
+  text-decoration-color: var(--cream);
+}
+
+.announce__code {
+  color: var(--cream);
+}
+
+.announce__cta {
+  color: var(--cream-soft);
+}
+
+.shop-open {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.shop-open .shop-open__copy,
+.shop-open .shop-open__product-name,
+.shop-open .shop-open__price {
+  color: var(--cream);
+}
+
+.shop-open .mono,
+.shop-open .shop-open__eyebrow {
+  color: var(--cream-soft);
+}
+
+.home-section {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.gallery-store {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+@media (max-width: 900px) {
+  .pdp__statement {
+    max-width: 18ch;
+    font-size: clamp(30px, 8vw, 42px);
+  }
+
+  .pdp__info {
+    gap: 18px;
+    padding-block: 28px 96px;
+  }
+}
+
+@media (max-width: 760px) {
+  .announce {
+    height: 28px;
+  }
+
+  .announce > span {
+    justify-content: space-between;
+    gap: 10px;
+    padding-inline: 20px;
+    font-size: 8.5px;
+  }
+
+  .pdp__eyebrow {
+    margin-bottom: 10px;
+  }
+
+  .pdp__title {
+    font-size: 22px;
+  }
+
+  .pdp__statement {
+    max-width: 16ch;
+    margin-top: 10px;
+    font-size: clamp(30px, 10vw, 42px);
+  }
+
+  .pdp__description {
+    font-size: 15.5px;
+  }
+
+  .card__name,
+  .card__title,
+  .shop-open__product-name,
+  .buybar__name {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announce a { transition: none; }
+}

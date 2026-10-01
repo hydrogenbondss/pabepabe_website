@@ -14,6 +14,8 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/chrome.css';
 import '../styles/commerce.css';
+import '../styles/home.css';
+import '../styles/commerce-brand-overrides.css';
 
 import { initOverlays } from './overlays.js';
 import { initCartDrawer } from './cart-drawer.js';

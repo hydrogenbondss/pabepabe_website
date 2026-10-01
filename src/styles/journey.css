@@ -1,8 +1,7 @@
 /* ============================================================
    Homepage journey — one stage, one camera.
    ============================================================ */
-html[data-page='home'] .announce { display: none; }
-html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: 0; }
+html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: var(--announce-h); }
 
 /* The journey overlaps the first shop frame (for the dock); it must never
    swallow clicks meant for the shop underneath. */

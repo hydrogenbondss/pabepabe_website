@@ -2,6 +2,10 @@
    Homepage — Act IV onwards. Calm.
    ============================================================ */
 
+/* The journey pins the header over the document. Keep the chapter band in view. */
+html[data-page='home'] .announce { position: sticky; top: 0; z-index: 60; }
+html[data-page='home'] .header { top: var(--announce-h); }
+
 /* first shop frame: the campaign's final frame lands in the dock */
 .shop-open {
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);

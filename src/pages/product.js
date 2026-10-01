@@ -70,11 +70,10 @@ function render(p) {
           <a href="/collection.html?series=${p.series.id}">${p.series.name}</a>${raw(p.collection.named === false ? '' : html`<span aria-hidden="true">/</span>
           <a href="/collection.html?collection=${p.collection.id}">${p.collection.number}</a>`)}
         </nav>
-        <div>
+        <div class="pdp__identity">
+          <p class="pdp__eyebrow mono">${p.series?.name ?? ''} / ${p.collection?.number ?? 'Object'}</p>
           <h1 class="pdp__title">${p.name}</h1>
-          ${raw(p.id === 'knob-script-large'
-            ? html`<p class="mono">Script series / Object 01</p>`
-            : html`<p class="pdp__line">${p.line}</p>`)}
+          <p class="pdp__statement">${p.line}</p>
         </div>
         <div class="pdp__priceRow">
           <span class="pdp__price" data-price>${formatPrice(v.priceCents)}</span>
@@ -98,7 +97,7 @@ function render(p) {
         <p class="pdp__desc pdp__description body-copy">${p.description}</p>
         <div>
           <details class="acc" open>
-            <summary class="ui">Details</summary>
+            <summary class="ui">The object</summary>
             <div class="acc__body"><dl class="spec">${raw(specRows(p))}</dl></div>
           </details>
           <details class="acc">

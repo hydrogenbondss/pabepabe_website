@@ -1,0 +1,203 @@
+/* Storytelling captions for the existing journey beats.
+   Placement only: the door, camera, and product grid stay as they are. */
+
+.story-overlays {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.story-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  pointer-events: none;
+  padding:
+    calc(var(--head-h, 56px) + 28px + env(safe-area-inset-top, 0px))
+    calc(24px + env(safe-area-inset-right, 0px))
+    calc(28px + env(safe-area-inset-bottom, 0px))
+    calc(24px + env(safe-area-inset-left, 0px));
+}
+
+.story-overlay__copy {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  max-width: min(16ch, 100%);
+}
+
+.story-overlay__meta {
+  margin: 0;
+  color: rgba(245, 239, 221, .7);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .075em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.story-overlay__title {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--serif);
+  font-size: clamp(48px, 4.6vw, 74px);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: .92;
+  text-wrap: balance;
+}
+
+/* Discovery sits in the right-hand negative space, clear of handles and the centre corridor. */
+.story-overlay--object {
+  align-items: center;
+  justify-content: flex-end;
+  padding-left: max(54%, calc(24px + env(safe-area-inset-left, 0px)));
+}
+
+.story-overlay--object .story-overlay__copy {
+  max-width: min(14ch, 100%);
+}
+
+/* Lift copy occupies the upper corner opposite the upward path. */
+.story-overlay--lift {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding-right: 52%;
+  padding-bottom: 42vh;
+}
+
+.story-overlay--lift .story-overlay__title {
+  max-width: 12ch;
+}
+
+/* Hall copy stays lower-left, outside the travel corridor. */
+.story-overlay--hall {
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding-top: 46vh;
+  padding-right: 48%;
+}
+
+.story-overlay--hall .story-overlay__copy {
+  max-width: min(14ch, 100%);
+}
+
+/* Aperture copy is centred in the upper negative space, off the campaign subject. */
+.story-overlay--aperture {
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: calc(var(--head-h, 56px) + 10vh + env(safe-area-inset-top, 0px));
+  text-align: center;
+}
+
+.story-overlay--aperture .story-overlay__copy {
+  justify-items: center;
+  max-width: min(16ch, 100%);
+}
+
+.story-overlay--aperture .story-overlay__title {
+  text-align: center;
+}
+
+/* Film index: no large title. 24px from the edge, plus the safe area. */
+.story-overlay--film {
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding:
+    calc(24px + env(safe-area-inset-top, 0px))
+    calc(24px + env(safe-area-inset-right, 0px))
+    calc(24px + env(safe-area-inset-bottom, 0px))
+    calc(24px + env(safe-area-inset-left, 0px));
+}
+
+.story-overlay--film .story-overlay__meta {
+  color: rgba(245, 239, 221, .66);
+  font-size: 10px;
+}
+
+.story-overlay[data-story-visible="true"] .story-overlay__copy,
+.story-overlay--film[data-story-visible="true"] .story-overlay__meta {
+  animation: story-caption-in .7s var(--ease, ease) both;
+}
+
+@keyframes story-caption-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Handoff line stays in the existing right column. The product grid is untouched. */
+@media (min-width: 861px) {
+  [data-story-section="return"] > .shop-open__text {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1024px) {
+  .story-overlay__title { font-size: clamp(48px, 5.4vw, 64px); }
+  .story-overlay--object { padding-left: 50%; }
+  .story-overlay--lift { padding-right: 46%; }
+  .story-overlay--hall { padding-right: 42%; }
+}
+
+@media (max-width: 760px) {
+  .story-overlay--object .story-overlay__meta,
+  .story-overlay--hall .story-overlay__meta {
+    display: none;
+  }
+
+  .story-overlay__title { font-size: clamp(46px, 12vw, 60px); }
+
+  .story-overlay--object {
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-right: 28%;
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    padding-left: calc(20px + env(safe-area-inset-left, 0px));
+  }
+
+  .story-overlay--object .story-overlay__title { max-width: 12ch; }
+
+  .story-overlay--lift {
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding-right: calc(16px + env(safe-area-inset-right, 0px));
+    padding-left: 38%;
+  }
+
+  .story-overlay--lift .story-overlay__title {
+    max-width: 12ch;
+  }
+
+  .story-overlay--hall {
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top: calc(var(--head-h, 52px) + 16px + env(safe-area-inset-top, 0px));
+    padding-right: 36%;
+    padding-bottom: 28vh;
+  }
+
+  .story-overlay--film {
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 380px) {
+  .story-overlay__title { font-size: 46px; }
+  .story-overlay--object { padding-right: 16%; }
+  .story-overlay--lift .story-overlay__title { max-width: 12ch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-overlay,
+  .story-overlay__copy,
+  .story-overlay__title,
+  .story-overlay__meta {
+    animation: none !important;
+    transition: none !important;
+  }
+}

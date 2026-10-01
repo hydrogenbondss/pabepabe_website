@@ -1,8 +1,12 @@
 import '../app/main.js';
 import '../styles/journey.css';
 import '../styles/journey-type.css';
+import '../styles/storytelling-scenes.css';
 import '../styles/unified-door.css';
 import '../styles/home.css';
+/* Query keeps this copy in the homepage bundle after journey.css and home.css.
+   The shared import in main.js is deduped into the earlier chunk. */
+import '../styles/commerce-brand-overrides.css?home';
 import { PRODUCTS, getProduct, notableProducts, seriesWithProducts, collectionsWithProducts } from '../lib/catalog.js';
 import { renderCard } from '../components/card.js';
 import { startStars } from '../components/star.js';
@@ -10,6 +14,7 @@ import { assetImage } from '../lib/media.js';
 import { html, raw } from '../lib/format.js';
 import { FILM } from '../data/film.js';
 import { initJourney } from '../experience/journey.js';
+import { initStorytellingScenes } from '../experience/storytelling-controller.js';
 
 /* ---------- shop sections ---------- */
 
@@ -110,3 +115,9 @@ const journey = initJourney({
 
 /* Test / QA handle: window.__journey.scrollToProgress(0.5) */
 window.__journey = journey;
+window.__storytelling = initStorytellingScenes({
+  root: document.querySelector('[data-journey]'),
+  film: document.querySelector('[data-film]'),
+  journey,
+  overlayRoot: document.querySelector('[data-story-overlays]'),
+});
