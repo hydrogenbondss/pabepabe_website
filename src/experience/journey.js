@@ -814,7 +814,15 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
 
   el.knobHit.addEventListener('pointerenter', () => { knobHover = -10; });
   el.knobHit.addEventListener('pointerleave', () => { knobHover = 0; });
-  el.knobHit.addEventListener('click', () => scrollToProgress(seg.object[0] + (seg.object[1] - seg.object[0]) * 0.08));
+  function enterFromKnob() {
+    scrollToProgress(seg.object[0] + (seg.object[1] - seg.object[0]) * 0.08);
+  }
+  el.knobHit.addEventListener('click', enterFromKnob);
+  el.knobHit.addEventListener('keydown', (e) => {
+    if (e.key !== ' ' && e.key !== 'Spacebar') return;
+    e.preventDefault();
+    enterFromKnob();
+  });
   el.skip.addEventListener('click', e => {
     e.preventDefault();
     markSeen();

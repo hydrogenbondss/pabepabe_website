@@ -69,12 +69,14 @@
   line-height: 1.45;
 }
 
-/* Stand-in plates are not labelled for visitors. */
+/* Stand-in plates stay quiet during the moving journey.
+   Reduced motion keeps the development-proxy label readable. */
 .proxy__cap,
 .seq__note,
 .film__note {
   visibility: hidden;
 }
+.journey-static .seq__note { visibility: visible; }
 
 @media (max-width: 760px) {
   .journey__caption-title { font-size: clamp(46px, 15vw, 66px); }
