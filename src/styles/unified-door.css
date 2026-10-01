@@ -1,0 +1,80 @@
+/* Drop-in unified door CSS for the current journey.js contract. */
+.scene__door.unified-door {
+  position: absolute;
+  transform-origin: 50% 50%;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.unified-door__master,
+.unified-door__leaf {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  max-width: none;
+  display: block;
+  object-fit: fill;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.unified-door__master {
+  z-index: 1;
+}
+
+.unified-door__leaf {
+  z-index: 2;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.unified-door__hardware {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  image-rendering: auto;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .26));
+  will-change: transform, opacity;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.unified-door__hit {
+  z-index: 4;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.unified-door__hit:focus-visible {
+  outline: 1.5px solid var(--cream);
+  outline-offset: 6px;
+}
+
+.unified-door[data-door-state="world"] .unified-door__hardware,
+.unified-door[data-door-state="hidden"] .unified-door__hardware {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unified-door__leaf,
+  .unified-door__hardware {
+    transition: none !important;
+  }
+}
+
+.unified-door__master[src*="door-closed"],
+.unified-door__master[src*="door-ajar"],
+.unified-door__leaf[src*="door-closed"],
+.unified-door__leaf[src*="door-ajar"],
+.unified-door__hardware[src*="knob-hardware.webp"] {
+  display: none;
+}

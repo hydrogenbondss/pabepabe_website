@@ -1,6 +1,7 @@
 import '../app/main.js';
 import '../styles/journey.css';
 import '../styles/journey-type.css';
+import '../styles/unified-door.css';
 import '../styles/home.css';
 import { PRODUCTS, getProduct, notableProducts, seriesWithProducts, collectionsWithProducts } from '../lib/catalog.js';
 import { renderCard } from '../components/card.js';
