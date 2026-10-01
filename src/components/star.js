@@ -102,6 +102,12 @@ let ro = null;
 const reduced = () => document.documentElement.classList.contains('reduce-motion');
 
 function frame(now) {
+  if (reduced()) {
+    for (const s of states.values()) s.active = false;
+    raf = 0;
+    last = 0;
+    return;
+  }
   const t = now / 1000;
   const dt = Math.min(0.05, last ? t - last : 0);
   last = t;

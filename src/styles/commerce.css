@@ -21,12 +21,26 @@
 .card { position: relative; display: flex; flex-direction: column; padding: 14px 14px 16px; }
 .card__link { position: absolute; inset: 0; z-index: 3; }
 .card__media { position: relative; aspect-ratio: 4 / 5; background: var(--cream-deep); overflow: visible; }
+.card__frame { position: absolute; inset: 0; overflow: hidden; }
+.card__spin { position: absolute; inset: 0; transform-origin: center center; background: var(--cream-deep); }
 .card__media img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .card__img--object { object-fit: contain; padding: 6%; mix-blend-mode: multiply; }
 .card__img--body, .card__img--world { object-fit: cover; }
 .card__img--hover { opacity: 0; transition: opacity .5s var(--ease); }
-@media (hover: hover) {
+.card .orbit { opacity: 0; transition: opacity .35s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
   .card:hover .card__img--hover { opacity: 1; }
+  .card--soldout:hover .card__img--hover { opacity: .55; }
+  .card:hover .orbit { opacity: 1; }
+  .card:hover .card__spin { animation: card-thumb-spin 16s linear infinite; }
+}
+.card:has(.card__link:focus-visible) .card__img--hover { opacity: 1; }
+.card:has(.card__link:focus-visible) .orbit { opacity: 1; }
+.card:has(.card__link:focus-visible) .card__spin { animation: card-thumb-spin 16s linear infinite; }
+.card--soldout:has(.card__link:focus-visible) .card__img--hover { opacity: .55; }
+@keyframes card-thumb-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .card__spin { animation: none !important; }
 }
 .card__meta { display: grid; grid-template-columns: 2.2em 1fr auto; gap: 6px; align-items: baseline; margin-top: 12px; }
 .card__index { color: var(--ink-soft); }
@@ -55,7 +69,7 @@
   .card__foot .dashes { display: none; }
 }
 .card__state { color: var(--ink-soft); }
-.card--soldout .card__media img { opacity: .55; }
+.card--soldout .card__img:not(.card__img--hover) { opacity: .55; }
 .card--soldout .card__price { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--ink-soft); }
 
 /* tiny dashes: how many views of the object exist */

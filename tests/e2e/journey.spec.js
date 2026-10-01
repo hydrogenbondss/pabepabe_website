@@ -131,13 +131,14 @@ test.describe('homepage journey', () => {
     expect(clickable).toBe(true);
   });
 
-  test('notable products carry the star; others do not', async ({ page }) => {
+  test('every product card carries hover stars', async ({ page }) => {
     await page.goto('/?journey=0');
     const notable = page.locator('[data-home-notable] .card');
+    const fresh = page.locator('[data-home-new] .card');
     expect(await notable.count()).toBeGreaterThan(0);
-    await expect(notable.first().locator('[data-orbit]')).toHaveCount(1);
-    const plain = await page.locator('[data-home-new] .card:not(:has([data-orbit]))').count();
-    expect(plain).toBeGreaterThan(0);
+    expect(await fresh.count()).toBeGreaterThan(0);
+    expect(await notable.locator('[data-orbit]').count()).toBe(await notable.count());
+    expect(await fresh.locator('[data-orbit]').count()).toBe(await fresh.count());
   });
 });
 

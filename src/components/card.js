@@ -1,6 +1,6 @@
 /**
  * Product card and editorial tile markup. Cards are rendered from catalog
- * data; the whole card is one link, with a star orbit on notable objects.
+ * data; the whole card is one link. Stars sit over the photo on hover.
  */
 import { html, raw } from '../lib/format.js';
 import { formatPrice } from '../lib/format.js';
@@ -24,11 +24,21 @@ function cardState(p) {
 }
 
 /**
+ * On-model still for this product only. `kind: "body"` is the catalog's
+ * on-model / campaign frame (assets-src/body). A second packshot is not one.
+ */
+function modelStill(p, primary) {
+  const frames = [...(p.images?.card ?? []), ...(p.images?.gallery ?? [])];
+  return frames.find(img => img && img.kind === 'body' && img.src !== primary?.src) ?? null;
+}
+
+/**
  * @param {object} p product
  * @param {{index?: number, eager?: boolean, sizes?: string}} opts
  */
 export function renderCard(p, opts = {}) {
-  const [primary, hover] = p.images.card;
+  const primary = p.images.card[0];
+  const model = modelStill(p, primary);
   const soldout = p.availability.state === 'soldout';
   const views = Math.min(p.images.gallery.length, 6);
   const index = opts.index != null ? String(opts.index + 1).padStart(2, '0') : '';
@@ -36,9 +46,13 @@ export function renderCard(p, opts = {}) {
     <article class="card${soldout ? ' card--soldout' : ''}" data-product="${p.id}">
       <a class="card__link" href="${p.href}" aria-label="${p.name}, ${p.priceLabel}${soldout ? ', sold out' : ''}"></a>
       <div class="card__media">
-        ${raw(imgTag(primary, { cls: 'card__img', eager: opts.eager, sizes: opts.sizes, alt: `${p.name} — ${p.series.name}` }))}
-        ${raw(hover ? imgTag(hover, { cls: 'card__img card__img--hover', sizes: opts.sizes }) : '')}
-        ${raw(p.notable ? orbitMarkup(p.id) : '')}
+        <div class="card__frame">
+          <div class="card__spin">
+            ${raw(imgTag(primary, { cls: 'card__img', eager: opts.eager, sizes: opts.sizes, alt: `${p.name} — ${p.series.name}` }))}
+            ${raw(model ? imgTag(model, { cls: 'card__img card__img--hover', sizes: opts.sizes }) : '')}
+          </div>
+        </div>
+        ${raw(orbitMarkup(p.id))}
       </div>
       <div class="card__meta">
         <span class="mono card__index">${index}</span>

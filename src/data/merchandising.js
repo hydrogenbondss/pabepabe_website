@@ -1,6 +1,6 @@
 /**
- * Which objects are currently notable — the only products that receive the
- * orbiting surreal star (docs/STAR-SYSTEM.md).
+ * Which objects are currently notable — the scarce merchandising set
+ * (home row, PDP lead frame). Card hover uses the same star on every card.
  *
  * Scarcity is the point: the catalog test fails if this list grows past
  * MAX_NOTABLE. The set below is PROVISIONAL — a human merchandising decision
