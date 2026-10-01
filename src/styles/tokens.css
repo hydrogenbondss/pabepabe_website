@@ -24,11 +24,14 @@
   --serif: 'Instrument Serif', 'Times New Roman', serif;
 
   --t-micro: 10.5px;            /* metadata, labels */
-  --t-ui: 12.5px;               /* nav, buttons, filters */
-  --t-body: 14px;
-  --t-lede: clamp(17px, 1.6vw, 21px);
-  --t-title: clamp(40px, 6.4vw, 96px);     /* serif exhibition titles */
-  --t-title-s: clamp(30px, 3.6vw, 52px);
+  --t-ui: 12px;                 /* nav, buttons, filters */
+  --t-body: 16px;
+  --t-lede: clamp(17px, 1.55vw, 21px);
+  --t-title: clamp(64px, 9vw, 128px);      /* serif exhibition titles */
+  --t-title-s: clamp(40px, 5vw, 64px);
+  --lh-body: 1.55;
+  --lh-ui: 1.08;
+  --lh-serif: .9;
 
   /* space */
   --pad: clamp(16px, 2.2vw, 32px);
@@ -49,5 +52,10 @@
 }
 
 @media (max-width: 760px) {
-  :root { --head-h: 52px; }
+  :root {
+    --head-h: 52px;
+    --t-body: 15.5px;
+    --t-ui: 11px;
+    --t-title: clamp(52px, 15vw, 72px);
+  }
 }

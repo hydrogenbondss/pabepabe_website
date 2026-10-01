@@ -65,14 +65,16 @@ function render(p) {
     <article class="pdp">
       <div class="pdp__gallery" data-gallery>${raw(p.images.gallery.map((img, i) => frame(img, i, p)).join(''))}</div>
       <div class="pdp__info">
-        <nav class="pdp__crumbs mono" aria-label="Breadcrumb">
+        <nav class="pdp__crumbs ui" aria-label="Breadcrumb">
           <a href="/collection.html">Objects</a><span aria-hidden="true">/</span>
           <a href="/collection.html?series=${p.series.id}">${p.series.name}</a>${raw(p.collection.named === false ? '' : html`<span aria-hidden="true">/</span>
           <a href="/collection.html?collection=${p.collection.id}">${p.collection.number}</a>`)}
         </nav>
         <div>
           <h1 class="pdp__title">${p.name}</h1>
-          <p class="pdp__line">${p.line}</p>
+          ${raw(p.id === 'knob-script-large'
+            ? html`<p class="mono">Script series / Object 01</p>`
+            : html`<p class="pdp__line">${p.line}</p>`)}
         </div>
         <div class="pdp__priceRow">
           <span class="pdp__price" data-price>${formatPrice(v.priceCents)}</span>
@@ -91,9 +93,9 @@ function render(p) {
         </fieldset>
         <div class="pdp__buy" data-buy>
           <button class="btn btn--full" type="button" data-add ${raw(v.available ? '' : 'disabled')}>${buyLabel(v)}</button>
-          <p class="mono pdp__note" data-buy-note>${v.available ? 'Checkout on pabepabeofficial.com. Duties may apply outside Hong Kong.' : 'This object has left the room. Restocks are announced on the mailing list.'}</p>
+          <p class="pdp__note body-copy" data-buy-note>${v.available ? 'Checkout on pabepabeofficial.com. Duties may apply outside Hong Kong.' : 'This object has left the room. Restocks are announced on the mailing list.'}</p>
         </div>
-        <p class="pdp__desc">${p.description}</p>
+        <p class="pdp__desc pdp__description body-copy">${p.description}</p>
         <div>
           <details class="acc" open>
             <summary class="ui">Details</summary>

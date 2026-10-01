@@ -102,8 +102,9 @@ export const PRODUCTS = [
     name: 'KNOB Script Large',
     series: 'script',
     collection: 'living-room',
-    line: 'The Script at working size.',
-    description: 'The Script at working size. Built for the person carrying the whole project: expanding sides, a door-knob closure and a flap cut like an opening line. Ox leather, or leather with canvas.',
+    line: 'A large bag for unfinished things.',
+    cardLine: 'A large bag for unfinished things.',
+    description: 'A generous form for documents, working drafts, and whatever the day keeps adding.',
     details: { dimensions: 'L41 × W15 × H29 cm', expands: 'To 56 cm when fully opened', materials: 'Ox leather, or ox leather and canvas', handle: '28 cm drop' },
     images: {
       card: ['1', '0'],

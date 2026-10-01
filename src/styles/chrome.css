@@ -36,7 +36,7 @@
 .header__menu { display: none; margin-right: -10px; }
 
 /* over the dream world: cream on navy, no ground */
-.header.is-over { background: transparent; color: var(--cream); border-color: transparent; text-shadow: 0 0 10px rgba(14, 27, 61, .7), 0 0 2px rgba(14, 27, 61, .45); }
+.header.is-over { background: transparent; color: var(--cream); border-color: transparent; }
 .header.is-over .header__logo-img--ink { opacity: 0; }
 .header.is-over .header__logo-img--cream { opacity: 1; }
 
@@ -96,7 +96,7 @@
 .cart-line__img { background: var(--cream-deep); aspect-ratio: 4 / 5; }
 .cart-line__img img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .cart-line__top { display: flex; justify-content: space-between; gap: 12px; }
-.cart-line__name { font-weight: 600; }
+.cart-line__name { font-family: var(--sans); font-weight: 500; font-size: 16px; letter-spacing: -.008em; line-height: 1.15; }
 .cart-line__meta { margin-top: 2px; color: var(--ink-soft); }
 .cart-line__row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
 .qty { display: inline-flex; align-items: center; border: 1px solid var(--rule-strong); }
@@ -115,7 +115,7 @@
 }
 .search.is-open { transform: none; }
 .search__bar { display: flex; align-items: center; gap: 16px; height: 84px; border-bottom: 1px solid var(--rule); }
-.search__input { flex: 1; min-width: 0; border: 0; background: none; font-family: var(--serif); font-size: clamp(28px, 4vw, 48px); letter-spacing: -.01em; }
+.search__input { flex: 1; min-width: 0; border: 0; background: none; font-family: var(--sans); font-size: clamp(18px, 2vw, 28px); font-weight: 500; letter-spacing: -.02em; }
 .search__input:focus { outline: none; }
 .search__input::-webkit-search-cancel-button { display: none; }
 .search__meta { padding-block: 14px; color: var(--ink-soft); }
@@ -131,7 +131,7 @@
 .menu__head { display: flex; justify-content: space-between; align-items: center; height: var(--head-h); border-bottom: 1px solid var(--rule); }
 .menu__head img { width: 104px; }
 .menu__main { padding-block: 24px; }
-.menu__main a { display: block; font-family: var(--serif); font-size: 44px; line-height: 1.12; }
+.menu__main a { display: block; font-family: var(--sans); font-size: clamp(28px, 4vw, 40px); font-weight: 500; letter-spacing: -.02em; line-height: 1.15; }
 .menu__series { padding-block: 16px; border-top: 1px solid var(--rule); display: grid; gap: 8px; }
 .menu__series a { font-size: var(--t-ui); font-weight: 500; letter-spacing: .07em; text-transform: uppercase; }
 .menu__foot { margin-top: auto; padding-block: 20px; display: grid; gap: 4px; color: var(--ink-soft); }

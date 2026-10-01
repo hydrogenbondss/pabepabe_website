@@ -12,11 +12,11 @@
 .shop-open__dock img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .shop-open__text { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 28px; padding: var(--pad) var(--pad) clamp(28px, 5vw, 64px) clamp(24px, 4vw, 64px); }
 .shop-open__eyebrow { display: flex; gap: 16px; color: var(--ink-soft); flex-wrap: wrap; }
-.shop-open__title { font-size: clamp(28px, 2.5vw, 42px); max-width: 16ch; line-height: 1.12; font-weight: 400; outline: none; }
+.shop-open__title { font-size: clamp(40px, 4.2vw, 56px); max-width: 14ch; outline: none; }
 .shop-open__links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 .dock-product { display: grid; gap: 4px; padding-block: 14px; border-block: 1px solid var(--rule); }
 .dock-product .mono { color: var(--ink-soft); }
-.dock-product__name { font-size: 18px; font-weight: 600; text-transform: uppercase; letter-spacing: -.005em; }
+.dock-product__name { font-family: var(--sans); font-size: 16px; font-weight: 500; letter-spacing: -.008em; line-height: 1.15; text-transform: none; }
 .dock-product:hover .dock-product__name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 @media (max-width: 860px) {
@@ -61,6 +61,13 @@
 .gallery-store__text { display: grid; align-content: end; gap: 18px; padding: clamp(32px, 5vw, 72px) var(--pad); max-width: 560px; }
 .gallery-store__text .mono, .gallery-store__text .muted { color: var(--cream-soft); }
 .gallery-store__text h2 { font-size: var(--t-title-s); }
+.gallery-store__toggle,
+.gallery-store__close { justify-self: start; min-height: 44px; min-width: 44px; }
+.gallery-store__details:not([hidden]) { display: grid; gap: 16px; outline: none; }
+.gallery-store__details:focus { outline: 1px solid var(--cream); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .gallery-store, .gallery-store * { transition: none; animation: none; }
+}
 @media (max-width: 860px) { .gallery-store { grid-template-columns: 1fr; } }
 
 /* Art Stories teaser */

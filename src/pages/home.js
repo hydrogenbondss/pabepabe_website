@@ -1,5 +1,6 @@
 import '../app/main.js';
 import '../styles/journey.css';
+import '../styles/journey-type.css';
 import '../styles/home.css';
 import { PRODUCTS, getProduct, notableProducts, seriesWithProducts, collectionsWithProducts } from '../lib/catalog.js';
 import { renderCard } from '../components/card.js';
@@ -47,24 +48,56 @@ document.querySelector('[data-home-stories]').innerHTML = collectionsWithProduct
     </a>`;
 }).join('');
 
-/* Flute Boston is the hold. It is not in the catalogue, so the line is provisional.
-   The shop grid below is unchanged. */
+/* The dock names a product only when the film exit has a catalogue handle. */
 const exitProduct = FILM.exit.productId ? getProduct(FILM.exit.productId) : null;
 const productMarkup = exitProduct
   ? html`
   <a class="dock-product" href="${exitProduct.href}">
     <span class="mono">The object</span>
-    <span class="dock-product__name">${exitProduct.name}</span>
-    <span class="mono">${exitProduct.priceLabel} · ${exitProduct.availability.label}</span>
+    <span class="dock-product__name shop-open__product-name">${exitProduct.name}</span>
+    <span class="shop-open__price">${exitProduct.priceLabel}</span>
+    <span class="mono">${exitProduct.availability.label}</span>
   </a>`
-  : html`
-  <div class="dock-product">
-    <span class="mono">The object</span>
-    <span class="dock-product__name">Flute Boston</span>
-    <span class="mono">Price provisional · Availability provisional</span>
-  </div>`;
+  : '';
 
 startStars(document);
+initGalleryStore();
+
+function initGalleryStore() {
+  const gallery = document.querySelector('[data-gallery-store]');
+  if (!gallery) return;
+  const toggle = gallery.querySelector('[data-gallery-toggle]');
+  const details = gallery.querySelector('[data-gallery-details]');
+  const closeBtn = gallery.querySelector('[data-gallery-close]');
+  if (!toggle || !details || !closeBtn) return;
+
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const syncMotion = () => {
+    gallery.dataset.reducedMotion = motion.matches ? 'true' : 'false';
+  };
+  syncMotion();
+  motion.addEventListener('change', syncMotion);
+
+  function setOpen(open) {
+    gallery.dataset.galleryState = open ? 'open' : 'closed';
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    details.hidden = !open;
+    const focusTarget = open ? details : toggle;
+    queueMicrotask(() => focusTarget.focus());
+  }
+
+  toggle.addEventListener('click', () => setOpen(gallery.dataset.galleryState !== 'open'));
+  closeBtn.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || gallery.dataset.galleryState !== 'open') return;
+    setOpen(false);
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (gallery.dataset.galleryState !== 'open') return;
+    if (gallery.contains(e.target)) return;
+    setOpen(false);
+  });
+}
 
 /* ---------- journey ---------- */
 

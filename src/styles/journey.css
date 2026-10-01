@@ -24,17 +24,19 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: 0; }
 .scene__sky img, .scene__sky picture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .scene__sky-deep { opacity: 0; }
 
-/* door: a plane the camera travels through */
-.scene__door { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform; }
-.door__plate, .door__plate img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.door__plate img { object-fit: cover; }
-.door__plate--ajar { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-.door__knob {
-  position: absolute; border-radius: 50%; background-repeat: no-repeat;
-  -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 71%);
-  mask-image: radial-gradient(circle, #000 58%, transparent 71%);
-  transform-origin: 50% 50%;
+/* door: one master, one leaf, one hardware image. The camera moves the whole group. */
+.scene__door { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform; overflow: visible; }
+.unified-door { perspective: 1400px; }
+.unified-door__master,
+.unified-door__leaf {
+  position: absolute; top: 0; height: 100%; max-width: none;
+  object-fit: fill; pointer-events: none; transform-style: preserve-3d;
 }
+.unified-door__hardware {
+  position: absolute; pointer-events: none; object-fit: contain;
+  transform-style: preserve-3d;
+}
+.unified-door__hit { z-index: 4; }
 
 /* world planes: architecture (and any optional overlays) share one depth order */
 .scene__world { position: absolute; inset: 0; isolation: isolate; }
@@ -147,11 +149,16 @@ html:not(.js) .journey__stage, .journey-static .journey__stage {
 }
 html:not(.js) .scene, .journey-static .scene { position: relative; height: 100vh; height: 100svh; }
 html:not(.js) .scene__door, .journey-static .scene__door { inset: 0; width: 100% !important; height: 100% !important; transform: none !important; visibility: visible !important; }
-html:not(.js) .door__plate--ajar, html:not(.js) .door__plate--light,
-.journey-static .door__plate--ajar, .journey-static .door__plate--light,
-.journey-static .door__knob, .journey-static .journey__hint,
+.journey-static .unified-door__master,
+.journey-static .unified-door__leaf { object-fit: cover; }
+.journey-static .unified-door__leaf,
+.journey-static .unified-door__hardware { animation: none; }
+.journey-static .journey__hint,
 .journey-static .journey__knob-hit, .journey-static .journey__grain, html:not(.js) .journey__grain,
 html:not(.js) .journey__hint { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .unified-door__leaf { transform: none; }
+}
 .journey__still { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--navy); }
 .journey-static .film { position: relative; visibility: visible; pointer-events: auto; aspect-ratio: 16 / 9; max-height: 100vh; }
 .journey-static .film__frame { width: 100% !important; height: 100% !important; -webkit-mask-image: none; mask-image: none; }

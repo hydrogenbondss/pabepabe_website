@@ -9,6 +9,7 @@
  */
 import { DOOR, COMPOSITIONS, DAMPING, JOURNEY_SEEN_KEY, BEAT_ORDER } from './config.js';
 import { FilmSlot } from './film-slot.js';
+import { doorStateAt, hardwareOpacity, leafTurnDegrees } from './unified-door.js';
 import { setHeaderOver } from '../app/header.js';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -103,10 +104,9 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     stars: $('[data-stars]'),
     objects: $('[data-objects]'),
     door: $('[data-door]'),
-    closed: $('[data-door-closed]'),
-    ajar: $('[data-door-ajar]'),
-    light: $('[data-door-light]'),
-    knob: $('[data-knob]'),
+    master: $('[data-door-master]'),
+    leaf: $('[data-door-leaf]'),
+    hardware: $('[data-door-hardware]'),
     knobHit: $('[data-enter]'),
     hint: $('[data-hint]'),
     hintTurn: $('[data-hint-turn]'),
@@ -129,7 +129,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   const query = new URLSearchParams(location.search);
   const entryMechanism = ['push', 'object'].includes(query.get('entry')) ? query.get('entry') : filmConfig.entry.mechanism;
 
-  let mobile, phone, layout, comp, film, seg, vw, vh, cover, gapOff, knob, objects, titles, entryObject, arch, plate, surface;
+  let mobile, phone, layout, comp, film, seg, vw, vh, cover, gapOff, doorGeom, objects, titles, entryObject, arch, plate, surface;
   let target = 0;
   let current = 0;
   let raf = 0;
@@ -140,18 +140,12 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
 
   /* ---------- build ---------- */
 
-  function plateCoords(fx, fy) {
-    if (!mobile) return [fx, fy];
-    return [(fx - DOOR.mobileCrop.x) / DOOR.mobileCrop.w, fy];
+  function viewOf(isPhone) {
+    return isPhone ? DOOR.mobileView : { x: 0, w: 1 };
   }
 
-  function buildMask() {
-    const pts = DOOR.gap.map(([x, y]) => plateCoords(x, y));
-    const d = `M0 0H1V1H0Z M${pts.map(p => p.map(n => n.toFixed(4)).join(' ')).join(' L')}Z`;
-    const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'><path fill-rule='evenodd' d='${d}'/></svg>`;
-    const url = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-    el.ajar.style.maskImage = url;
-    el.ajar.style.webkitMaskImage = url;
+  function viewX(nx, view) {
+    return (nx - view.x) / view.w;
   }
 
   function buildWorld() {
@@ -169,12 +163,11 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   function measure() {
     vw = window.innerWidth;
     vh = window.innerHeight;
-    /* Phones use the cropped door plate. Portrait tablets share the phone
-       world (fewer, larger objects) but keep the wide door plate. */
+    /* Phones frame the same master. Portrait tablets share the phone
+       world, and the same door assets. */
     const nextPhone = vw <= 760;
     const nextLayout = (nextPhone || (vw < 1100 && vh > vw)) ? 'mobile' : 'desktop';
     const rebuild = nextLayout !== layout || !comp;
-    const doorModeChanged = nextPhone !== phone;
     phone = nextPhone;
     layout = nextLayout;
     mobile = phone;
@@ -193,37 +186,38 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     root.style.height = `${(total / 100) * vh + vh}px`;
     shopOpen.style.marginTop = `${-vh}px`;
 
-    const aspect = mobile ? (DOOR.aspect * DOOR.mobileCrop.w) : DOOR.aspect;
+    const view = viewOf(phone);
+    const aspect = DOOR.aspect * view.w;
     const cw = Math.max(vw, vh * aspect);
     cover = { w: cw, h: cw / aspect };
     el.door.style.width = `${cover.w}px`;
     el.door.style.height = `${cover.h}px`;
-    const [gx, gy] = plateCoords(...DOOR.gapCentre);
-    gapOff = { x: (gx - 0.5) * cover.w, y: (gy - 0.5) * cover.h };
-    const [kx, ky] = plateCoords(DOOR.knob.x, DOOR.knob.y);
-    const kr = (DOOR.knob.r / (mobile ? DOOR.mobileCrop.w : 1)) * cover.w;
-    knob = { x: kx * cover.w, y: ky * cover.h, r: kr };
-    Object.assign(el.knob.style, {
-      width: `${kr * 2}px`, height: `${kr * 2}px`,
-      left: `${knob.x - kr}px`, top: `${knob.y - kr}px`,
-      backgroundSize: `${cover.w}px ${cover.h}px`,
-      backgroundPosition: `${-(knob.x - kr)}px ${-(knob.y - kr)}px`,
+    const plateW = cover.w / view.w;
+    const plateLeft = -view.x * plateW;
+    for (const img of [el.master, el.leaf]) {
+      img.style.width = `${plateW}px`;
+      img.style.height = `${cover.h}px`;
+      img.style.left = `${plateLeft}px`;
+    }
+    const hingeX = DOOR.hinge.x * plateW;
+    el.leaf.style.transformOrigin = `${hingeX}px ${cover.h / 2}px`;
+    const ax = viewX(DOOR.aim.x, view);
+    gapOff = { x: (ax - 0.5) * cover.w, y: (DOOR.aim.y - 0.5) * cover.h };
+    const hwX = viewX(DOOR.hardwareAnchor.x, view) * cover.w;
+    const hwY = DOOR.hardwareAnchor.y * cover.h;
+    const hwS = (DOOR.hardwareAnchor.size / view.w) * cover.w;
+    doorGeom = { hingeX, hwX, hwY, hwS, hingeDoorX: viewX(DOOR.hinge.x, view) * cover.w };
+    Object.assign(el.hardware.style, {
+      width: `${hwS}px`,
+      height: `${hwS}px`,
+      left: `${hwX - hwS / 2}px`,
+      top: `${hwY - hwS / 2}px`,
     });
 
-    if (rebuild) {
-      buildMask();
-      buildWorld();
-    } else if (doorModeChanged) buildMask();
+    if (rebuild) buildWorld();
     if (surface) dropSurface();
     if (plate) Object.assign(plate.node.style, { width: `${vw}px`, height: `${vh}px` });
     readScroll();
-  }
-
-  function setKnobImage() {
-    const img = el.closed.querySelector('img');
-    const apply = () => { el.knob.style.backgroundImage = `url("${img.currentSrc || img.src}")`; };
-    if (img.complete) apply();
-    else img.addEventListener('load', apply, { once: true });
   }
 
   /* ---------- scroll ---------- */
@@ -299,26 +293,38 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     const dzDoor = 1 - doorZ;
     const doorVisible = beat === 'door' && dzDoor > 0.035;
     el.door.style.visibility = doorVisible ? 'visible' : 'hidden';
+    const reduced = html.classList.contains('reduce-motion') || html.classList.contains('journey-static');
+    const turn = leafTurnDegrees(td, reduced);
+    const state = beat === 'door' ? doorStateAt(td) : 'hidden';
+    el.door.dataset.doorState = state;
+    if (doorGeom) {
+      el.leaf.style.transform = `rotateY(${turn.toFixed(2)}deg)`;
+      const { hwX, hwY, hwS, hingeDoorX } = doorGeom;
+      const originX = hingeDoorX - (hwX - hwS / 2);
+      const originY = cover.h / 2 - (hwY - hwS / 2);
+      el.hardware.style.transformOrigin = `${originX.toFixed(1)}px ${originY.toFixed(1)}px`;
+      const twist = state === 'closed' ? knobHover : 0;
+      el.hardware.style.transform = `rotateY(${turn.toFixed(2)}deg) rotate(${twist.toFixed(2)}deg)`;
+      el.hardware.style.opacity = (beat === 'door' ? hardwareOpacity(td) : 0).toFixed(3);
+    }
     if (doorVisible) {
       const s = 1 / dzDoor;
       const [sx, sy] = project(0, 0, camX, camY, dzDoor);
       el.door.style.transform = `translate3d(${(sx - cover.w / 2).toFixed(2)}px, ${(sy - cover.h / 2).toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
-      /* swing as the rush starts, so the world is seen through the gap */
-      el.closed.style.opacity = (1 - smooth(range(td, 0.36, 0.42))).toFixed(3);
-      el.light.style.opacity = (1 - smooth(range(td, 0.34, 0.42))).toFixed(3);
-      el.knob.style.opacity = el.closed.style.opacity;
-      const turn = -16 * smooth(range(td, 0, 0.12)) + knobHover;
-      el.knob.style.transform = `rotate(${turn.toFixed(2)}deg)`;
     }
 
-    /* knob as the entry control, only while the door is shut */
-    const knobActive = td < 0.04 && !html.classList.contains('journey-static');
+    /* Hardware is the entry control only while the door is shut.
+       It lives inside the door, so the camera scale carries it. */
+    const knobActive = state === 'closed' && td < 0.08 && !html.classList.contains('journey-static');
     el.knobHit.hidden = !knobActive;
-    if (knobActive) {
-      const s = 1 / dzDoor;
-      const [kx, ky] = project(knob.x - cover.w / 2, knob.y - cover.h / 2, camX, camY, dzDoor);
-      const r = Math.max(22, knob.r * s * 1.6);
-      Object.assign(el.knobHit.style, { left: `${kx - r}px`, top: `${ky - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
+    if (knobActive && doorGeom) {
+      const r = Math.max(22, doorGeom.hwS * 0.72);
+      Object.assign(el.knobHit.style, {
+        left: `${doorGeom.hwX - r}px`,
+        top: `${doorGeom.hwY - r}px`,
+        width: `${r * 2}px`,
+        height: `${r * 2}px`,
+      });
     }
     el.hint.style.opacity = (1 - smooth(range(td, 0.01, 0.07))).toFixed(3);
     el.hintTurn.style.transform = `rotate(${(-50 * smooth(range(td, 0, 0.06))).toFixed(1)}deg)`;
@@ -734,11 +740,36 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     placeFit(el.seqFit, vw, vh, { s: CAM.hold.s, ox: `${CAM.hold.ox}%`, oy: `${CAM.hold.oy}%` });
   }
 
+  /* Closed door, same master. The leaf does not swing. */
+  function placeStaticDoor() {
+    el.door.dataset.doorState = 'closed';
+    const anchorX = `${(DOOR.hardwareAnchor.x * 100).toFixed(2)}%`;
+    const anchorY = `${(DOOR.hardwareAnchor.y * 100).toFixed(2)}%`;
+    for (const img of [el.master, el.leaf]) {
+      Object.assign(img.style, {
+        left: '0px', top: '0px', width: '100%', height: '100%',
+        objectFit: 'cover', objectPosition: `${anchorX} ${anchorY}`, transform: 'none',
+      });
+    }
+    const sw = el.scene.clientWidth || vw;
+    const sh = el.scene.clientHeight || vh;
+    const imgW = el.master.naturalWidth || 2752;
+    const imgH = el.master.naturalHeight || 1536;
+    const scale = Math.max(sw / imgW, sh / imgH);
+    const hw = imgW * DOOR.hardwareAnchor.size * scale;
+    Object.assign(el.hardware.style, {
+      left: anchorX, top: anchorY, width: `${hw}px`, height: `${hw}px`,
+      transform: 'translate(-50%, -50%)', opacity: '1',
+    });
+    el.leaf.style.transform = 'none';
+  }
+
   function renderStaticJourney() {
     html.classList.add('journey-static');
     root.style.height = '';
     shopOpen.style.marginTop = '';
     setHeaderOver(false);
+    placeStaticDoor();
     renderStill();
     el.film.hidden = true;
     stage.dataset.exitState = 'film';
@@ -748,7 +779,6 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   /* ---------- init ---------- */
 
   measure();
-  setKnobImage();
   if (product) document.querySelector('[data-dock-product]').innerHTML = product;
 
   if (html.classList.contains('reduce-motion')) {
@@ -816,6 +846,20 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     jump((span[0] + span[1]) / 2);
   }
 
+  function inspectDoor() {
+    const hw = getComputedStyle(el.hardware);
+    return {
+      state: el.door.dataset.doorState || null,
+      master: el.master.getAttribute('src'),
+      leaf: el.leaf.getAttribute('src'),
+      hardware: el.hardware.getAttribute('src'),
+      leafTransform: el.leaf.style.transform,
+      hardwareTransform: el.hardware.style.transform,
+      hardwareOpacity: el.hardware.style.opacity === '' ? hw.opacity : el.hardware.style.opacity,
+      hardwareBackground: hw.backgroundImage,
+    };
+  }
+
   return {
     film,
     scrollToProgress,
@@ -825,5 +869,6 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     get segments() { return seg; },
     get beats() { return seg; },
     inspectExitDock,
+    inspectDoor,
   };
 }

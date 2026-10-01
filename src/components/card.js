@@ -35,9 +35,10 @@ export function renderCard(p, opts = {}) {
       </div>
       <div class="card__meta">
         <span class="mono card__index">${index}</span>
-        <h3 class="card__name">${p.name}</h3>
+        <h3 class="card__name card__title">${p.name}</h3>
         <span class="card__price">${soldout ? formatPrice(p.priceCents) : p.priceLabel}</span>
       </div>
+      ${raw(p.cardLine ? html`<p class="body-copy card__line">${p.cardLine}</p>` : '')}
       <div class="card__foot">
         <span class="mono card__state">${stateLabel(p)}</span>
         <span class="dashes" aria-hidden="true">${raw(Array.from({ length: views }, (_, i) => `<i${i === 0 ? ' class="is-on"' : ''}></i>`).join(''))}</span>

@@ -29,7 +29,7 @@ function lineMarkup(l) {
       <div>
         <div class="cart-line__top">
           <a class="cart-line__name" href="${l.product.href}">${l.product.name}</a>
-          <span class="mono">${formatPrice(l.lineCents)}</span>
+          <span class="card__price">${formatPrice(l.lineCents)}</span>
         </div>
         <div class="cart-line__meta mono">${l.variant.name}${status ? raw(`<br>${status}`) : ''}</div>
         <div class="cart-line__row">

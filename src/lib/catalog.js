@@ -108,6 +108,7 @@ function buildProduct(overlay, snap, syncedAt) {
     series: SERIES_BY_ID[overlay.series],
     collection: COLLECTION_BY_ID[overlay.collection],
     line: overlay.line,
+    cardLine: overlay.cardLine ?? null,
     description: overlay.description,
     details: overlay.details ?? {},
     leadTime: overlay.leadTime ?? null,

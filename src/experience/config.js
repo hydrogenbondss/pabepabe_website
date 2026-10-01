@@ -8,16 +8,19 @@
  */
 import MEDIA from '../data/media.generated.json';
 
-/* Door plates are 2752×1536 masters. Coordinates are fractions of the
-   master. The phone plates are a portrait crop (scripts/build-world-assets.mjs). */
+/* One master. Coordinates are fractions of that image, origin top-left.
+   The phone uses mobileView of this same picture — not another door.
+   hardwareAnchor is the centre of the lock that was painted out of the leaf.
+   size is the hardware diameter as a fraction of master width. */
 export const DOOR = {
+  master: '/assets/world/door-master.webp',
+  leaf: '/assets/world/door-leaf.webp',
+  hardware: '/assets/cutouts/knob-hardware-hires.png',
   aspect: 2752 / 1536,
-  mobileCrop: { x: 0.32, w: 0.40 },
-  /* the lit gap on the ajar plate, clockwise from top-left */
-  gap: [[0.527, 0.105], [0.573, 0.115], [0.574, 0.88], [0.527, 0.895]],
-  gapCentre: [0.5505, 0.5],
-  /* painted brass knob on the closed plate: centre + radius (fraction of width) */
-  knob: { x: 0.5535, y: 0.5045, r: 0.0155 },
+  hardwareAnchor: { x: 0.5451, y: 0.5124, size: 0.052 },
+  hinge: { x: 0.4281, y: 0.5 },
+  aim: { x: 0.597, y: 0.5 },
+  mobileView: { x: 0.32, w: 0.40 },
 };
 
 function cutout(name, product, label) {

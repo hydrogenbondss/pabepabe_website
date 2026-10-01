@@ -9,7 +9,7 @@ test.describe('homepage journey', () => {
   test('first visit lands on the door, not the shop', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('[data-journey]')).toHaveAttribute('data-act', 'door');
-    await expect(page.locator('[data-door-closed] img')).toBeVisible();
+    await expect(page.locator('[data-door-master]')).toBeVisible();
     await expect(page.locator('[data-header]')).toHaveClass(/is-over/);
     const y = await page.evaluate(() => window.scrollY);
     expect(y).toBe(0);
@@ -51,7 +51,7 @@ test.describe('homepage journey', () => {
     await goToProgress(page, 1);
     await expect(page.locator('[data-stage]')).toHaveCSS('visibility', 'hidden');
     await expect(page.locator('[data-header]')).not.toHaveClass(/is-over/);
-    await expect(page.getByRole('heading', { name: /Household objects/ })).toBeInViewport();
+    await expect(page.getByRole('heading', { name: /The object, returned/i })).toBeInViewport();
     const link = page.getByRole('link', { name: 'Shop all objects' });
     await link.scrollIntoViewIfNeeded();
     await link.click();
@@ -61,9 +61,9 @@ test.describe('homepage journey', () => {
   test('skip goes straight to the shop and is remembered', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('link', { name: 'Skip to the shop' }).click();
-    await expect(page.getByRole('heading', { name: /Household objects/ })).toBeInViewport();
+    await expect(page.getByRole('heading', { name: /The object, returned/i })).toBeInViewport();
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: /Household objects/ })).toBeInViewport();
+    await expect(page.getByRole('heading', { name: /The object, returned/i })).toBeInViewport();
     await page.goto('/?journey=1');
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
   });
@@ -141,13 +141,72 @@ test.describe('homepage journey', () => {
   });
 });
 
+test.describe('unified door', () => {
+  test('hardware is the cutout, and the same door survives scroll and reverse', async ({ page }) => {
+    await page.goto('/?journey=1');
+    const door = () => page.evaluate(() => window.__journey.inspectDoor());
+    const closed = await door();
+    expect(closed.state).toBe('closed');
+    expect(closed.hardware).toContain('knob-hardware-hires.png');
+    expect(closed.master).toContain('door-master.webp');
+    expect(closed.leaf).toContain('door-leaf.webp');
+    expect(closed.hardwareBackground).toBe('none');
+    await expect(page.locator('[data-enter]')).toBeVisible();
+
+    const segs = await page.evaluate(() => window.__journey.segments.door);
+    const at = async (u) => {
+      await goToProgress(page, segs[0] + (segs[1] - segs[0]) * u);
+      return door();
+    };
+
+    const opening = await at(0.28);
+    expect(opening.state).toBe('opening');
+    expect(opening.master).toBe(closed.master);
+    expect(opening.leaf).toBe(closed.leaf);
+    expect(opening.hardware).toBe(closed.hardware);
+    expect(opening.leafTransform).toMatch(/rotateY\(-[1-9]/);
+    expect(opening.hardwareTransform).toContain(opening.leafTransform.match(/rotateY\([^)]+\)/)[0]);
+
+    const passage = await at(0.48);
+    expect(passage.state).toBe('passage');
+    expect(Number(passage.hardwareOpacity)).toBeLessThan(0.85);
+    expect(passage.master).toBe(closed.master);
+    await expect(page.locator('.seq').first()).toBeVisible();
+
+    const back = await at(0.02);
+    expect(back.state).toBe('closed');
+    expect(back.master).toBe(closed.master);
+    expect(back.leaf).toBe(closed.leaf);
+    expect(back.leafTransform).toMatch(/rotateY\(-?0/);
+    expect(back.hardware).toBe(closed.hardware);
+  });
+
+  test('keyboard Enter and Space turn the door control', async ({ page }) => {
+    await page.goto('/?journey=1');
+    const hit = page.locator('[data-enter]');
+    await hit.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.__journey.progress > 0.04);
+    await page.evaluate(() => window.__journey.jump(0));
+    await hit.focus();
+    await page.keyboard.press('Space');
+    await page.waitForFunction(() => window.__journey.progress > 0.04);
+  });
+
+  test('the journey does not overflow sideways', async ({ page }) => {
+    await page.goto('/?journey=1');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+});
+
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
 
   test('renders a static journey with a user-started film', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveClass(/journey-static/);
-    await expect(page.locator('[data-door-closed] img')).toBeVisible();
+    await expect(page.locator('[data-door-master]')).toBeVisible();
     await expect(page.getByText('development proxy').first()).toBeVisible();
     await expect(page.locator('[data-film-video]')).toHaveJSProperty('paused', true);
     await expect(page.getByRole('link', { name: 'Shop all objects' })).toBeAttached();

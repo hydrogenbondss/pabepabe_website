@@ -21,6 +21,7 @@
 .archive-entry__text h2 { font-size: var(--t-title-s); }
 .archive-entry__text p { color: var(--cream-soft); }
 .archive-entry__text .archive-entry__lede { color: var(--cream); font-size: var(--t-lede); line-height: 1.4; }
+.archive-entry__text .body-copy { color: var(--cream); font-size: 16px; line-height: 1.55; }
 .archive-entry__text a { color: var(--cream); justify-self: start; }
 .archive-entry__img { aspect-ratio: 4 / 5; overflow: hidden; background: rgba(245, 239, 221, .05); }
 .archive-entry__img img { width: 100%; height: 100%; object-fit: cover; }
