@@ -1,5 +1,10 @@
 /* PabePabe commerce brand update.
-   Load after chrome.css, commerce.css, and home.css. */
+   Load after chrome.css, commerce.css, and home.css.
+
+   Shop layout palette only. :root --navy (#0E1B3D) and --cream (#F5EFDD)
+   stay in place so the door, night journey, and storytelling keep them.
+   Layout navy fill: #08122A. Layout cream: #E4E4E2. Cream-deep wells: #D8D8D6.
+   Cream text on a navy band: #E6E6E6. */
 
 .card__name,
 .card__title,
@@ -85,10 +90,13 @@ html[data-page='home'] .announce {
 }
 
 .announce {
+  --navy: #08122A;
+  --cream: #E6E6E6;
+  --cream-soft: rgba(230, 230, 230, .66);
   height: 30px;
-  background: var(--navy);
-  color: var(--cream);
-  border-bottom: 1px solid rgba(245, 239, 221, .16);
+  background: #08122A;
+  color: #E6E6E6;
+  border-bottom: 1px solid rgba(230, 230, 230, .16);
 }
 
 .announce > span {
@@ -120,7 +128,7 @@ html[data-page='home'] .announce {
 
 .announce a {
   text-decoration: underline;
-  text-decoration-color: rgba(245, 239, 221, .55);
+  text-decoration-color: rgba(230, 230, 230, .55);
   text-underline-offset: .28em;
   transition: text-decoration-color var(--dur-ui) var(--ease);
 }
@@ -139,8 +147,12 @@ html[data-page='home'] .announce {
 }
 
 .shop-open {
-  background: var(--navy);
-  color: var(--cream);
+  --navy: #08122A;
+  --cream: #E6E6E6;
+  --cream-soft: rgba(230, 230, 230, .66);
+  --cream-deep: #D8D8D6;
+  background: #08122A;
+  color: #E6E6E6;
 }
 
 .shop-open .shop-open__copy,
@@ -155,13 +167,76 @@ html[data-page='home'] .announce {
 }
 
 .home-section {
-  background: var(--cream);
+  --navy: #08122A;
+  --cream: #E4E4E2;
+  --cream-deep: #D8D8D6;
+  background: #E4E4E2;
   color: var(--ink);
 }
 
 .gallery-store {
-  background: var(--navy);
-  color: var(--cream);
+  --navy: #08122A;
+  --cream: #E6E6E6;
+  --cream-soft: rgba(230, 230, 230, .66);
+  background: #08122A;
+  color: #E6E6E6;
+}
+
+/* Collection, PDP, and the solid shop header. Home header stays cream while it sits over the journey. */
+html[data-page='shop'] {
+  --navy: #08122A;
+  --cream: #E4E4E2;
+  --cream-deep: #D8D8D6;
+  --cream-soft: rgba(230, 230, 230, .66);
+  --cream-rule: rgba(230, 230, 230, .22);
+}
+
+html[data-page='shop'] .footer,
+html[data-page='shop'] .toast {
+  --navy: #0E1B3D;
+  --cream: #F5EFDD;
+  --cream-deep: #ECE4CD;
+  --cream-soft: rgba(245, 239, 221, .66);
+  --cream-rule: rgba(245, 239, 221, .22);
+}
+
+html[data-page='shop'] .header,
+html[data-page='home'] .header:not(.is-over),
+html[data-page='shop'] .drawer,
+html[data-page='shop'] .search,
+html[data-page='shop'] .menu,
+html[data-page='home'] .drawer,
+html[data-page='home'] .search,
+html[data-page='home'] .menu,
+html[data-page='shop'] .filters,
+html[data-page='shop'] .buybar {
+  --navy: #08122A;
+  --cream: #E4E4E2;
+  --cream-deep: #D8D8D6;
+  background-color: #E4E4E2;
+  color: var(--ink);
+}
+
+.tile {
+  --navy: #08122A;
+  --cream: #E6E6E6;
+  --cream-soft: rgba(230, 230, 230, .66);
+  background: #08122A;
+  color: #E6E6E6;
+}
+
+.tile__caption {
+  background: linear-gradient(transparent, rgba(8, 18, 42, .72));
+}
+
+.pdp__frame--body .pdp__frame-label,
+.pdp__frame--world .pdp__frame-label {
+  color: #E6E6E6;
+}
+
+html[data-page='shop'] .scrim,
+html[data-page='home'] .scrim {
+  background: rgba(8, 18, 42, .32);
 }
 
 @media (max-width: 900px) {
