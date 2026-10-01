@@ -19,7 +19,7 @@ export const SITE = {
     address: 'G/F 62B Staunton Street, Central, Hong Kong',
     hours: 'Tuesday to Sunday, 14:00–19:00',
   },
-  stockists: ['Selfridges', 'CLUB21', 'HBX', 'K11 MUSEA', 'SocietyA', 'Novelty Lane'],
+  stockists: ['Selfridges', 'CLUB21', 'HBX', 'SocietyA', 'Communite Turkey', 'Empty Seoul', 'Antonia Milan', 'Harvey Nichols HK'],
   social: {
     instagram: null, // confirm handle
     xiaohongshu: null, // confirm

@@ -4,7 +4,6 @@
 .series-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); border-bottom: 1px solid var(--rule); }
 .series-block__text { padding: clamp(24px, 3vw, 44px) var(--pad); display: grid; align-content: start; gap: 14px; border-right: 1px solid var(--rule); }
 .series-block__text .serif { font-size: var(--t-title-s); }
-.series-block__meta { display: flex; gap: 14px; color: var(--ink-soft); }
 .series-block .grid { border: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 900px) {
   .series-block { grid-template-columns: 1fr; }

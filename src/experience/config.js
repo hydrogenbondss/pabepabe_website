@@ -10,14 +10,14 @@ import MEDIA from '../data/media.generated.json';
 
 /* One master. Coordinates are fractions of that image, origin top-left.
    The phone uses mobileView of this same picture — not another door.
-   hardwareAnchor is the centre of the lock that was painted out of the leaf.
-   size is the hardware diameter as a fraction of master width. */
+   hardwareAnchor is the centre of the silver turn-lock on the leaf.
+   size is the native 98px hardware image as a fraction of master width. */
 export const DOOR = {
   master: '/assets/world/door-master.webp',
   leaf: '/assets/world/door-leaf.webp',
   hardware: '/assets/cutouts/knob-hardware-hires.png',
   aspect: 2752 / 1536,
-  hardwareAnchor: { x: 0.5451, y: 0.5124, size: 0.052 },
+  hardwareAnchor: { x: 0.5069, y: 0.4949, size: 0.0356 },
   hinge: { x: 0.4281, y: 0.5 },
   aim: { x: 0.597, y: 0.5 },
   mobileView: { x: 0.32, w: 0.40 },

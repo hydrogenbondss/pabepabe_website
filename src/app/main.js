@@ -16,8 +16,10 @@ import '../styles/chrome.css';
 import '../styles/commerce.css';
 import '../styles/home.css';
 import '../styles/commerce-brand-overrides.css';
+import '../styles/shop-chat.css';
 
 import { initOverlays } from './overlays.js';
+import { initShopChat } from './shop-chat.js';
 import { initCartDrawer } from './cart-drawer.js';
 import { initSearch } from './search.js';
 import { initAnnouncements } from './header.js';
@@ -29,6 +31,7 @@ initCartDrawer();
 initSearch();
 initAnnouncements();
 initNewsletter();
+initShopChat();
 
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => {
   document.documentElement.classList.toggle('reduce-motion', e.matches);

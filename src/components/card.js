@@ -16,6 +16,13 @@ export function stateLabel(p) {
   return p.availability.label;
 }
 
+/** Card foot only. The fraction ("3 of 8 available") is catalogue detail, not card copy. */
+function cardState(p) {
+  const label = stateLabel(p);
+  if (/^\d+ of \d+ available$/i.test(label)) return '';
+  return label;
+}
+
 /**
  * @param {object} p product
  * @param {{index?: number, eager?: boolean, sizes?: string}} opts
@@ -40,7 +47,7 @@ export function renderCard(p, opts = {}) {
       </div>
       ${raw(p.cardLine ? html`<p class="body-copy card__line">${p.cardLine}</p>` : '')}
       <div class="card__foot">
-        <span class="mono card__state">${stateLabel(p)}</span>
+        <span class="mono card__state">${cardState(p)}</span>
         <span class="dashes" aria-hidden="true">${raw(Array.from({ length: views }, (_, i) => `<i${i === 0 ? ' class="is-on"' : ''}></i>`).join(''))}</span>
       </div>
     </article>`;

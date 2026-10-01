@@ -3,7 +3,7 @@
 
    Shop layout palette only. :root --navy (#0E1B3D) and --cream (#F5EFDD)
    stay in place so the door, night journey, and storytelling keep them.
-   Layout navy fill: #08122A. Layout cream: #E4E4E2. Cream-deep wells: #D8D8D6.
+   Layout navy fill: #08122A. Layout paper: #F7F6F3 (page, section, and wells).
    Cream text on a navy band: #E6E6E6. */
 
 .card__name,
@@ -34,11 +34,6 @@
   margin-top: 10px;
   font-size: 15px;
   line-height: 1.38;
-}
-
-.pdp__eyebrow {
-  margin-bottom: 12px;
-  color: var(--ink-soft);
 }
 
 .pdp__title {
@@ -168,9 +163,9 @@ html[data-page='home'] .announce {
 
 .home-section {
   --navy: #08122A;
-  --cream: #E4E4E2;
-  --cream-deep: #D8D8D6;
-  background: #E4E4E2;
+  --cream: #F7F6F3;
+  --cream-deep: #F7F6F3;
+  background: #F7F6F3;
   color: var(--ink);
 }
 
@@ -185,8 +180,8 @@ html[data-page='home'] .announce {
 /* Collection, PDP, and the solid shop header. Home header stays cream while it sits over the journey. */
 html[data-page='shop'] {
   --navy: #08122A;
-  --cream: #E4E4E2;
-  --cream-deep: #D8D8D6;
+  --cream: #F7F6F3;
+  --cream-deep: #F7F6F3;
   --cream-soft: rgba(230, 230, 230, .66);
   --cream-rule: rgba(230, 230, 230, .22);
 }
@@ -211,9 +206,9 @@ html[data-page='home'] .menu,
 html[data-page='shop'] .filters,
 html[data-page='shop'] .buybar {
   --navy: #08122A;
-  --cream: #E4E4E2;
-  --cream-deep: #D8D8D6;
-  background-color: #E4E4E2;
+  --cream: #F7F6F3;
+  --cream-deep: #F7F6F3;
+  background-color: #F7F6F3;
   color: var(--ink);
 }
 
@@ -261,10 +256,6 @@ html[data-page='home'] .scrim {
     gap: 10px;
     padding-inline: 20px;
     font-size: 8.5px;
-  }
-
-  .pdp__eyebrow {
-    margin-bottom: 10px;
   }
 
   .pdp__title {

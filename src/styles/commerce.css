@@ -134,8 +134,16 @@
 .option--out span { color: var(--ink-soft); text-decoration: line-through; text-decoration-thickness: 1px; }
 .option--pre span::after { content: 'pre'; font-family: var(--mono); font-size: 9px; margin-left: 6px; text-transform: uppercase; color: var(--ink-soft); }
 
-.pdp__buy { display: grid; gap: 10px; }
-.pdp__note { color: var(--ink); }
+.pdp__buy { display: block; }
+.pdp__note {
+  padding: 28px var(--pad) 40px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: .01em;
+  color: var(--ink-soft);
+}
 .pdp__desc { max-width: 62ch; }
 
 .acc { border-top: 1px solid var(--rule); }

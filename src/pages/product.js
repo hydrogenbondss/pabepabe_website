@@ -25,6 +25,12 @@ function buyLabel(v) {
   return 'Add to cart';
 }
 
+function buyNote(available) {
+  return available
+    ? 'Checkout on pabepabeofficial.com. Duties may apply outside Hong Kong.'
+    : 'This object has left the room. Restocks are announced on the mailing list.';
+}
+
 function defaultVariant(p) {
   const fromUrl = p.variants.find(v => String(v.id) === params.get('variant'));
   return fromUrl ?? p.variants.find(v => v.available && !v.preorder) ?? p.variants.find(v => v.available) ?? p.variants[0];
@@ -71,7 +77,6 @@ function render(p) {
           <a href="/collection.html?collection=${p.collection.id}">${p.collection.number}</a>`)}
         </nav>
         <div class="pdp__identity">
-          <p class="pdp__eyebrow mono">${p.series?.name ?? ''} / ${p.collection?.number ?? 'Object'}</p>
           <h1 class="pdp__title">${p.name}</h1>
           <p class="pdp__statement">${p.line}</p>
         </div>
@@ -92,7 +97,6 @@ function render(p) {
         </fieldset>
         <div class="pdp__buy" data-buy>
           <button class="btn btn--full" type="button" data-add ${raw(v.available ? '' : 'disabled')}>${buyLabel(v)}</button>
-          <p class="pdp__note body-copy" data-buy-note>${v.available ? 'Checkout on pabepabeofficial.com. Duties may apply outside Hong Kong.' : 'This object has left the room. Restocks are announced on the mailing list.'}</p>
         </div>
         <p class="pdp__desc pdp__description body-copy">${p.description}</p>
         <div>
@@ -124,6 +128,12 @@ function render(p) {
       <button class="btn" type="button" data-add ${raw(v.available ? '' : 'disabled')}>${buyLabel(v)}</button>
     </div>`;
 
+  const note = document.createElement('p');
+  note.className = 'pdp__note';
+  note.setAttribute('data-buy-note', '');
+  note.textContent = buyNote(v.available);
+  document.querySelector('[data-related]').after(note);
+
   let selected = v;
   const lead = main.querySelector('[data-lead] img');
   const leadOriginal = { src: lead.src, srcset: lead.srcset, w: lead.width, h: lead.height };
@@ -136,9 +146,7 @@ function render(p) {
       b.disabled = !variant.available;
       b.textContent = buyLabel(variant);
     });
-    main.querySelector('[data-buy-note]').textContent = variant.available
-      ? 'Checkout on pabepabeofficial.com. Duties may apply outside Hong Kong.'
-      : 'This object has left the room. Restocks are announced on the mailing list.';
+    document.querySelector('[data-buy-note]').textContent = buyNote(variant.available);
     main.querySelector('[data-buybar-meta]').textContent = `${variant.name} · ${formatPrice(variant.priceCents)}`;
     const img = variant.image ?? leadOriginal;
     lead.srcset = img.srcset;

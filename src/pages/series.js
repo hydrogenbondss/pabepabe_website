@@ -6,10 +6,9 @@ import { startStars } from '../components/star.js';
 import { html, raw } from '../lib/format.js';
 
 const root = document.querySelector('[data-series-page]');
-root.innerHTML = seriesWithProducts().map((s, i) => html`
+root.innerHTML = seriesWithProducts().map(s => html`
   <section class="series-block" id="${s.id}" aria-labelledby="series-${s.id}">
     <div class="series-block__text">
-      <p class="series-block__meta mono"><span>${String(i + 1).padStart(2, '0')}</span><span>${s.products.length} object${s.products.length === 1 ? '' : 's'}</span></p>
       <h2 class="serif" id="series-${s.id}">${s.name}</h2>
       <p class="lede">${s.line}</p>
       <p class="muted">${s.subline}</p>
