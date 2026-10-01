@@ -42,7 +42,7 @@ describe('PB14 campaign foundation', () => {
     expect(byId['flute-boston'].productId).toBeNull();
     expect(byId['knob-croc'].productId).toBeNull();
     expect(byId['knob-croc'].exclude).toContain('croc-blue');
-    expect(FILM.exit.productId).toBe('knob-bag-large');
+    expect(FILM.exit.productId).toBeNull();
     expect(CAMPAIGN.cast.filter(c => c.productId).length).toBeGreaterThan(1);
   });
 

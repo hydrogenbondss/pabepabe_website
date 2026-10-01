@@ -22,7 +22,7 @@
 <main id="main">
 
   <!-- ACT I–III: one stage, one camera. Door → dream world → campaign film. -->
-  <section class="journey" id="journey" aria-label="Entrance" data-journey>
+  <section class="journey" id="journey" aria-label="Entrance" data-journey data-beat="door" data-act="door">
     <div class="journey__stage" data-stage>
       <div class="scene" data-scene aria-hidden="true">
         <div class="scene__sky" data-sky>
@@ -35,6 +35,33 @@
         <div class="scene__world" data-world>
           <div class="scene__layer" data-stars></div>
           <div class="scene__layer" data-objects></div>
+        </div>
+        <div class="seq" data-sequence>
+          <div class="seq__fit" data-seq-fit>
+            <img class="seq__room" src="/assets/world/room-night.webp" alt="" width="2400" height="1350" decoding="async">
+            <img class="seq__rupture" src="/assets/world/plaster-pale.webp" alt="" width="2400" height="1350" decoding="async">
+            <figure class="proxy" data-proxy="boston">
+              <span class="proxy__mass"></span>
+              <span class="proxy__shadow"></span>
+              <figcaption class="proxy__cap mono"><span class="proxy__name">Flute Boston</span><span class="proxy__tag">development proxy</span></figcaption>
+            </figure>
+            <figure class="proxy" data-proxy="line">
+              <span class="proxy__mass"></span>
+              <span class="proxy__shadow"></span>
+              <figcaption class="proxy__cap mono"><span class="proxy__name">KNOB Script Long</span><span class="proxy__tag">development proxy</span></figcaption>
+            </figure>
+            <figure class="proxy" data-proxy="mini">
+              <span class="proxy__mass"></span>
+              <span class="proxy__shadow"></span>
+              <figcaption class="proxy__cap mono"><span class="proxy__name">KNOB Script Long Mini</span><span class="proxy__tag">development proxy</span></figcaption>
+            </figure>
+            <figure class="proxy" data-proxy="croc">
+              <span class="proxy__mass"></span>
+              <span class="proxy__shadow"></span>
+              <figcaption class="proxy__cap mono"><span class="proxy__name">Croc</span><span class="proxy__tag">development proxy</span></figcaption>
+            </figure>
+          </div>
+          <p class="seq__note mono">Campaign film in production — development sequence, not footage</p>
         </div>
         <div class="scene__door" data-door>
           <picture class="door__plate door__plate--light" data-door-light>
@@ -53,14 +80,26 @@
         </div>
       </div>
 
-      <!-- ACT III: the campaign film slot (src/experience/film-slot.js) -->
-      <div class="film" data-film>
+      <!-- The hold, docked into the shop. Same room, same proxy, same light. -->
+      <div class="hold-frame" data-hold-frame>
+        <div class="seq__fit" data-hold-fit>
+          <img class="seq__room" src="/assets/world/room-night.webp" alt="" width="2400" height="1350" decoding="async">
+          <figure class="proxy proxy--hold" data-proxy="boston">
+            <span class="proxy__mass"></span>
+            <span class="proxy__shadow"></span>
+            <figcaption class="proxy__cap mono"><span class="proxy__name">Flute Boston</span><span class="proxy__tag">development proxy</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- ACT III slot stays in the page. Status is pending: it is not the sequence. -->
+      <div class="film" data-film hidden>
         <div class="film__frame" data-film-frame>
           <img class="film__plate film__plate--first" data-film-first alt="" decoding="async">
           <video class="film__video" data-film-video muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="PabePabe campaign film"></video>
           <img class="film__plate film__plate--last" data-film-last alt="" decoding="async">
         </div>
-        <p class="film__note mono" data-film-note hidden>Campaign film in production — development plate, not footage</p>
+        <p class="film__note mono" data-film-note hidden>Campaign film in production — development sequence, not footage</p>
       </div>
 
       <button class="journey__knob-hit" type="button" data-enter aria-label="Enter — turn the knob"></button>
@@ -76,10 +115,19 @@
   <!-- ACT IV: the shop. The campaign's final frame docks into this frame. -->
   <section class="shop-open" id="shop" aria-labelledby="shop-open-title" data-shop-open>
     <div class="shop-open__dock" data-film-dock>
-      <img data-dock-img alt="" decoding="async" loading="lazy">
+      <div class="dock-still" data-dock-still>
+        <div class="seq__fit" data-dock-fit>
+          <img class="seq__room" src="/assets/world/room-night.webp" alt="" width="2400" height="1350" decoding="async">
+          <figure class="proxy proxy--hold" data-proxy="boston">
+            <span class="proxy__mass"></span>
+            <span class="proxy__shadow"></span>
+            <figcaption class="proxy__cap mono"><span class="proxy__name">Flute Boston</span><span class="proxy__tag">development proxy</span></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
     <div class="shop-open__text">
-      <p class="mono shop-open__eyebrow"><span>Now showing</span></p>
+      <p class="mono shop-open__eyebrow"><span>Provisional</span></p>
       <h1 class="serif shop-open__title" id="shop-open-title">Household objects, rehomed as bags.</h1>
       <div class="shop-open__object" data-dock-product></div>
       <p class="shop-open__links"><a class="btn" href="/collection.html">Shop all objects</a></p>

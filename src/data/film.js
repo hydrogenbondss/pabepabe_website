@@ -17,7 +17,7 @@ export const FILM = {
      film). */
   whenPending: 'slate',
 
-  durationSeconds: 20,
+  durationSeconds: 22,
 
   /* 'scrub' — scroll position drives currentTime; guarantees the exit frame is
      on screen when the shop arrives (docs/PHASE-2-NOTES in OPEN-DECISIONS).
@@ -33,11 +33,19 @@ export const FILM = {
     object: 'knob-large',
   },
 
-  /* Exit: the final frame pulls back and docks into the first shop frame. */
+  /* Exit: the final frame pulls back and docks into the first shop frame.
+     Geometry only — not a locked creative ending. */
   exit: {
     mechanism: 'dock', // 'dock' | 'cut'
-    /* Product the final frame resolves to (campaign object → product). */
-    productId: 'knob-bag-large',
+    /* The sequence hold is Flute Boston. It has no catalogue handle, so this
+       stays null and the shop copy is marked provisional. Not knob-bag-large. */
+    productId: null,
+    prepareAt: 0.08,
+    pullbackStart: 0.14,
+    alignAt: 0.82,
+    handoffAt: 0.96,
+    minimumFrame: { width: 24, height: 24 },
+    opacity: 1,
   },
 
   /* Pending is a development plate (scripts/make-dev-plate.sh), role
@@ -45,7 +53,8 @@ export const FILM = {
      Ready paths are reserved filenames for a future encode (FILM-INTEGRATION).
      `present` stays false until those files exist. Do not point them at the
      slate or at docs/v5-journey.mp4. The campaign record is data/campaign.js.
-     Exit productId stays knob-bag-large until a real final frame exists. */
+     The scroll sequence is the development prototype of the 22s structure.
+     It is not an mp4. Exit productId stays null until Flute Boston is in the catalogue. */
   sources: {
     pending: {
       role: 'development-placeholder',

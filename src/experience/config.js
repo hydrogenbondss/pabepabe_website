@@ -135,9 +135,13 @@ const SURFACE_MOBILE = {
   wall: { range: [0.2, 0.48], deg: 32 },
 };
 
+/* Scroll beats of the 22s sequence, after the door. Lengths are vh.
+   The film file does not exist; these beats are the development sequence. */
+export const BEAT_ORDER = ['door', 'object', 'line', 'scale', 'rupture', 'coexist', 'hold', 'exit'];
+
 export const COMPOSITIONS = {
   desktop: {
-    segments: { door: 240, world: 190, entry: 300, film: 300, exit: 120 },
+    segments: { door: 210, object: 160, line: 140, scale: 140, rupture: 120, coexist: 160, hold: 150, exit: 150 },
     path: PATH_DESKTOP,
     surface: SURFACE_DESKTOP,
     architecture: ARCH_DESKTOP,
@@ -146,7 +150,7 @@ export const COMPOSITIONS = {
     titles: [],
   },
   mobile: {
-    segments: { door: 170, world: 140, entry: 200, film: 240, exit: 100 },
+    segments: { door: 160, object: 120, line: 110, scale: 110, rupture: 100, coexist: 120, hold: 120, exit: 120 },
     path: PATH_MOBILE,
     surface: SURFACE_MOBILE,
     architecture: ARCH_MOBILE,

@@ -10,8 +10,9 @@
  * campaign frames. Unlisted cast (no Shopify handle) get no product page,
  * price, or cart line.
  *
- * The homepage film slot (data/film.js) keeps playing the development plate.
- * Its exit dock stays on knob-bag-large until a real final frame exists.
+ * The homepage film slot stays pending. The scroll sequence is a development
+ * prototype of the 22s structure, not an mp4. Its hold is Flute Boston, which
+ * has no catalogue handle, so the commerce line is provisional.
  */
 
 export const ASSET_ROLES = {

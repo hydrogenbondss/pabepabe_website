@@ -23,7 +23,7 @@ export default defineConfig({
     assetsInlineLimit: 0,
   },
   server: { port: 5173 },
-  preview: { host: '127.0.0.1', port: 4631, strictPort: true },
+  preview: { port: 4173 },
   test: {
     root: import.meta.dirname,
     include: ['tests/unit/**/*.test.js'],

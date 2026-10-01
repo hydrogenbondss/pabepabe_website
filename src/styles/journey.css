@@ -19,7 +19,8 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: 0; }
 
 .scene, .scene__layer, .scene__sky { position: absolute; inset: 0; }
 .scene { overflow: hidden; }
-.scene__sky { transform-origin: 50% 50%; will-change: transform; }
+/* The door plate carries its own night. This layer must not paint the room. */
+.scene__sky { transform-origin: 50% 50%; will-change: transform; visibility: hidden; opacity: 0; }
 .scene__sky img, .scene__sky picture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .scene__sky-deep { opacity: 0; }
 
@@ -41,6 +42,20 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: 0; }
 .obj { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform, opacity; visibility: hidden; }
 /* moonlit grade: cutouts lit by the same night as the sky (object-entry only) */
 .obj img { width: 100%; height: 100%; object-fit: contain; filter: brightness(.84) saturate(.9) contrast(1.03) drop-shadow(0 16px 8px rgba(4, 10, 26, .48)); }
+/* Gate 01: the cutout keeps its own colour. A contact shadow on the floor, not a halo. */
+.scene__world .obj img { filter: none; }
+.scene__world .obj::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  width: 64%;
+  bottom: 0;
+  height: 6%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(4, 3, 2, .7) 0%, rgba(4, 3, 2, .22) 46%, transparent 72%);
+  pointer-events: none;
+}
+.scene__world .obj__label { visibility: hidden; }
 .obj__label {
   position: absolute; left: 50%; top: calc(100% + 14px); transform: translateX(-50%);
   white-space: nowrap; color: var(--cream-soft); opacity: 0; font-size: 9.5px;
@@ -82,6 +97,9 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: 0; }
   -webkit-mask-image: radial-gradient(ellipse 71% 71% at 50% 50%, #000 var(--feather), transparent 100%);
   mask-image: radial-gradient(ellipse 71% 71% at 50% 50%, #000 var(--feather), transparent 100%);
 }
+.film__frame[data-dock-state] { pointer-events: none; }
+.film__frame[data-dock-state='handoff'] { visibility: hidden; }
+.shop-open__dock { position: relative; overflow: hidden; }
 .film__frame > img, .film__frame > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 .film[data-layer='first'] .film__plate--first,
 .film[data-layer='video'] .film__video,
@@ -145,3 +163,80 @@ html:not(.js) .journey__hint { display: none; }
 }
 html:not(.js) .film { display: none; }
 .journey-static ~ .shop-open, html:not(.js) .shop-open { margin-top: 0 !important; }
+
+/* ---------- 22s sequence: one room, labeled proxies ---------- */
+.seq { position: absolute; inset: 0; overflow: hidden; visibility: hidden; background: #10141c; }
+.journey[data-beat='door'] .scene .seq,
+.journey[data-beat='object'] .scene .seq,
+.journey[data-beat='line'] .scene .seq,
+.journey[data-beat='scale'] .scene .seq,
+.journey[data-beat='rupture'] .scene .seq,
+.journey[data-beat='coexist'] .scene .seq,
+.journey[data-beat='hold'] .scene .seq { visibility: visible; }
+.seq__fit { position: absolute; overflow: hidden; transform-origin: 32% 62%; }
+.seq__room, .seq__rupture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.seq__rupture { opacity: 0; }
+.journey[data-beat='rupture'] .scene .seq__room { opacity: 0; }
+.journey[data-beat='rupture'] .scene .seq__rupture { opacity: 1; }
+.seq__note {
+  position: absolute; left: var(--pad); bottom: 22px; z-index: 2;
+  color: var(--cream-soft); font-size: 9.5px; max-width: 42ch; pointer-events: none;
+}
+.journey[data-beat='door'] .seq__note,
+.journey[data-beat='exit'] .seq__note { opacity: 0; }
+.journey[data-beat='rupture'] .seq__note { color: #3a342c; }
+
+.proxy { position: absolute; margin: 0; opacity: 0; visibility: hidden; pointer-events: none; }
+.proxy__mass { position: absolute; inset: 0; background: #c9beae; }
+.proxy__shadow {
+  position: absolute; left: 48%; bottom: -4%; width: 78%; height: 8%;
+  background: rgba(6, 4, 3, .62); transform: skewX(-22deg); pointer-events: none;
+}
+.proxy__cap {
+  position: absolute; left: 112%; top: 0; display: grid; gap: 2px;
+  color: #f5efdd; font-size: 9.5px; letter-spacing: .04em; white-space: nowrap;
+}
+.proxy__tag { opacity: .82; }
+.proxy[data-proxy='boston'] { left: 26%; width: 8.5%; height: 27%; bottom: 37.5%; }
+.proxy[data-proxy='line'] { left: 50%; width: 24%; height: 0.85%; top: 40%; }
+.proxy[data-proxy='line'] .proxy__mass { background: #d7cdb8; }
+.proxy[data-proxy='line'] .proxy__cap { left: 0; top: auto; bottom: 180%; }
+.proxy[data-proxy='mini'] { left: 71.2%; width: 3.4%; height: 7.2%; bottom: 37.5%; }
+.proxy[data-proxy='mini'] .proxy__cap { left: auto; right: 130%; top: 0; }
+.proxy[data-proxy='croc'] { left: 28%; width: 18%; height: 24%; top: 36%; }
+.proxy[data-proxy='croc'] .proxy__mass { background: #8d8476; }
+.proxy[data-proxy='croc'] .proxy__shadow { background: rgba(92, 84, 72, .55); }
+.proxy[data-proxy='croc'] .proxy__cap { color: #3a342c; }
+
+.journey[data-beat='object'] .scene .proxy[data-proxy='boston'],
+.journey[data-beat='hold'] .scene .proxy[data-proxy='boston'],
+.journey[data-beat='coexist'] .scene .proxy[data-proxy='boston'],
+.journey[data-beat='line'] .scene .proxy[data-proxy='line'],
+.journey[data-beat='coexist'] .scene .proxy[data-proxy='line'],
+.journey[data-beat='scale'] .scene .proxy[data-proxy='mini'],
+.journey[data-beat='coexist'] .scene .proxy[data-proxy='mini'],
+.journey[data-beat='rupture'] .scene .proxy[data-proxy='croc'] { opacity: 1; visibility: visible; }
+
+/* Hard shadow, same direction on every mass: key is camera-left, shadow falls right. */
+.proxy__mass { box-shadow: 2.2vw 1.1vw 0 rgba(8, 6, 4, .5); }
+.proxy[data-proxy='line'] .proxy__mass { box-shadow: 1.4vw 0.7vw 0 rgba(8, 6, 4, .45); }
+.proxy[data-proxy='croc'] .proxy__mass { box-shadow: 2vw 1vw 0 rgba(92, 84, 72, .4); }
+
+.hold-frame {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden;
+  visibility: hidden; pointer-events: none; z-index: 3; background: #10141c;
+}
+.hold-frame[data-dock-state='holding'],
+.hold-frame[data-dock-state='docking'] { visibility: visible; }
+.hold-frame[data-dock-state='handoff'] { visibility: hidden; }
+.hold-frame .proxy { opacity: 1; visibility: visible; }
+.film[hidden] { display: none; }
+
+html[data-page='home'] .shop-open__dock { background: #12141c; }
+.dock-still { position: absolute; inset: 0; overflow: hidden; background: #12141c; }
+.dock-still .proxy { opacity: 1; visibility: visible; }
+
+.journey-static .journey__still { background: #10141c; }
+.journey-static .journey__still .seq { position: absolute; visibility: visible; }
+.journey-static .journey__still .proxy[data-proxy='boston'] { opacity: 1; visibility: visible; }
+.journey-static .seq__note { opacity: 1; }

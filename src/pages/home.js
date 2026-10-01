@@ -47,14 +47,22 @@ document.querySelector('[data-home-stories]').innerHTML = collectionsWithProduct
     </a>`;
 }).join('');
 
-/* the object the campaign resolves to */
-const exitProduct = getProduct(FILM.exit.productId);
-const productMarkup = exitProduct && html`
+/* Flute Boston is the hold. It is not in the catalogue, so the line is provisional.
+   The shop grid below is unchanged. */
+const exitProduct = FILM.exit.productId ? getProduct(FILM.exit.productId) : null;
+const productMarkup = exitProduct
+  ? html`
   <a class="dock-product" href="${exitProduct.href}">
     <span class="mono">The object</span>
     <span class="dock-product__name">${exitProduct.name}</span>
     <span class="mono">${exitProduct.priceLabel} · ${exitProduct.availability.label}</span>
-  </a>`;
+  </a>`
+  : html`
+  <div class="dock-product">
+    <span class="mono">The object</span>
+    <span class="dock-product__name">Flute Boston</span>
+    <span class="mono">Price provisional · Availability provisional</span>
+  </div>`;
 
 startStars(document);
 

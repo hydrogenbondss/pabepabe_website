@@ -1,18 +1,23 @@
 /**
- * The dream architecture: one Art Nouveau arch that is a fragment of a larger
- * passage — a lit pier, a floor under it, and a darker plane of the same
- * building set back through the opening. The night stays beyond that.
+ * Gate 01 — the room immediately behind the door.
+ *
+ * The painted plate is the place: dark timber and plaster, a hard floor,
+ * navy in the distance, warm light carried in from the threshold. It is
+ * drawn at desktop resolution and only ever scaled down to the viewport.
+ * The arch geometry stays in the DOM so the later fold still has an edge;
+ * it is not painted. That fill was the grey slope against the sky.
  *
  * All geometry is in world space (config.js) and is re-projected by the
- * journey camera every frame, so parallax, occlusion and the widening wall
- * return come from the camera alone. Surfaces are flat value steps between
- * navy and cream, shaded once by a single moon (LIGHT).
+ * journey camera every frame.
  */
 const NAVY = [14, 27, 61];
 /* the middle of the ramp is stone, not a straight navy/cream mix (which reads lilac) */
 const STONE = [124, 125, 121];
 const CREAM = [245, 239, 221];
 const NS = 'http://www.w3.org/2000/svg';
+
+/* Sharp room plate. Not a door, not the sky. */
+const ROOM_SRC = '/assets/world/room-night.webp';
 
 /* unit vector towards the moon: upper left, a little in front of the wall */
 const LIGHT = (() => {
@@ -113,6 +118,25 @@ export function buildArchitecture(layer, spec) {
   const { wall, floor, recess } = spec;
   const uid = Math.random().toString(36).slice(2, 7);
 
+  /* Covers the sky the moment the door opens. The plate sits in this layer. */
+  layer.style.background = '#101628';
+  const room = document.createElement('img');
+  room.className = 'arch arch--room';
+  room.src = ROOM_SRC;
+  room.alt = '';
+  room.decoding = 'sync';
+  room.draggable = false;
+  room.width = 2560;
+  room.height = 1440;
+  Object.assign(room.style, {
+    objectFit: 'cover',
+    objectPosition: '46% 50%',
+    transformOrigin: '50% 50%',
+    zIndex: '1',
+  });
+  layer.prepend(room);
+  const sky = layer.closest('[data-scene]')?.querySelector('[data-sky]') ?? null;
+
   /* ---- wall: face and the return (its thickness) ---- */
   const wallSvg = el('svg', { class: 'arch arch--wall', 'aria-hidden': 'true' }, layer);
   const defs = el('defs', {}, wallSvg);
@@ -188,7 +212,7 @@ export function buildArchitecture(layer, spec) {
     wall, floor, recess, edge, returns, face, faceClipPath, grain, joinX,
     recessSvg, recessFace, recessReturn, recessClipPath, recessGrain, recessEdge,
     floorSvg, ground, deep, floorClipPath, floorGrain, join,
-    svgs: [recessSvg, wallSvg, floorSvg], wallSvg,
+    svgs: [recessSvg, wallSvg, floorSvg], wallSvg, room, sky,
   };
 }
 
@@ -202,8 +226,16 @@ export function buildArchitecture(layer, spec) {
 export function renderArchitecture(a, P, cam, alpha, zIndex) {
   const { wall, floor, recess } = a;
   const dzBack = wall.z + wall.depth - cam.z;
-  const hide = () => { for (const svg of a.svgs) svg.style.visibility = 'hidden'; };
+  const hide = () => {
+    for (const svg of a.svgs) svg.style.visibility = 'hidden';
+    a.room.style.visibility = 'hidden';
+  };
   if (dzBack < 0.03 || alpha < 0.005) { hide(); return; }
+  /* Opaque as soon as the door starts to open, so the sky never reads as the room. */
+  a.room.style.visibility = 'visible';
+  a.room.style.opacity = Math.min(1, alpha * 4).toFixed(3);
+  a.room.style.transform = `translate3d(${(-cam.x * 18).toFixed(1)}px, ${(-cam.y * 10).toFixed(1)}px, 0) scale(1.04)`;
+  if (a.sky) a.sky.style.opacity = '0';
   const dzWall = wall.z - cam.z;
   const show = (svg, dz, bias = 0) => {
     svg.style.visibility = 'visible';
@@ -261,4 +293,6 @@ export function renderArchitecture(a, P, cam, alpha, zIndex) {
   a.floorGrain.setAttribute('patternTransform', `translate(${fx.toFixed(1)} ${fy.toFixed(1)}) scale(${fg.toFixed(4)})`);
   /* just in front of the pier */
   show(a.floorSvg, dzWall - 0.02, 0.001);
+  /* The pier and floor fills are the grey slope. The plate is the room. */
+  for (const svg of a.svgs) svg.style.visibility = 'hidden';
 }

@@ -15,49 +15,35 @@ test.describe('homepage journey', () => {
     expect(y).toBe(0);
   });
 
-  test('scroll travels door → world → film → shop in order', async ({ page }) => {
+  test('scroll travels the locked beats in order', async ({ page }) => {
     await page.goto('/?journey=1');
+    const order = ['door', 'object', 'line', 'scale', 'rupture', 'coexist', 'hold', 'exit'];
     const segs = await page.evaluate(() => window.__journey.segments);
     const acts = [];
-    for (const [name, [a, b]] of Object.entries(segs)) {
-      if (b <= a) continue;
+    for (const name of order) {
+      const [a, b] = segs[name];
       await goToProgress(page, (a + b) / 2);
       acts.push([name, await page.locator('[data-journey]').getAttribute('data-act')]);
     }
-    expect(acts).toEqual([['door', 'door'], ['world', 'world'], ['entry', 'entry'], ['film', 'film'], ['exit', 'exit']]);
+    expect(acts).toEqual(order.map(name => [name, name]));
   });
 
-  test('film scrubs with scroll and rewinds', async ({ page }) => {
+  test('the room follows the door, and croc is not first', async ({ page }) => {
     await page.goto('/?journey=1');
-    const [a, b] = await page.evaluate(() => window.__journey.segments.film);
-    await goToProgress(page, a + (b - a) * 0.5);
-    await page.waitForFunction(() => document.querySelector('[data-film-video]').readyState >= 2, null, { timeout: 15_000 });
-    await page.waitForTimeout(400);
-    const mid = await page.evaluate(() => document.querySelector('[data-film-video]').currentTime);
-    await goToProgress(page, a + (b - a) * 0.2);
-    await page.waitForTimeout(400);
-    const earlier = await page.evaluate(() => document.querySelector('[data-film-video]').currentTime);
-    expect(mid).toBeGreaterThan(8);
-    expect(earlier).toBeLessThan(mid);
+    const segs = await page.evaluate(() => window.__journey.segments);
+    await goToProgress(page, segs.door[1] - 0.004);
+    await expect(page.locator('.scene__sky')).toBeHidden();
+    await expect(page.locator('.seq__room').first()).toBeVisible();
+    await expect(page.locator('.scene [data-proxy="croc"]')).toBeHidden();
+    await goToProgress(page, (segs.rupture[0] + segs.rupture[1]) / 2);
+    await expect(page.locator('.scene [data-proxy="croc"]')).toBeVisible();
+    await expect(page.locator('.scene [data-proxy="boston"]')).toBeHidden();
   });
 
-  test('the camera travels on into the film’s first frame, with no overlay on the way', async ({ page }) => {
+  test('pending film is labelled as not footage', async ({ page }) => {
     await page.goto('/?journey=1');
-    const [a, b] = await page.evaluate(() => window.__journey.segments.entry);
-    await goToProgress(page, a + (b - a) * 0.5);
-    await expect(page.locator('[data-film]')).toHaveCSS('visibility', 'hidden');
-    await expect(page.locator('.wplate')).toBeVisible();
-    await goToProgress(page, b - 0.0005);
-    const r = await page.locator('.wplate').boundingBox();
-    const vp = page.viewportSize();
-    expect(Math.abs(r.x)).toBeLessThan(vp.width * 0.01);
-    expect(Math.abs(r.width - vp.width)).toBeLessThan(vp.width * 0.01);
-    expect(Math.abs(r.height - vp.height)).toBeLessThan(vp.height * 0.01);
-  });
-
-  test('pending film is labelled as a development plate', async ({ page }) => {
-    await page.goto('/?journey=1');
-    await expect(page.locator('[data-film-note]')).toHaveText(/not footage/i);
+    await expect(page.locator('.seq__note')).toHaveText(/not footage/i);
+    await expect(page.locator('[data-film-video]')).toHaveJSProperty('paused', true);
   });
 
   test('journey resolves into a usable shop', async ({ page }) => {
@@ -82,6 +68,69 @@ test.describe('homepage journey', () => {
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
   });
 
+  test('exit dock moves the last frame onto the shop dock and reverses', async ({ page }) => {
+    await page.goto('/?journey=1');
+    const [a, b] = await page.evaluate(() => window.__journey.segments.exit);
+    const at = async (tx) => {
+      await goToProgress(page, a + (b - a) * tx);
+      return page.evaluate(() => window.__journey.inspectExitDock());
+    };
+    const tol = (page.viewportSize()?.width ?? 1440) < 800 ? 4 : 3;
+
+    const hold = await at(0.02);
+    expect(hold.stageState).toBe('hold');
+    expect(hold.dockReady).toBe(false);
+    expect(hold.filmLayer).toBe('hold');
+    expect(hold.frame.width).toBeGreaterThan((hold.dock?.width ?? 0) + 8);
+    expect(Number.isFinite(hold.frame.left)).toBe(true);
+
+    const mid = await at(0.5);
+    expect(mid.stageState).toBe('docking');
+    expect(mid.delta && Number.isFinite(mid.delta.left)).toBe(true);
+    expect(mid.frame.width).toBeLessThan(hold.frame.width - 8);
+    expect(mid.frame.width).toBeGreaterThan(mid.dock.width + 8);
+
+    const aligned = await at(0.9);
+    expect(aligned.stageState).toBe('aligned');
+    expect(aligned.dockReady).toBe(false);
+    for (const key of ['left', 'top', 'width', 'height']) {
+      expect(Math.abs(aligned.delta[key])).toBeLessThanOrEqual(tol);
+    }
+
+    const back = await at(0.5);
+    expect(back.stageState).toBe('docking');
+    expect(back.frame.width).toBeGreaterThan(aligned.frame.width + 8);
+
+    const holdBeat = await page.evaluate(() => window.__journey.segments.hold);
+    await goToProgress(page, (holdBeat[0] + holdBeat[1]) / 2);
+    const returned = await page.evaluate(() => window.__journey.inspectExitDock());
+    expect(returned.stageState).toBe('film');
+    expect(returned.exitProgress).toBe(0);
+    await expect(page.locator('.scene [data-proxy="boston"]')).toBeVisible();
+  });
+
+  test('exit handoff reveals the shop dock and the shop link is clickable', async ({ page }) => {
+    await page.goto('/?journey=1');
+    const [a, b] = await page.evaluate(() => window.__journey.segments.exit);
+    await goToProgress(page, a + (b - a) * 0.97);
+    const hand = await page.evaluate(() => window.__journey.inspectExitDock());
+    expect(hand.stageState).toBe('handoff');
+    expect(hand.dockReady).toBe(true);
+    await expect(page.locator('[data-film-frame]')).toHaveCSS('visibility', 'hidden');
+
+    await goToProgress(page, 1);
+    await expect(page.locator('[data-stage]')).toHaveCSS('visibility', 'hidden');
+    const link = page.getByRole('link', { name: 'Shop all objects' });
+    await link.scrollIntoViewIfNeeded();
+    await expect(link).toBeVisible();
+    const clickable = await link.evaluate(el => {
+      const r = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return el === hit || el.contains(hit);
+    });
+    expect(clickable).toBe(true);
+  });
+
   test('notable products carry the star; others do not', async ({ page }) => {
     await page.goto('/?journey=0');
     const notable = page.locator('[data-home-notable] .card');
@@ -99,8 +148,12 @@ test.describe('reduced motion', () => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveClass(/journey-static/);
     await expect(page.locator('[data-door-closed] img')).toBeVisible();
-    await expect(page.getByRole('button', { name: /Play/ })).toBeVisible();
+    await expect(page.getByText('development proxy').first()).toBeVisible();
     await expect(page.locator('[data-film-video]')).toHaveJSProperty('paused', true);
     await expect(page.getByRole('link', { name: 'Shop all objects' })).toBeAttached();
+    const link = page.getByRole('link', { name: 'Shop all objects' });
+    await link.scrollIntoViewIfNeeded();
+    await expect(link).toBeVisible();
+    await expect(page.locator('[data-stage]')).toHaveCSS('position', 'relative');
   });
 });

@@ -7,10 +7,8 @@
  * No section fades: the viewer travels. The dream world is empty architecture;
  * the one wrongness is the fold onto the campaign scaffold.
  */
-import { DOOR, COMPOSITIONS, OBJECTS, FOG, ARCH_FOG, DAMPING, JOURNEY_SEEN_KEY } from './config.js';
+import { DOOR, COMPOSITIONS, DAMPING, JOURNEY_SEEN_KEY, BEAT_ORDER } from './config.js';
 import { FilmSlot } from './film-slot.js';
-import { buildArchitecture, renderArchitecture } from './architecture.js';
-import { orbitMarkup, stepOrbit } from '../components/star.js';
 import { setHeaderOver } from '../app/header.js';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -59,8 +57,39 @@ function awayFrom(q, u, probe) {
   return hinge(q, u, 10).transformPoint(new DOMPoint(probe.x, probe.y, 0)).z < 0 ? 1 : -1;
 }
 
-/* Every world plane stacks by camera distance, architecture included. */
-const depthIndex = dz => String(Math.max(1, Math.round(20000 - dz * 1000)));
+/* Plate anchors match scripts/build-room-plate.py. Scale origin is a point on that plate. */
+const PLATE = { w: 2400, h: 1350 };
+const CAM = {
+  door: { s: 1.02, ox: 42, oy: 58 },
+  object: { s: 1.16, ox: 32, oy: 62 },
+  line: { s: 1.1, ox: 58, oy: 44 },
+  scale: { s: 1.32, ox: 74, oy: 56 },
+  rupture: { s: 1, ox: 50, oy: 50 },
+  coexist: { s: 1, ox: 48, oy: 58 },
+  hold: { s: 1.16, ox: 32, oy: 62 },
+  exit: { s: 1.16, ox: 32, oy: 62 },
+};
+
+function coverBox(w, h) {
+  const aspect = PLATE.w / PLATE.h;
+  const fw = Math.max(w, 1);
+  const fh = Math.max(h, 1);
+  let pw, ph;
+  if (fw / fh > aspect) { pw = fw; ph = fw / aspect; }
+  else { ph = fh; pw = fh * aspect; }
+  return { width: pw, height: ph, left: (fw - pw) / 2, top: (fh - ph) / 2 };
+}
+
+function placeFit(fit, w, h, cam) {
+  if (!fit || w < 2 || h < 2 || !cam) return;
+  const box = coverBox(w, h);
+  fit.style.width = `${box.width.toFixed(1)}px`;
+  fit.style.height = `${box.height.toFixed(1)}px`;
+  fit.style.left = `${box.left.toFixed(1)}px`;
+  fit.style.top = `${box.top.toFixed(1)}px`;
+  fit.style.transformOrigin = `${cam.ox} ${cam.oy}`;
+  fit.style.transform = `scale(${cam.s.toFixed(4)})`;
+}
 
 export function initJourney({ root, film: filmConfig, product, onShop }) {
   const html = document.documentElement;
@@ -84,6 +113,10 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     skip: $('[data-skip]'),
     film: $('[data-film]'),
     filmFrame: $('[data-film-frame]'),
+    seq: $('[data-sequence]'),
+    seqFit: $('[data-seq-fit]'),
+    hold: $('[data-hold-frame]'),
+    holdFit: $('[data-hold-fit]'),
   };
   el.shade = document.createElement('div');
   el.shade.className = 'scene__shade';
@@ -91,7 +124,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   el.scene.append(el.shade);
   const shopOpen = document.querySelector('[data-shop-open]');
   const dock = document.querySelector('[data-film-dock]');
-  const dockImg = document.querySelector('[data-dock-img]');
+  const dockFit = document.querySelector('[data-dock-fit]');
 
   const query = new URLSearchParams(location.search);
   const entryMechanism = ['push', 'object'].includes(query.get('entry')) ? query.get('entry') : filmConfig.entry.mechanism;
@@ -124,60 +157,13 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   function buildWorld() {
     el.objects.replaceChildren();
     el.stars.replaceChildren();
-    objects = comp.objects.map((o, i) => {
-      const def = OBJECTS[o.key];
-      const fig = document.createElement('figure');
-      fig.className = 'obj';
-      const h = o.size * vh;
-      const w = (h * def.w) / def.h;
-      fig.style.width = `${w}px`;
-      fig.style.height = `${h}px`;
-      fig.innerHTML = `<img src="${def.src}" alt="" width="${def.w}" height="${def.h}" decoding="async" loading="lazy">`
-        + (o.orbit ? orbitMarkup(`world-${o.key}`, { variant: 'world' }) : '')
-        + (o.ring ? '<span class="obj__ring"></span>' : '')
-        + `<figcaption class="obj__label mono">No. ${String(i + 1).padStart(2, '0')} — ${def.label}</figcaption>`;
-      el.objects.append(fig);
-      return { ...o, def, node: fig, orbit: fig.querySelector('[data-orbit]'), label: fig.querySelector('.obj__label'), ring: fig.querySelector('.obj__ring'), w, h, fog: o.reveal || FOG };
-    });
-    /* Architecture stands alone — no product has to rest on it. */
-    arch = comp.architecture
-      ? buildArchitecture(el.objects, comp.architecture)
-      : null;
-    titles = comp.titles.map(t => {
-      const node = document.createElement('div');
-      node.className = `wtitle wtitle--${t.kind}`;
-      node.innerHTML = '<span class="serif wtitle__editorial">Household objects,<br>rehomed as bags.</span>';
-      el.stars.append(node);
-      return { ...t, node };
-    });
-
-    /* the film's first frame, behind the world surface (push entry) */
+    objects = [];
+    titles = [];
+    arch = null;
     plate?.node.remove();
     plate?.behind.remove();
     plate = null;
-    if (entryMechanism === 'push' && film.enabled && arch) {
-      const node = document.createElement('figure');
-      node.className = 'wplate';
-      node.innerHTML = `<img src="${film.sources.firstFrame}" alt="" decoding="async">`;
-      const behind = document.createElement('div');
-      behind.className = 'surface-behind';
-      el.scene.before(behind, node);
-      plate = { node, behind };
-    }
-
-    /* object-fill entry uses its own, larger copy of the object */
     entryObject = null;
-    if (entryMechanism === 'object' && film.enabled) {
-      const def = OBJECTS[filmConfig.entry.object];
-      const node = document.createElement('figure');
-      node.className = 'obj obj--entry';
-      const h = vh * 0.5;
-      node.style.width = `${(h * def.w) / def.h}px`;
-      node.style.height = `${h}px`;
-      node.innerHTML = `<img src="${def.src}" alt="" width="${def.w}" height="${def.h}" decoding="async" loading="lazy">`;
-      el.objects.append(node);
-      entryObject = { node, h, w: (h * def.w) / def.h };
-    }
   }
 
   function measure() {
@@ -196,13 +182,13 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     if (!film) film = new FilmSlot(el.film, filmConfig, { mobile });
 
     const s = { ...comp.segments };
-    if (!film.enabled) { s.entry = 0; s.film = 0; }
-    const total = s.door + s.world + s.entry + s.film + s.exit;
+    const total = BEAT_ORDER.reduce((n, k) => n + (s[k] || 0), 0);
     let acc = 0;
     seg = {};
-    for (const k of ['door', 'world', 'entry', 'film', 'exit']) {
-      seg[k] = [acc / total, (acc + s[k]) / total];
-      acc += s[k];
+    for (const k of BEAT_ORDER) {
+      const len = s[k] || 0;
+      seg[k] = [acc / total, (acc + len) / total];
+      acc += len;
     }
     root.style.height = `${(total / 100) * vh + vh}px`;
     shopOpen.style.marginTop = `${-vh}px`;
@@ -266,29 +252,52 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     return [vw / 2 + (wx - camX) / dz, vh / 2 + (wy - camY) / dz];
   }
 
-  function render(p, t, dt) {
-    const td = range(p, ...seg.door);
-    const tw = range(p, ...seg.world);
-    const te = film.enabled ? range(p, ...seg.entry) : 0;
-    const tf = film.enabled ? range(p, ...seg.film) : 0;
-    const tx = range(p, ...seg.exit);
-    root.dataset.act = tx > 0 ? 'exit' : tf > 0 ? 'film' : te > 0 ? 'entry' : tw > 0 ? 'world' : 'door';
+  function beatOf(p) {
+    let id = BEAT_ORDER[0];
+    for (const k of BEAT_ORDER) if (p + 1e-8 >= seg[k][0]) id = k;
+    return p >= 0.999 ? BEAT_ORDER[BEAT_ORDER.length - 1] : id;
+  }
 
-    /* camera — weight, hesitation, rush through the plane, then into the world.
-       In the entry the world holds where the camera left it; the camera's
-       travel from there on is carried by the surface (renderSurface). */
+  /* Door rushes forward into the room. Later beats hold. The hold settles, then stays. */
+  function sequenceCamera(p, beat) {
+    const leg = {
+      door: ['door', 'object', 0.28, 1],
+      object: ['object', 'object', 0, 1],
+      line: ['line', 'line', 0, 1],
+      scale: ['scale', 'scale', 0, 1],
+      rupture: ['rupture', 'rupture', 0, 1],
+      coexist: ['coexist', 'coexist', 0, 1],
+      hold: ['coexist', 'hold', 0, 0.28],
+      exit: ['hold', 'hold', 0, 1],
+    }[beat];
+    const [from, to, a, b] = leg;
+    const u = smooth(range(range(p, ...seg[beat]), a, b));
+    const A = CAM[from], B = CAM[to];
+    return {
+      s: lerp(A.s, B.s, u),
+      ox: `${lerp(A.ox, B.ox, u).toFixed(2)}%`,
+      oy: `${lerp(A.oy, B.oy, u).toFixed(2)}%`,
+    };
+  }
+
+  function render(p, t, dt) {
+    const beat = beatOf(p);
+    const td = range(p, ...seg.door);
+    const tx = range(p, ...seg.exit);
+    root.dataset.act = beat;
+    root.dataset.beat = beat;
+
+    /* Door camera only. The room behind it is the plate, not the sky. */
     const aim = smooth(range(td, 0.08, 0.7));
-    const folding = plate && te > 0;
-    const wc = folding ? worldCamera(1, comp.path.keys)
-      : tw > 0 ? worldCamera(tw, comp.path.keys) : null;
     const doorZ = doorDepth(td);
-    const camZ = wc ? wc.z : doorZ;
-    const camX = gapOff.x * aim + (wc ? wc.x * vh : 0);
-    const camY = gapOff.y * aim + (wc ? wc.y * vh : 0);
+    const camZ = doorZ;
+    const camX = gapOff.x * aim;
+    const camY = gapOff.y * aim;
+    if (el.sky) el.sky.style.visibility = 'hidden';
 
     /* ACT I — door */
     const dzDoor = 1 - doorZ;
-    const doorVisible = dzDoor > 0.035 && tw < 0.01;
+    const doorVisible = beat === 'door' && dzDoor > 0.035;
     el.door.style.visibility = doorVisible ? 'visible' : 'hidden';
     if (doorVisible) {
       const s = 1 / dzDoor;
@@ -315,30 +324,28 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     el.hintTurn.style.transform = `rotate(${(-50 * smooth(range(td, 0, 0.06))).toFixed(1)}deg)`;
     el.hintTurn.style.transformOrigin = '14px 14px';
 
-    /* ACT II — world */
-    if (folding && !surface) {
-      renderSky(camX, camY, camZ, 1, 1);
-      renderWorld(camX, camY, camZ, 1, t, 0);
-      buildSurface(camX, camY, camZ);
-    } else if (!folding) {
-      if (surface) dropSurface();
-      const worldFade = plate ? 1 : 1 - smooth(range(te, 0.55, 1));
-      renderSky(camX, camY, camZ, tw, (tf > 0 || tx > 0) ? 0 : 1);
-      renderWorld(camX, camY, camZ, worldFade, t, dt);
+    /* The room. Proxies are shown by data-beat. The film slot stays dark. */
+    const cam = sequenceCamera(p, beat === 'exit' ? 'hold' : beat);
+    if (beat !== 'exit') {
+      placeFit(el.seqFit, vw, vh, cam);
+      releaseExitFrame();
+    } else {
+      renderExitDock(tx, cam);
     }
-    renderSurface(te, tf, tx);
+    if (dockFit) placeFit(dockFit, dock.clientWidth, dock.clientHeight, CAM.hold && {
+      s: CAM.hold.s, ox: `${CAM.hold.ox}%`, oy: `${CAM.hold.oy}%`,
+    });
 
-    /* ACT III — film. Load ahead, from any direction (reloads, fast flicks, scrolling back up). */
-    if (film.enabled && (tw > 0.4 || te > 0 || tf > 0 || tx > 0)) film.preload();
-    renderFilm(te, tf, tx, t);
-
-    /* stage → shop: the navy ground ends where the shop floor has risen to */
+    /* stage → shop: the navy ground ends where the shop floor has risen to.
+       The stage stays up until the journey is finished; the dock hands off earlier. */
     const shopTop = tx > 0 ? shopOpen.getBoundingClientRect().top : vh;
     stage.style.setProperty('--ground-edge', `${clamp(shopTop, 0, vh).toFixed(1)}px`);
+    stage.dataset.exitState = tx <= 0 ? 'film' : tx < 0.14 ? 'hold' : tx < 0.82 ? 'docking' : tx < 0.96 ? 'aligned' : 'handoff';
+    shopOpen.dataset.dockReady = tx >= 0.96 ? 'true' : 'false';
     const done = p >= 0.999;
     stage.style.visibility = done ? 'hidden' : 'visible';
     setHeaderOver(!done && shopTop > 60);
-    if (!seen && (tw > 0.15 || done)) markSeen();
+    if (!seen && (beat !== 'door' || done)) markSeen();
     if (done) onShop?.();
   }
 
@@ -515,15 +522,131 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     }
   }
 
+  /* Stage-local rectangles. The frame is positioned inside the sticky stage,
+     so the dock has to be measured from that same origin. */
+  function rectInStage(node, origin) {
+    if (!node || !origin) return null;
+    const o = origin.getBoundingClientRect();
+    const r = node.getBoundingClientRect();
+    const nums = [o.left, o.top, o.width, o.height, r.left, r.top, r.width, r.height];
+    if (!nums.every(Number.isFinite) || r.width < 1 || r.height < 1) return null;
+    return { left: r.left - o.left, top: r.top - o.top, width: r.width, height: r.height };
+  }
+
+  function viewportRect() {
+    const s = stage.getBoundingClientRect();
+    if (!Number.isFinite(s.width) || !Number.isFinite(s.height) || s.width < 1 || s.height < 1) return null;
+    return { left: 0, top: 0, width: s.width, height: s.height };
+  }
+
+  function lerpRect(a, b, t) {
+    return {
+      left: lerp(a.left, b.left, t),
+      top: lerp(a.top, b.top, t),
+      width: lerp(a.width, b.width, t),
+      height: lerp(a.height, b.height, t),
+    };
+  }
+
+  function applyRect(node, rect) {
+    if (!rect || ![rect.left, rect.top, rect.width, rect.height].every(Number.isFinite)) return false;
+    node.style.left = `${rect.left.toFixed(2)}px`;
+    node.style.top = `${rect.top.toFixed(2)}px`;
+    node.style.width = `${Math.max(0, rect.width).toFixed(2)}px`;
+    node.style.height = `${Math.max(0, rect.height).toFixed(2)}px`;
+    node.style.transform = 'none';
+    return true;
+  }
+
+  function releaseExitFrame() {
+    const frame = el.hold;
+    if (!frame) return;
+    delete frame.dataset.dockState;
+    frame.style.visibility = 'hidden';
+    frame.style.pointerEvents = 'none';
+  }
+
+  function prepareFilmExit() {
+    film.show('last');
+    film.setActive(false);
+    if (film.mode === 'scrub') film.scrub(1);
+  }
+
+  /* The hold shrinks onto the shop dock. Scroll back runs the same curve. */
+  function renderExitDock(tx, cam) {
+    const frame = el.hold;
+    const exit = filmConfig.exit || {};
+    const prepareAt = exit.prepareAt ?? 0.08;
+    const pullbackStart = exit.pullbackStart ?? 0.14;
+    const alignAt = exit.alignAt ?? 0.82;
+    const handoffAt = exit.handoffAt ?? 0.96;
+    const minW = exit.minimumFrame?.width ?? 24;
+    const minH = exit.minimumFrame?.height ?? 24;
+
+    frame.dataset.dockState = tx < prepareAt ? 'holding' : tx < handoffAt ? 'docking' : 'handoff';
+    frame.style.pointerEvents = 'none';
+    frame.style.opacity = String(exit.opacity ?? 1);
+    frame.style.setProperty('--feather', '100%');
+
+    const view = viewportRect();
+    const dockR = rectInStage(dock, stage);
+    const fitHold = (rect) => { if (rect) placeFit(el.holdFit, rect.width, rect.height, cam); };
+    const holdFull = () => { if (view) { applyRect(frame, view); fitHold(view); } };
+
+    if (frame.dataset.dockState === 'handoff') {
+      frame.style.visibility = 'hidden';
+      if (dockR) applyRect(frame, dockR);
+      else holdFull();
+      return;
+    }
+
+    frame.style.visibility = 'visible';
+    if (!view) return;
+    if (!dockR || tx < pullbackStart) {
+      holdFull();
+      return;
+    }
+
+    const k = inOut(smooth(range(tx, pullbackStart, alignAt)));
+    const rect = lerpRect(view, dockR, k);
+    rect.width = Math.max(minW, rect.width);
+    rect.height = Math.max(minH, rect.height);
+    if (!applyRect(frame, rect)) holdFull();
+    else fitHold(rect);
+  }
+
+  function inspectExitDock() {
+    const tx = seg ? range(current, ...seg.exit) : 0;
+    const frameR = rectInStage(el.hold, stage);
+    const dockR = rectInStage(dock, stage);
+    const delta = frameR && dockR ? {
+      left: frameR.left - dockR.left,
+      top: frameR.top - dockR.top,
+      width: frameR.width - dockR.width,
+      height: frameR.height - dockR.height,
+    } : null;
+    return {
+      exitProgress: Number.isFinite(tx) ? tx : 0,
+      stageState: stage.dataset.exitState || 'film',
+      dockReady: shopOpen?.dataset.dockReady === 'true',
+      filmLayer: tx > 0 ? 'hold' : (film?.layer || null),
+      frame: frameR,
+      dock: dockR,
+      delta,
+    };
+  }
+
   function renderFilm(te, tf, tx, t) {
     const frame = el.filmFrame;
     if (!film.enabled) {
       el.film.style.visibility = 'hidden';
+      releaseExitFrame();
       return;
     }
     /* push: during the entry the first frame is the plane in the world */
     if (te <= 0 || (plate && tf <= 0 && tx <= 0)) {
       el.film.style.visibility = 'hidden';
+      releaseExitFrame();
       if (entryObject) entryObject.node.style.visibility = 'hidden';
       film.setActive(false);
       return;
@@ -531,20 +654,11 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     el.film.style.visibility = 'visible';
 
     if (tx > 0) {
-      /* EXIT — final frame pulls back and docks into the first shop frame */
-      film.show('last');
-      film.setActive(false);
-      const k = inOut(range(tx, 0, 0.85));
-      const r = dock.getBoundingClientRect();
-      Object.assign(frame.style, {
-        left: `${lerp(0, r.left, k)}px`, top: `${lerp(0, r.top, k)}px`,
-        width: `${lerp(vw, r.width, k)}px`, height: `${lerp(vh, r.height, k)}px`,
-        transform: 'none', opacity: '1',
-      });
-      frame.style.setProperty('--feather', '100%');
+      renderExitDock(tx);
       return;
     }
 
+    releaseExitFrame();
     Object.assign(frame.style, { left: '0px', top: '0px', width: `${vw}px`, height: `${vh}px` });
 
     if (tf > 0) {
@@ -613,10 +727,11 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     const still = document.createElement('div');
     still.className = 'journey__still';
     still.setAttribute('aria-hidden', 'true');
-    still.append(el.sky.cloneNode(true), el.world);
+    if (el.seq) still.append(el.seq);
     el.scene.after(still);
-    const k = comp.path.keys[comp.path.still];
-    renderWorld(gapOff.x + k.x * vh, gapOff.y + k.y * vh, k.z, 1, 0, 0);
+    root.dataset.beat = 'hold';
+    root.dataset.act = 'hold';
+    placeFit(el.seqFit, vw, vh, { s: CAM.hold.s, ox: `${CAM.hold.ox}%`, oy: `${CAM.hold.oy}%` });
   }
 
   function renderStaticJourney() {
@@ -625,20 +740,29 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     shopOpen.style.marginTop = '';
     setHeaderOver(false);
     renderStill();
-    if (film.enabled) film.renderStatic();
-    else el.film.hidden = true;
+    el.film.hidden = true;
+    stage.dataset.exitState = 'film';
+    shopOpen.dataset.dockReady = 'false';
   }
 
   /* ---------- init ---------- */
 
   measure();
   setKnobImage();
-  dockImg.src = film.lastFrameSrc;
   if (product) document.querySelector('[data-dock-product]').innerHTML = product;
 
   if (html.classList.contains('reduce-motion')) {
     renderStaticJourney();
-    return { film };
+    return {
+      film,
+      scrollToProgress,
+      jump(p) {
+        if (p >= 0.96) document.getElementById('shop')?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      },
+      get progress() { return 0; },
+      get segments() { return seg; },
+      inspectExitDock,
+    };
   }
 
   if (html.classList.contains('journey-skip')) {
@@ -660,7 +784,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
 
   el.knobHit.addEventListener('pointerenter', () => { knobHover = -10; });
   el.knobHit.addEventListener('pointerleave', () => { knobHover = 0; });
-  el.knobHit.addEventListener('click', () => scrollToProgress(seg.world[0] + (seg.world[1] - seg.world[0]) * 0.05));
+  el.knobHit.addEventListener('click', () => scrollToProgress(seg.object[0] + (seg.object[1] - seg.object[0]) * 0.08));
   el.skip.addEventListener('click', e => {
     e.preventDefault();
     markSeen();
@@ -686,5 +810,20 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     render(current, performance.now() / 1000, 0);
   }
 
-  return { film, scrollToProgress, jump, get progress() { return current; }, get segments() { return seg; } };
+  function jumpToBeat(id) {
+    const span = seg[id];
+    if (!span) return;
+    jump((span[0] + span[1]) / 2);
+  }
+
+  return {
+    film,
+    scrollToProgress,
+    jump,
+    jumpToBeat,
+    get progress() { return current; },
+    get segments() { return seg; },
+    get beats() { return seg; },
+    inspectExitDock,
+  };
 }
