@@ -17,6 +17,10 @@ export const DOOR = {
   leaf: '/assets/world/door-leaf.webp',
   hardware: '/assets/cutouts/knob-hardware-hires.png',
   hardwareProvisional: true,
+  /* Manifest only. Nothing reads these. The 98px crop stays until a real macro exists. */
+  hardwareStatus: 'provisional-source-crop',
+  hardwareSource: 'official KNOB product photography',
+  hardwareRequiredMinimum: 2048,
   aspect: 2400 / 1350,
   hardwareAnchor: { x: 0.5492, y: 0.4593, size: 98 / 2400 },
   paintedLock: { x: 0.5492, y: 0.4593, r: 0 },

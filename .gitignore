@@ -5,6 +5,8 @@ node_modules/
 .env.production
 artifacts/
 dist/
+build/
+scripts/__pycache__/
 test-results/
 playwright-report/
 .vercel/
