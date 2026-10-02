@@ -60,9 +60,9 @@ export const FILM = {
       role: 'development-placeholder',
       desktop: { mp4: '/assets/film/dev/plate-16x9.mp4' },
       mobile: { mp4: '/assets/film/dev/plate-9x16.mp4' },
-      poster: '/assets/film/dev/plate-poster.webp',
-      firstFrame: '/assets/film/dev/plate-first.webp',
-      lastFrame: '/assets/film/dev/plate-last.webp',
+      poster: '/assets/film/dev/match-last.webp',
+      firstFrame: '/assets/cutouts/knob-mini.webp',
+      lastFrame: '/assets/film/dev/match-last.webp',
     },
     ready: {
       role: 'real-campaign',

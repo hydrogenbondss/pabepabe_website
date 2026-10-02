@@ -1,5 +1,9 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { initStorytellingScenes } from '../../src/experience/storytelling-controller.js';
+
+const source = readFileSync(path.join(process.cwd(), 'src/experience/storytelling-controller.js'), 'utf8');
 
 if (!globalThis.IntersectionObserver) {
   globalThis.IntersectionObserver = class {
@@ -21,20 +25,11 @@ function mount() {
       <div data-film hidden></div>
       <div data-story-overlays>
         <p data-story-live></p>
-        <div data-story-overlay="object" hidden aria-hidden="true">
-          <h2 class="story-overlay__title">THE OBJECT HAS LEFT THE FLOOR.</h2>
-        </div>
-        <div data-story-overlay="lift" hidden aria-hidden="true">
-          <h2 class="story-overlay__title">IT KNOWS THE WAY OUT.</h2>
-        </div>
         <div data-story-overlay="hall" hidden aria-hidden="true">
-          <h2 class="story-overlay__title">FOLLOW THE STRANGE THING.</h2>
-        </div>
-        <div data-story-overlay="aperture" hidden aria-hidden="true">
-          <h2 class="story-overlay__title">THE ROOM BECOMES A FILM.</h2>
+          <h2 class="story-overlay__title">IT KNOWS THE WAY.</h2>
         </div>
         <div data-story-overlay="film" hidden aria-hidden="true">
-          <p class="story-overlay__meta">CAMPAIGN 01 / IN MOTION</p>
+          <p class="story-overlay__meta">COLLECTION 10</p>
         </div>
       </div>
     </div>
@@ -79,7 +74,7 @@ function start(progress = 0, matches = false) {
 function expectOnly(name) {
   const overlays = [...document.querySelectorAll('[data-story-overlay]')];
   for (const node of overlays) {
-    const active = node.dataset.storyOverlay === name;
+    const active = name != null && node.dataset.storyOverlay === name;
     expect(node.hidden, node.dataset.storyOverlay).toBe(!active);
     expect(node.getAttribute('aria-hidden'), node.dataset.storyOverlay).toBe(active ? 'false' : 'true');
     expect(node.dataset.storyVisible, node.dataset.storyOverlay).toBe(active ? 'true' : 'false');
@@ -88,66 +83,50 @@ function expectOnly(name) {
 }
 
 describe('storytelling controller', () => {
-  it('maps the object beat to the object overlay', () => {
-    const { root } = start();
-    root.dataset.beat = 'object';
-    api.sync();
-    expect(api.inspect()).toMatchObject({ phase: 'object', beat: 'object', activeOverlay: 'object' });
-    expectOnly('object');
-    expect(document.querySelector('[data-story-live]').textContent).toBe('THE OBJECT HAS LEFT THE FLOOR.');
+  it('does not drive the scroll', () => {
+    expect(source).not.toMatch(/scrollTo|scrollToProgress|\.jump\(/);
   });
 
-  it('maps the line beat to lift', () => {
+  it('maps the flight beat to the hall line', () => {
     const { root } = start();
-    root.dataset.beat = 'line';
+    root.dataset.beat = 'flight';
     api.sync();
-    expect(api.inspect()).toMatchObject({ phase: 'lift', beat: 'line', activeOverlay: 'lift' });
-    expectOnly('lift');
+    expect(api.inspect()).toMatchObject({ phase: 'hall', beat: 'flight', activeOverlay: 'hall' });
+    expectOnly('hall');
+    expect(document.querySelector('[data-story-live]').textContent).toBe('IT KNOWS THE WAY.');
   });
 
-  it('maps scale, rupture, and coexist to hall', () => {
+  it('maps match to no copy', () => {
     const { root } = start();
-    for (const beat of ['scale', 'rupture', 'coexist']) {
-      root.dataset.beat = beat;
-      api.sync();
-      expect(api.inspect()).toMatchObject({ phase: 'hall', beat, activeOverlay: 'hall' });
-      expectOnly('hall');
-    }
-  });
-
-  it('maps a visible first film layer to aperture without announcing it', () => {
-    const { film, overlayRoot } = start(0.4);
-    const marker = overlayRoot.querySelector('[data-story-overlay="aperture"]');
-    showFilm(film, 'first');
+    root.dataset.beat = 'match';
     api.sync();
-    expect(api.inspect()).toMatchObject({ phase: 'aperture', activeOverlay: 'aperture', filmLayer: 'first' });
-    expectOnly('aperture');
+    expect(api.inspect()).toMatchObject({ phase: 'match', beat: 'match', activeOverlay: null });
+    expectOnly(null);
     expect(document.querySelector('[data-story-live]').textContent).toBe('');
-    expect(overlayRoot.querySelector('[data-story-overlay="aperture"]')).toBe(marker);
-    expect(overlayRoot.querySelector('[data-story-live]')).toBeTruthy();
   });
 
-  it('maps a visible video layer to the film overlay', () => {
-    const { film } = start(0.4);
-    showFilm(film, 'video');
+  it('maps the film beat to the collection number only', () => {
+    const { root } = start();
+    root.dataset.beat = 'film';
     api.sync();
-    expect(api.inspect()).toMatchObject({ phase: 'film', activeOverlay: 'film', filmLayer: 'video' });
+    expect(api.inspect()).toMatchObject({ phase: 'film', beat: 'film', activeOverlay: 'film' });
     expectOnly('film');
-    expect(document.querySelector('[data-story-overlay="film"]').textContent).toContain('CAMPAIGN 01 / IN MOTION');
+    expect(document.querySelector('[data-story-overlay="film"]').textContent).toContain('COLLECTION 10');
+    expect(document.querySelector('[data-story-overlay="film"] .story-overlay__title')).toBeNull();
   });
 
-  it('maps a visible last layer to return and hides the five overlays', () => {
-    const { film } = start(0.4);
-    showFilm(film, 'last');
+  it('maps commerce to the seam without an overlay', () => {
+    const { root } = start(0.5);
+    root.dataset.beat = 'commerce';
     api.sync();
-    expect(api.inspect()).toMatchObject({ phase: 'return', activeOverlay: null, filmLayer: 'last' });
+    expect(api.inspect()).toMatchObject({ phase: 'return', beat: 'commerce', activeOverlay: null });
     expectOnly(null);
     expect(document.querySelector('[data-story-section="return"]').dataset.storyActive).toBe('true');
   });
 
   it('maps progress at the end to commerce and hides overlays', () => {
     const { journey, root } = start(1);
-    root.dataset.beat = 'object';
+    root.dataset.beat = 'flight';
     api.sync();
     expect(journey.progress).toBe(1);
     expect(api.inspect()).toMatchObject({ phase: 'commerce', activeOverlay: null, progress: 1 });
@@ -162,20 +141,20 @@ describe('storytelling controller', () => {
     expect(document.querySelector('[data-story-live]').textContent).toBe('');
   });
 
-  it('keeps the copy when reduced motion is on', () => {
+  it('keeps the hall line when reduced motion is on', () => {
     const { root } = start(0, true);
-    root.dataset.beat = 'object';
+    root.dataset.beat = 'flight';
     api.sync();
-    const title = document.querySelector('[data-story-overlay="object"] .story-overlay__title');
-    expect(title.textContent).toBe('THE OBJECT HAS LEFT THE FLOOR.');
+    const title = document.querySelector('[data-story-overlay="hall"] .story-overlay__title');
+    expect(title.textContent).toBe('IT KNOWS THE WAY.');
     expect(title.hidden).toBe(false);
-    expectOnly('object');
+    expectOnly('hall');
   });
 
   it('does not change journey progress', () => {
     const { journey, root, film } = start(0.42);
     const before = journey.progress;
-    root.dataset.beat = 'line';
+    root.dataset.beat = 'flight';
     showFilm(film, 'first');
     api.sync();
     api.inspect();

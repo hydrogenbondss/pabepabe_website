@@ -36,9 +36,14 @@ function defaultVariant(p) {
   return fromUrl ?? p.variants.find(v => v.available && !v.preorder) ?? p.variants.find(v => v.available) ?? p.variants[0];
 }
 
-function frame(img, i, p) {
+function framesFor(p, variant) {
+  const shots = galleryForVariant(p, variant);
+  return shots.length > 7 ? shots.slice(0, 7) : shots;
+}
+
+function frame(img, i, p, count) {
   return html`
-    <figure class="pdp__frame pdp__frame--${img.kind}" ${raw(i === 0 ? 'data-lead' : '')}>
+    <figure class="pdp__frame pdp__frame--${img.kind}" data-frame-index="${i}" data-frame-count="${count}" ${raw(i === 0 ? 'data-lead' : '')}>
       <img src="${img.src}" srcset="${img.srcset}" sizes="${i === 0 ? '(max-width: 900px) 88vw, 58vw' : '(max-width: 900px) 88vw, 29vw'}" width="${img.w}" height="${img.h}"
         alt="${i === 0 ? `${p.name}` : `${p.name}, view ${i + 1}`}" ${raw(i === 0 ? 'fetchpriority="high"' : 'loading="lazy"')} decoding="async">
       <figcaption class="pdp__frame-label mono">${FRAME_LABEL[img.kind] ?? ''} — ${String(i + 1).padStart(2, '0')}</figcaption>
@@ -64,7 +69,7 @@ function specRows(p) {
 }
 
 function galleryMarkup(shots, p) {
-  return shots.map((img, i) => frame(img, i, p)).join('');
+  return shots.map((img, i) => frame(img, i, p, shots.length)).join('');
 }
 
 function dashMarkup(shots) {
@@ -73,11 +78,11 @@ function dashMarkup(shots) {
 
 function render(p) {
   const v = defaultVariant(p);
-  const shots = galleryForVariant(p, v);
+  const shots = framesFor(p, v);
   const legend = p.optionNames.join(' / ');
   main.innerHTML = html`
     <article class="pdp">
-      <div class="pdp__gallery" data-gallery>${raw(galleryMarkup(shots, p))}</div>
+      <div class="pdp__gallery" data-gallery data-frame-count="${shots.length}">${raw(galleryMarkup(shots, p))}</div>
       <div class="pdp__info">
         <nav class="pdp__crumbs ui" aria-label="Breadcrumb">
           <a href="/collection.html">Objects</a><span aria-hidden="true">/</span>
@@ -86,7 +91,6 @@ function render(p) {
         </nav>
         <div class="pdp__identity">
           <h1 class="pdp__title">${p.name}</h1>
-          <p class="pdp__statement">${p.line}</p>
         </div>
         <div class="pdp__priceRow">
           <span class="pdp__price" data-price>${formatPrice(v.priceCents)}</span>
@@ -146,7 +150,8 @@ function render(p) {
   const gallery = main.querySelector('[data-gallery]');
 
   function paintGallery(variant) {
-    const next = galleryForVariant(p, variant);
+    const next = framesFor(p, variant);
+    gallery.dataset.frameCount = String(next.length);
     gallery.innerHTML = galleryMarkup(next, p);
     main.querySelector('[data-dashes]').innerHTML = dashMarkup(next);
     gallery.scrollLeft = 0;

@@ -102,6 +102,17 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: var(--
 .film__frame[data-dock-state='handoff'] { visibility: hidden; }
 .shop-open__dock { position: relative; overflow: hidden; }
 .film__frame > img, .film__frame > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.film[data-layer='first'] .film__plate--first {
+  inset: auto;
+  left: 50%;
+  top: 48%;
+  width: var(--match-w, 72%);
+  height: auto;
+  max-height: 78%;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(18px 24px 36px rgba(14, 27, 61, .38));
+}
 .film[data-layer='first'] .film__plate--first,
 .film[data-layer='video'] .film__video,
 .film[data-layer='last'] .film__plate--last { opacity: 1; }
@@ -109,7 +120,11 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: var(--
   position: absolute; left: var(--pad); bottom: 22px; color: var(--cream-soft);
   font-size: 9.5px; max-width: 34ch;
 }
-.journey[data-act='entry'] .film__note, .journey[data-act='exit'] .film__note { opacity: 0; }
+.journey[data-act='door'] .film__note,
+.journey[data-act='flight'] .film__note,
+.journey[data-act='match'] .film__note,
+.journey[data-transition-state='commerce'] .film__note { opacity: 0; }
+.journey[data-act='film'] .film__note { opacity: 1; }
 
 /* controls */
 .journey__knob-hit { position: absolute; border-radius: 50%; cursor: pointer; z-index: 4; }
@@ -126,6 +141,15 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: var(--
   transition: color var(--dur-ui);
 }
 .journey__skip:hover, .journey__skip:focus-visible { color: var(--cream); }
+.journey__enter-text {
+  position: absolute; left: var(--pad); bottom: calc(28px + env(safe-area-inset-bottom));
+  z-index: 6; color: var(--cream); font-family: var(--serif);
+  font-size: clamp(32px, 4.4vw, 68px); letter-spacing: -.03em; line-height: .92;
+  pointer-events: auto; text-align: left;
+}
+.journey__enter-text:focus-visible { outline: 1px solid var(--cream); outline-offset: 6px; }
+.journey[data-transition-state] .journey__enter-text { opacity: 0; pointer-events: none; }
+.journey-static .journey__enter-text { position: absolute; opacity: 1; pointer-events: auto; }
 .journey[data-act='exit'] .journey__skip { opacity: 0; pointer-events: none; }
 
 /* subtle grain — film stock, not noise */
@@ -161,7 +185,15 @@ html:not(.js) .journey__hint { display: none; }
 .journey__still { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--navy); }
 .journey-static .film { position: relative; visibility: visible; pointer-events: auto; aspect-ratio: 16 / 9; max-height: 100vh; }
 .journey-static .film__frame { width: 100% !important; height: 100% !important; -webkit-mask-image: none; mask-image: none; }
-.journey-static .film__note { position: absolute; }
+.journey-static .film__note {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  display: block;
+  opacity: 1;
+  color: #F5EFDD;
+  padding: 14px var(--pad) 22px;
+}
 .journey-static .journey__skip { position: absolute; top: calc(100svh - 44px); bottom: auto; }
 .film__play {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
@@ -222,12 +254,11 @@ html:not(.js) .film { display: none; }
 .journey[data-beat='coexist'] .scene .proxy[data-proxy='mini'],
 .journey[data-beat='rupture'] .scene .proxy[data-proxy='croc'] { opacity: 1; visibility: visible; }
 
-/* The proxy room, its caption, and the hall line are not what opens onto the shop. */
+/* The labelled proxy room is not the flight and not the shop. */
 .seq,
 .hold-frame,
-.shop-open__dock,
 .seq__note,
-.story-overlay--hall { display: none !important; }
+.proxy { display: none !important; }
 
 
 .hold-frame {
@@ -240,11 +271,40 @@ html:not(.js) .film { display: none; }
 .hold-frame .proxy { opacity: 1; visibility: visible; }
 .film[hidden] { display: none; }
 
-html[data-page='home'] .shop-open__dock { background: #12141c; }
-.dock-still { position: absolute; inset: 0; overflow: hidden; background: #12141c; }
+html[data-page='home'] .shop-open__dock { background: #F5F4F2; }
+.dock-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #F5F4F2; }
 .dock-still .proxy { opacity: 1; visibility: visible; }
 
 .journey-static .journey__still { background: #10141c; }
 .journey-static .journey__still .seq { position: absolute; visibility: visible; }
 .journey-static .journey__still .proxy[data-proxy='boston'] { opacity: 1; visibility: visible; }
 .journey-static .seq__note { opacity: 1; }
+.journey[data-transition-state='commerce'] .journey__grain { opacity: 0; }
+
+.hall {
+  position: absolute; inset: 0; z-index: 1; visibility: hidden; overflow: hidden; pointer-events: none;
+  background: linear-gradient(#12245A, #0E1B3D);
+}
+.hall__pier {
+  position: absolute; left: 18%; top: -8%; bottom: 24%; width: 1px;
+  background: rgba(245, 239, 221, .55);
+}
+.hall__floor {
+  position: absolute; left: 6%; width: 28%; bottom: 16%; height: 1px;
+  background: rgba(245, 239, 221, .4);
+}
+.hall__light {
+  position: absolute; inset: 0;
+  background: linear-gradient(108deg, transparent 42%, rgba(245, 239, 221, .14) 78%, transparent 100%);
+}
+.hall__object {
+  position: absolute; left: 0; top: 0; margin: 0; transform-origin: 50% 50%;
+  will-change: transform;
+}
+.hall__object img {
+  width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 18%;
+  filter: drop-shadow(18px 24px 36px rgba(14, 27, 61, .38));
+}
+.scene__door { z-index: 2; }
+.film { z-index: 3; }
+.film__frame { background: linear-gradient(#12245A, #0E1B3D); }

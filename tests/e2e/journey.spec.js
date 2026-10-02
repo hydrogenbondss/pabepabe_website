@@ -17,8 +17,11 @@ test.describe('homepage journey', () => {
 
   test('scroll travels the locked beats in order', async ({ page }) => {
     await page.goto('/?journey=1');
-    const order = ['door', 'object', 'line', 'scale', 'rupture', 'coexist', 'hold', 'exit'];
+    const order = ['door', 'flight', 'match', 'film', 'commerce'];
     const segs = await page.evaluate(() => window.__journey.segments);
+    for (const name of ['flight', 'match', 'film', 'commerce']) {
+      expect(segs[name][1]).toBeGreaterThan(segs[name][0]);
+    }
     const acts = [];
     for (const name of order) {
       const [a, b] = segs[name];
@@ -28,21 +31,56 @@ test.describe('homepage journey', () => {
     expect(acts).toEqual(order.map(name => [name, name]));
   });
 
-  test('the room follows the door, and croc is not first', async ({ page }) => {
+  test('each state after the door is visibly reachable', async ({ page }) => {
     await page.goto('/?journey=1');
     const segs = await page.evaluate(() => window.__journey.segments);
-    await goToProgress(page, segs.door[1] - 0.004);
-    await expect(page.locator('.scene__sky')).toBeHidden();
-    await expect(page.locator('.seq__room').first()).toBeVisible();
-    await expect(page.locator('.scene [data-proxy="croc"]')).toBeHidden();
-    await goToProgress(page, (segs.rupture[0] + segs.rupture[1]) / 2);
-    await expect(page.locator('.scene [data-proxy="croc"]')).toBeVisible();
-    await expect(page.locator('.scene [data-proxy="boston"]')).toBeHidden();
+    const mid = async (name) => {
+      const [a, b] = segs[name];
+      await goToProgress(page, (a + b) / 2);
+    };
+
+    await expect(page.locator('[data-door]')).toBeVisible();
+    await expect(page.locator('[data-door-hardware]')).toBeVisible();
+    await expect(page.locator('[data-flight-object]')).toBeHidden();
+
+    await mid('flight');
+    await expect(page.locator('[data-journey]')).toHaveAttribute('data-transition-state', 'flight');
+    await expect(page.locator('[data-flight-cutout]')).toBeVisible();
+    await expect(page.locator('[data-door]')).toBeHidden();
+    await expect(page.locator('[data-film]')).toBeHidden();
+    expect(await page.locator('.proxy').count()).toBeGreaterThan(0);
+    for (const proxy of await page.locator('.proxy').all()) await expect(proxy).toBeHidden();
+
+    await mid('match');
+    await expect(page.locator('[data-journey]')).toHaveAttribute('data-transition-state', 'match');
+    await expect(page.locator('[data-film-first]')).toBeVisible();
+    await expect(page.locator('[data-film]')).toHaveAttribute('data-layer', 'first');
+
+    await mid('film');
+    await expect(page.locator('[data-film]')).toBeVisible();
+    await expect(page.locator('[data-film-note]')).toContainText(/not campaign footage/i);
+
+    await goToProgress(page, 1);
+    await expect(page.locator('[data-stage]')).toHaveCSS('visibility', 'hidden');
+    await expect(page.locator('[data-film]')).toBeHidden();
+    await expect(page.locator('[data-shop-open]')).toBeVisible();
+    await expect(page.locator('[data-header]')).not.toHaveClass(/is-over/);
+
+    await mid('film');
+    await expect(page.locator('[data-film]')).toBeVisible();
+    await mid('flight');
+    await expect(page.locator('[data-flight-cutout]')).toBeVisible();
+    await expect(page.locator('[data-door]')).toBeHidden();
+    await goToProgress(page, segs.door[0] + (segs.door[1] - segs.door[0]) * 0.02);
+    await expect(page.locator('[data-door]')).toBeVisible();
+    await expect(page.locator('[data-door-hardware]')).toBeVisible();
   });
 
   test('pending film is labelled as not footage', async ({ page }) => {
     await page.goto('/?journey=1');
-    await expect(page.locator('.seq__note')).toHaveText(/not footage/i);
+    const [a, b] = await page.evaluate(() => window.__journey.segments.film);
+    await goToProgress(page, (a + b) / 2);
+    await expect(page.locator('[data-film-note]')).toHaveText(/not campaign footage/i);
     await expect(page.locator('[data-film-video]')).toHaveJSProperty('paused', true);
   });
 
@@ -51,7 +89,7 @@ test.describe('homepage journey', () => {
     await goToProgress(page, 1);
     await expect(page.locator('[data-stage]')).toHaveCSS('visibility', 'hidden');
     await expect(page.locator('[data-header]')).not.toHaveClass(/is-over/);
-    await expect(page.getByRole('heading', { name: /The object, returned/i })).toBeInViewport();
+    await expect(page.getByRole('heading', { name: /COLLECTION 10 — NOW SHOWING/i })).toBeInViewport();
     const link = page.getByRole('link', { name: 'Shop all objects' });
     await link.scrollIntoViewIfNeeded();
     await link.click();
@@ -61,16 +99,16 @@ test.describe('homepage journey', () => {
   test('skip goes straight to the shop and is remembered', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('link', { name: 'Skip to the shop' }).click();
-    await expect(page.getByRole('heading', { name: /The object, returned/i })).toBeInViewport();
+    await expect(page.getByRole('heading', { name: /COLLECTION 10 — NOW SHOWING/i })).toBeInViewport();
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: /The object, returned/i })).toBeInViewport();
+    await expect(page.getByRole('heading', { name: /COLLECTION 10 — NOW SHOWING/i })).toBeInViewport();
     await page.goto('/?journey=1');
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
   });
 
   test('exit dock moves the last frame onto the shop dock and reverses', async ({ page }) => {
     await page.goto('/?journey=1');
-    const [a, b] = await page.evaluate(() => window.__journey.segments.exit);
+    const [a, b] = await page.evaluate(() => window.__journey.segments.commerce);
     const at = async (tx) => {
       await goToProgress(page, a + (b - a) * tx);
       return page.evaluate(() => window.__journey.inspectExitDock());
@@ -80,7 +118,7 @@ test.describe('homepage journey', () => {
     const hold = await at(0.02);
     expect(hold.stageState).toBe('hold');
     expect(hold.dockReady).toBe(false);
-    expect(hold.filmLayer).toBe('hold');
+    expect(hold.filmLayer).toBe('last');
     expect(hold.frame.width).toBeGreaterThan((hold.dock?.width ?? 0) + 8);
     expect(Number.isFinite(hold.frame.left)).toBe(true);
 
@@ -101,17 +139,17 @@ test.describe('homepage journey', () => {
     expect(back.stageState).toBe('docking');
     expect(back.frame.width).toBeGreaterThan(aligned.frame.width + 8);
 
-    const holdBeat = await page.evaluate(() => window.__journey.segments.hold);
-    await goToProgress(page, (holdBeat[0] + holdBeat[1]) / 2);
+    const filmBeat = await page.evaluate(() => window.__journey.segments.film);
+    await goToProgress(page, (filmBeat[0] + filmBeat[1]) / 2);
     const returned = await page.evaluate(() => window.__journey.inspectExitDock());
     expect(returned.stageState).toBe('film');
     expect(returned.exitProgress).toBe(0);
-    await expect(page.locator('.scene [data-proxy="boston"]')).toBeVisible();
+    await expect(page.locator('[data-film]')).toBeVisible();
   });
 
   test('exit handoff reveals the shop dock and the shop link is clickable', async ({ page }) => {
     await page.goto('/?journey=1');
-    const [a, b] = await page.evaluate(() => window.__journey.segments.exit);
+    const [a, b] = await page.evaluate(() => window.__journey.segments.commerce);
     await goToProgress(page, a + (b - a) * 0.97);
     const hand = await page.evaluate(() => window.__journey.inspectExitDock());
     expect(hand.stageState).toBe('handoff');
@@ -152,6 +190,20 @@ test.describe('unified door', () => {
     expect(closed.master).toContain('door-master.webp');
     expect(closed.leaf).toContain('door-leaf.webp');
     expect(closed.hardwareBackground).toBe('none');
+    await expect.poll(() => page.locator('[data-door-hardware]').evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+    const hardwareBox = await page.locator('[data-door-hardware]').evaluate((img) => ({
+      w: img.naturalWidth,
+      h: img.naturalHeight,
+      attrW: Number(img.getAttribute('width')),
+      attrH: Number(img.getAttribute('height')),
+    }));
+    expect(hardwareBox.attrW).toBe(hardwareBox.w);
+    expect(hardwareBox.attrH).toBe(hardwareBox.h);
+    expect(hardwareBox).toEqual({ w: 98, h: 98, attrW: 98, attrH: 98 });
+    test.info().annotations.push({
+      type: 'blocker',
+      description: 'Hardware is still the 98×98 temporary file, not a 2048 macro.',
+    });
     await expect(page.locator('[data-enter]')).toBeVisible();
 
     const segs = await page.evaluate(() => window.__journey.segments.door);
@@ -172,7 +224,7 @@ test.describe('unified door', () => {
     expect(passage.state).toBe('passage');
     expect(Number(passage.hardwareOpacity)).toBeLessThan(0.85);
     expect(passage.master).toBe(closed.master);
-    await expect(page.locator('.seq').first()).toBeVisible();
+    await expect(page.locator('.seq').first()).toBeHidden();
 
     const back = await at(0.02);
     expect(back.state).toBe('closed');
@@ -208,7 +260,7 @@ test.describe('reduced motion', () => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveClass(/journey-static/);
     await expect(page.locator('[data-door-master]')).toBeVisible();
-    await expect(page.getByText('development proxy').first()).toBeVisible();
+    await expect(page.getByText(/not campaign footage/i).first()).toBeVisible();
     await expect(page.locator('[data-film-video]')).toHaveJSProperty('paused', true);
     await expect(page.getByRole('link', { name: 'Shop all objects' })).toBeAttached();
     const link = page.getByRole('link', { name: 'Shop all objects' });

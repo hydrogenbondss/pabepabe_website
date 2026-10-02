@@ -113,6 +113,10 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     hint: $('[data-hint]'),
     hintTurn: $('[data-hint-turn]'),
     skip: $('[data-skip]'),
+    hall: $('[data-hall]'),
+    hallPier: $('[data-hall-pier]'),
+    flightObject: $('[data-flight-object]'),
+    knobMini: $('[data-flight-cutout]'),
     film: $('[data-film]'),
     filmFrame: $('[data-film-frame]'),
     seq: $('[data-sequence]'),
@@ -137,8 +141,11 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   let raf = 0;
   let last = 0;
   let running = false;
-  let knobHover = 0;
   let seen = false;
+  let wing = 0;
+  let turnOverride = null;
+  let entering = false;
+  let entryToken = 0;
 
   /* ---------- build ---------- */
 
@@ -177,10 +184,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     if (!film) film = new FilmSlot(el.film, filmConfig, { mobile });
 
     const s = { ...comp.segments };
-    /* Door length stays the config value. The beats after it are not given
-       scroll: the opened door meets the shop, and the long hall stays retired. */
-    for (const k of BEAT_ORDER) if (k !== 'door') s[k] = 0;
-    const total = BEAT_ORDER.reduce((n, k) => n + (s[k] || 0), 0);
+    const total = BEAT_ORDER.reduce((n, k) => n + Math.max(0, s[k] || 0), 0);
     let acc = 0;
     seg = {};
     for (const k of BEAT_ORDER) {
@@ -298,12 +302,80 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     };
   }
 
+  function flightPose(u) {
+    const lift = smooth(range(u, 0, 0.38));
+    const lead = smooth(range(u, 0.38, 0.79));
+    const fill = smooth(range(u, 0.79, 1));
+    const z = lerp(lerp(lerp(2.4, 1.45, lift), 0.92, lead), 0.5, fill);
+    const x = lerp(lerp(phone ? 0.08 : 0.18, 0.02, lead), 0, fill);
+    const y = lerp(0.28, 0, lift) + (-0.02 * z * fill);
+    return { x, y, z, lead, fill };
+  }
+
+  function hideFlight() {
+    if (!el.hall) return;
+    el.hall.style.visibility = 'hidden';
+    el.flightObject.style.visibility = 'hidden';
+  }
+
+  function renderFlight(u, dt, fade) {
+    if (!el.hall) return;
+    const pose = flightPose(u);
+    const reach = phone ? 0.62 : 0.72;
+    const baseW = reach * vw * 0.5;
+    const baseH = baseW * (459 / 444);
+    const [sx, sy] = project(pose.x * vh, pose.y * vh, 0, 0, pose.z);
+    el.hall.style.visibility = 'visible';
+    if (el.hallPier) {
+      el.hallPier.style.transform = `translate3d(${(-pose.x * vh * 0.35).toFixed(1)}px, ${(pose.y * -18).toFixed(1)}px, 0)`;
+    }
+    const node = el.flightObject;
+    node.style.visibility = 'visible';
+    node.style.width = `${baseW.toFixed(1)}px`;
+    node.style.height = `${baseH.toFixed(1)}px`;
+    node.style.transform = `translate3d(${(sx - baseW / 2).toFixed(2)}px, ${(sy - baseH / 2).toFixed(2)}px, 0) scale(${(1 / pose.z).toFixed(4)})`;
+    const appear = u >= 0.999 ? 1 : smooth(range(u, 0.02, 0.16));
+    node.style.opacity = (appear * fade).toFixed(3);
+    const wingTarget = Math.sin(pose.lead * Math.PI) * 2.2 * (1 - pose.fill * 0.85);
+    if (!dt) wing = wingTarget;
+    else wing += (wingTarget - wing) * Math.min(1, dt * 1.4);
+    wing = clamp(wing, -3, 3);
+    el.knobMini.style.transform = `rotate(${wing.toFixed(2)}deg)`;
+  }
+
+  function hideFilm() {
+    el.film.hidden = true;
+    el.film.style.visibility = 'hidden';
+    film.setActive(false);
+  }
+
+  function showFilmBox(opacity, transform) {
+    el.film.hidden = false;
+    el.film.style.visibility = 'visible';
+    el.filmFrame.style.opacity = opacity;
+    el.filmFrame.style.transform = transform;
+  }
+
+  function parkFilmFrame() {
+    const frame = el.filmFrame;
+    if (!frame) return;
+    delete frame.dataset.dockState;
+    frame.style.left = '0px';
+    frame.style.top = '0px';
+    frame.style.width = `${vw}px`;
+    frame.style.height = `${vh}px`;
+    frame.style.visibility = 'visible';
+    frame.style.pointerEvents = 'none';
+  }
+
   function render(p, t, dt) {
     const beat = beatOf(p);
     const td = range(p, ...seg.door);
-    const tx = range(p, ...seg.exit);
+    const tx = seg.commerce ? range(p, ...seg.commerce) : 0;
     root.dataset.act = beat;
     root.dataset.beat = beat;
+    if (beat === 'door') delete root.dataset.transitionState;
+    else root.dataset.transitionState = beat;
 
     /* Door camera only. The room behind it is the plate, not the sky. */
     const aim = smooth(range(td, 0.08, 0.7));
@@ -327,7 +399,8 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       const originX = hingeDoorX - (hwX - hwS / 2);
       const originY = cover.h / 2 - (hwY - hwS / 2);
       el.hardware.style.transformOrigin = `${originX.toFixed(1)}px ${originY.toFixed(1)}px`;
-      const twist = state === 'closed' ? knobHover : 0;
+      const scrollTwist = 75 * smooth(range(td, 0.02, 0.15));
+      const twist = turnOverride == null ? scrollTwist : turnOverride;
       el.hardware.style.transform = `rotateY(${turn.toFixed(2)}deg) rotate(${twist.toFixed(2)}deg)`;
       el.hardware.style.opacity = (beat === 'door' ? hardwareOpacity(td) : 0).toFixed(3);
       if (el.paintedLock) {
@@ -360,17 +433,44 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     el.hintTurn.style.transform = `rotate(${(-50 * smooth(range(td, 0, 0.06))).toFixed(1)}deg)`;
     el.hintTurn.style.transformOrigin = '14px 14px';
 
-    /* The room. Proxies are shown by data-beat. The film slot stays dark. */
-    const cam = sequenceCamera(p, beat === 'exit' ? 'hold' : beat);
-    if (beat !== 'exit') {
-      placeFit(el.seqFit, vw, vh, cam);
-      releaseExitFrame();
+    /* Flight, match, film, commerce. The old proxy room stays out of the camera. */
+    const reach = phone ? 0.62 : 0.72;
+    if (el.filmFrame) el.filmFrame.style.setProperty('--match-w', `${(reach * 100).toFixed(2)}%`);
+    if (beat === 'flight') {
+      hideFilm();
+      renderFlight(range(p, ...seg.flight), dt, 1);
+    } else if (beat === 'match') {
+      const tm = range(p, ...seg.match);
+      const frameOpacity = smooth(range(tm, 0.08, 0.78));
+      renderFlight(1, dt, 1 - smooth(range(tm, 0.45, 0.92)));
+      parkFilmFrame();
+      film.show('first');
+      film.setActive(false);
+      showFilmBox(frameOpacity.toFixed(3), `scale(${lerp(1.04, 1, smooth(tm)).toFixed(4)})`);
+    } else if (beat === 'film') {
+      hideFlight();
+      const tf = range(p, ...seg.film);
+      parkFilmFrame();
+      if (film.config.status === 'ready') {
+        film.show(film.video.readyState >= 2 ? 'video' : 'first');
+        if (film.mode === 'scrub') film.scrub(tf);
+        else film.setActive(true);
+      } else {
+        film.show(tf < 0.62 ? 'first' : 'last');
+        film.setActive(false);
+      }
+      showFilmBox('1', 'none');
+    } else if (beat === 'commerce') {
+      hideFlight();
+      film.show('last');
+      film.setActive(false);
+      showFilmBox(String(filmConfig.exit?.opacity ?? 1), 'none');
+      renderExitDock(tx);
     } else {
-      renderExitDock(tx, cam);
+      hideFlight();
+      hideFilm();
+      parkFilmFrame();
     }
-    if (dockFit) placeFit(dockFit, dock.clientWidth, dock.clientHeight, CAM.hold && {
-      s: CAM.hold.s, ox: `${CAM.hold.ox}%`, oy: `${CAM.hold.oy}%`,
-    });
 
     /* stage → shop: the navy ground ends where the shop floor has risen to.
        The stage stays up until the journey is finished; the dock hands off earlier. */
@@ -380,6 +480,12 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     shopOpen.dataset.dockReady = tx >= 0.96 ? 'true' : 'false';
     const done = p >= 0.999;
     stage.style.visibility = done ? 'hidden' : 'visible';
+    /* A visible film punches through a hidden stage. Hide the slot itself. */
+    if (done) {
+      el.film.hidden = true;
+      el.film.style.visibility = 'hidden';
+      if (el.filmFrame) el.filmFrame.style.visibility = 'hidden';
+    }
     setHeaderOver(!done && shopTop > 60);
     if (!seen && (beat !== 'door' || done)) markSeen();
     if (done) onShop?.();
@@ -595,11 +701,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   }
 
   function releaseExitFrame() {
-    const frame = el.hold;
-    if (!frame) return;
-    delete frame.dataset.dockState;
-    frame.style.visibility = 'hidden';
-    frame.style.pointerEvents = 'none';
+    parkFilmFrame();
   }
 
   function prepareFilmExit() {
@@ -610,7 +712,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
 
   /* The hold shrinks onto the shop dock. Scroll back runs the same curve. */
   function renderExitDock(tx, cam) {
-    const frame = el.hold;
+    const frame = el.filmFrame;
     const exit = filmConfig.exit || {};
     const prepareAt = exit.prepareAt ?? 0.08;
     const pullbackStart = exit.pullbackStart ?? 0.14;
@@ -626,7 +728,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
 
     const view = viewportRect();
     const dockR = rectInStage(dock, stage);
-    const fitHold = (rect) => { if (rect) placeFit(el.holdFit, rect.width, rect.height, cam); };
+    const fitHold = (rect) => { if (rect && el.holdFit && cam) placeFit(el.holdFit, rect.width, rect.height, cam); };
     const holdFull = () => { if (view) { applyRect(frame, view); fitHold(view); } };
 
     if (frame.dataset.dockState === 'handoff') {
@@ -652,8 +754,8 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   }
 
   function inspectExitDock() {
-    const tx = seg ? range(current, ...seg.exit) : 0;
-    const frameR = rectInStage(el.hold, stage);
+    const tx = seg?.commerce ? range(current, ...seg.commerce) : 0;
+    const frameR = rectInStage(el.filmFrame, stage);
     const dockR = rectInStage(dock, stage);
     const delta = frameR && dockR ? {
       left: frameR.left - dockR.left,
@@ -665,7 +767,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       exitProgress: Number.isFinite(tx) ? tx : 0,
       stageState: stage.dataset.exitState || 'film',
       dockReady: shopOpen?.dataset.dockReady === 'true',
-      filmLayer: tx > 0 ? 'hold' : (film?.layer || null),
+      filmLayer: tx > 0 ? (film?.layer || 'last') : (film?.layer || null),
       frame: frameR,
       dock: dockR,
       delta,
@@ -820,7 +922,12 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     setHeaderOver(false);
     placeStaticDoor();
     renderStill();
-    el.film.hidden = true;
+    el.film.hidden = false;
+    el.film.style.visibility = 'visible';
+    root.dataset.act = 'film';
+    root.dataset.beat = 'film';
+    film.show('first');
+    film.setActive(false);
     stage.dataset.exitState = 'film';
     shopOpen.dataset.dockReady = 'false';
   }
@@ -832,6 +939,9 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
 
   if (html.classList.contains('reduce-motion')) {
     renderStaticJourney();
+    const enterText = root.querySelector('[data-enter-text]');
+    el.knobHit.addEventListener('click', playEntry);
+    enterText?.addEventListener('click', playEntry);
     return {
       film,
       scrollToProgress,
@@ -841,6 +951,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       get progress() { return 0; },
       get segments() { return seg; },
       inspectExitDock,
+      inspectDoor,
     };
   }
 
@@ -861,17 +972,57 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
 
   new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { rootMargin: '0px' }).observe(stage.parentElement);
 
-  el.knobHit.addEventListener('pointerenter', () => { knobHover = -10; });
-  el.knobHit.addEventListener('pointerleave', () => { knobHover = 0; });
-  function enterFromKnob() {
-    jump(seg.object[0] + (seg.object[1] - seg.object[0]) * 0.08);
+  function land(p) {
+    scrollToProgress(p, 'instant');
+    readScroll();
+    current = target;
+    render(current, performance.now() / 1000, 0);
   }
-  el.knobHit.addEventListener('click', enterFromKnob);
+
+  function playEntry() {
+    if (entering) return;
+    if (html.classList.contains('reduce-motion') || html.classList.contains('journey-static')) {
+      markSeen();
+      document.getElementById('shop')?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      return;
+    }
+    entering = true;
+    const token = ++entryToken;
+    const t0 = performance.now();
+    const turnMs = 400;
+    const openMs = 800;
+    const dest = seg.door[0] + (seg.door[1] - seg.door[0]) * 0.5;
+    function step(now) {
+      if (token !== entryToken) return;
+      const elapsed = now - t0;
+      if (elapsed <= turnMs) {
+        const u = elapsed / turnMs;
+        turnOverride = 75 * (1 - (1 - u) ** 3);
+        render(current, now / 1000, 0);
+        requestAnimationFrame(step);
+        return;
+      }
+      turnOverride = 75;
+      const u = Math.min(1, (elapsed - turnMs) / openMs);
+      land(dest * inOut(u));
+      if (u < 1) requestAnimationFrame(step);
+      else {
+        turnOverride = null;
+        entering = false;
+      }
+    }
+    requestAnimationFrame(step);
+  }
+  el.knobHit.addEventListener('click', playEntry);
+  const enterText = root.querySelector('[data-enter-text]');
+  enterText?.addEventListener('click', playEntry);
   window.addEventListener('keydown', (e) => {
-    if (document.activeElement !== el.knobHit) return;
-    if (e.key !== ' ' && e.key !== 'Spacebar' && e.code !== 'Space') return;
+    const hit = document.activeElement === el.knobHit || document.activeElement === enterText;
+    if (!hit) return;
+    if (e.key !== ' ' && e.key !== 'Spacebar' && e.code !== 'Space' && e.key !== 'Enter') return;
+    if (document.activeElement === enterText && (e.key === 'Enter' || e.key === ' ')) return;
     e.preventDefault();
-    enterFromKnob();
+    playEntry();
   }, true);
   el.skip.addEventListener('click', e => {
     e.preventDefault();
@@ -892,10 +1043,10 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
 
   /* QA: land exactly on p without waiting for the camera to glide there. */
   function jump(p) {
-    scrollToProgress(p, 'instant');
-    readScroll();
-    current = target;
-    render(current, performance.now() / 1000, 0);
+    entryToken += 1;
+    entering = false;
+    turnOverride = null;
+    land(p);
   }
 
   function jumpToBeat(id) {

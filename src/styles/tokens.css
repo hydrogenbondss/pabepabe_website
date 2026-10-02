@@ -4,13 +4,13 @@
   /* core palette */
   --navy: #0E1B3D;
   --cream: #F5EFDD;
-  --ink: #141414;               /* near black: commerce interface */
+  --ink: #1A1A1A;               /* ink: commerce reading */
 
   /* derived only by opacity/mix — no new hues */
   --cream-deep: #ECE4CD;        /* product tile ground */
-  --ink-soft: rgba(20, 20, 20, .62);
-  --rule: rgba(20, 20, 20, .16);
-  --rule-strong: rgba(20, 20, 20, .5);
+  --ink-soft: rgba(26, 26, 26, .62);
+  --rule: rgba(26, 26, 26, .16);
+  --rule-strong: rgba(26, 26, 26, .5);
   --cream-soft: rgba(245, 239, 221, .66);
   --cream-rule: rgba(245, 239, 221, .22);
 

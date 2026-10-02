@@ -63,7 +63,10 @@ test.describe('journey → commerce desktop', () => {
     const segments = await page.evaluate(() => window.__journey.segments);
     expect(segments).toBeTruthy();
     expect(segments.door).toBeTruthy();
-    expect(segments.exit).toBeTruthy();
+    expect(segments.commerce).toBeTruthy();
+    for (const name of ['flight', 'match', 'film', 'commerce']) {
+      expect(segments[name][1]).toBeGreaterThan(segments[name][0]);
+    }
 
     await waitForJourney(page, segments.door[0] + (segments.door[1] - segments.door[0]) * .35);
     await expect(page.locator('[data-door]')).toHaveAttribute('data-door-state', /closed|opening/);
@@ -72,7 +75,7 @@ test.describe('journey → commerce desktop', () => {
     await expect(page.locator('[data-door]')).toHaveAttribute('data-door-state', /passage|hidden/);
     await expect(page.locator('[data-door-hardware]')).toHaveCSS('opacity', /0|0\./);
 
-    await waitForJourney(page, segments.exit[0] + (segments.exit[1] - segments.exit[0]) * .5);
+    await waitForJourney(page, segments.commerce[0] + (segments.commerce[1] - segments.commerce[0]) * .5);
     await expect(page.locator('[data-film-dock]')).toBeVisible();
     await expect(page.locator('[data-shop-open]')).toBeVisible();
 

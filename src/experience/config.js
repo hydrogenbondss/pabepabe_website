@@ -10,22 +10,20 @@ import MEDIA from '../data/media.generated.json';
 
 /* One master. Coordinates are fractions of that image, origin top-left.
    The phone uses mobileView of this same picture — not another door.
-   hardwareAnchor is the centre of the silver turn-lock on the leaf.
-   size is the native 98px hardware image as a fraction of master width. */
+   hardwareAnchor is where the temporary 98×98 clasp sits on the leaf.
+   size is that native file as a fraction of master width. It is not a 2048 macro. */
 export const DOOR = {
   master: '/assets/world/door-master.webp',
   leaf: '/assets/world/door-leaf.webp',
   hardware: '/assets/cutouts/knob-hardware-hires.png',
-  aspect: 2752 / 1536,
-  /* Centre of the painted keyhole on the leaf. size stays the native 98px clasp. */
-  hardwareAnchor: { x: 0.5340, y: 0.5232, size: 0.0356 },
-  /* The painted keyhole sits under the clasp. No disc — the metal covers it. */
-  paintedLock: { x: 0.5340, y: 0.5232, r: 0 },
-  /* The latch that sticks into the gold jamb. Hidden so the clasp is the only lock. */
-  paintedLatch: { x: 0.5914, y: 0.5143, w: 0.0040, h: 0.0234 },
-  hinge: { x: 0.4281, y: 0.5 },
-  aim: { x: 0.597, y: 0.5 },
-  mobileView: { x: 0.32, w: 0.40 },
+  hardwareProvisional: true,
+  aspect: 2400 / 1350,
+  hardwareAnchor: { x: 0.5492, y: 0.4593, size: 98 / 2400 },
+  paintedLock: { x: 0.5492, y: 0.4593, r: 0 },
+  paintedLatch: { x: 0.5492, y: 0.4593, w: 0, h: 0 },
+  hinge: { x: 900 / 2400, y: 0.5 },
+  aim: { x: 0.525, y: 0.48 },
+  mobileView: { x: 0.30, w: 0.46 },
 };
 
 function cutout(name, product, label) {
@@ -143,15 +141,14 @@ const SURFACE_MOBILE = {
   wall: { range: [0.2, 0.48], deg: 32 },
 };
 
-/* Scroll beats. Lengths are vh. The door stays a full entrance.
-   The beats between the opened door and the shop are a short passage:
-   the same sequence, compressed, so the shop arrives in about one and
-   a half screens instead of a long film. The film file does not exist. */
-export const BEAT_ORDER = ['door', 'object', 'line', 'scale', 'rupture', 'coexist', 'hold', 'exit'];
+/* Scroll beats. Lengths are vh. Every beat after the door keeps a positive
+   length: door → KNOB Mini flight → match → film → commerce.
+   Mobile is a shorter passage, not the desktop scene pinned to a phone. */
+export const BEAT_ORDER = ['door', 'flight', 'match', 'film', 'commerce'];
 
 export const COMPOSITIONS = {
   desktop: {
-    segments: { door: 210, object: 22, line: 18, scale: 16, rupture: 14, coexist: 16, hold: 30, exit: 44 },
+    segments: { door: 210, flight: 34, match: 14, film: 24, commerce: 22 },
     path: PATH_DESKTOP,
     surface: SURFACE_DESKTOP,
     architecture: ARCH_DESKTOP,
@@ -160,7 +157,7 @@ export const COMPOSITIONS = {
     titles: [],
   },
   mobile: {
-    segments: { door: 160, object: 18, line: 14, scale: 14, rupture: 12, coexist: 14, hold: 24, exit: 34 },
+    segments: { door: 96, flight: 22, match: 10, film: 16, commerce: 16 },
     path: PATH_MOBILE,
     surface: SURFACE_MOBILE,
     architecture: ARCH_MOBILE,

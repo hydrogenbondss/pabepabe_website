@@ -30,8 +30,11 @@ export class FilmSlot {
 
     this.first.src = this.sources.firstFrame;
     this.last.src = this.sources.lastFrame;
-    this.video.poster = this.sources.firstFrame;
-    if (config.status !== 'ready') this.note.hidden = false;
+    this.video.poster = this.sources.lastFrame;
+    if (config.status !== 'ready' && this.note) {
+      this.note.hidden = false;
+      this.note.textContent = 'Development plate. Not campaign footage.';
+    }
   }
 
   /** false when the film is pending and configured to collapse Act III. */

@@ -15,15 +15,13 @@
  */
 
 const JOURNEY_BEATS = new Set([
-  'door', 'object', 'line', 'scale', 'rupture', 'coexist', 'hold', 'exit',
+  'door', 'flight', 'match', 'film', 'commerce',
 ]);
 
 const PHASE_ORDER = [
   'entrance',
-  'object',
-  'lift',
   'hall',
-  'aperture',
+  'match',
   'film',
   'return',
   'commerce',
@@ -63,24 +61,17 @@ function getPhase({ root, film, journey }) {
   const progress = progressOf(journey);
   if (progress !== null && progress >= 0.999) return 'commerce';
 
-  const filmLayer = visibleFilmLayer(film);
-  if (filmLayer === 'video' || filmLayer === 'last') {
-    return filmLayer === 'last' ? 'return' : 'film';
-  }
-  if (filmLayer === 'first') return 'aperture';
-
   const beat = beatOf(root);
-  switch (beat) {
-    case 'object': return 'object';
-    case 'line': return 'lift';
-    case 'scale':
-    case 'rupture':
-    case 'coexist': return 'hall';
-    case 'hold':
-    case 'exit': return 'return';
-    case 'door':
-    default: return 'entrance';
-  }
+  if (beat === 'commerce') return 'return';
+  if (beat === 'film') return 'film';
+  if (beat === 'match') return 'match';
+  if (beat === 'flight') return 'hall';
+
+  const filmLayer = visibleFilmLayer(film);
+  if (filmLayer === 'video') return 'film';
+  if (filmLayer === 'last') return 'return';
+  if (filmLayer === 'first') return 'match';
+  return 'entrance';
 }
 
 function setOverlayState(overlays, phase) {
@@ -102,7 +93,7 @@ function setSectionState(sections, phase) {
 
 function announcePhase(liveRegion, phase, copy) {
   if (!liveRegion) return;
-  const announce = phase === 'object' || phase === 'lift' || phase === 'hall' || phase === 'commerce';
+  const announce = phase === 'hall' || phase === 'film';
   liveRegion.textContent = announce ? (copy || '') : '';
 }
 
@@ -127,8 +118,8 @@ export function initStorytellingScenes({
   let apertureTimer = 0;
 
   function copyFor(phase) {
-    return overlays.find((node) => node.dataset.storyOverlay === phase)
-      ?.querySelector('.story-overlay__title')?.textContent?.trim() || '';
+    const node = overlays.find((item) => item.dataset.storyOverlay === phase);
+    return node?.querySelector('.story-overlay__title, .story-overlay__meta')?.textContent?.trim() || '';
   }
 
   function sync() {

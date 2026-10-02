@@ -5,6 +5,7 @@
 <title>PabePabe — Functional Surrealism</title>
 <meta name="description" content="PabePabe makes everyday objects into sculptural leather bags. Door knobs, rain boots, sockets and instruments — designed in Hong Kong since 2018.">
 <link rel="preload" as="image" href="/assets/world/door-master.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/cutouts/knob-mini.webp">
 <script>
   /* Returning visitors and ?journey=0 start in the shop; ?journey=1 forces the door. */
   (function () {
@@ -62,13 +63,22 @@
           </div>
           <p class="seq__note mono">Development proxy. This sequence is not footage.</p>
         </div>
+        <div class="hall" data-hall aria-hidden="true">
+          <div class="hall__pier" data-hall-pier></div>
+          <div class="hall__floor"></div>
+          <div class="hall__light"></div>
+          <figure class="hall__object" data-flight-object>
+            <img src="/assets/cutouts/knob-mini.webp" alt="KNOB Mini" width="444" height="459" data-flight-cutout>
+          </figure>
+        </div>
         <div class="scene__door unified-door" data-door data-door-state="closed" aria-label="PabePabe entrance">
-          <img class="unified-door__master" data-door-master src="/assets/world/door-master.webp" alt="" width="2752" height="1536" decoding="async" fetchpriority="high">
-          <img class="unified-door__leaf" data-door-leaf src="/assets/world/door-leaf.webp" alt="" width="2752" height="1536" decoding="async">
+          <img class="unified-door__master" data-door-master src="/assets/world/door-master.webp" alt="" width="2400" height="1350" decoding="async" fetchpriority="high">
+          <img class="unified-door__leaf" data-door-leaf src="/assets/world/door-leaf.webp" alt="" width="2400" height="1350" decoding="async">
           <div class="unified-door__painted-lock" data-door-painted-lock aria-hidden="true"></div>
           <div class="unified-door__painted-latch" data-door-painted-latch aria-hidden="true"></div>
-          <img class="unified-door__hardware" data-door-hardware src="/assets/cutouts/knob-hardware-hires.png" alt="" aria-hidden="true" width="98" height="98" decoding="async" draggable="false">
-          <button class="journey__knob-hit unified-door__hit" data-enter type="button" aria-label="Enter"></button>
+          <img class="unified-door__hardware" data-door-hardware src="/assets/cutouts/knob-hardware-hires.png" alt="" aria-hidden="true" width="98" height="98" decoding="async" draggable="false" data-hardware-provisional="98">
+          <p class="visually-hidden" data-hardware-provisional>Temporary hardware, 98 by 98 pixels. A product macro is required before this lock can ship.</p>
+          <button class="journey__knob-hit unified-door__hit" data-enter type="button" aria-label="Turn the knob"></button>
         </div>
       </div>
 
@@ -96,8 +106,9 @@
 
       <div class="journey__hint" data-hint aria-hidden="true">
         <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width=".8" opacity=".5"/><g data-hint-turn><circle cx="14" cy="14" r="7" fill="currentColor"/><path d="M14 14V8.5" stroke="#0E1B3D" stroke-width="1.8" stroke-linecap="round"/></g></svg>
-        <span class="mono">Scroll to enter</span>
+        <span class="mono">Scroll</span>
       </div>
+      <button type="button" class="journey__enter-text" data-enter-text>TURN THE KNOB.</button>
       <a class="journey__skip ui" href="#shop" data-skip>Skip to the shop</a>
       <!-- @include storytelling-scenes -->
       <div class="journey__grain" aria-hidden="true"></div>
@@ -107,19 +118,10 @@
   <!-- ACT IV: the shop. The campaign's final frame docks into this frame. -->
   <section class="shop-open" id="shop" aria-labelledby="shop-open-title" data-shop-open data-story-section="return">
     <div class="shop-open__dock" data-film-dock>
-      <div class="dock-still" data-dock-still>
-        <div class="seq__fit" data-dock-fit>
-          <img class="seq__room" src="/assets/world/room-night.webp" alt="" width="2400" height="1350" decoding="async">
-          <figure class="proxy proxy--hold" data-proxy="boston">
-            <span class="proxy__mass"></span>
-            <span class="proxy__shadow"></span>
-            <figcaption class="proxy__cap mono"><span class="proxy__name">Flute Boston</span><span class="proxy__tag"></span></figcaption>
-          </figure>
-        </div>
-      </div>
+      <img class="dock-still" data-dock-still src="/assets/film/dev/match-last.webp" alt="KNOB Mini on the shop floor" width="1600" height="900">
     </div>
     <div class="shop-open__text">
-      <h1 class="serif shop-open__title" id="shop-open-title">The object, returned.</h1>
+      <h1 class="serif shop-open__title" id="shop-open-title">COLLECTION 10 — NOW SHOWING.</h1>
       <div class="shop-open__object" data-dock-product></div>
       <p class="shop-open__links"><a class="btn" href="/collection.html?all=1">Shop all objects</a></p>
     </div>

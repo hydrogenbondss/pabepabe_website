@@ -3,8 +3,8 @@
 
    Shop layout palette only. :root --navy (#0E1B3D) and --cream (#F5EFDD)
    stay in place so the door, night journey, and storytelling keep them.
-   Layout navy fill: #08122A. Layout paper: #F7F6F3 (page, section, and wells).
-   Cream text on a navy band: #E6E6E6. */
+   Commerce grounds are white and sweep. Night Blue is the announcement.
+   Deep Night is the footer. Star Cream stays on night bands. */
 
 .card__name,
 .card__title,
@@ -44,17 +44,7 @@
   line-height: 1.04;
 }
 
-.pdp__statement {
-  max-width: 16ch;
-  margin-top: 12px;
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: clamp(32px, 3.15vw, 48px);
-  font-weight: 400;
-  letter-spacing: -.045em;
-  line-height: .92;
-  text-wrap: balance;
-}
+.pdp__statement { display: none; }
 
 .pdp__description {
   max-width: 48ch;
@@ -85,13 +75,13 @@ html[data-page='home'] .announce {
 }
 
 .announce {
-  --navy: #08122A;
-  --cream: #E6E6E6;
-  --cream-soft: rgba(230, 230, 230, .66);
+  --navy: #12245A;
+  --cream: #F5EFDD;
+  --cream-soft: rgba(245, 239, 221, .66);
   height: 30px;
-  background: #08122A;
-  color: #E6E6E6;
-  border-bottom: 1px solid rgba(230, 230, 230, .16);
+  background: #12245A;
+  color: #F5EFDD;
+  border-bottom: 1px solid rgba(245, 239, 221, .22);
 }
 
 .announce > span {
@@ -123,7 +113,7 @@ html[data-page='home'] .announce {
 
 .announce a {
   text-decoration: underline;
-  text-decoration-color: rgba(230, 230, 230, .55);
+  text-decoration-color: rgba(245, 239, 221, .55);
   text-underline-offset: .28em;
   transition: text-decoration-color var(--dur-ui) var(--ease);
 }
@@ -142,18 +132,19 @@ html[data-page='home'] .announce {
 }
 
 .shop-open {
-  --navy: #08122A;
-  --cream: #E6E6E6;
-  --cream-soft: rgba(230, 230, 230, .66);
-  --cream-deep: #D8D8D6;
-  background: #08122A;
-  color: #E6E6E6;
+  --navy: #12245A;
+  --cream: #F5EFDD;
+  --cream-soft: rgba(26, 26, 26, .62);
+  --cream-deep: #F5F4F2;
+  background: #FFFFFF;
+  color: #1A1A1A;
 }
 
 .shop-open .shop-open__copy,
 .shop-open .shop-open__product-name,
-.shop-open .shop-open__price {
-  color: var(--cream);
+.shop-open .shop-open__price,
+.shop-open .shop-open__title {
+  color: #1A1A1A;
 }
 
 .shop-open .mono,
@@ -162,28 +153,29 @@ html[data-page='home'] .announce {
 }
 
 .home-section {
-  --navy: #08122A;
-  --cream: #F7F6F3;
-  --cream-deep: #F7F6F3;
-  background: #F7F6F3;
-  color: var(--ink);
+  --navy: #12245A;
+  --cream: #FFFFFF;
+  --cream-deep: #F5F4F2;
+  background: #FFFFFF;
+  color: #1A1A1A;
 }
 
 .gallery-store {
-  --navy: #08122A;
-  --cream: #E6E6E6;
-  --cream-soft: rgba(230, 230, 230, .66);
-  background: #08122A;
-  color: #E6E6E6;
+  --navy: #12245A;
+  --cream: #F5EFDD;
+  --cream-soft: rgba(245, 239, 221, .66);
+  background: #12245A;
+  color: #F5EFDD;
 }
 
 /* Collection, PDP, and the solid shop header. Home header stays cream while it sits over the journey. */
 html[data-page='shop'] {
-  --navy: #08122A;
-  --cream: #F7F6F3;
-  --cream-deep: #F7F6F3;
-  --cream-soft: rgba(230, 230, 230, .66);
-  --cream-rule: rgba(230, 230, 230, .22);
+  --navy: #12245A;
+  --cream: #FFFFFF;
+  --cream-deep: #F5F4F2;
+  --cream-soft: rgba(26, 26, 26, .62);
+  --cream-rule: rgba(26, 26, 26, .16);
+  background: #FFFFFF;
 }
 
 html[data-page='shop'] .footer,
@@ -205,41 +197,46 @@ html[data-page='home'] .search,
 html[data-page='home'] .menu,
 html[data-page='shop'] .filters,
 html[data-page='shop'] .buybar {
-  --navy: #08122A;
-  --cream: #F7F6F3;
-  --cream-deep: #F7F6F3;
-  background-color: #F7F6F3;
-  color: var(--ink);
+  --navy: #12245A;
+  --cream: #FFFFFF;
+  --cream-deep: #F5F4F2;
+  background-color: #FFFFFF;
+  color: #1A1A1A;
 }
 
 .tile {
-  --navy: #08122A;
-  --cream: #E6E6E6;
-  --cream-soft: rgba(230, 230, 230, .66);
-  background: #08122A;
-  color: #E6E6E6;
+  --navy: #12245A;
+  --cream: #F5EFDD;
+  --cream-soft: rgba(245, 239, 221, .66);
+  background: #12245A;
+  color: #F5EFDD;
 }
 
 .tile__caption {
-  background: linear-gradient(transparent, rgba(8, 18, 42, .72));
+  background: #0E1B3D;
 }
 
 .pdp__frame--body .pdp__frame-label,
 .pdp__frame--world .pdp__frame-label {
-  color: #E6E6E6;
+  color: #F5EFDD;
 }
 
 html[data-page='shop'] .scrim,
 html[data-page='home'] .scrim {
-  background: rgba(8, 18, 42, .32);
+  background: rgba(14, 27, 61, .32);
+}
+
+.card {
+  background: #F5F4F2;
+  color: #1A1A1A;
+}
+
+.footer {
+  background: #0E1B3D;
+  color: #F5EFDD;
 }
 
 @media (max-width: 900px) {
-  .pdp__statement {
-    max-width: 18ch;
-    font-size: clamp(30px, 8vw, 42px);
-  }
-
   .pdp__info {
     gap: 18px;
     padding-block: 28px 96px;
@@ -262,12 +259,6 @@ html[data-page='home'] .scrim {
     font-size: 22px;
   }
 
-  .pdp__statement {
-    max-width: 16ch;
-    margin-top: 10px;
-    font-size: clamp(30px, 10vw, 42px);
-  }
-
   .pdp__description {
     font-size: 15.5px;
   }
@@ -276,7 +267,7 @@ html[data-page='home'] .scrim {
   .card__title,
   .shop-open__product-name,
   .buybar__name {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 

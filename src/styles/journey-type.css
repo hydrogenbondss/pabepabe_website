@@ -76,7 +76,9 @@
 .film__note {
   visibility: hidden;
 }
-.journey-static .seq__note { visibility: visible; }
+.journey-static .seq__note,
+.journey-static .film__note,
+.journey[data-act='film'] .film__note { visibility: visible; }
 
 @media (max-width: 760px) {
   .journey__caption-title { font-size: clamp(46px, 15vw, 66px); }
