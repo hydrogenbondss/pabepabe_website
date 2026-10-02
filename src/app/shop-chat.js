@@ -1,52 +1,12 @@
 /**
- * Prewritten shop answers. No network calls.
- * Gallery facts: src/data/site.js and src/about.html#visit.
- * Shipping: src/about.html#shipping. Restock: product page note and footer list.
- * Colours: visible catalog variants for the open product.
+ * Shop chat. Questions go to /api/chat, which calls the model on the server.
+ * With no key configured, the panel says so. It does not answer from a list.
  */
-import { SITE } from '../data/site.js';
-import { html } from '../lib/format.js';
+import { formatPrice } from '../lib/format.js';
 
-const TOPICS = [
-  {
-    id: 'shipping',
-    label: 'Shipping time',
-    test: /\b(ship(?:ping|s|ped)?|deliver(?:y|ed|ies|s)?|dispatch(?:ed)?|postage|transit)\b/i,
-  },
-  {
-    id: 'hours',
-    label: 'Store hours',
-    test: /\b(hours?|opening hours|what time|when (?:are|do) you open)\b/i,
-  },
-  {
-    id: 'location',
-    label: 'Location',
-    test: /\b(where|address|location|staunton|gallery|directions|find you)\b/i,
-  },
-  {
-    id: 'restock',
-    label: 'Restock',
-    test: /\b(restocks?|sold out|back in stock|in stock again)\b/i,
-  },
-  {
-    id: 'colors',
-    label: 'Colours',
-    test: /\b(colou?rs?)\b/i,
-  },
-];
-
-const SHOP_PAGES = new Set(['home', 'shop', 'series']);
-
-function joinList(items) {
-  if (items.length <= 1) return items[0] ?? '';
-  if (items.length === 2) return `${items[0]} and ${items[1]}`;
-  return `${items.slice(0, -1).join(', ')}, and ${items.at(-1)}`;
-}
-
-function matchTopic(text) {
-  const found = TOPICS.find(topic => topic.test.test(text));
-  return found ? found.id : null;
-}
+const PAGES = new Set(['home', 'shop', 'series', 'about']);
+const UNAVAILABLE = 'The shop chat is unavailable. No language model is connected.';
+const FAILED = 'The shop chat could not get a reply.';
 
 function currentProduct(getProduct) {
   if (!document.querySelector('[data-pdp]')) return null;
@@ -66,54 +26,9 @@ function selectedVariant(product) {
     ?? null;
 }
 
-function shippingAnswer(product) {
-  const parts = [
-    'Orders are dispatched from China and tracked worldwide. Shipping costs are calculated at checkout.',
-    'Made-to-order and preorder objects show their ship window on the product page.',
-    'The site does not list a transit time.',
-  ];
-  if (!product) return parts.join(' ');
-  const variant = selectedVariant(product);
-  if (variant?.available && variant.preorder) {
-    parts.push(variant.shipWindow
-      ? `${variant.name} is a preorder on this page and ships ${variant.shipWindow}.`
-      : `${variant.name} is a preorder on this page. No ship date is listed.`);
-  } else if (variant?.available && product.leadTime) {
-    parts.push(`This page says: ${product.leadTime}.`);
-  }
-  return parts.join(' ');
-}
-
-function hoursAnswer() {
-  return `${SITE.gallery.name} is open ${SITE.gallery.hours}. Only by appointment.`;
-}
-
-function locationAnswer() {
-  return `${SITE.gallery.name}, ${SITE.gallery.address}.`;
-}
-
-function restockAnswer(product) {
-  const listed = 'A sold-out object returns only when its page says it is available. Restocks are announced on the mailing list. No restock date is listed.';
-  if (!product) return listed;
-  const variant = selectedVariant(product);
-  if (variant && !variant.available) {
-    return `This page says this object has left the room. ${listed}`;
-  }
-  return listed;
-}
-
-function colourState(variants) {
-  if (variants.some(v => v.available && !v.preorder)) return 'available';
-  if (variants.some(v => v.available && v.preorder)) return 'preorder';
-  return 'sold out';
-}
-
-function colorsAnswer(product) {
-  if (!product) {
-    return 'Colours are listed on each object page. They are not the same from one object to the next.';
-  }
+function colourFacts(product) {
   const index = product.optionNames.indexOf('Colour');
-  if (index === -1) return `${product.name} does not list a colour on this page.`;
+  if (index === -1) return [];
   const groups = new Map();
   for (const variant of product.variants) {
     const name = variant.options[index];
@@ -122,14 +37,36 @@ function colorsAnswer(product) {
     list.push(variant);
     groups.set(name, list);
   }
-  if (!groups.size) return `${product.name} does not list a colour on this page.`;
-  const parts = [...groups.entries()].map(([name, variants]) => `${name} (${colourState(variants)})`);
-  return `${product.name} lists ${joinList(parts)}.`;
+  return [...groups.entries()].map(([name, variants]) => {
+    const inStock = variants.some(v => v.available && !v.preorder);
+    const preorder = variants.find(v => v.available && v.preorder);
+    return {
+      name,
+      available: inStock || Boolean(preorder),
+      preorder: !inStock && Boolean(preorder),
+      shipWindow: preorder?.shipWindow ?? null,
+    };
+  });
 }
 
-function fallbackAnswer() {
-  const labels = joinList(TOPICS.map(topic => topic.label.toLowerCase()));
-  return `I can only answer the questions listed here: ${labels}.`;
+function pageContext(getProduct) {
+  const product = currentProduct(getProduct);
+  if (!product) return null;
+  const variant = selectedVariant(product);
+  return {
+    name: product.name,
+    price: variant ? formatPrice(variant.priceCents) : product.priceLabel,
+    colours: colourFacts(product),
+    availability: product.availability?.label ?? '',
+    leadTime: product.leadTime,
+    selected: variant ? {
+      name: variant.name,
+      price: formatPrice(variant.priceCents),
+      available: variant.available,
+      preorder: variant.preorder,
+      shipWindow: variant.shipWindow,
+    } : null,
+  };
 }
 
 function paperSource() {
@@ -146,7 +83,7 @@ function applyPaper(panel) {
 }
 
 /* Homepage only: stay off the door, and appear as soon as the shop
-   itself is on screen. Collection, product, and series leave it visible. */
+   itself is on screen. Collection, product, series, and about leave it visible. */
 function watchShop(root, onHide) {
   const sections = [...document.querySelectorAll('[data-shop-open], section[data-story-section="commerce"]')];
   if (!sections.length || typeof IntersectionObserver !== 'function') {
@@ -201,8 +138,8 @@ function mount(getProduct) {
         <h2 class="shop-chat__label" id="shop-chat-title">Ask the shop</h2>
         <button class="shop-chat__close" type="button" data-close-chat>Close</button>
       </div>
+      <p class="shop-chat__down" data-down hidden></p>
       <div class="shop-chat__log" data-log></div>
-      <div class="shop-chat__asks" role="group" aria-label="Suggested questions" data-asks></div>
       <form class="shop-chat__form" data-form>
         <label class="visually-hidden" for="shop-chat-input">Ask a question</label>
         <input class="shop-chat__input" id="shop-chat-input" type="text" autocomplete="off" placeholder="Ask a question" data-input>
@@ -223,16 +160,11 @@ function mount(getProduct) {
   const log = root.querySelector('[data-log]');
   const status = root.querySelector('[data-status]');
   const input = root.querySelector('[data-input]');
-  const asks = root.querySelector('[data-asks]');
+  const form = root.querySelector('[data-form]');
+  const down = root.querySelector('[data-down]');
+  const history = [];
   let open = false;
-
-  const answerFor = {
-    shipping: () => shippingAnswer(currentProduct(getProduct)),
-    hours: () => hoursAnswer(),
-    location: () => locationAnswer(),
-    restock: () => restockAnswer(currentProduct(getProduct)),
-    colors: () => colorsAnswer(currentProduct(getProduct)),
-  };
+  let pending = false;
 
   function close({ restore = true } = {}) {
     if (!open) return;
@@ -250,24 +182,63 @@ function mount(getProduct) {
     panel.focus({ preventScroll: true });
   }
 
-  function reply(question, id) {
-    const answer = id ? answerFor[id]() : fallbackAnswer();
-    log.insertAdjacentHTML('beforeend', html`
-      <p class="shop-chat__msg shop-chat__msg--you">${question}</p>
-      <p class="shop-chat__msg">${answer}</p>
-    `);
-    log.scrollTop = log.scrollHeight;
+  function say(text) {
     status.textContent = '';
-    status.textContent = answer;
+    status.textContent = text;
   }
 
-  for (const topic of TOPICS) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'shop-chat__ask';
-    button.textContent = topic.label;
-    button.addEventListener('click', () => reply(topic.label, topic.id));
-    asks.append(button);
+  async function ask(question) {
+    const you = document.createElement('p');
+    you.className = 'shop-chat__msg shop-chat__msg--you';
+    you.textContent = question;
+    log.append(you);
+    const wait = document.createElement('p');
+    wait.className = 'shop-chat__msg shop-chat__msg--wait';
+    wait.textContent = '…';
+    log.append(wait);
+    log.scrollTop = log.scrollHeight;
+    pending = true;
+    input.disabled = true;
+    form.querySelector('[type="submit"]').disabled = true;
+
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: question,
+          history,
+          page: pageContext(getProduct),
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 503 || data.error === 'unavailable') {
+        wait.remove();
+        down.hidden = false;
+        down.textContent = UNAVAILABLE;
+        say(UNAVAILABLE);
+        return;
+      }
+      if (!response.ok || typeof data.reply !== 'string' || !data.reply) {
+        wait.textContent = FAILED;
+        say(FAILED);
+        return;
+      }
+      down.hidden = true;
+      wait.textContent = data.reply;
+      wait.classList.remove('shop-chat__msg--wait');
+      history.push({ role: 'user', content: question }, { role: 'assistant', content: data.reply });
+      if (history.length > 8) history.splice(0, history.length - 8);
+      say(data.reply);
+    } catch {
+      wait.textContent = FAILED;
+      say(FAILED);
+    } finally {
+      pending = false;
+      input.disabled = false;
+      form.querySelector('[type="submit"]').disabled = false;
+      log.scrollTop = log.scrollHeight;
+    }
   }
 
   opener.addEventListener('click', () => {
@@ -275,12 +246,12 @@ function mount(getProduct) {
     else openPanel();
   });
   root.querySelector('[data-close-chat]').addEventListener('click', () => close());
-  root.querySelector('[data-form]').addEventListener('submit', event => {
+  form.addEventListener('submit', event => {
     event.preventDefault();
     const text = input.value.trim();
-    if (!text) return;
+    if (!text || pending) return;
     input.value = '';
-    reply(text, matchTopic(text));
+    ask(text);
   });
 
   document.addEventListener('keydown', event => {
@@ -299,6 +270,6 @@ function mount(getProduct) {
 
 export function initShopChat() {
   const page = document.documentElement.dataset.page;
-  if (!SHOP_PAGES.has(page)) return;
+  if (!PAGES.has(page)) return;
   import('../lib/catalog.js').then(({ getProduct }) => mount(getProduct));
 }

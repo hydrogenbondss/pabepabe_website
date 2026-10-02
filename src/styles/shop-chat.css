@@ -112,7 +112,6 @@
 }
 
 .shop-chat__close,
-.shop-chat__ask,
 .shop-chat__send,
 .shop-chat__input {
   font-family: var(--sans);
@@ -159,23 +158,15 @@
   border-left: 2px solid #141414;
 }
 
-.shop-chat__asks {
-  display: grid;
-  gap: 6px;
-  min-width: 0;
-  max-height: 46%;
-  overflow: auto;
-}
+.shop-chat__msg--wait { opacity: 0.45; }
 
-.shop-chat__ask {
-  min-height: 44px;
-  width: 100%;
-  padding: 8px 12px;
-  text-align: left;
-  background: transparent;
-  border: 1px solid rgba(20, 20, 20, 0.16);
-  cursor: pointer;
-  overflow-wrap: anywhere;
+.shop-chat__down {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #141414;
 }
 
 .shop-chat__form {
