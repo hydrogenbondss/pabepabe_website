@@ -8,7 +8,7 @@ import '../styles/home.css';
    The shared import in main.js is deduped into the earlier chunk. */
 import '../styles/commerce-brand-overrides.css?home';
 import '../styles/shop-chat.css?home';
-import { PRODUCTS, getProduct, notableProducts, seriesWithProducts, collectionsWithProducts } from '../lib/catalog.js';
+import { PRODUCTS, getProduct, notableProducts, seriesWithProducts, collectionsWithProducts, forShopGrid } from '../lib/catalog.js';
 import { renderCard } from '../components/card.js';
 import { startStars } from '../components/star.js';
 import { assetImage } from '../lib/media.js';
@@ -21,13 +21,13 @@ import { initStorytellingScenes } from '../experience/storytelling-controller.js
 
 /* newest object from each series, so the row shows range rather than four of one family */
 const seenSeries = new Set();
-const newest = PRODUCTS.filter(p => p.availability.state !== 'soldout' && !p.notable)
+const newest = forShopGrid(PRODUCTS.filter(p => p.availability.state !== 'soldout' && !p.notable))
   .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
   .filter(p => !seenSeries.has(p.series.id) && seenSeries.add(p.series.id))
   .slice(0, 4);
 document.querySelector('[data-home-new]').innerHTML = newest.map((p, i) => renderCard(p, { index: i })).join('');
 
-document.querySelector('[data-home-notable]').innerHTML = notableProducts()
+document.querySelector('[data-home-notable]').innerHTML = forShopGrid(notableProducts())
   .map((p, i) => renderCard(p, { index: i, sizes: '(max-width: 760px) 50vw, 33vw' })).join('');
 
 document.querySelector('[data-home-series]').innerHTML = seriesWithProducts().map((s, i) => {

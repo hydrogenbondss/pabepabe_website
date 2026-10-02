@@ -75,6 +75,46 @@ function resolveImage(handle, snapImages, ref) {
   return img ? productImage(handle, img) : null;
 }
 
+function nameTokens(name) {
+  return name.toLowerCase().split(/[^a-z0-9]+/).filter(t => t.length >= 3);
+}
+
+/**
+ * A filename colours a frame only when it names exactly one variant,
+ * keeping the most specific name ('black-canvas' → Black + Canvas, not Black).
+ * Two equally specific names, or none, means the file does not say.
+ */
+export function coloursFromFilename(ref, variantNames) {
+  const fileTokens = new Set(nameTokens(ref));
+  if (!fileTokens.size) return [];
+  const matches = [];
+  for (const name of variantNames) {
+    const tokens = nameTokens(name);
+    if (tokens.length && tokens.every(t => fileTokens.has(t))) matches.push({ name, tokens });
+  }
+  const specific = matches.filter(m => !matches.some(o =>
+    o.tokens.length > m.tokens.length && m.tokens.every(t => o.tokens.includes(t)),
+  ));
+  return specific.length === 1 ? [specific[0].name] : [];
+}
+
+/** Colour from Shopify variant image lists, then from the filename. Nothing else. */
+function imageColour(ref, snapImg, variants) {
+  const linked = new Set();
+  const nameById = new Map(variants.map(v => [v.id, v.name]));
+  for (const id of snapImg?.variantIds ?? []) {
+    const name = nameById.get(id);
+    if (name) linked.add(name);
+  }
+  for (const v of variants) {
+    if (v.image === ref) linked.add(v.name);
+  }
+  if (linked.size) return { colors: [...linked], neutral: false };
+  const named = coloursFromFilename(ref, [...new Set(variants.map(v => v.name))]);
+  if (named.length) return { colors: named, neutral: false };
+  return { colors: [], neutral: false };
+}
+
 function availabilityOf(visible) {
   const buyable = visible.filter(v => v.available);
   const inStock = buyable.filter(v => !v.preorder);
@@ -93,9 +133,16 @@ function buildProduct(overlay, snap, syncedAt) {
   const prices = visible.map(v => v.priceCents);
   const minPrice = Math.min(...prices);
   const maxPrice = Math.max(...prices);
+  const snapByFile = new Map(snap.images.map(img => [img.file, img]));
+  const decorate = ref => {
+    const img = resolveImage(snap.handle, snap.images, ref);
+    if (!img) return null;
+    const snapImg = ref.includes('/') ? null : snapByFile.get(ref);
+    return { ...img, ref, ...imageColour(ref, snapImg, variants) };
+  };
   const images = {
-    card: overlay.images.card.map(ref => resolveImage(snap.handle, snap.images, ref)).filter(Boolean),
-    gallery: overlay.images.gallery.map(ref => resolveImage(snap.handle, snap.images, ref)).filter(Boolean),
+    card: overlay.images.card.map(decorate).filter(Boolean),
+    gallery: overlay.images.gallery.map(decorate).filter(Boolean),
   };
   const ageDays = (Date.parse(syncedAt) - Date.parse(snap.createdAt)) / 864e5;
   const optionNames = snap.options.map(o => OPTION_NAMES[o.toLowerCase()] ?? titleCase(o));
@@ -115,7 +162,7 @@ function buildProduct(overlay, snap, syncedAt) {
     optionNames,
     variants: visible.map(v => ({
       ...v,
-      image: v.image ? resolveImage(snap.handle, snap.images, v.image) : null,
+      image: v.image ? decorate(v.image) : null,
     })),
     priceCents: minPrice,
     priceLabel: minPrice === maxPrice ? formatPrice(minPrice) : `From ${formatPrice(minPrice)}`,
@@ -151,6 +198,21 @@ export function getProduct(id) {
 
 export function getVariant(productId, variantId) {
   return getProduct(productId)?.variants.find(v => String(v.id) === String(variantId)) ?? null;
+}
+
+function frameMatches(img, variant, colourCount) {
+  if (img.neutral) return true;
+  if (!img.colors?.length) return colourCount < 2;
+  return img.colors.includes(variant.name);
+}
+
+/** Gallery for one selected variant. Frames with no colour in the catalog stay out. */
+export function galleryForVariant(product, variant) {
+  const colourCount = new Set(product.variants.map(v => v.name)).size;
+  const list = product.images.gallery.filter(img => frameMatches(img, variant, colourCount));
+  const hero = variant.image;
+  if (hero && !list.some(img => img.src === hero.src)) return [hero, ...list];
+  return list;
 }
 
 export function related(product, limit = 3) {
@@ -195,6 +257,22 @@ export const PRICE_BANDS = [
   { id: '1000-2500', label: 'HK$1,000–2,500', test: c => c >= 100000 && c <= 250000 },
   { id: 'over-2500', label: 'Over HK$2,500', test: c => c > 250000 },
 ];
+
+/** Kept off the default shop grids until View all / Shop all. Still in search and on their own URLs. */
+export const GRID_LATER = new Set([
+  'scenario-tote',
+  'single-rainboot',
+  'ninja-rainboot-phone-bag',
+  'rainboot-earpod-mini-bag-exclusive-pink',
+  'socket-bag',
+  'socket-boston-large',
+  'socket-boston-small',
+]);
+
+export function forShopGrid(list, { all = false } = {}) {
+  if (all) return list;
+  return list.filter(p => !GRID_LATER.has(p.id));
+}
 
 /**
  * @param {{series?: string[], collection?: string, price?: string[], available?: boolean, sort?: string}} q

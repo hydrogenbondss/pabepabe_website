@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test';
 import snapshot from '../../src/data/catalog.snapshot.json' with { type: 'json' };
+import { GRID_LATER } from '../../src/lib/catalog.js';
 
 const HANDLES = snapshot.products.map(p => p.handle);
+const VISIBLE = HANDLES.filter(id => !GRID_LATER.has(id)).length;
 
 test.describe('product routes', () => {
   for (const handle of HANDLES) {
@@ -27,7 +29,7 @@ test.describe('collection', () => {
   test('cards resolve to their own product', async ({ page }) => {
     await page.goto('/collection.html');
     const cards = page.locator('.card');
-    await expect(cards).toHaveCount(HANDLES.length);
+    await expect(cards).toHaveCount(VISIBLE);
     const first = cards.nth(3);
     const id = await first.getAttribute('data-product');
     await first.locator('.card__link').click();
@@ -58,7 +60,7 @@ test.describe('collection', () => {
     await page.goto('/collection.html?series=scenario&price=under-1000');
     await expect(page.locator('[data-empty]')).toBeVisible();
     await page.locator('[data-empty] [data-reset]').click();
-    await expect(page.locator('.card')).toHaveCount(HANDLES.length);
+    await expect(page.locator('.card')).toHaveCount(VISIBLE);
   });
 
   test('collection (exhibition) view', async ({ page }) => {

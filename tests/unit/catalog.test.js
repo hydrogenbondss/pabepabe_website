@@ -3,7 +3,8 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import {
   PRODUCTS, getProduct, validateCatalog, parseVariantTitle, queryProducts, searchProducts,
-  related, notableProducts, seriesWithProducts, productHref, catalogMeta,
+  related, notableProducts, seriesWithProducts, productHref, catalogMeta, galleryForVariant,
+  coloursFromFilename,
 } from '../../src/lib/catalog.js';
 import { MAX_NOTABLE } from '../../src/data/merchandising.js';
 
@@ -117,5 +118,59 @@ describe('queries', () => {
 
   it('groups series with products', () => {
     expect(seriesWithProducts().every(s => s.products.length > 0)).toBe(true);
+  });
+});
+
+describe('filename colours', () => {
+  it('uses a filename only when it names one variant', () => {
+    expect(coloursFromFilename('studio/black-front', ['Black', 'Aged Brown'])).toEqual(['Black']);
+    expect(coloursFromFilename('black-canvas', ['Black', 'Black + Canvas'])).toEqual(['Black + Canvas']);
+    expect(coloursFromFilename('black-brown', ['Black', 'Brown'])).toEqual([]);
+    expect(coloursFromFilename('body/knob-bag-large-c', ['Black', 'Aged Brown', 'Suede Brown'])).toEqual([]);
+  });
+});
+
+describe('colour galleries', () => {
+  it('shows KNOB Bag Large black and brown as separate sets', () => {
+    const p = getProduct('knob-bag-large');
+    const shots = name => galleryForVariant(p, p.variants.find(v => v.name === name)).map(img => img.ref);
+    const black = shots('Black');
+    const brown = shots('Aged Brown');
+    expect(black).toEqual(['3', '0']);
+    expect(brown).toEqual(['8']);
+    expect(shots('Suede Brown')).toEqual(['10']);
+    expect(shots('Black + Canvas')).toEqual(['9']);
+    expect(black.some(ref => brown.includes(ref))).toBe(false);
+  });
+
+  it('does not mix another colour into any gallery', () => {
+    for (const p of PRODUCTS) {
+      for (const variant of p.variants) {
+        const single = new Set(p.variants.map(v => v.name)).size < 2;
+        for (const img of galleryForVariant(p, variant)) {
+          const own = variant.image && img.src === variant.image.src;
+          const ok = img.neutral || own || img.colors.includes(variant.name) || (single && !img.colors.length);
+          expect(ok, `${p.id} / ${variant.name} / ${img.ref}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('leaves frames whose colour cannot be told out of every coloured gallery', () => {
+    const omitted = [];
+    for (const p of PRODUCTS) {
+      if (new Set(p.variants.map(v => v.name)).size < 2) continue;
+      for (const img of p.images.gallery) {
+        if (!img.neutral && !img.colors.length) omitted.push(`${p.id} ${img.ref}`);
+      }
+    }
+    for (const note of omitted) {
+      const [id, ref] = note.split(' ');
+      const p = getProduct(id);
+      for (const variant of p.variants) {
+        expect(galleryForVariant(p, variant).some(img => img.ref === ref), note).toBe(false);
+      }
+    }
+    expect(omitted.length).toBeGreaterThan(0);
   });
 });

@@ -68,7 +68,7 @@ function selectedVariant(product) {
 
 function shippingAnswer(product) {
   const parts = [
-    'Orders are dispatched from Hong Kong and tracked worldwide. Shipping costs are calculated at checkout.',
+    'Orders are dispatched from China and tracked worldwide. Shipping costs are calculated at checkout.',
     'Made-to-order and preorder objects show their ship window on the product page.',
     'The site does not list a transit time.',
   ];
@@ -145,10 +145,12 @@ function applyPaper(panel) {
   panel.style.backgroundColor = bg;
 }
 
-function watchCommerce(root, onHide) {
-  const sections = [...document.querySelectorAll('section[data-story-section="commerce"]')];
+/* Homepage only: stay off the door, and appear as soon as the shop
+   itself is on screen. Collection, product, and series leave it visible. */
+function watchShop(root, onHide) {
+  const sections = [...document.querySelectorAll('[data-shop-open], section[data-story-section="commerce"]')];
   if (!sections.length || typeof IntersectionObserver !== 'function') {
-    root.hidden = true;
+    root.hidden = false;
     return;
   }
   const visible = new Set();
@@ -160,7 +162,7 @@ function watchCommerce(root, onHide) {
     const on = visible.size > 0;
     root.hidden = !on;
     if (!on) onHide();
-  });
+  }, { threshold: 0.12 });
   for (const section of sections) observer.observe(section);
 }
 
@@ -174,7 +176,7 @@ function watchBuybar(root) {
         root.style.removeProperty('--shop-chat-bottom');
         return;
       }
-      const lift = Math.ceil(bar.getBoundingClientRect().height) + 8;
+      const lift = Math.ceil(bar.getBoundingClientRect().height) + 12;
       root.style.setProperty('--shop-chat-bottom', `${lift}px`);
     };
     new MutationObserver(sync).observe(bar, { attributes: true, attributeFilter: ['class'] });
@@ -196,7 +198,7 @@ function mount(getProduct) {
   root.innerHTML = `
     <div class="shop-chat__panel" id="shop-chat-panel" role="dialog" aria-labelledby="shop-chat-title" hidden tabindex="-1" data-panel>
       <div class="shop-chat__bar">
-        <h2 class="shop-chat__label" id="shop-chat-title">Shop questions</h2>
+        <h2 class="shop-chat__label" id="shop-chat-title">Ask the shop</h2>
         <button class="shop-chat__close" type="button" data-close-chat>Close</button>
       </div>
       <div class="shop-chat__log" data-log></div>
@@ -208,7 +210,12 @@ function mount(getProduct) {
       </form>
       <p class="visually-hidden" data-status aria-live="polite"></p>
     </div>
-    <button class="shop-chat__open" type="button" aria-expanded="false" aria-controls="shop-chat-panel" data-open-chat>Shop questions</button>
+    <button class="shop-chat__open" type="button" aria-expanded="false" aria-controls="shop-chat-panel" aria-label="Chat with the shop" data-open-chat>
+      <svg class="shop-chat__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M5 4.75h14c1.24 0 2.25 1.01 2.25 2.25v7.5c0 1.24-1.01 2.25-2.25 2.25h-6.15L7.2 20.6a.7.7 0 0 1-1.1-.5v-3.35H5c-1.24 0-2.25-1.01-2.25-2.25V7c0-1.24 1.01-2.25 2.25-2.25Z"/>
+      </svg>
+      <span class="shop-chat__word">Chat</span>
+    </button>
   `;
 
   const panel = root.querySelector('[data-panel]');
@@ -286,7 +293,7 @@ function mount(getProduct) {
 
   document.body.append(root);
   watchBuybar(root);
-  if (document.documentElement.dataset.page === 'home') watchCommerce(root, () => close({ restore: false }));
+  if (document.documentElement.dataset.page === 'home') watchShop(root, () => close({ restore: false }));
   else applyPaper(panel);
 }
 

@@ -1,5 +1,5 @@
 import '../app/main.js';
-import { getProduct, related, catalogMeta } from '../lib/catalog.js';
+import { getProduct, related, catalogMeta, galleryForVariant } from '../lib/catalog.js';
 import { renderCard, stateLabel } from '../components/card.js';
 import { orbitMarkup, startStars } from '../components/star.js';
 import { addAndOpen } from '../app/cart-drawer.js';
@@ -64,12 +64,21 @@ function specRows(p) {
   return rows.map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`).join('');
 }
 
+function galleryMarkup(shots, p) {
+  return shots.map((img, i) => frame(img, i, p)).join('');
+}
+
+function dashMarkup(shots) {
+  return shots.map((_, i) => `<i${i === 0 ? ' class="is-on"' : ''}></i>`).join('');
+}
+
 function render(p) {
   const v = defaultVariant(p);
+  const shots = galleryForVariant(p, v);
   const legend = p.optionNames.join(' / ');
   main.innerHTML = html`
     <article class="pdp">
-      <div class="pdp__gallery" data-gallery>${raw(p.images.gallery.map((img, i) => frame(img, i, p)).join(''))}</div>
+      <div class="pdp__gallery" data-gallery>${raw(galleryMarkup(shots, p))}</div>
       <div class="pdp__info">
         <nav class="pdp__crumbs ui" aria-label="Breadcrumb">
           <a href="/collection.html">Objects</a><span aria-hidden="true">/</span>
@@ -122,7 +131,7 @@ function render(p) {
         </div>
       </div>
     </article>
-    <div class="pdp__dashes dashes" aria-hidden="true" data-dashes>${raw(p.images.gallery.map((_, i) => `<i${i === 0 ? ' class="is-on"' : ''}></i>`).join(''))}</div>
+    <div class="pdp__dashes dashes" aria-hidden="true" data-dashes>${raw(dashMarkup(shots))}</div>
     <div class="buybar" data-buybar>
       <div><div class="buybar__name">${p.name}</div><div class="mono" data-buybar-meta>${v.name} · ${formatPrice(v.priceCents)}</div></div>
       <button class="btn" type="button" data-add ${raw(v.available ? '' : 'disabled')}>${buyLabel(v)}</button>
@@ -135,8 +144,15 @@ function render(p) {
   document.querySelector('[data-related]').after(note);
 
   let selected = v;
-  const lead = main.querySelector('[data-lead] img');
-  const leadOriginal = { src: lead.src, srcset: lead.srcset, w: lead.width, h: lead.height };
+  const gallery = main.querySelector('[data-gallery]');
+
+  function paintGallery(variant) {
+    const next = galleryForVariant(p, variant);
+    gallery.innerHTML = galleryMarkup(next, p);
+    main.querySelector('[data-dashes]').innerHTML = dashMarkup(next);
+    gallery.scrollLeft = 0;
+    startStars(gallery);
+  }
 
   function select(variant) {
     selected = variant;
@@ -148,9 +164,7 @@ function render(p) {
     });
     document.querySelector('[data-buy-note]').textContent = buyNote(variant.available);
     main.querySelector('[data-buybar-meta]').textContent = `${variant.name} · ${formatPrice(variant.priceCents)}`;
-    const img = variant.image ?? leadOriginal;
-    lead.srcset = img.srcset;
-    lead.src = img.src;
+    paintGallery(variant);
     const q = new URLSearchParams(location.search);
     q.set('variant', variant.id);
     history.replaceState(null, '', `?${q}`);
@@ -167,11 +181,11 @@ function render(p) {
   });
 
   /* phone gallery: dashes follow the swipe */
-  const gallery = main.querySelector('[data-gallery]');
-  const dashes = [...main.querySelectorAll('[data-dashes] i')];
   gallery.addEventListener('scroll', () => {
-    const i = Math.round(gallery.scrollLeft / (gallery.firstElementChild.offsetWidth + 1));
-    dashes.forEach((d, k) => d.classList.toggle('is-on', k === i));
+    const child = gallery.firstElementChild;
+    if (!child) return;
+    const i = Math.round(gallery.scrollLeft / (child.offsetWidth + 1));
+    main.querySelectorAll('[data-dashes] i').forEach((d, k) => d.classList.toggle('is-on', k === i));
   }, { passive: true });
 
   /* buy bar appears once the main button leaves the viewport */
@@ -203,7 +217,7 @@ function renderMeta(p) {
     name: p.name,
     brand: { '@type': 'Brand', name: 'PabePabe' },
     description: p.description,
-    image: p.images.gallery.slice(0, 4).map(i => new URL(i.src, location.origin).href),
+    image: galleryForVariant(p, defaultVariant(p)).slice(0, 4).map(i => new URL(i.src, location.origin).href),
     offers: p.variants.map(v => ({
       '@type': 'Offer',
       name: v.name,

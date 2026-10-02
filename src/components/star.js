@@ -90,7 +90,14 @@ function place(s, t, dt) {
     const scale = star.size * (0.72 + 0.28 * (depth + 1) / 2) * (f < 0.5 ? 1.08 : 1);
     star.rot += dt * star.spin * (0.4 + 0.6 * f);
     star.node.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotate(${star.rot.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
-    star.node.style.opacity = (0.45 + 0.55 * (depth + 1) / 2).toFixed(2);
+    const depthOpacity = (0.45 + 0.55 * (depth + 1) / 2).toFixed(2);
+    if (s.el.closest('.card')) {
+      /* CSS owns visibility. An inline opacity paints the star at rest. */
+      star.node.style.setProperty('--d', depthOpacity);
+      star.node.style.removeProperty('opacity');
+    } else {
+      star.node.style.opacity = depthOpacity;
+    }
   }
 }
 
@@ -99,7 +106,42 @@ let raf = 0;
 let last = 0;
 let io = null;
 let ro = null;
+let touchGuard = false;
 const reduced = () => document.documentElement.classList.contains('reduce-motion');
+
+/* A tap focuses the link and can leave :hover stuck, which keeps the stars
+   and model frame on screen. Mark the card resting without cancelling the click.
+   A later fine pointer or Tab clears it. */
+function armTouchGuard() {
+  if (touchGuard) return;
+  touchGuard = true;
+  const cardOf = target => (target instanceof Element ? target.closest('.card') : null);
+
+  document.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch') return;
+    const card = cardOf(e.target);
+    if (card) card.classList.add('is-resting');
+  }, true);
+
+  document.addEventListener('pointerup', e => {
+    if (e.pointerType !== 'touch') return;
+    const link = e.target instanceof Element ? e.target.closest('.card__link') : null;
+    if (!link) return;
+    link.closest('.card')?.classList.add('is-resting');
+    requestAnimationFrame(() => link.blur());
+  });
+
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType === 'touch') return;
+    const card = cardOf(e.target);
+    if (card) card.classList.remove('is-resting');
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    document.querySelectorAll('.card.is-resting').forEach(card => card.classList.remove('is-resting'));
+  });
+}
 
 function frame(now) {
   if (reduced()) {
@@ -128,6 +170,7 @@ function measure(s) {
 }
 
 export function startStars(root = document) {
+  armTouchGuard();
   io ??= new IntersectionObserver(entries => {
     for (const e of entries) {
       const s = states.get(e.target);

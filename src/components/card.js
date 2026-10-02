@@ -24,10 +24,21 @@ function cardState(p) {
 }
 
 /**
- * On-model still for this product only. `kind: "body"` is the catalog's
- * on-model / campaign frame (assets-src/body). A second packshot is not one.
+ * On-model still for this product only. These six have a person wearing the
+ * object. Other `kind: "body"` files (On-Off, Rainboot EarPod) are product
+ * stills with no person, so they are not a card hover.
  */
+const MODEL_PHOTO = new Set([
+  'knob-bag-large',
+  'knob-bag-small',
+  'ocarina-bag',
+  'lyre-bag',
+  'socket-boston-large',
+  'socket-boston-small',
+]);
+
 function modelStill(p, primary) {
+  if (!MODEL_PHOTO.has(p.id)) return null;
   const frames = [...(p.images?.card ?? []), ...(p.images?.gallery ?? [])];
   return frames.find(img => img && img.kind === 'body' && img.src !== primary?.src) ?? null;
 }
@@ -47,7 +58,7 @@ export function renderCard(p, opts = {}) {
       <a class="card__link" href="${p.href}" aria-label="${p.name}, ${p.priceLabel}${soldout ? ', sold out' : ''}"></a>
       <div class="card__media">
         <div class="card__frame">
-          <div class="card__spin">
+          <div class="card__stack">
             ${raw(imgTag(primary, { cls: 'card__img', eager: opts.eager, sizes: opts.sizes, alt: `${p.name} — ${p.series.name}` }))}
             ${raw(model ? imgTag(model, { cls: 'card__img card__img--hover', sizes: opts.sizes }) : '')}
           </div>

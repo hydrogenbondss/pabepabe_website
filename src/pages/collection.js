@@ -1,5 +1,5 @@
 import '../app/main.js';
-import { queryProducts, SORTS, PRICE_BANDS, seriesWithProducts, PRODUCTS } from '../lib/catalog.js';
+import { queryProducts, forShopGrid, SORTS, PRICE_BANDS, seriesWithProducts, PRODUCTS } from '../lib/catalog.js';
 import { SERIES_BY_ID } from '../data/series.js';
 import { COLLECTION_BY_ID } from '../data/collections.js';
 import { renderCard, renderTile } from '../components/card.js';
@@ -17,6 +17,7 @@ function readState() {
     price: q.get('price')?.split(',').filter(id => PRICE_BANDS.some(b => b.id === id)) ?? [],
     available: q.get('available') === '1',
     sort: SORTS[q.get('sort')] ? q.get('sort') : 'featured',
+    all: q.get('all') === '1',
   };
 }
 
@@ -27,6 +28,7 @@ function writeState(s) {
   if (s.price.length) q.set('price', s.price.join(','));
   if (s.available) q.set('available', '1');
   if (s.sort !== 'featured') q.set('sort', s.sort);
+  if (s.all) q.set('all', '1');
   const qs = q.toString();
   history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
 }
@@ -66,9 +68,11 @@ function renderHead() {
 }
 
 function renderControls() {
-  const counts = Object.fromEntries(seriesWithProducts().map(s => [s.id, s.products.length]));
+  const counts = Object.fromEntries(seriesWithProducts().map(s => [s.id, forShopGrid(s.products, { all: state.all }).length]));
+  const shown = forShopGrid(PRODUCTS, { all: state.all }).length;
+  $('[data-view-all]')?.setAttribute('aria-pressed', String(state.all));
   $('[data-series-chips]').innerHTML = [
-    html`<button class="chip" type="button" data-series="" aria-pressed="${!state.series.length}">All<sup>${PRODUCTS.length}</sup></button>`,
+    html`<button class="chip" type="button" data-series="" aria-pressed="${!state.series.length}">All<sup>${shown}</sup></button>`,
     ...seriesWithProducts().map(s => html`<button class="chip" type="button" data-series="${s.id}" aria-pressed="${state.series.includes(s.id)}">${s.name}<sup>${counts[s.id]}</sup></button>`),
   ].join('');
   $('[data-price-chips]').innerHTML = PRICE_BANDS.map(b =>
@@ -98,7 +102,7 @@ function tilesFor(list) {
 }
 
 function renderGrid() {
-  const list = queryProducts(state);
+  const list = forShopGrid(queryProducts(state), { all: state.all });
   const filtered = state.series.length || state.price.length || state.available || state.collection;
   const tiles = state.sort === 'featured' && !state.price.length ? tilesFor(list) : [];
   const cells = [];
@@ -138,7 +142,8 @@ document.addEventListener('click', e => {
     return;
   }
   if (e.target.closest('[data-available]')) { state.available = !state.available; update(); return; }
-  if (e.target.closest('[data-reset]')) { state = { series: [], collection: null, price: [], available: false, sort: 'featured' }; update(); return; }
+  if (e.target.closest('[data-view-all]')) { state.all = true; update(); return; }
+  if (e.target.closest('[data-reset]')) { state = { series: [], collection: null, price: [], available: false, sort: 'featured', all: false }; update(); return; }
   const toggle = e.target.closest('[data-toggle-panel]');
   if (toggle) {
     const panel = $('[data-panel]');

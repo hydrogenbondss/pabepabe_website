@@ -22,25 +22,52 @@
 .card__link { position: absolute; inset: 0; z-index: 3; }
 .card__media { position: relative; aspect-ratio: 4 / 5; background: var(--cream-deep); overflow: visible; }
 .card__frame { position: absolute; inset: 0; overflow: hidden; }
-.card__spin { position: absolute; inset: 0; transform-origin: center center; background: var(--cream-deep); }
+.card__stack { position: absolute; inset: 0; background: var(--cream-deep); }
 .card__media img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .card__img--object { object-fit: contain; padding: 6%; mix-blend-mode: multiply; }
 .card__img--body, .card__img--world { object-fit: cover; }
-.card__img--hover { opacity: 0; transition: opacity .5s var(--ease); }
-.card .orbit { opacity: 0; transition: opacity .35s var(--ease); }
-@media (hover: hover) and (pointer: fine) {
-  .card:hover .card__img--hover { opacity: 1; }
-  .card--soldout:hover .card__img--hover { opacity: .55; }
-  .card:hover .orbit { opacity: 1; }
-  .card:hover .card__spin { animation: card-thumb-spin 16s linear infinite; }
+/* Stars and the on-model frame share one reveal: the card link's hover,
+   or keyboard focus. Parent .orbit opacity cannot hide these stars — the
+   orbit loop writes inline opacity and translate3d onto each star. */
+.card__img--hover,
+.card .orbit__star {
+  opacity: 0 !important;
+  visibility: hidden;
+  transition: opacity .45s var(--ease), visibility 0s linear .45s;
 }
-.card:has(.card__link:focus-visible) .card__img--hover { opacity: 1; }
-.card:has(.card__link:focus-visible) .orbit { opacity: 1; }
-.card:has(.card__link:focus-visible) .card__spin { animation: card-thumb-spin 16s linear infinite; }
-.card--soldout:has(.card__link:focus-visible) .card__img--hover { opacity: .55; }
-@keyframes card-thumb-spin { to { transform: rotate(360deg); } }
+@media (hover: hover) and (pointer: fine) {
+  .card__link:hover ~ .card__media .card__img--hover,
+  .card__link:hover ~ .card__media .orbit__star {
+    visibility: visible;
+    transition: opacity .45s var(--ease), visibility 0s;
+  }
+  .card__link:hover ~ .card__media .card__img--hover { opacity: 1 !important; }
+  .card--soldout .card__link:hover ~ .card__media .card__img--hover { opacity: .55 !important; }
+  .card__link:hover ~ .card__media .orbit__star { opacity: var(--d, 1) !important; }
+}
+.card:has(.card__link:focus-visible) .card__img--hover,
+.card:has(.card__link:focus-visible) .orbit__star {
+  visibility: visible;
+  transition: opacity .45s var(--ease), visibility 0s;
+}
+.card:has(.card__link:focus-visible) .card__img--hover { opacity: 1 !important; }
+.card--soldout:has(.card__link:focus-visible) .card__img--hover { opacity: .55 !important; }
+.card:has(.card__link:focus-visible) .orbit__star { opacity: var(--d, 1) !important; }
+/* A touch tap must navigate and must not leave the reveal up. :hover and
+   :focus-visible can both stick after pointerup; this class wins until a
+   fine pointer or Tab returns. */
+.card.is-resting .card__img--hover,
+.card.is-resting .orbit__star,
+.card.is-resting:has(.card__link:focus-visible) .card__img--hover,
+.card.is-resting:has(.card__link:focus-visible) .orbit__star,
+.card.is-resting .card__link:hover ~ .card__media .card__img--hover,
+.card.is-resting .card__link:hover ~ .card__media .orbit__star {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
 @media (prefers-reduced-motion: reduce) {
-  .card__spin { animation: none !important; }
+  .card__img--hover,
+  .card .orbit__star { transition: none !important; }
 }
 .card__meta { display: grid; grid-template-columns: 2.2em 1fr auto; gap: 6px; align-items: baseline; margin-top: 12px; }
 .card__index { color: var(--ink-soft); }
@@ -96,6 +123,7 @@
 
 /* ---------- page heads (exhibition literature) ---------- */
 .page-head { padding: clamp(40px, 7vw, 96px) var(--pad) clamp(24px, 3vw, 40px); display: grid; gap: 18px; }
+.page-head > .link { justify-self: start; }
 .page-head__eyebrow { display: flex; gap: 14px; color: var(--ink-soft); }
 .page-head__title { font-family: var(--serif); font-size: var(--t-title); font-weight: 400; letter-spacing: -.035em; line-height: .9; text-wrap: balance; }
 .page-head__lede { font-size: var(--t-lede); max-width: 44ch; }
@@ -122,7 +150,7 @@
 .pdp { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr); border-bottom: 1px solid var(--rule); }
 .pdp__gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border-right: 1px solid var(--rule); }
 .pdp__frame { position: relative; background: var(--cream-deep); aspect-ratio: 4 / 5; overflow: hidden; }
-.pdp__frame:first-child { grid-column: 1 / -1; aspect-ratio: 1 / 1; }
+.pdp__frame:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 1 / 1; }
 .pdp__frame img { width: 100%; height: 100%; }
 .pdp__frame--object img { object-fit: contain; padding: 7%; mix-blend-mode: multiply; }
 .pdp__frame--body img, .pdp__frame--world img { object-fit: cover; }
@@ -188,7 +216,7 @@
     scrollbar-width: none;
   }
   .pdp__gallery::-webkit-scrollbar { display: none; }
-  .pdp__frame, .pdp__frame:first-child { flex: 0 0 88%; aspect-ratio: 4 / 5; scroll-snap-align: start; }
+  .pdp__frame, .pdp__frame:last-child:nth-child(odd) { flex: 0 0 88%; aspect-ratio: 4 / 5; scroll-snap-align: start; grid-column: auto; }
   .pdp__info { position: static; }
   .pdp__dashes { display: flex; justify-content: center; padding: 10px 0 0; }
 }

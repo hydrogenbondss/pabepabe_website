@@ -133,8 +133,7 @@ async function brand() {
   for (const f of ['logo-night', 'logo-cream', 'flower-night', 'flower-cream']) {
     await webp(path.join(SRC, 'brand', `${f}.png`), path.join(d, `${f}.webp`), { quality: 90, alpha: true });
   }
-  await copyFile(path.join(SRC, 'brand/favicon-32.png'), path.join(OUT, '..', 'favicon-32.png'));
-  await copyFile(path.join(SRC, 'brand/apple-touch-icon.png'), path.join(OUT, '..', 'apple-touch-icon.png'));
+  await copyFile(path.join(SRC, 'brand/pabepabe-favicon.png'), path.join(OUT, '..', 'pabepabe-favicon.png'));
 }
 
 /* Intrinsic dimensions for every generated asset, keyed by
