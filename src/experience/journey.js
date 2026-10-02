@@ -107,6 +107,8 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     master: $('[data-door-master]'),
     leaf: $('[data-door-leaf]'),
     hardware: $('[data-door-hardware]'),
+    paintedLock: $('[data-door-painted-lock]'),
+    paintedLatch: $('[data-door-painted-latch]'),
     knobHit: $('[data-enter]'),
     hint: $('[data-hint]'),
     hintTurn: $('[data-hint-turn]'),
@@ -175,6 +177,9 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     if (!film) film = new FilmSlot(el.film, filmConfig, { mobile });
 
     const s = { ...comp.segments };
+    /* Door length stays the config value. The beats after it are not given
+       scroll: the opened door meets the shop, and the long hall stays retired. */
+    for (const k of BEAT_ORDER) if (k !== 'door') s[k] = 0;
     const total = BEAT_ORDER.reduce((n, k) => n + (s[k] || 0), 0);
     let acc = 0;
     seg = {};
@@ -212,6 +217,25 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       height: `${hwS}px`,
       left: `${hwX - hwS / 2}px`,
       top: `${hwY - hwS / 2}px`,
+    });
+    const lockD = (DOOR.paintedLock.r * 2 / view.w) * cover.w;
+    const lockX = viewX(DOOR.paintedLock.x, view) * cover.w;
+    const lockY = DOOR.paintedLock.y * cover.h;
+    Object.assign(el.paintedLock.style, {
+      width: `${lockD}px`,
+      height: `${lockD}px`,
+      left: `${lockX - lockD / 2}px`,
+      top: `${lockY - lockD / 2}px`,
+    });
+    const latchW = (DOOR.paintedLatch.w / view.w) * cover.w;
+    const latchH = DOOR.paintedLatch.h * cover.h;
+    const latchX = viewX(DOOR.paintedLatch.x, view) * cover.w;
+    const latchY = DOOR.paintedLatch.y * cover.h;
+    Object.assign(el.paintedLatch.style, {
+      width: `${latchW}px`,
+      height: `${latchH}px`,
+      left: `${latchX - latchW / 2}px`,
+      top: `${latchY - latchH / 2}px`,
     });
 
     if (rebuild) buildWorld();
@@ -306,6 +330,12 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       const twist = state === 'closed' ? knobHover : 0;
       el.hardware.style.transform = `rotateY(${turn.toFixed(2)}deg) rotate(${twist.toFixed(2)}deg)`;
       el.hardware.style.opacity = (beat === 'door' ? hardwareOpacity(td) : 0).toFixed(3);
+      if (el.paintedLock) {
+        const lockLeft = parseFloat(el.paintedLock.style.left) || 0;
+        const lockTop = parseFloat(el.paintedLock.style.top) || 0;
+        el.paintedLock.style.transformOrigin = `${(hingeDoorX - lockLeft).toFixed(1)}px ${(cover.h / 2 - lockTop).toFixed(1)}px`;
+        el.paintedLock.style.transform = `rotateY(${turn.toFixed(2)}deg)`;
+      }
     }
     if (doorVisible) {
       const s = 1 / dzDoor;
@@ -760,6 +790,25 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     Object.assign(el.hardware.style, {
       left: anchorX, top: anchorY, width: `${hw}px`, height: `${hw}px`,
       transform: 'translate(-50%, -50%)', opacity: '1',
+    });
+    const lock = imgW * DOOR.paintedLock.r * 2 * scale;
+    Object.assign(el.paintedLock.style, {
+      left: `${(DOOR.paintedLock.x * 100).toFixed(2)}%`,
+      top: `${(DOOR.paintedLock.y * 100).toFixed(2)}%`,
+      width: `${lock}px`,
+      height: `${lock}px`,
+      transform: 'translate(-50%, -50%)',
+    });
+    const latchW = imgW * DOOR.paintedLatch.w * scale;
+    const latchH = imgH * DOOR.paintedLatch.h * scale;
+    const ox = (DOOR.hardwareAnchor.x) * sw;
+    const oy = (DOOR.hardwareAnchor.y) * sh;
+    Object.assign(el.paintedLatch.style, {
+      left: `${ox + (DOOR.paintedLatch.x - DOOR.hardwareAnchor.x) * imgW * scale - latchW / 2}px`,
+      top: `${oy + (DOOR.paintedLatch.y - DOOR.hardwareAnchor.y) * imgH * scale - latchH / 2}px`,
+      width: `${latchW}px`,
+      height: `${latchH}px`,
+      transform: 'none',
     });
     el.leaf.style.transform = 'none';
   }

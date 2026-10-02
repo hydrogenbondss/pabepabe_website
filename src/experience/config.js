@@ -17,7 +17,12 @@ export const DOOR = {
   leaf: '/assets/world/door-leaf.webp',
   hardware: '/assets/cutouts/knob-hardware-hires.png',
   aspect: 2752 / 1536,
-  hardwareAnchor: { x: 0.5069, y: 0.4949, size: 0.0356 },
+  /* Centre of the painted keyhole on the leaf. size stays the native 98px clasp. */
+  hardwareAnchor: { x: 0.5340, y: 0.5232, size: 0.0356 },
+  /* The painted keyhole sits under the clasp. No disc — the metal covers it. */
+  paintedLock: { x: 0.5340, y: 0.5232, r: 0 },
+  /* The latch that sticks into the gold jamb. Hidden so the clasp is the only lock. */
+  paintedLatch: { x: 0.5914, y: 0.5143, w: 0.0040, h: 0.0234 },
   hinge: { x: 0.4281, y: 0.5 },
   aim: { x: 0.597, y: 0.5 },
   mobileView: { x: 0.32, w: 0.40 },

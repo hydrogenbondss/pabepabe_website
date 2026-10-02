@@ -18,7 +18,7 @@ function rowProducts(products) {
 
 function render() {
   viewAll?.setAttribute('aria-pressed', String(showAll));
-  root.innerHTML = seriesWithProducts().map(s => html`
+  root.innerHTML = seriesWithProducts().filter(s => rowProducts(s.products).length).map(s => html`
   <section class="series-block" id="${s.id}" aria-labelledby="series-${s.id}">
     <div class="series-block__text">
       <h2 class="serif" id="series-${s.id}">${s.name}</h2>

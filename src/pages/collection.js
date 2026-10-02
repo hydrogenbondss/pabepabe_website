@@ -70,10 +70,11 @@ function renderHead() {
 function renderControls() {
   const counts = Object.fromEntries(seriesWithProducts().map(s => [s.id, forShopGrid(s.products, { all: state.all }).length]));
   const shown = forShopGrid(PRODUCTS, { all: state.all }).length;
+  const families = seriesWithProducts().filter(s => counts[s.id] > 0);
   $('[data-view-all]')?.setAttribute('aria-pressed', String(state.all));
   $('[data-series-chips]').innerHTML = [
     html`<button class="chip" type="button" data-series="" aria-pressed="${!state.series.length}">All<sup>${shown}</sup></button>`,
-    ...seriesWithProducts().map(s => html`<button class="chip" type="button" data-series="${s.id}" aria-pressed="${state.series.includes(s.id)}">${s.name}<sup>${counts[s.id]}</sup></button>`),
+    ...families.map(s => html`<button class="chip" type="button" data-series="${s.id}" aria-pressed="${state.series.includes(s.id)}">${s.name}<sup>${counts[s.id]}</sup></button>`),
   ].join('');
   $('[data-price-chips]').innerHTML = PRICE_BANDS.map(b =>
     html`<button class="chip" type="button" data-price="${b.id}" aria-pressed="${state.price.includes(b.id)}">${b.label}</button>`).join('');

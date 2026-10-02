@@ -1,7 +1,7 @@
 import '../app/main.js';
 import { getProduct, related, catalogMeta, galleryForVariant } from '../lib/catalog.js';
 import { renderCard, stateLabel } from '../components/card.js';
-import { orbitMarkup, startStars } from '../components/star.js';
+import { startStars } from '../components/star.js';
 import { addAndOpen } from '../app/cart-drawer.js';
 import { formatPrice, html, raw } from '../lib/format.js';
 import { SITE } from '../data/site.js';
@@ -42,7 +42,6 @@ function frame(img, i, p) {
       <img src="${img.src}" srcset="${img.srcset}" sizes="${i === 0 ? '(max-width: 900px) 88vw, 58vw' : '(max-width: 900px) 88vw, 29vw'}" width="${img.w}" height="${img.h}"
         alt="${i === 0 ? `${p.name}` : `${p.name}, view ${i + 1}`}" ${raw(i === 0 ? 'fetchpriority="high"' : 'loading="lazy"')} decoding="async">
       <figcaption class="pdp__frame-label mono">${FRAME_LABEL[img.kind] ?? ''} — ${String(i + 1).padStart(2, '0')}</figcaption>
-      ${raw(i === 0 && p.notable ? orbitMarkup(p.id) : '')}
     </figure>`;
 }
 
@@ -151,7 +150,6 @@ function render(p) {
     gallery.innerHTML = galleryMarkup(next, p);
     main.querySelector('[data-dashes]').innerHTML = dashMarkup(next);
     gallery.scrollLeft = 0;
-    startStars(gallery);
   }
 
   function select(variant) {
@@ -192,8 +190,6 @@ function render(p) {
   const buybar = main.querySelector('[data-buybar]');
   new IntersectionObserver(([entry]) => buybar.classList.toggle('is-on', !entry.isIntersecting && entry.boundingClientRect.top < 0))
     .observe(main.querySelector('[data-buy]'));
-
-  startStars(main);
 }
 
 function renderRelated(p) {

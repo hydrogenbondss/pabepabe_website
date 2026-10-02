@@ -193,11 +193,10 @@ html:not(.js) .film { display: none; }
 .journey[data-beat='rupture'] .seq__note { color: #3a342c; }
 
 .proxy { position: absolute; margin: 0; opacity: 0; visibility: hidden; pointer-events: none; }
-.proxy__mass { position: absolute; inset: 0; background: #c9beae; }
-.proxy__shadow {
-  position: absolute; left: 48%; bottom: -4%; width: 78%; height: 8%;
-  background: rgba(6, 4, 3, .62); transform: skewX(-22deg); pointer-events: none;
-}
+/* No painted stand-in on the entrance. The mass was a beige slab and the
+   shadow a hard black bar, and they sat on top of the door. */
+.proxy__mass,
+.proxy__shadow { display: none; }
 .proxy__cap {
   position: absolute; left: 112%; top: 0; display: grid; gap: 2px;
   color: #f5efdd; font-size: 9.5px; letter-spacing: .04em; white-space: nowrap;
@@ -223,10 +222,13 @@ html:not(.js) .film { display: none; }
 .journey[data-beat='coexist'] .scene .proxy[data-proxy='mini'],
 .journey[data-beat='rupture'] .scene .proxy[data-proxy='croc'] { opacity: 1; visibility: visible; }
 
-/* Hard shadow, same direction on every mass: key is camera-left, shadow falls right. */
-.proxy__mass { box-shadow: 2.2vw 1.1vw 0 rgba(8, 6, 4, .5); }
-.proxy[data-proxy='line'] .proxy__mass { box-shadow: 1.4vw 0.7vw 0 rgba(8, 6, 4, .45); }
-.proxy[data-proxy='croc'] .proxy__mass { box-shadow: 2vw 1vw 0 rgba(92, 84, 72, .4); }
+/* The proxy room, its caption, and the hall line are not what opens onto the shop. */
+.seq,
+.hold-frame,
+.shop-open__dock,
+.seq__note,
+.story-overlay--hall { display: none !important; }
+
 
 .hold-frame {
   position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden;

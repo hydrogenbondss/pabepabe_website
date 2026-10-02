@@ -31,6 +31,16 @@
   will-change: transform;
 }
 
+.unified-door__painted-lock,
+.unified-door__painted-latch {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+/* The clasp covers the painted keyhole. No disc on the wood, no patch on the sky. */
+.unified-door__painted-lock,
+.unified-door__painted-latch { display: none; }
+
 .unified-door__hardware {
   position: absolute;
   z-index: 3;

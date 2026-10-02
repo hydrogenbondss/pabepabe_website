@@ -136,7 +136,7 @@ describe('colour galleries', () => {
     const shots = name => galleryForVariant(p, p.variants.find(v => v.name === name)).map(img => img.ref);
     const black = shots('Black');
     const brown = shots('Aged Brown');
-    expect(black).toEqual(['3', '0']);
+    expect(black).toEqual(['3', '0', 'body/knob-bag-large-b']);
     expect(brown).toEqual(['8']);
     expect(shots('Suede Brown')).toEqual(['10']);
     expect(shots('Black + Canvas')).toEqual(['9']);

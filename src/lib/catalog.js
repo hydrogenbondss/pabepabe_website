@@ -98,8 +98,23 @@ export function coloursFromFilename(ref, variantNames) {
   return specific.length === 1 ? [specific[0].name] : [];
 }
 
+/**
+ * On-model photographs. The colour is the variant the picture shows.
+ * Other body files stay untagged and stay out of multi-colour galleries.
+ */
+const MODEL_FRAME_COLOUR = {
+  'body/knob-bag-large-b': 'Black',
+  'body/knob-bag-small-b': 'Suede Brown',
+  'body/ocarina-bag-b': 'White',
+  'body/lyre-bag-b': 'White',
+  'body/socket-boston-large-b': 'Gray',
+  'body/socket-boston-small-b': 'Gray',
+};
+
 /** Colour from Shopify variant image lists, then from the filename. Nothing else. */
 function imageColour(ref, snapImg, variants) {
+  const model = MODEL_FRAME_COLOUR[ref];
+  if (model && variants.some(v => v.name === model)) return { colors: [model], neutral: false };
   const linked = new Set();
   const nameById = new Map(variants.map(v => [v.id, v.name]));
   for (const id of snapImg?.variantIds ?? []) {

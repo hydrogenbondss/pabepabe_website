@@ -30,15 +30,18 @@ document.querySelector('[data-home-new]').innerHTML = newest.map((p, i) => rende
 document.querySelector('[data-home-notable]').innerHTML = forShopGrid(notableProducts())
   .map((p, i) => renderCard(p, { index: i, sizes: '(max-width: 760px) 50vw, 33vw' })).join('');
 
-document.querySelector('[data-home-series]').innerHTML = seriesWithProducts().map((s, i) => {
-  const img = assetImage(s.world) ?? s.products[0].images.card[0];
+document.querySelector('[data-home-series]').innerHTML = seriesWithProducts()
+  .map(s => ({ ...s, visible: forShopGrid(s.products) }))
+  .filter(s => s.visible.length)
+  .map((s, i) => {
+  const img = assetImage(s.world) ?? s.visible[0].images.card[0];
   return html`
     <li>
       <a class="series-row" href="/collection.html?series=${s.id}">
         <span class="mono series-row__n">${String(i + 1).padStart(2, '0')}</span>
         <span class="series-row__name">${s.name}</span>
         <span class="serif series-row__line">${s.line}</span>
-        <span class="mono series-row__count">${s.products.length} object${s.products.length === 1 ? '' : 's'}</span>
+        <span class="mono series-row__count">${s.visible.length} object${s.visible.length === 1 ? '' : 's'}</span>
         <span class="series-row__img" aria-hidden="true"><img src="${img.src.replace('-1200', '-600').replace('-1600', '-800')}" alt="" width="${img.w}" height="${img.h}" loading="lazy"></span>
       </a>
     </li>`;
