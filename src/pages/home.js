@@ -7,7 +7,6 @@ import '../styles/home.css';
 /* Query keeps this copy in the homepage bundle after journey.css and home.css.
    The shared import in main.js is deduped into the earlier chunk. */
 import '../styles/commerce-brand-overrides.css?home';
-import '../styles/shop-chat.css?home';
 import { PRODUCTS, getProduct, notableProducts, seriesWithProducts, collectionsWithProducts, forShopGrid } from '../lib/catalog.js';
 import { renderCard } from '../components/card.js';
 import { startStars } from '../components/star.js';
