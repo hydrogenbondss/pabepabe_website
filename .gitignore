@@ -6,6 +6,10 @@ node_modules/
 artifacts/
 dist/
 build/
+# Large Runway review PNGs. They are history in 7ce2b5d.
+# Do not force-add them or copy them into public/.
+# REVIEW.md and contact-sheet.webp are the only review files that stay tracked.
+build/runway-image-review/*.png
 scripts/__pycache__/
 test-results/
 playwright-report/

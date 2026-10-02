@@ -17,7 +17,8 @@ export const DOOR = {
   leaf: '/assets/world/door-leaf.webp',
   hardware: '/assets/cutouts/knob-hardware-hires.png',
   hardwareProvisional: true,
-  /* Manifest only. Nothing reads these. The 98px crop stays until a real macro exists. */
+  /* True while public/assets/cutouts/knob-hardware-hires.png is the 98px crop.
+     The visitor UI does not announce it. Dev consoles and the image data attribute may. */
   hardwareStatus: 'provisional-source-crop',
   hardwareSource: 'official KNOB product photography',
   hardwareRequiredMinimum: 2048,

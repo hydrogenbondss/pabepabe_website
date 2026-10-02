@@ -2,125 +2,130 @@
 
 Human approval is still required. Nothing in this folder replaces a live plate.
 
-Checkpoint: `50fa1339374b07f47cfe79678f37109ff2c46c49` on `cursor/s-tier-pabepabe`  
-Message: `feat: restore reachable journey and commerce composition`  
-Production files `public/assets/world/door-master.webp` and `door-leaf.webp` are unchanged from that commit.
+The large candidate PNGs were recorded in `7ce2b5d` (`Add runway review candidates, not the live door plates.`). They are no longer tracked on this branch. `build/` ignores them. This file and `contact-sheet.webp` stay tracked so the review can be read without shipping multi-megabyte plates. Do not copy any candidate into `public/` or `dist/`.
 
-Preview: `http://127.0.0.1:4180/` was not listening. Ports 4173 and 4174 were left running. No new server was started. Review was done by opening the PNGs.
+Production files `public/assets/world/door-master.webp` and `door-leaf.webp` are unchanged. `public/assets/cutouts/knob-hardware-hires.png` is still 98×98.
 
-Runway credits: 1637 before, 1457 after. Nine image generations. No video. No credit purchase.
+Preview of the candidates was done from the PNGs. No new Runway generation was made for this note.
 
-All plates are 2752×1536 (16:9). Palette checks below are sampled pixels, not a full grade.
+All original plates are 2752×1536 (16:9). `contact-sheet.webp` is a lightweight recompress of the contact sheet (about 16KB) for the index. The full PNGs remain in commit `7ce2b5d`.
 
-## door-master-candidate-01.png — PASS
+## Approval checklist
+
+Every item stays unchecked until a human approves the real production file. See `docs/ASSET-APPROVAL.md`.
+
+- [ ] door master approved by human
+- [ ] leaf derived from same camera/geometry
+- [ ] fixed jamb matches master camera
+- [ ] hardware source-accurate macro supplied
+- [ ] mobile crop approved
+- [ ] hallway plate approved
+- [ ] match plate contains no invented product
+- [ ] production WebP/AVIF derivatives generated
+- [ ] desktop and mobile screenshots reviewed
+
+## Verdicts
+
+- door-master-candidate-01: reference direction only, not approved for production. Conventional, slightly plastic.
+- door-leaf-candidate-02: correct extraction type, edge fringe must be fixed before any production use. Not approved.
+- door-leaf-candidate-01: rejected, different door.
+- both jambs: rejected, camera does not match.
+- hallway-candidate-02: plate reference only, not approved. Bright left slit competes with the product path.
+- hallway-candidate-01: rejected. Infinite nested portal, more than two thresholds.
+- both match plates: rejected (invented bag / person).
+- commerce-bridge-candidate-01: empty compositing test only, diagonal wedge is not the final bridge.
+- commerce-bridge-candidate-02: rejected. Invented black envelope clutch.
+
+## door-master-candidate-01.png — not approved
 
 - Prompt: A
 - Pixels: 2752×1536 RGB
 - Layer: closed/ajar threshold master
-- Acceptable: one charcoal timber door in a night void, two-panel moulding, a narrow warm opening, a few stars, a floor shadow, no lock, no text, no moon, no stairs, no cone, no sphere. Night sample near #0B1627, door charcoal, opening warm cream.
-- Not acceptable: the render is smooth and slightly plastic, and the corridor is a conventional hall rather than a strongly impossible proportion.
-- Verdict: PASS. No hardware to mask.
+- Notes: one charcoal timber door in a night void, two-panel moulding, a narrow warm opening, a few stars, a floor shadow, no lock, no text, no moon, no stairs, no cone, no sphere. Night sample near #0B1627, door charcoal, opening warm cream. The render is smooth and slightly plastic, and the corridor is a conventional hall.
+- Verdict: reference direction only, not approved for production. Conventional, slightly plastic.
 
-## door-leaf-candidate-01.png — FAIL
+## door-leaf-candidate-01.png — rejected
 
 - Prompt: B, with the master as a reference
 - Pixels: 2752×1536 RGB
 - Layer: intended moving leaf
-- Acceptable: nothing that can be composited
-- Not acceptable: this is a different door. It is frontal, the panel layout does not match the master, hinge knuckles are visible, and the checkerboard is painted into an RGB file. There is no alpha channel.
-- Verdict: FAIL. Do not treat this as the same door.
+- Notes: this is a different door. It is frontal, the panel layout does not match the master, hinge knuckles are visible, and the checkerboard is painted into an RGB file. There is no alpha channel.
+- Verdict: rejected, different door.
 
-## door-leaf-candidate-02.png — PASS
+## door-leaf-candidate-02.png — not approved
 
 - Prompt: local cut of door-master-candidate-01, not a second generation
 - Pixels: 2752×1536 RGBA
 - Layer: moving leaf, same frame as the master
-- Acceptable: the timber slab only, same two-panel moulding and camera as the master, real transparency around it, warm opening edge kept, floor shadow left out, no lock.
-- Not acceptable: the edge is a mask, so a one-pixel fringe is possible. It is not an independent photograph.
-- Verdict: PASS for review. Use this leaf, not candidate 01.
+- Notes: the timber slab only, same two-panel moulding and camera as the master, real transparency around it. The edge is a mask, so a fringe must be fixed before any production use.
+- Verdict: correct extraction type, edge fringe must be fixed before any production use. Not approved.
 
-## door-jamb-candidate-01.png — FAIL
+## door-jamb-candidate-01.png — rejected
 
 - Prompt: C, with the master as a reference
 - Pixels: 2752×1536 RGB
 - Layer: intended fixed reveal behind the leaf
-- Acceptable: night blue on the left, warm cream corridor, dark wood jamb, no lock, no text, no people.
-- Not acceptable: the camera is a different, tighter view than the master. It will not sit behind the master leaf.
-- Verdict: FAIL. Best of the two jamb fails, which is why it is on the contact sheet.
+- Notes: night blue on the left, warm cream corridor, dark wood jamb. The camera is a different, tighter view than the master.
+- Verdict: rejected, camera does not match.
 
-## door-jamb-candidate-02.png — FAIL
+## door-jamb-candidate-02.png — rejected
 
 - Prompt: local removal of the leaf from the master
 - Pixels: 2752×1536 RGB
 - Layer: attempted fixed reveal in the master camera
-- Acceptable: the warm opening and the right jamb stay in the master's frame, and there is no lock.
-- Not acceptable: the hole where the leaf was is still a visible lighter rectangle, and the floor shadow is smeared.
-- Verdict: FAIL.
+- Notes: the hole where the leaf was is still a visible lighter rectangle, and the floor shadow is smeared. It does not match the master camera as a finished jamb.
+- Verdict: rejected, camera does not match.
 
-## hallway-candidate-01.png — FAIL
+## hallway-candidate-01.png — rejected
 
 - Prompt: D
 - Pixels: 2752×1536 RGB
-- Layer: gallery corridor
-- Acceptable: night blue, a central lane, no people, no products, no text.
-- Not acceptable: it is an infinite nested portal with a glowing arch. That is the generic corridor the negative list rejects, and there are more than two thresholds.
-- Verdict: FAIL.
+- Notes: infinite nested portal with a glowing arch. More than two thresholds.
+- Verdict: rejected.
 
-## hallway-candidate-02.png — PASS
+## hallway-candidate-02.png — not approved
 
 - Prompt: D, regenerated once with a stronger avoid line
 - Pixels: 2752×1536 RGB
-- Layer: gallery corridor / travel lane
-- Acceptable: one warm slot of light, two nested thresholds, a floor that rises slightly, hairline marks, an empty central lane, no people, no products, no moon, no stairs. Wall sample near #152038.
-- Not acceptable: the floor has a mild sheen, and the left wall has a bright vertical slit.
-- Verdict: PASS.
+- Notes: one warm slot of light, two nested thresholds, a floor that rises slightly, an empty central lane. The left wall has a bright vertical slit that competes with the product path.
+- Verdict: plate reference only, not approved. Bright left slit competes with the product path.
 
-## match-plate-candidate-01.png — FAIL
+## match-plate-candidate-01.png — rejected
 
 - Prompt: E
 - Pixels: 2752×1536 RGB
-- Layer: campaign first frame / match cut
-- Acceptable: low camera, night corridor, warm opening, no text.
-- Not acceptable: Runway invented a boxy tote with one handle and a spout. That is a new bag, not an empty lane for the real KNOB Mini.
-- Verdict: FAIL. Best of the two match fails. Shown on the contact sheet so the invented bag is visible.
+- Notes: Runway invented a boxy tote with one handle and a spout.
+- Verdict: rejected (invented bag).
 
-## match-plate-candidate-02.png — FAIL
+## match-plate-candidate-02.png — rejected
 
 - Prompt: E, regenerated once with a stronger empty-lane avoid line
 - Pixels: 2752×1536 RGB
-- Layer: campaign first frame / match cut
-- Acceptable: the blue corridor and warm side light are in palette. Wall sample near #0D1A34.
-- Not acceptable: a person-like figure with outstretched arms, motion blur, and a floor shadow. No empty lane.
-- Verdict: FAIL. Both match slots are used. No third generation.
+- Notes: a person-like figure with outstretched arms, motion blur, and a floor shadow.
+- Verdict: rejected (invented person).
 
-## commerce-bridge-candidate-01.png — PASS
+## commerce-bridge-candidate-01.png — not approved
 
 - Prompt: F
 - Pixels: 2752×1536 RGB
-- Layer: sweep surface plus night-blue band, for a later product cutout
-- Acceptable: no bag, no text, no buttons, a flat warm ground, one soft contact shadow, a night-blue band. Band sample near #132859.
-- Not acceptable: the band is a flat diagonal wedge, not a receding room. The sweep sample is about #CCCBC6, darker than Sweep #F5F4F2.
-- Verdict: PASS under the empty-sweep rule. A human can still reject the wedge.
+- Notes: no bag, no text, no buttons, a flat warm ground, one soft contact shadow, a night-blue band. The band is a flat diagonal wedge, not a receding room.
+- Verdict: empty compositing test only, diagonal wedge is not the final bridge.
 
-## commerce-bridge-candidate-02.png — FAIL
+## commerce-bridge-candidate-02.png — rejected
 
 - Prompt: F, regenerated once with a stronger avoid line
 - Pixels: 2752×1536 RGB
-- Layer: sweep plus architectural band
-- Acceptable: the blue blocks do recede, and the ground is warm.
-- Not acceptable: Runway drew a new black envelope clutch. A newly designed bag is a fail.
-- Verdict: FAIL. Both commerce slots are used.
+- Notes: Runway drew a new black envelope clutch.
+- Verdict: rejected.
 
-## contact-sheet.png
+## contact-sheet.webp
 
-2320×1010. One tile per slot: the pass where there is one, otherwise the best fail. The leaf tile is the RGBA cut placed on Deep Night so the transparency is visible. The file on disk is still transparent.
+Lightweight contact sheet kept in the index. One tile per slot from the original `contact-sheet.png` in `7ce2b5d`. The large PNG is no longer tracked.
 
 ## Hardware
 
-`public/assets/cutouts/knob-hardware-hires.png` is still 98×98. It was not upscaled, renamed, or replaced.
+`public/assets/cutouts/knob-hardware-hires.png` is still 98×98. It was not upscaled, renamed, or replaced. No clasp was generated. No 2048 file was written into `public/`.
 
-Official product files in the repo are too small to yield a clean 2048 clasp. The largest cutout checked, `assets-src/cutouts/knob-large.png`, is 760×1427, and the metal cluster on it is on the order of a couple of hundred pixels, including highlights that are not the clasp. `public/assets/products/knob-bag-large` and `knob-mini` are not in this repo. No fake 2048 was written into `public/`.
+Official product files in the repo are too small to yield a clean 2048 clasp. The largest cutout checked, `assets-src/cutouts/knob-large.png`, is 760×1427. Published KNOB frames top out at 1200px on the long side and are full-product photographs, not a clasp macro. `src/experience/config.js` keeps `hardwareProvisional: true` and `hardwareStatus: 'provisional-source-crop'`.
 
-`src/experience/config.js` now has unread fields only: `hardwareStatus: 'provisional-source-crop'`, `hardwareSource: 'official KNOB product photography'`, `hardwareRequiredMinimum: 2048`. Anchors were not moved. Tests still pass (49). This config edit is not in the checkpoint commit.
-
-Dependency: a dedicated macro photograph or render of the real KNOB clasp. Do not ship the 98px crop as final hardware.
+Dependency: a dedicated macro photograph or render of the real KNOB clasp, at least 2048px on the measured edge. Do not ship the 98px crop as final hardware.

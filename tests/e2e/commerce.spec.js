@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
-import snapshot from '../../src/data/catalog.snapshot.json' with { type: 'json' };
-import { GRID_LATER } from '../../src/lib/catalog.js';
+import { readCatalogSnapshot, readGridLater } from './helpers/catalog-fixture.js';
+
+const snapshot = readCatalogSnapshot();
+const GRID_LATER = readGridLater();
 
 const HANDLES = snapshot.products.map(p => p.handle);
 const VISIBLE = HANDLES.filter(id => !GRID_LATER.has(id)).length;

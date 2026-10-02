@@ -93,6 +93,9 @@ function placeFit(fit, w, h, cam) {
 }
 
 export function initJourney({ root, film: filmConfig, product, onShop }) {
+  if (import.meta.env.DEV && DOOR.hardwareProvisional) {
+    console.info('Hardware remains the provisional 98px source crop.');
+  }
   const html = document.documentElement;
   const stage = root.querySelector('[data-stage]');
   const $ = s => root.querySelector(s);

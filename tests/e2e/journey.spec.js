@@ -1,4 +1,7 @@
 import { test, expect } from '@playwright/test';
+import { readDoorConfig } from './helpers/door-config.js';
+
+const DOOR = readDoorConfig();
 
 async function goToProgress(page, p) {
   await page.evaluate(v => window.__journey.jump(v), p);
@@ -199,11 +202,15 @@ test.describe('unified door', () => {
     }));
     expect(hardwareBox.attrW).toBe(hardwareBox.w);
     expect(hardwareBox.attrH).toBe(hardwareBox.h);
-    expect(hardwareBox).toEqual({ w: 98, h: 98, attrW: 98, attrH: 98 });
-    test.info().annotations.push({
-      type: 'blocker',
-      description: 'Hardware is still the 98×98 temporary file, not a 2048 macro.',
-    });
+    if (DOOR.hardwareProvisional) {
+      expect(hardwareBox.w).toBe(98);
+      test.info().annotations.push({
+        type: 'blocker',
+        description: 'Hardware remains the provisional 98px source crop.',
+      });
+    } else {
+      expect(hardwareBox.w).toBeGreaterThanOrEqual(2048);
+    }
     await expect(page.locator('[data-enter]')).toBeVisible();
 
     const segs = await page.evaluate(() => window.__journey.segments.door);
