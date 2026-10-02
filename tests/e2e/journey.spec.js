@@ -51,8 +51,7 @@ test.describe('homepage journey', () => {
     await expect(page.locator('[data-flight-cutout]')).toBeVisible();
     await expect(page.locator('[data-door]')).toBeHidden();
     await expect(page.locator('[data-film]')).toBeHidden();
-    expect(await page.locator('.proxy').count()).toBeGreaterThan(0);
-    for (const proxy of await page.locator('.proxy').all()) await expect(proxy).toBeHidden();
+    expect(await page.locator('.proxy, .seq, .hold-frame').count()).toBe(0);
 
     await mid('match');
     await expect(page.locator('[data-journey]')).toHaveAttribute('data-transition-state', 'match');

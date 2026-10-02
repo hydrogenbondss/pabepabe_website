@@ -58,40 +58,6 @@ function awayFrom(q, u, probe) {
   return hinge(q, u, 10).transformPoint(new DOMPoint(probe.x, probe.y, 0)).z < 0 ? 1 : -1;
 }
 
-/* Plate anchors match scripts/build-room-plate.py. Scale origin is a point on that plate. */
-const PLATE = { w: 2400, h: 1350 };
-const CAM = {
-  door: { s: 1.02, ox: 42, oy: 58 },
-  object: { s: 1.16, ox: 32, oy: 62 },
-  line: { s: 1.1, ox: 58, oy: 44 },
-  scale: { s: 1.32, ox: 74, oy: 56 },
-  rupture: { s: 1, ox: 50, oy: 50 },
-  coexist: { s: 1, ox: 48, oy: 58 },
-  hold: { s: 1.16, ox: 32, oy: 62 },
-  exit: { s: 1.16, ox: 32, oy: 62 },
-};
-
-function coverBox(w, h) {
-  const aspect = PLATE.w / PLATE.h;
-  const fw = Math.max(w, 1);
-  const fh = Math.max(h, 1);
-  let pw, ph;
-  if (fw / fh > aspect) { pw = fw; ph = fw / aspect; }
-  else { ph = fh; pw = fh * aspect; }
-  return { width: pw, height: ph, left: (fw - pw) / 2, top: (fh - ph) / 2 };
-}
-
-function placeFit(fit, w, h, cam) {
-  if (!fit || w < 2 || h < 2 || !cam) return;
-  const box = coverBox(w, h);
-  fit.style.width = `${box.width.toFixed(1)}px`;
-  fit.style.height = `${box.height.toFixed(1)}px`;
-  fit.style.left = `${box.left.toFixed(1)}px`;
-  fit.style.top = `${box.top.toFixed(1)}px`;
-  fit.style.transformOrigin = `${cam.ox} ${cam.oy}`;
-  fit.style.transform = `scale(${cam.s.toFixed(4)})`;
-}
-
 export function initJourney({ root, film: filmConfig, product, onShop }) {
   if (import.meta.env.DEV && DOOR.hardwareProvisional) {
     console.info('Hardware remains the provisional 98px source crop.');
@@ -122,10 +88,6 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     knobMini: $('[data-flight-cutout]'),
     film: $('[data-film]'),
     filmFrame: $('[data-film-frame]'),
-    seq: $('[data-sequence]'),
-    seqFit: $('[data-seq-fit]'),
-    hold: $('[data-hold-frame]'),
-    holdFit: $('[data-hold-fit]'),
   };
   el.shade = document.createElement('div');
   el.shade.className = 'scene__shade';
@@ -283,28 +245,6 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     return p >= 0.999 ? BEAT_ORDER[BEAT_ORDER.length - 1] : id;
   }
 
-  /* Door rushes forward into the room. Later beats hold. The hold settles, then stays. */
-  function sequenceCamera(p, beat) {
-    const leg = {
-      door: ['door', 'object', 0.28, 1],
-      object: ['object', 'object', 0, 1],
-      line: ['line', 'line', 0, 1],
-      scale: ['scale', 'scale', 0, 1],
-      rupture: ['rupture', 'rupture', 0, 1],
-      coexist: ['coexist', 'coexist', 0, 1],
-      hold: ['coexist', 'hold', 0, 0.28],
-      exit: ['hold', 'hold', 0, 1],
-    }[beat];
-    const [from, to, a, b] = leg;
-    const u = smooth(range(range(p, ...seg[beat]), a, b));
-    const A = CAM[from], B = CAM[to];
-    return {
-      s: lerp(A.s, B.s, u),
-      ox: `${lerp(A.ox, B.ox, u).toFixed(2)}%`,
-      oy: `${lerp(A.oy, B.oy, u).toFixed(2)}%`,
-    };
-  }
-
   function flightPose(u) {
     const lift = smooth(range(u, 0, 0.38));
     const lead = smooth(range(u, 0.38, 0.79));
@@ -436,7 +376,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     el.hintTurn.style.transform = `rotate(${(-50 * smooth(range(td, 0, 0.06))).toFixed(1)}deg)`;
     el.hintTurn.style.transformOrigin = '14px 14px';
 
-    /* Flight, match, film, commerce. The old proxy room stays out of the camera. */
+    /* Flight, match, film, commerce. */
     const reach = phone ? 0.62 : 0.72;
     if (el.filmFrame) el.filmFrame.style.setProperty('--match-w', `${(reach * 100).toFixed(2)}%`);
     if (beat === 'flight') {
@@ -714,7 +654,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   }
 
   /* The hold shrinks onto the shop dock. Scroll back runs the same curve. */
-  function renderExitDock(tx, cam) {
+  function renderExitDock(tx) {
     const frame = el.filmFrame;
     const exit = filmConfig.exit || {};
     const prepareAt = exit.prepareAt ?? 0.08;
@@ -731,8 +671,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
 
     const view = viewportRect();
     const dockR = rectInStage(dock, stage);
-    const fitHold = (rect) => { if (rect && el.holdFit && cam) placeFit(el.holdFit, rect.width, rect.height, cam); };
-    const holdFull = () => { if (view) { applyRect(frame, view); fitHold(view); } };
+    const holdFull = () => { if (view) applyRect(frame, view); };
 
     if (frame.dataset.dockState === 'handoff') {
       frame.style.visibility = 'hidden';
@@ -753,7 +692,6 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     rect.width = Math.max(minW, rect.width);
     rect.height = Math.max(minH, rect.height);
     if (!applyRect(frame, rect)) holdFull();
-    else fitHold(rect);
   }
 
   function inspectExitDock() {
@@ -863,18 +801,6 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
 
   /* ---------- static (reduced motion) ---------- */
 
-  /* the settled empty place, as one composed still under the door */
-  function renderStill() {
-    const still = document.createElement('div');
-    still.className = 'journey__still';
-    still.setAttribute('aria-hidden', 'true');
-    if (el.seq) still.append(el.seq);
-    el.scene.after(still);
-    root.dataset.beat = 'hold';
-    root.dataset.act = 'hold';
-    placeFit(el.seqFit, vw, vh, { s: CAM.hold.s, ox: `${CAM.hold.ox}%`, oy: `${CAM.hold.oy}%` });
-  }
-
   /* Closed door, same master. The leaf does not swing. */
   function placeStaticDoor() {
     el.door.dataset.doorState = 'closed';
@@ -924,7 +850,6 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     shopOpen.style.marginTop = '';
     setHeaderOver(false);
     placeStaticDoor();
-    renderStill();
     el.film.hidden = false;
     el.film.style.visibility = 'visible';
     root.dataset.act = 'film';

@@ -69,14 +69,10 @@
   line-height: 1.45;
 }
 
-/* Stand-in plates stay quiet during the moving journey.
-   Reduced motion keeps the development-proxy label readable. */
-.proxy__cap,
-.seq__note,
+/* The development plate stays quiet until the film act. */
 .film__note {
   visibility: hidden;
 }
-.journey-static .seq__note,
 .journey-static .film__note,
 .journey[data-act='film'] .film__note { visibility: visible; }
 
