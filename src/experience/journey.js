@@ -815,14 +815,15 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   el.knobHit.addEventListener('pointerenter', () => { knobHover = -10; });
   el.knobHit.addEventListener('pointerleave', () => { knobHover = 0; });
   function enterFromKnob() {
-    scrollToProgress(seg.object[0] + (seg.object[1] - seg.object[0]) * 0.08);
+    jump(seg.object[0] + (seg.object[1] - seg.object[0]) * 0.08);
   }
   el.knobHit.addEventListener('click', enterFromKnob);
-  el.knobHit.addEventListener('keydown', (e) => {
-    if (e.key !== ' ' && e.key !== 'Spacebar') return;
+  window.addEventListener('keydown', (e) => {
+    if (document.activeElement !== el.knobHit) return;
+    if (e.key !== ' ' && e.key !== 'Spacebar' && e.code !== 'Space') return;
     e.preventDefault();
     enterFromKnob();
-  });
+  }, true);
   el.skip.addEventListener('click', e => {
     e.preventDefault();
     markSeen();
