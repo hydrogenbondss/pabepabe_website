@@ -7,6 +7,7 @@ import { PRODUCTS as OVERLAY } from '../data/products.js';
 import { SERIES, SERIES_BY_ID } from '../data/series.js';
 import { COLLECTIONS, COLLECTION_BY_ID } from '../data/collections.js';
 import { NOTABLE_IDS, MAX_NOTABLE } from '../data/merchandising.js';
+import { GRID_LATER_IDS } from '../data/grid-later.js';
 import { productImage, assetImage } from './media.js';
 import { formatPrice } from './format.js';
 
@@ -16,6 +17,29 @@ const NEW_WINDOW_DAYS = 200;
 
 const PREORDER_RE = /pre-?order|delivery after/i;
 const OPTION_NAMES = { color: 'Colour', colour: 'Colour', '顏色': 'Colour', hardware: 'Hardware' };
+const MONTHS = {
+  jan: 0, january: 0, feb: 1, february: 1, mar: 2, march: 2, apr: 3, april: 3,
+  may: 4, jun: 5, june: 5, jul: 6, july: 6, aug: 7, august: 7,
+  sep: 8, sept: 8, september: 8, oct: 9, october: 9, nov: 10, november: 10,
+  dec: 11, december: 11,
+};
+
+/**
+ * Keep a ship window only when its date is still today or later.
+ * A past date is dropped. An unreadable date is dropped. No replacement date is invented.
+ */
+export function futureShipWindow(shipWindow, now = new Date()) {
+  if (!shipWindow) return null;
+  const match = shipWindow.match(/(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)(?:\s+(\d{4}))?/i);
+  if (!match) return null;
+  const day = Number(match[1]);
+  const month = MONTHS[match[2].toLowerCase()];
+  if (month == null || day < 1 || day > 31) return null;
+  const year = match[3] ? Number(match[3]) : now.getFullYear();
+  const end = new Date(year, month, day);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return end >= today ? shipWindow : null;
+}
 
 function titleCase(s) {
   return s.replace(/[A-Za-z][A-Za-z']*/g, w => w[0].toUpperCase() + w.slice(1).toLowerCase());
@@ -53,7 +77,7 @@ function normaliseVariants(raw) {
       priceCents: v.priceCents,
       available: v.available,
       preorder: parsed.preorder && v.available,
-      shipWindow: parsed.shipWindow,
+      shipWindow: futureShipWindow(parsed.shipWindow),
       image: v.image,
       hidden: false,
     };
@@ -103,7 +127,6 @@ export function coloursFromFilename(ref, variantNames) {
  * Other body files stay untagged and stay out of multi-colour galleries.
  */
 const MODEL_FRAME_COLOUR = {
-  'body/knob-bag-large-b': 'Black',
   'body/knob-bag-small-b': 'Suede Brown',
   'body/ocarina-bag-b': 'White',
   'body/lyre-bag-b': 'White',
@@ -273,20 +296,22 @@ export const PRICE_BANDS = [
   { id: 'over-2500', label: 'Over HK$2,500', test: c => c > 250000 },
 ];
 
-/** Kept off the default shop grids until View all / Shop all. Still in search and on their own URLs. */
-export const GRID_LATER = new Set([
-  'scenario-tote',
-  'single-rainboot',
-  'ninja-rainboot-phone-bag',
-  'rainboot-earpod-mini-bag-exclusive-pink',
-  'socket-bag',
-  'socket-boston-large',
-  'socket-boston-small',
-]);
+/** Kept off the default shop grids until View all / Shop all. Direct product URLs stay. */
+export const GRID_LATER = new Set(GRID_LATER_IDS);
 
 export function forShopGrid(list, { all = false } = {}) {
   if (all) return list;
   return list.filter(p => !GRID_LATER.has(p.id));
+}
+
+/** True when the series has at least one object on the default shop grid. */
+export function seriesShownInShop(seriesId) {
+  return PRODUCTS.some(p => p.series.id === seriesId && !GRID_LATER.has(p.id));
+}
+
+/** True when the exhibition has at least one object on the default shop grid. */
+export function collectionShownInShop(collectionId) {
+  return PRODUCTS.some(p => p.collection.id === collectionId && !GRID_LATER.has(p.id));
 }
 
 /**
@@ -310,13 +335,16 @@ function normalise(s) {
 }
 
 const SYNONYMS = { boot: 'rainboot', door: 'knob', plug: 'socket', switch: 'on-off', music: 'sound', instrument: 'sound' };
+const SEARCH_LINE_SKIP = new Set(['a large bag for unfinished things']);
 
 export function searchProducts(query) {
   const terms = normalise(query).split(/\s+/).filter(Boolean);
   if (!terms.length) return [];
-  const scored = PRODUCTS.map(p => {
+  const scored = forShopGrid(PRODUCTS).map(p => {
     const collectionName = p.collection.named === false ? '' : p.collection.title;
-    const hay = normalise([p.name, p.series.name, collectionName, p.line, p.variants.map(v => v.name).join(' ')].join(' '));
+    const lineKey = normalise(p.line).replace(/\s+/g, ' ').trim();
+    const line = SEARCH_LINE_SKIP.has(lineKey) ? '' : p.line;
+    const hay = normalise([p.name, p.series.name, collectionName, line, p.variants.map(v => v.name).join(' ')].join(' '));
     let score = 0;
     for (const t of terms) {
       const alt = SYNONYMS[t];

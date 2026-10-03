@@ -37,7 +37,7 @@
   --pad: clamp(16px, 2.2vw, 32px);
   --gap: clamp(12px, 1.4vw, 20px);
   --head-h: 56px;
-  --announce-h: 30px;
+  --announce-h: 0px;
 
   /* motion: physical, slow, intentional */
   --ease: cubic-bezier(.22, .61, .36, 1);

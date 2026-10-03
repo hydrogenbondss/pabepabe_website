@@ -1,5 +1,5 @@
 import '../app/main.js';
-import { getProduct, related, catalogMeta, galleryForVariant } from '../lib/catalog.js';
+import { getProduct, related, catalogMeta, galleryForVariant, seriesShownInShop, collectionShownInShop } from '../lib/catalog.js';
 import { renderCard, stateLabel } from '../components/card.js';
 import { startStars } from '../components/star.js';
 import { addAndOpen } from '../app/cart-drawer.js';
@@ -10,13 +10,11 @@ const params = new URLSearchParams(location.search);
 const product = getProduct(params.get('id') ?? '');
 const main = document.querySelector('[data-pdp]');
 
-const FRAME_LABEL = { object: 'Object', body: 'Body', world: 'World' };
-
 function variantStatus(p, v) {
   if (!v.available) return 'Sold out';
   if (v.preorder) return `Preorder${v.shipWindow ? ` · ships ${v.shipWindow}` : ''}`;
   if (p.leadTime) return p.leadTime;
-  return 'Available · ships from Hong Kong';
+  return 'Available · ships from China';
 }
 
 function buyLabel(v) {
@@ -46,7 +44,6 @@ function frame(img, i, p, count) {
     <figure class="pdp__frame pdp__frame--${img.kind}" data-frame-index="${i}" data-frame-count="${count}" ${raw(i === 0 ? 'data-lead' : '')}>
       <img src="${img.src}" srcset="${img.srcset}" sizes="${i === 0 ? '(max-width: 900px) 88vw, 58vw' : '(max-width: 900px) 88vw, 29vw'}" width="${img.w}" height="${img.h}"
         alt="${i === 0 ? `${p.name}` : `${p.name}, view ${i + 1}`}" ${raw(i === 0 ? 'fetchpriority="high"' : 'loading="lazy"')} decoding="async">
-      <figcaption class="pdp__frame-label mono">${FRAME_LABEL[img.kind] ?? ''} — ${String(i + 1).padStart(2, '0')}</figcaption>
     </figure>`;
 }
 
@@ -80,14 +77,22 @@ function render(p) {
   const v = defaultVariant(p);
   const shots = framesFor(p, v);
   const legend = p.optionNames.join(' / ');
+  const countLabel = /^\d+ of \d+ available$/i.test(stateLabel(p)) ? '' : stateLabel(p);
+  const seriesCrumb = seriesShownInShop(p.series.id)
+    ? html`<a href="/collection.html?series=${p.series.id}">${p.series.name}</a>`
+    : html`<span>${p.series.name}</span>`;
+  const collectionCrumb = p.collection.named === false
+    ? ''
+    : collectionShownInShop(p.collection.id)
+      ? html`<span aria-hidden="true">/</span><a href="/collection.html?collection=${p.collection.id}">${p.collection.number}</a>`
+      : html`<span aria-hidden="true">/</span><span>${p.collection.number}</span>`;
   main.innerHTML = html`
     <article class="pdp">
       <div class="pdp__gallery" data-gallery data-frame-count="${shots.length}">${raw(galleryMarkup(shots, p))}</div>
       <div class="pdp__info">
         <nav class="pdp__crumbs ui" aria-label="Breadcrumb">
           <a href="/collection.html">Objects</a><span aria-hidden="true">/</span>
-          <a href="/collection.html?series=${p.series.id}">${p.series.name}</a>${raw(p.collection.named === false ? '' : html`<span aria-hidden="true">/</span>
-          <a href="/collection.html?collection=${p.collection.id}">${p.collection.number}</a>`)}
+          ${raw(seriesCrumb)}${raw(collectionCrumb)}
         </nav>
         <div class="pdp__identity">
           <h1 class="pdp__title">${p.name}</h1>
@@ -97,7 +102,7 @@ function render(p) {
           <span class="mono pdp__stock" data-stock>${variantStatus(p, v)}</span>
         </div>
         <fieldset class="options" data-options>
-          <legend class="mono"><span>${legend}</span><span class="muted">${stateLabel(p)}</span></legend>
+          <legend class="mono"><span>${legend}</span>${raw(countLabel ? html`<span class="muted">${countLabel}</span>` : '')}</legend>
           <div class="options__list">
             ${raw(p.variants.map(opt => html`
               <label class="option${opt.available ? '' : ' option--out'}${opt.preorder ? ' option--pre' : ''}">
@@ -127,7 +132,7 @@ function render(p) {
           <details class="acc">
             <summary class="ui">Shipping &amp; returns</summary>
             <div class="acc__body">
-              <p>Dispatched from Hong Kong and tracked worldwide. Orders delivered outside Hong Kong may be subject to import duties and taxes, payable by the recipient.</p>
+              <p>Dispatched from China and tracked worldwide. Orders delivered outside Hong Kong may be subject to import duties and taxes, payable by the recipient.</p>
               <p><a class="link" href="/about.html#shipping">Full shipping and returns policy</a></p>
             </div>
           </details>
@@ -201,7 +206,9 @@ function renderRelated(p) {
   const list = related(p);
   const section = document.querySelector('[data-related]');
   section.querySelector('[data-related-grid]').innerHTML = list.map((r, i) => renderCard(r, { index: i, sizes: '(max-width: 760px) 50vw, 33vw' })).join('');
-  section.querySelector('[data-related-link]').href = `/collection.html?series=${p.series.id}`;
+  section.querySelector('[data-related-link]').href = seriesShownInShop(p.series.id)
+    ? `/collection.html?series=${p.series.id}`
+    : '/collection.html?all=1';
   section.hidden = false;
   startStars(section);
 }

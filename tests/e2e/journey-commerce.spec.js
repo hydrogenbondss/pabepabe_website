@@ -76,7 +76,8 @@ test.describe('journey → commerce desktop', () => {
     await expect(page.locator('[data-door-hardware]')).toHaveCSS('opacity', /0|0\./);
 
     await waitForJourney(page, segments.commerce[0] + (segments.commerce[1] - segments.commerce[0]) * .5);
-    await expect(page.locator('[data-film-dock]')).toBeVisible();
+    await expect(page.locator('[data-film]')).toBeHidden();
+    await expect(page.locator('[data-dock-still]')).toHaveCount(0);
     await expect(page.locator('[data-shop-open]')).toBeVisible();
 
     await waitForJourney(page, 1);
@@ -111,7 +112,8 @@ test.describe('journey → commerce desktop', () => {
 
   test('reveals commerce sections with deliberate copy and usable product links', async ({ page }) => {
     await page.goto('/?journey=0');
-    await expect(page.locator('.commerce-intro__title')).toHaveText(/The objects/i);
+    await expect(page.locator('.commerce-intro__title')).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'The objects' })).toHaveCount(0);
     await expect(page.locator('.product-grid .card').first()).toBeVisible();
     await expect(page.locator('.product-grid .card').first().locator('.card__title')).toBeVisible();
     await expect(page.locator('.product-grid .card').first().locator('.card__price')).toBeVisible();

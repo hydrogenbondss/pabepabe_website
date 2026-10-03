@@ -23,7 +23,7 @@ test.describe('storytelling scenes', () => {
   test('flight shows the hall line and nothing else', async ({ page }) => {
     await midpoint(page, 'flight');
     await expect(overlay(page, 'hall')).toBeVisible();
-    await expect(overlay(page, 'hall')).toContainText('IT KNOWS THE WAY.');
+    await expect(page.getByText('IT KNOWS THE WAY.')).toHaveCount(0);
     await expect(overlay(page, 'film')).toBeHidden();
   });
 
@@ -40,7 +40,8 @@ test.describe('storytelling scenes', () => {
   test('film shows the collection number only', async ({ page }) => {
     await midpoint(page, 'film');
     await expect(overlay(page, 'film')).toBeVisible();
-    await expect(overlay(page, 'film')).toContainText('COLLECTION 10');
+    await expect(overlay(page, 'film')).toContainText('KNOB');
+    await expect(overlay(page, 'film')).not.toContainText('COLLECTION 10');
     await expect(overlay(page, 'film').locator('.story-overlay__title')).toHaveCount(0);
     await expect(overlay(page, 'hall')).toBeHidden();
   });
@@ -54,7 +55,9 @@ test.describe('storytelling scenes', () => {
     expect(state.progress).toBeGreaterThanOrEqual(0.999);
     await expect(overlay(page, 'hall')).toBeHidden();
     await expect(overlay(page, 'film')).toBeHidden();
-    await expect(page.getByRole('heading', { name: /COLLECTION 10 — NOW SHOWING/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'The objects' })).toHaveCount(0);
+    await expect(page.locator('[data-home-new] .card__title').first()).toBeVisible();
+    await expect(page.locator('[data-home-new] .card__price').first()).toBeVisible();
   });
 
   test('reduced motion keeps the hall line', async ({ page }) => {
@@ -67,7 +70,7 @@ test.describe('storytelling scenes', () => {
       root.dataset.act = 'flight';
     });
     await expect(overlay(page, 'hall')).toBeVisible();
-    await expect(overlay(page, 'hall').locator('.story-overlay__title')).toHaveText('IT KNOWS THE WAY.');
+    await expect(overlay(page, 'hall').locator('.story-overlay__title')).toHaveCount(0);
   });
 
   test('the controller does not change journey progress', async ({ page }) => {

@@ -30,23 +30,28 @@ export function orbitMarkup(seed, { variant = '' } = {}) {
 function createState(el) {
   const r = rng(el.dataset.orbit);
   const world = el.classList.contains('orbit--world');
+  const card = Boolean(el.closest('.card'));
   return {
     el,
     stars: [...el.querySelectorAll('.orbit__star')].map((node, i) => ({
       node,
       offset: (i / COUNT) * Math.PI * 2 + (r() - 0.5) * 0.7,
       size: 0.75 + r() * 0.5,
-      spin: (r() < 0.5 ? -1 : 1) * (40 + r() * 80), // deg / s
+      /* Card hover has to read as a spin, not a fade. World orbits stay slower. */
+      spin: (r() < 0.5 ? -1 : 1) * (card ? 170 + r() * 90 : 40 + r() * 80), // deg / s
       rot: r() * 360,
     })),
     angle: r() * Math.PI * 2,
-    omega: (world ? 0.55 : 0.9) + r() * 0.35, // rad / s
+    omega: (card ? 1.45 : world ? 0.55 : 0.9) + r() * 0.35, // rad / s
     breathe: 0.6 + r() * 0.8,
     phase: r() * 10,
-    cx: 0.5 + (r() - 0.5) * 0.06,
-    cy: world ? 0.22 : 0.26 + r() * 0.06,
-    rx: world ? 0.46 : 0.36 + r() * 0.06,
-    ry: 0.08 + r() * 0.03,
+    cx: 0.5 + (r() - 0.5) * (card ? 0.02 : 0.06),
+    cy: card ? 0.46 : world ? 0.22 : 0.26 + r() * 0.06,
+    rx: card ? 0.30 + r() * 0.05 : world ? 0.46 : 0.36 + r() * 0.06,
+    ry: card ? 0.20 + r() * 0.04 : 0.08 + r() * 0.03,
+    card,
+    engaged: false,
+    visible: false,
     nextPause: 2 + r() * 5,
     pauseLen: 0,
     pauseAt: -1,
@@ -73,8 +78,31 @@ function pauseFactor(s, t) {
   return 0.06 + 0.94 * (0.5 + 0.5 * Math.cos(Math.PI * 2 * k)) ** 1.4;
 }
 
+const CARD_SPOTS = [
+  { x: 0.72, y: 0.16 },
+  { x: 0.84, y: 0.3 },
+  { x: 0.6, y: 0.26 },
+];
+
+/** Rest pose. A hovered or focused card leaves this and orbits; the photo does not. */
+function placeCard(s) {
+  s.stars.forEach((star, i) => {
+    const spot = CARD_SPOTS[i] ?? CARD_SPOTS[0];
+    const px = spot.x * s.w;
+    const py = spot.y * s.h;
+    star.node.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotate(0deg) scale(1)`;
+    star.node.style.setProperty('--d', '1');
+    star.node.style.removeProperty('opacity');
+  });
+}
+
 function place(s, t, dt) {
-  const f = pauseFactor(s, t);
+  /* Hidden card stars sit still. Hover and keyboard focus run the orbit. */
+  if (s.card && !s.engaged) {
+    placeCard(s);
+    return;
+  }
+  const f = s.card ? 1 : pauseFactor(s, t);
   s.angle += dt * s.omega * f * (1 + 0.28 * Math.sin(t * s.breathe + s.phase));
   const wobble = Math.sin(t * 0.7 + s.phase) * 0.25;
   const ry = s.ry * (1 + wobble);
@@ -107,7 +135,40 @@ let last = 0;
 let io = null;
 let ro = null;
 let touchGuard = false;
+let ignoreFineUntil = 0;
 const reduced = () => document.documentElement.classList.contains('reduce-motion');
+const finePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+function kick() {
+  if (!raf && [...states.values()].some(s => s.active)) raf = requestAnimationFrame(frame);
+}
+
+/* Card stars orbit only while the pointer is on the card or the link has
+   keyboard focus. Touch and reduced motion leave them in the rest pose. */
+function syncCard(s) {
+  const card = s.el.closest('.card');
+  const link = card?.querySelector('.card__link');
+  const resting = Boolean(card?.classList.contains('is-resting'));
+  const focused = Boolean(link?.matches(':focus-visible'));
+  const hovered = finePointer() && Boolean(link?.matches(':hover'));
+  s.engaged = !resting && !reduced() && (focused || hovered);
+  s.active = Boolean(s.visible && s.engaged);
+}
+
+function refreshCard(card) {
+  if (!(card instanceof Element)) return;
+  const s = states.get(card.querySelector('[data-orbit]'));
+  if (!s?.card) return;
+  syncCard(s);
+  if (s.engaged) {
+    measure(s);
+    place(s, performance.now() / 1000, 0.016);
+    kick();
+  } else {
+    s.active = false;
+    placeCard(s);
+  }
+}
 
 /* A tap focuses the link and can leave :hover stuck, which keeps the stars
    and model frame on screen. Mark the card resting without cancelling the click.
@@ -119,33 +180,71 @@ function armTouchGuard() {
 
   document.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'touch') return;
+    ignoreFineUntil = performance.now() + 800;
     const card = cardOf(e.target);
-    if (card) card.classList.add('is-resting');
+    if (!card) return;
+    card.classList.add('is-resting');
+    refreshCard(card);
   }, true);
 
   document.addEventListener('pointerup', e => {
     if (e.pointerType !== 'touch') return;
     const link = e.target instanceof Element ? e.target.closest('.card__link') : null;
     if (!link) return;
-    link.closest('.card')?.classList.add('is-resting');
-    requestAnimationFrame(() => link.blur());
+    const card = link.closest('.card');
+    card?.classList.add('is-resting');
+    requestAnimationFrame(() => {
+      link.blur();
+      refreshCard(card);
+    });
   });
 
   document.addEventListener('pointerover', e => {
-    if (e.pointerType === 'touch') return;
+    if (e.pointerType === 'touch' || performance.now() < ignoreFineUntil) return;
     const card = cardOf(e.target);
-    if (card) card.classList.remove('is-resting');
+    if (!card) return;
+    card.classList.remove('is-resting');
+    refreshCard(card);
+  });
+
+  document.addEventListener('pointerout', e => {
+    if (e.pointerType === 'touch' || performance.now() < ignoreFineUntil) return;
+    const card = cardOf(e.target);
+    if (!card) return;
+    const next = e.relatedTarget instanceof Element ? e.relatedTarget.closest('.card') : null;
+    if (next === card) return;
+    refreshCard(card);
+  });
+
+  document.addEventListener('focusin', e => {
+    const card = cardOf(e.target);
+    if (card) refreshCard(card);
+  });
+
+  document.addEventListener('focusout', e => {
+    const card = cardOf(e.target);
+    if (!card) return;
+    requestAnimationFrame(() => refreshCard(card));
   });
 
   document.addEventListener('keydown', e => {
     if (e.key !== 'Tab') return;
-    document.querySelectorAll('.card.is-resting').forEach(card => card.classList.remove('is-resting'));
+    document.querySelectorAll('.card.is-resting').forEach(card => {
+      card.classList.remove('is-resting');
+      refreshCard(card);
+    });
   });
 }
 
 function frame(now) {
   if (reduced()) {
-    for (const s of states.values()) s.active = false;
+    for (const s of states.values()) {
+      s.active = false;
+      if (s.card) {
+        s.engaged = false;
+        placeCard(s);
+      }
+    }
     raf = 0;
     last = 0;
     return;
@@ -175,7 +274,9 @@ export function startStars(root = document) {
     for (const e of entries) {
       const s = states.get(e.target);
       if (!s) continue;
-      s.active = e.isIntersecting && !reduced();
+      s.visible = e.isIntersecting;
+      if (s.card) syncCard(s);
+      else s.active = e.isIntersecting && !reduced();
       if (s.active) measure(s);
     }
     if (!raf && [...states.values()].some(s => s.active)) raf = requestAnimationFrame(frame);

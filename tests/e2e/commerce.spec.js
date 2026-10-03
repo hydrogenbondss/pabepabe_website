@@ -122,10 +122,14 @@ test.describe('search and navigation', () => {
     await page.locator('[data-open=search]').first().click();
     const input = page.getByLabel('Search the objects');
     await expect(input).toBeFocused();
-    await input.fill('boot');
+    await input.fill('rainboot');
+    await expect(page.locator('[data-search-results] .card')).toHaveCount(0);
+    await expect(page.locator('[data-search-meta]')).toHaveText(/Nothing matches/);
+    await expect(page.locator('[data-search-meta]')).not.toContainText(/boot|socket/i);
+    await input.fill('knob');
     await expect(page.locator('[data-search-results] .card').first()).toBeVisible();
     await input.fill('zzzz');
-    await expect(page.locator('[data-search-meta]')).toHaveText(/Nothing found/);
+    await expect(page.locator('[data-search-meta]')).toHaveText(/Nothing matches/);
   });
 
   test('every internal link resolves @layout', async ({ page, request }) => {

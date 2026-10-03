@@ -74,6 +74,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     objects: $('[data-objects]'),
     door: $('[data-door]'),
     master: $('[data-door-master]'),
+    swing: $('[data-door-swing]'),
     leaf: $('[data-door-leaf]'),
     hardware: $('[data-door-hardware]'),
     paintedLock: $('[data-door-painted-lock]'),
@@ -107,8 +108,6 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   let last = 0;
   let running = false;
   let seen = false;
-  let wing = 0;
-  let turnOverride = null;
   let entering = false;
   let entryToken = 0;
 
@@ -168,24 +167,40 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     el.door.style.height = `${cover.h}px`;
     const plateW = cover.w / view.w;
     const plateLeft = -view.x * plateW;
-    for (const img of [el.master, el.leaf]) {
-      img.style.width = `${plateW}px`;
-      img.style.height = `${cover.h}px`;
-      img.style.left = `${plateLeft}px`;
-    }
+    Object.assign(el.master.style, {
+      width: `${plateW}px`,
+      height: `${cover.h}px`,
+      left: `${plateLeft}px`,
+    });
     const hingeX = DOOR.hinge.x * plateW;
-    el.leaf.style.transformOrigin = `${hingeX}px ${cover.h / 2}px`;
+    Object.assign(el.swing.style, {
+      width: `${plateW}px`,
+      height: `${cover.h}px`,
+      left: `${plateLeft}px`,
+      top: '0px',
+      transformOrigin: `${hingeX}px ${cover.h / 2}px`,
+    });
     const ax = viewX(DOOR.aim.x, view);
     gapOff = { x: (ax - 0.5) * cover.w, y: (DOOR.aim.y - 0.5) * cover.h };
-    const hwX = viewX(DOOR.hardwareAnchor.x, view) * cover.w;
+    /* Native 98px keyhole, fitted to the plate, never drawn larger than the file. */
+    const platePx = el.master.naturalWidth || DOOR.plate.w;
+    const hwS = Math.min(98, 98 * (plateW / platePx));
+    const hwX = DOOR.hardwareAnchor.x * plateW;
     const hwY = DOOR.hardwareAnchor.y * cover.h;
-    const hwS = (DOOR.hardwareAnchor.size / view.w) * cover.w;
-    doorGeom = { hingeX, hwX, hwY, hwS, hingeDoorX: viewX(DOOR.hinge.x, view) * cover.w };
+    doorGeom = { hingeX, hwX, hwY, hwS };
     Object.assign(el.hardware.style, {
       width: `${hwS}px`,
       height: `${hwS}px`,
       left: `${hwX - hwS / 2}px`,
       top: `${hwY - hwS / 2}px`,
+      transform: 'none',
+    });
+    const hitR = Math.max(22, hwS * 0.5);
+    Object.assign(el.knobHit.style, {
+      left: `${hwX - hitR}px`,
+      top: `${hwY - hitR}px`,
+      width: `${hitR * 2}px`,
+      height: `${hitR * 2}px`,
     });
     const lockD = (DOOR.paintedLock.r * 2 / view.w) * cover.w;
     const lockX = viewX(DOOR.paintedLock.x, view) * cover.w;
@@ -250,8 +265,8 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     const lead = smooth(range(u, 0.38, 0.79));
     const fill = smooth(range(u, 0.79, 1));
     const z = lerp(lerp(lerp(2.4, 1.45, lift), 0.92, lead), 0.5, fill);
-    const x = lerp(lerp(phone ? 0.08 : 0.18, 0.02, lead), 0, fill);
-    const y = lerp(0.28, 0, lift) + (-0.02 * z * fill);
+    const x = 0;
+    const y = lerp(0.22, 0, lift);
     return { x, y, z, lead, fill };
   }
 
@@ -279,11 +294,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     node.style.transform = `translate3d(${(sx - baseW / 2).toFixed(2)}px, ${(sy - baseH / 2).toFixed(2)}px, 0) scale(${(1 / pose.z).toFixed(4)})`;
     const appear = u >= 0.999 ? 1 : smooth(range(u, 0.02, 0.16));
     node.style.opacity = (appear * fade).toFixed(3);
-    const wingTarget = Math.sin(pose.lead * Math.PI) * 2.2 * (1 - pose.fill * 0.85);
-    if (!dt) wing = wingTarget;
-    else wing += (wingTarget - wing) * Math.min(1, dt * 1.4);
-    wing = clamp(wing, -3, 3);
-    el.knobMini.style.transform = `rotate(${wing.toFixed(2)}deg)`;
+    el.knobMini.style.transform = 'none';
   }
 
   function hideFilm() {
@@ -337,21 +348,10 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     const state = beat === 'door' ? doorStateAt(td) : 'hidden';
     el.door.dataset.doorState = state;
     if (doorGeom) {
-      el.leaf.style.transform = `rotateY(${turn.toFixed(2)}deg)`;
-      const { hwX, hwY, hwS, hingeDoorX } = doorGeom;
-      const originX = hingeDoorX - (hwX - hwS / 2);
-      const originY = cover.h / 2 - (hwY - hwS / 2);
-      el.hardware.style.transformOrigin = `${originX.toFixed(1)}px ${originY.toFixed(1)}px`;
-      const scrollTwist = 75 * smooth(range(td, 0.02, 0.15));
-      const twist = turnOverride == null ? scrollTwist : turnOverride;
-      el.hardware.style.transform = `rotateY(${turn.toFixed(2)}deg) rotate(${twist.toFixed(2)}deg)`;
+      el.swing.style.transform = `rotateY(${turn.toFixed(2)}deg)`;
+      el.leaf.style.transform = 'none';
+      el.hardware.style.transform = 'none';
       el.hardware.style.opacity = (beat === 'door' ? hardwareOpacity(td) : 0).toFixed(3);
-      if (el.paintedLock) {
-        const lockLeft = parseFloat(el.paintedLock.style.left) || 0;
-        const lockTop = parseFloat(el.paintedLock.style.top) || 0;
-        el.paintedLock.style.transformOrigin = `${(hingeDoorX - lockLeft).toFixed(1)}px ${(cover.h / 2 - lockTop).toFixed(1)}px`;
-        el.paintedLock.style.transform = `rotateY(${turn.toFixed(2)}deg)`;
-      }
     }
     if (doorVisible) {
       const s = 1 / dzDoor;
@@ -363,15 +363,6 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
        It lives inside the door, so the camera scale carries it. */
     const knobActive = state === 'closed' && td < 0.08 && !html.classList.contains('journey-static');
     el.knobHit.hidden = !knobActive;
-    if (knobActive && doorGeom) {
-      const r = Math.max(22, doorGeom.hwS * 0.72);
-      Object.assign(el.knobHit.style, {
-        left: `${doorGeom.hwX - r}px`,
-        top: `${doorGeom.hwY - r}px`,
-        width: `${r * 2}px`,
-        height: `${r * 2}px`,
-      });
-    }
     el.hint.style.opacity = (1 - smooth(range(td, 0.01, 0.07))).toFixed(3);
     el.hintTurn.style.transform = `rotate(${(-50 * smooth(range(td, 0, 0.06))).toFixed(1)}deg)`;
     el.hintTurn.style.transformOrigin = '14px 14px';
@@ -379,46 +370,51 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     /* Flight, match, film, commerce. */
     const reach = phone ? 0.62 : 0.72;
     if (el.filmFrame) el.filmFrame.style.setProperty('--match-w', `${(reach * 100).toFixed(2)}%`);
+    const pendingPlate = film.config.status !== 'ready';
     if (beat === 'flight') {
       hideFilm();
       renderFlight(range(p, ...seg.flight), dt, 1);
     } else if (beat === 'match') {
-      const tm = range(p, ...seg.match);
-      const frameOpacity = smooth(range(tm, 0.08, 0.78));
-      renderFlight(1, dt, 1 - smooth(range(tm, 0.45, 0.92)));
-      parkFilmFrame();
-      film.show('first');
-      film.setActive(false);
-      showFilmBox(frameOpacity.toFixed(3), `scale(${lerp(1.04, 1, smooth(tm)).toFixed(4)})`);
+      if (pendingPlate) {
+        hideFlight();
+        hideFilm();
+        parkFilmFrame();
+      } else {
+        const tm = range(p, ...seg.match);
+        const frameOpacity = smooth(range(tm, 0.08, 0.78));
+        renderFlight(1, dt, 1 - smooth(range(tm, 0.45, 0.92)));
+        parkFilmFrame();
+        film.show('first');
+        film.setActive(false);
+        showFilmBox(frameOpacity.toFixed(3), `scale(${lerp(1.04, 1, smooth(tm)).toFixed(4)})`);
+      }
     } else if (beat === 'film') {
       hideFlight();
-      const tf = range(p, ...seg.film);
       parkFilmFrame();
-      if (film.config.status === 'ready') {
+      if (pendingPlate) {
+        hideFilm();
+      } else {
+        const tf = range(p, ...seg.film);
         film.show(film.video.readyState >= 2 ? 'video' : 'first');
         if (film.mode === 'scrub') film.scrub(tf);
         else film.setActive(true);
-      } else {
-        film.show(tf < 0.62 ? 'first' : 'last');
-        film.setActive(false);
+        showFilmBox('1', 'none');
       }
-      showFilmBox('1', 'none');
     } else if (beat === 'commerce') {
       hideFlight();
-      film.show('last');
-      film.setActive(false);
-      showFilmBox(String(filmConfig.exit?.opacity ?? 1), 'none');
-      renderExitDock(tx);
+      hideFilm();
+      parkFilmFrame();
     } else {
       hideFlight();
       hideFilm();
       parkFilmFrame();
     }
 
-    /* stage → shop: the navy ground ends where the shop floor has risen to.
-       The stage stays up until the journey is finished; the dock hands off earlier. */
+    /* Pending film is the knob cutout on a sliced navy plate. It is not a
+       shop hero. Clear that plate so the grid is what arrives. */
+    const shopInstead = pendingPlate && (beat === 'match' || beat === 'film' || beat === 'commerce');
     const shopTop = tx > 0 ? shopOpen.getBoundingClientRect().top : vh;
-    stage.style.setProperty('--ground-edge', `${clamp(shopTop, 0, vh).toFixed(1)}px`);
+    stage.style.setProperty('--ground-edge', shopInstead ? '0px' : `${clamp(shopTop, 0, vh).toFixed(1)}px`);
     stage.dataset.exitState = tx <= 0 ? 'film' : tx < 0.14 ? 'hold' : tx < 0.82 ? 'docking' : tx < 0.96 ? 'aligned' : 'handoff';
     shopOpen.dataset.dockReady = tx >= 0.96 ? 'true' : 'false';
     const done = p >= 0.999;
@@ -429,7 +425,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       el.film.style.visibility = 'hidden';
       if (el.filmFrame) el.filmFrame.style.visibility = 'hidden';
     }
-    setHeaderOver(!done && shopTop > 60);
+    setHeaderOver(!done && !shopInstead && shopTop > 60);
     if (!seen && (beat !== 'door' || done)) markSeen();
     if (done) onShop?.();
   }
@@ -806,18 +802,24 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     el.door.dataset.doorState = 'closed';
     const anchorX = `${(DOOR.hardwareAnchor.x * 100).toFixed(2)}%`;
     const anchorY = `${(DOOR.hardwareAnchor.y * 100).toFixed(2)}%`;
-    for (const img of [el.master, el.leaf]) {
-      Object.assign(img.style, {
-        left: '0px', top: '0px', width: '100%', height: '100%',
-        objectFit: 'cover', objectPosition: `${anchorX} ${anchorY}`, transform: 'none',
-      });
-    }
+    Object.assign(el.master.style, {
+      left: '0px', top: '0px', width: '100%', height: '100%',
+      objectFit: 'cover', objectPosition: `${anchorX} ${anchorY}`, transform: 'none',
+    });
+    Object.assign(el.swing.style, {
+      left: '0px', top: '0px', width: '100%', height: '100%',
+      transform: 'none', transformOrigin: `${(DOOR.hinge.x * 100).toFixed(2)}% 50%`,
+    });
+    Object.assign(el.leaf.style, {
+      left: '0px', top: '0px', width: '100%', height: '100%',
+      objectFit: 'cover', objectPosition: `${anchorX} ${anchorY}`, transform: 'none',
+    });
     const sw = el.scene.clientWidth || vw;
     const sh = el.scene.clientHeight || vh;
-    const imgW = el.master.naturalWidth || 2752;
-    const imgH = el.master.naturalHeight || 1536;
+    const imgW = el.master.naturalWidth || DOOR.plate.w;
+    const imgH = el.master.naturalHeight || DOOR.plate.h;
     const scale = Math.max(sw / imgW, sh / imgH);
-    const hw = imgW * DOOR.hardwareAnchor.size * scale;
+    const hw = Math.min(98, 98 * scale);
     Object.assign(el.hardware.style, {
       left: anchorX, top: anchorY, width: `${hw}px`, height: `${hw}px`,
       transform: 'translate(-50%, -50%)', opacity: '1',
@@ -841,7 +843,6 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       height: `${latchH}px`,
       transform: 'none',
     });
-    el.leaf.style.transform = 'none';
   }
 
   function renderStaticJourney() {
@@ -850,11 +851,17 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     shopOpen.style.marginTop = '';
     setHeaderOver(false);
     placeStaticDoor();
-    el.film.hidden = false;
-    el.film.style.visibility = 'visible';
-    root.dataset.act = 'film';
-    root.dataset.beat = 'film';
-    film.show('first');
+    if (film.config.status === 'ready') {
+      el.film.hidden = false;
+      el.film.style.visibility = 'visible';
+      root.dataset.act = 'film';
+      root.dataset.beat = 'film';
+      film.show('first');
+    } else {
+      hideFilm();
+      root.dataset.act = 'door';
+      root.dataset.beat = 'door';
+    }
     film.setActive(false);
     stage.dataset.exitState = 'film';
     shopOpen.dataset.dockReady = 'false';
@@ -863,7 +870,8 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   /* ---------- init ---------- */
 
   measure();
-  if (product) document.querySelector('[data-dock-product]').innerHTML = product;
+  const dockProduct = document.querySelector('[data-dock-product]');
+  if (product && dockProduct) dockProduct.innerHTML = product;
 
   if (html.classList.contains('reduce-motion')) {
     renderStaticJourney();
@@ -917,27 +925,14 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     entering = true;
     const token = ++entryToken;
     const t0 = performance.now();
-    const turnMs = 400;
     const openMs = 800;
     const dest = seg.door[0] + (seg.door[1] - seg.door[0]) * 0.5;
     function step(now) {
       if (token !== entryToken) return;
-      const elapsed = now - t0;
-      if (elapsed <= turnMs) {
-        const u = elapsed / turnMs;
-        turnOverride = 75 * (1 - (1 - u) ** 3);
-        render(current, now / 1000, 0);
-        requestAnimationFrame(step);
-        return;
-      }
-      turnOverride = 75;
-      const u = Math.min(1, (elapsed - turnMs) / openMs);
+      const u = Math.min(1, (now - t0) / openMs);
       land(dest * inOut(u));
       if (u < 1) requestAnimationFrame(step);
-      else {
-        turnOverride = null;
-        entering = false;
-      }
+      else entering = false;
     }
     requestAnimationFrame(step);
   }
@@ -957,7 +952,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     markSeen();
     current = target = 1;
     scrollToProgress(1, 'instant');
-    document.getElementById('shop-open-title')?.focus?.({ preventScroll: true });
+    document.getElementById('shop')?.focus?.({ preventScroll: true });
   });
 
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => {
@@ -973,7 +968,6 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   function jump(p) {
     entryToken += 1;
     entering = false;
-    turnOverride = null;
     land(p);
   }
 
@@ -990,8 +984,11 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       master: el.master.getAttribute('src'),
       leaf: el.leaf.getAttribute('src'),
       hardware: el.hardware.getAttribute('src'),
-      leafTransform: el.leaf.style.transform,
+      leafTransform: el.swing.style.transform,
       hardwareTransform: el.hardware.style.transform,
+      hardwareLeft: el.hardware.style.left,
+      hardwareTop: el.hardware.style.top,
+      hardwareWidth: el.hardware.style.width,
       hardwareOpacity: el.hardware.style.opacity === '' ? hw.opacity : el.hardware.style.opacity,
       hardwareBackground: hw.backgroundImage,
     };

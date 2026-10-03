@@ -69,12 +69,24 @@
   line-height: 1.45;
 }
 
-/* The development plate stays quiet until the film act. */
-.film__note {
-  visibility: hidden;
+/* No development caption until a real film exists. */
+.film__note { visibility: hidden; }
+
+@media (max-width: 760px) {
+  .journey__hint {
+    left: var(--pad);
+    right: auto;
+    transform: none;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    justify-items: start;
+  }
+  .journey__skip {
+    left: auto;
+    right: var(--pad);
+    bottom: calc(64px + env(safe-area-inset-bottom));
+    z-index: 7;
+  }
 }
-.journey-static .film__note,
-.journey[data-act='film'] .film__note { visibility: visible; }
 
 @media (max-width: 760px) {
   .journey__caption-title { font-size: clamp(46px, 15vw, 66px); }

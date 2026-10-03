@@ -4,7 +4,7 @@ import path from 'node:path';
 import {
   PRODUCTS, getProduct, validateCatalog, parseVariantTitle, queryProducts, searchProducts,
   related, notableProducts, seriesWithProducts, productHref, catalogMeta, galleryForVariant,
-  coloursFromFilename,
+  coloursFromFilename, futureShipWindow,
 } from '../../src/lib/catalog.js';
 import { MAX_NOTABLE } from '../../src/data/merchandising.js';
 
@@ -102,10 +102,23 @@ describe('queries', () => {
     expect(queryProducts({ available: true }).some(p => p.availability.state === 'soldout')).toBe(false);
   });
 
-  it('searches names, series and synonyms', () => {
+  it('searches names and leaves hidden objects out', () => {
     expect(searchProducts('knob')[0].name).toMatch(/KNOB/);
-    expect(searchProducts('boot').some(p => p.series.id === 'rainboot')).toBe(true);
+    expect(searchProducts('rainboot')).toEqual([]);
+    expect(searchProducts('boot')).toEqual([]);
+    expect(searchProducts('A large bag for unfinished things')).toEqual([]);
     expect(searchProducts('zzzz')).toEqual([]);
+    expect(searchProducts('socket').some(p => p.id === 'on-off')).toBe(true);
+    expect(searchProducts('socket').some(p => p.id === 'socket-bag')).toBe(false);
+  });
+
+  it('drops ship windows that have already passed', () => {
+    const today = new Date(2026, 9, 3);
+    expect(futureShipWindow('after 28 Sept 2026', today)).toBeNull();
+    expect(futureShipWindow('after 7th Aug 2026', today)).toBeNull();
+    expect(futureShipWindow('after 30 July', today)).toBeNull();
+    expect(futureShipWindow('after 15 Dec 2026', today)).toBe('after 15 Dec 2026');
+    expect(getProduct('knob-bag-large').variants.find(v => v.name === 'Black').shipWindow).toBeNull();
   });
 
   it('returns related products without the product itself', () => {
@@ -136,7 +149,7 @@ describe('colour galleries', () => {
     const shots = name => galleryForVariant(p, p.variants.find(v => v.name === name)).map(img => img.ref);
     const black = shots('Black');
     const brown = shots('Aged Brown');
-    expect(black).toEqual(['3', '0', 'body/knob-bag-large-b']);
+    expect(black).toEqual(['3', '0']);
     expect(brown).toEqual(['8']);
     expect(shots('Suede Brown')).toEqual(['10']);
     expect(shots('Black + Canvas')).toEqual(['9']);

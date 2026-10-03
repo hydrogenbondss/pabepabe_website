@@ -11,15 +11,15 @@ export const SITE = {
   store: 'https://pabepabeofficial.com',
   freeShippingThresholdCents: 150000, // confirm
   announcements: [
-    'Ships worldwide from Hong Kong. Import duties may apply.',
-    'Gallery+Store, 62B Staunton St, Central. Tue–Sun 14:00–19:00',
+    'Ships worldwide from China. Import duties may apply.',
+    'Gallery+Store, 62B Staunton St, Central. Tue–Sun 14:00–19:00. Only by appointment.',
   ],
   gallery: {
     name: 'Gallery+Store',
     address: 'G/F 62B Staunton Street, Central, Hong Kong',
-    hours: 'Tuesday to Sunday, 14:00–19:00',
+    hours: 'Tuesday to Sunday, 14:00–19:00. Only by appointment.',
   },
-  stockists: ['Selfridges', 'CLUB21', 'HBX', 'SocietyA', 'Communite Turkey', 'Empty Seoul', 'Antonia Milan', 'Harvey Nichols HK'],
+  stockists: ['Selfridges', 'CLUB21', 'HBX', 'SocietyA', 'Communite Turkey', 'Empty Seoul', 'Antonia Milan', 'Harvey Nichols Hong Kong'],
   social: {
     instagram: null, // confirm handle
     xiaohongshu: null, // confirm

@@ -20,8 +20,8 @@ export const PRODUCTS = [
     description: 'A large shoulder bag that opens with a door knob. The knob turns like the real thing, because it nearly is. Ox leather over a canvas lining, sized for the daily inventory: a laptop, a book, a smaller and less interesting bag. Door not included.',
     details: { dimensions: 'L41 × W15 × H31 cm', materials: 'Ox leather, canvas lining', closure: 'Door-knob lock on the front belt', fits: '13-inch laptop, A4 notebook' },
     images: {
-      card: ['0', 'body/knob-bag-large-b'],
-      gallery: ['0', 'body/knob-bag-large-b', 'body/knob-bag-large-c', '1', '2', '4', 'body/knob-bag-large-d', '7', '8', '9'],
+      card: ['0'],
+      gallery: ['0', '1', '2', '4', '7', '8', '9'],
     },
     related: ['knob-bag-small', 'knob-mini', 'knob-script-large'],
   },

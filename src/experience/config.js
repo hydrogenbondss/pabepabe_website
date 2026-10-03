@@ -8,10 +8,11 @@
  */
 import MEDIA from '../data/media.generated.json';
 
-/* One master. Coordinates are fractions of that image, origin top-left.
+/* One master. Coordinates are fractions of the 2752×1536 plate, origin top-left.
    The phone uses mobileView of this same picture — not another door.
-   hardwareAnchor is where the temporary 98×98 clasp sits on the leaf.
-   size is that native file as a fraction of master width. It is not a 2048 macro. */
+   hardwareAnchor is the lock on the right stile. The clasp is still the
+   provisional 98×98 keyhole. size is that file as a fraction of plate width.
+   It is not a 2048 macro, and it is not stretched past 98 screen pixels. */
 export const DOOR = {
   master: '/assets/world/door-master.webp',
   leaf: '/assets/world/door-leaf.webp',
@@ -22,13 +23,14 @@ export const DOOR = {
   hardwareStatus: 'provisional-source-crop',
   hardwareSource: 'official KNOB product photography',
   hardwareRequiredMinimum: 2048,
-  aspect: 2400 / 1350,
-  hardwareAnchor: { x: 0.5492, y: 0.4593, size: 98 / 2400 },
-  paintedLock: { x: 0.5492, y: 0.4593, r: 0 },
-  paintedLatch: { x: 0.5492, y: 0.4593, w: 0, h: 0 },
-  hinge: { x: 900 / 2400, y: 0.5 },
-  aim: { x: 0.525, y: 0.48 },
-  mobileView: { x: 0.30, w: 0.46 },
+  plate: { w: 2752, h: 1536 },
+  aspect: 2752 / 1536,
+  hardwareAnchor: { x: 1566 / 2752, y: 940 / 1536, size: 98 / 2752 },
+  paintedLock: { x: 1566 / 2752, y: 940 / 1536, r: 0 },
+  paintedLatch: { x: 1566 / 2752, y: 940 / 1536, w: 0, h: 0 },
+  hinge: { x: 1130 / 2752, y: 0.5 },
+  aim: { x: (1130 + 1621) / 2 / 2752, y: (217 + 1316) / 2 / 1536 },
+  mobileView: { x: 0.32, w: 0.36 },
 };
 
 function cutout(name, product, label) {

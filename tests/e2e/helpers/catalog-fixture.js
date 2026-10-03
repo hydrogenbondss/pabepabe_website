@@ -9,10 +9,10 @@ export function readCatalogSnapshot() {
   return JSON.parse(readFileSync(file, 'utf8'));
 }
 
-/** GRID_LATER stays defined in catalog.js. This reads that set without loading the module. */
+/** GRID_LATER ids live in data/grid-later.js. Read them without loading the catalog module. */
 export function readGridLater() {
-  const src = readFileSync(path.join(root, 'src/lib/catalog.js'), 'utf8');
-  const block = src.match(/export const GRID_LATER = new Set\(\[([\s\S]*?)\]\)/);
-  if (!block) throw new Error('GRID_LATER is missing from src/lib/catalog.js');
-  return new Set([...block[1].matchAll(/'([^']+)'/g)].map(match => match[1]));
+  const src = readFileSync(path.join(root, 'src/data/grid-later.js'), 'utf8');
+  const ids = [...src.matchAll(/'([a-z0-9-]+)'/g)].map(match => match[1]);
+  if (!ids.length) throw new Error('GRID_LATER_IDS is missing from src/data/grid-later.js');
+  return new Set(ids);
 }

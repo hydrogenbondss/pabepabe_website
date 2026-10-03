@@ -31,9 +31,9 @@ export class FilmSlot {
     this.first.src = this.sources.firstFrame;
     this.last.src = this.sources.lastFrame;
     this.video.poster = this.sources.lastFrame;
-    if (config.status !== 'ready' && this.note) {
-      this.note.hidden = false;
-      this.note.textContent = 'Development plate. Not campaign footage.';
+    if (this.note) {
+      this.note.hidden = true;
+      this.note.textContent = '';
     }
   }
 
@@ -100,12 +100,13 @@ export class FilmSlot {
 
   /** Reduced motion / no scroll-driven journey: poster + user-initiated play. */
   renderStatic() {
-    this.show('first');
+    this.show(this.config.status === 'ready' ? 'first' : 'last');
     this.root.classList.add('film--static');
+    if (this.config.status !== 'ready') return;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'film__play ui';
-    btn.textContent = this.config.status === 'ready' ? 'Play the film' : 'Play development plate';
+    btn.textContent = 'Play the film';
     btn.addEventListener('click', () => {
       this.preload();
       this.show('video');

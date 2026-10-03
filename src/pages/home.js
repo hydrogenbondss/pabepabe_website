@@ -32,15 +32,13 @@ document.querySelector('[data-home-notable]').innerHTML = forShopGrid(notablePro
 document.querySelector('[data-home-series]').innerHTML = seriesWithProducts()
   .map(s => ({ ...s, visible: forShopGrid(s.products) }))
   .filter(s => s.visible.length)
-  .map((s, i) => {
+  .map((s) => {
   const img = assetImage(s.world) ?? s.visible[0].images.card[0];
   return html`
     <li>
       <a class="series-row" href="/collection.html?series=${s.id}">
-        <span class="mono series-row__n">${String(i + 1).padStart(2, '0')}</span>
         <span class="series-row__name">${s.name}</span>
         <span class="serif series-row__line">${s.line}</span>
-        <span class="mono series-row__count">${s.visible.length} object${s.visible.length === 1 ? '' : 's'}</span>
         <span class="series-row__img" aria-hidden="true"><img src="${img.src.replace('-1200', '-600').replace('-1600', '-800')}" alt="" width="${img.w}" height="${img.h}" loading="lazy"></span>
       </a>
     </li>`;

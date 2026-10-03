@@ -8,6 +8,14 @@
   isolation: isolate;
 }
 
+.unified-door__swing {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
 .unified-door__master,
 .unified-door__leaf {
   position: absolute;
@@ -18,7 +26,11 @@
   object-fit: fill;
   pointer-events: none;
   transform-style: preserve-3d;
-  backface-visibility: hidden;
+}
+
+.unified-door__leaf {
+  left: 0;
+  width: 100%;
 }
 
 .unified-door__master {
@@ -50,7 +62,6 @@
   object-position: center;
   pointer-events: none;
   transform-style: preserve-3d;
-  backface-visibility: hidden;
   image-rendering: auto;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .26));
   will-change: transform, opacity;
@@ -75,6 +86,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .unified-door__swing,
   .unified-door__leaf,
   .unified-door__hardware {
     transition: none !important;

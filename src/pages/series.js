@@ -1,6 +1,6 @@
 import '../app/main.js';
 import '../styles/editorial.css';
-import { seriesWithProducts, forShopGrid } from '../lib/catalog.js';
+import { seriesWithProducts, forShopGrid, seriesShownInShop } from '../lib/catalog.js';
 import { renderCard } from '../components/card.js';
 import { startStars } from '../components/star.js';
 import { html, raw } from '../lib/format.js';
@@ -24,7 +24,7 @@ function render() {
       <h2 class="serif" id="series-${s.id}">${s.name}</h2>
       <p class="lede">${s.line}</p>
       <p class="muted">${s.subline}</p>
-      <a class="link ui" href="/collection.html?series=${s.id}">Shop ${s.name}</a>
+      ${raw(seriesShownInShop(s.id) ? html`<a class="link ui" href="/collection.html?series=${s.id}">Shop ${s.name}</a>` : '')}
     </div>
     <div class="grid">${raw(rowProducts(s.products).map((p, k) => renderCard(p, { index: k, sizes: '(max-width: 900px) 50vw, 22vw' })).join(''))}</div>
   </section>`).join('');

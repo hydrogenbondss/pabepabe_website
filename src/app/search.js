@@ -1,4 +1,4 @@
-import { searchProducts, notableProducts, PRODUCTS } from '../lib/catalog.js';
+import { searchProducts, notableProducts, PRODUCTS, forShopGrid } from '../lib/catalog.js';
 import { renderCard } from '../components/card.js';
 import { startStars } from '../components/star.js';
 
@@ -15,15 +15,15 @@ export function initSearch() {
     const q = input.value.trim();
     let list;
     if (!q) {
-      list = [...notableProducts(), ...PRODUCTS.filter(p => p.isNew && !p.notable)].slice(0, 6);
-      meta.textContent = 'Currently notable';
+      list = forShopGrid([...notableProducts(), ...PRODUCTS.filter(p => p.isNew && !p.notable)]).slice(0, 6);
+      meta.textContent = '';
     } else {
       list = searchProducts(q);
       meta.textContent = list.length
         ? `${list.length} object${list.length === 1 ? '' : 's'}`
-        : 'Nothing found. That object may not exist yet — try “knob”, “boot” or “socket”.';
+        : 'Nothing matches. Try the object name.';
     }
-    results.innerHTML = list.map(p => renderCard(p, { sizes: SIZES })).join('');
+    results.innerHTML = list.map(p => renderCard(p, { sizes: SIZES, line: false })).join('');
     startStars(results);
   }
 

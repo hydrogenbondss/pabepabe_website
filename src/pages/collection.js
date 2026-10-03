@@ -2,12 +2,9 @@ import '../app/main.js';
 import { queryProducts, forShopGrid, SORTS, PRICE_BANDS, seriesWithProducts, PRODUCTS } from '../lib/catalog.js';
 import { SERIES_BY_ID } from '../data/series.js';
 import { COLLECTION_BY_ID } from '../data/collections.js';
-import { renderCard, renderTile } from '../components/card.js';
+import { renderCard } from '../components/card.js';
 import { startStars } from '../components/star.js';
-import { assetImage } from '../lib/media.js';
 import { html, raw } from '../lib/format.js';
-
-const TILE_EVERY = 7;
 
 function readState() {
   const q = new URLSearchParams(location.search);
@@ -83,35 +80,10 @@ function renderControls() {
     html`<option value="${id}" ${raw(id === state.sort ? 'selected' : '')}>${s.label}</option>`).join('');
 }
 
-/* Editorial tiles: the BODY/WORLD image of whatever the grid is showing. */
-function tilesFor(list) {
-  const seen = new Set();
-  const tiles = [];
-  for (const p of list) {
-    const ref = p.series.world;
-    if (!ref || seen.has(ref)) continue;
-    seen.add(ref);
-    tiles.push(renderTile({
-      image: assetImage(ref),
-      eyebrow: p.collection.named === false ? '' : p.collection.number !== p.collection.title ? `${p.collection.number} — ${p.collection.title}` : p.collection.title,
-      title: p.series.line,
-      href: `/collection.html?series=${p.series.id}`,
-      alt: `${p.series.name}, photographed`,
-    }));
-  }
-  return tiles;
-}
-
 function renderGrid() {
   const list = forShopGrid(queryProducts(state), { all: state.all });
   const filtered = state.series.length || state.price.length || state.available || state.collection;
-  const tiles = state.sort === 'featured' && !state.price.length ? tilesFor(list) : [];
-  const cells = [];
-  list.forEach((p, i) => {
-    if (i > 0 && i % TILE_EVERY === 0 && tiles.length) cells.push(tiles.shift());
-    cells.push(renderCard(p, { index: i, eager: i < 4 }));
-  });
-  grid.innerHTML = cells.join('');
+  grid.innerHTML = list.map((p, i) => renderCard(p, { index: i, eager: i < 4 })).join('');
   grid.hidden = !list.length;
   $('[data-empty]').hidden = Boolean(list.length);
   $('[data-count]').textContent = `${list.length} object${list.length === 1 ? '' : 's'}`;

@@ -4,18 +4,26 @@
  */
 import { SERIES } from '../src/data/series.js';
 import { COLLECTIONS } from '../src/data/collections.js';
+import { PRODUCTS } from '../src/data/products.js';
+import { GRID_LATER_IDS } from '../src/data/grid-later.js';
 import { SITE } from '../src/data/site.js';
 import { escapeHtml as e } from '../src/lib/escape.js';
+
+const later = new Set(GRID_LATER_IDS);
+const visibleProducts = PRODUCTS.filter(p => !later.has(p.id));
+const visibleSeries = new Set(visibleProducts.map(p => p.series));
+const visibleCollections = new Set(visibleProducts.map(p => p.collection));
 
 export const renderers = {
   announcements: () =>
     SITE.announcements.map((a, i) => `<span${i === 0 ? ' class="is-on"' : ''}>${e(a)}</span>`).join(''),
 
   seriesNav: () =>
-    SERIES.map(s => `<li><a href="/collection.html?series=${e(s.id)}">${e(s.name)}</a></li>`).join(''),
+    SERIES.filter(s => visibleSeries.has(s.id))
+      .map(s => `<li><a href="/collection.html?series=${e(s.id)}">${e(s.name)}</a></li>`).join(''),
 
   collectionsNav: () =>
-    COLLECTIONS.filter(c => !c.confirm && c.named !== false)
+    COLLECTIONS.filter(c => !c.confirm && c.named !== false && visibleCollections.has(c.id))
       .map(c => `<li><a href="/collection.html?collection=${e(c.id)}"><span class="mono">${e(c.number)}</span> ${e(c.title)}</a></li>`)
       .join(''),
 

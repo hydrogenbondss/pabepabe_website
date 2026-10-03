@@ -26,11 +26,15 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: var(--
 /* door: one master, one leaf, one hardware image. The camera moves the whole group. */
 .scene__door { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform; overflow: visible; }
 .unified-door { perspective: 1400px; }
+.unified-door__swing {
+  position: absolute; top: 0; z-index: 2; transform-style: preserve-3d; will-change: transform;
+}
 .unified-door__master,
 .unified-door__leaf {
   position: absolute; top: 0; height: 100%; max-width: none;
   object-fit: fill; pointer-events: none; transform-style: preserve-3d;
 }
+.unified-door__leaf { left: 0; width: 100%; }
 .unified-door__hardware {
   position: absolute; pointer-events: none; object-fit: contain;
   transform-style: preserve-3d;
@@ -116,6 +120,10 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: var(--
 .film[data-layer='first'] .film__plate--first,
 .film[data-layer='video'] .film__video,
 .film[data-layer='last'] .film__plate--last { opacity: 1; }
+.film[data-layer='last'] .film__plate--first,
+.film[data-layer='first'] .film__plate--last,
+.film[data-layer='video'] .film__plate--first,
+.film[data-layer='video'] .film__plate--last { visibility: hidden; }
 .film__note {
   position: absolute; left: var(--pad); bottom: 22px; color: var(--cream-soft);
   font-size: 9.5px; max-width: 34ch;
@@ -136,8 +144,8 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: var(--
 .journey__hint svg { width: 26px; height: 26px; }
 .journey__hint .mono { color: var(--cream-soft); font-size: 9.5px; }
 .journey__skip {
-  position: absolute; right: var(--pad); bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 4;
-  color: var(--cream-soft); font-size: 9.5px; padding: 6px 0;
+  position: absolute; right: var(--pad); bottom: calc(64px + env(safe-area-inset-bottom)); z-index: 4;
+  color: #F5EFDD; background: #0E1B3D; font-size: 9.5px; padding: 8px 10px;
   transition: color var(--dur-ui);
 }
 .journey__skip:hover, .journey__skip:focus-visible { color: var(--cream); }
@@ -172,14 +180,18 @@ html:not(.js) .journey__stage, .journey-static .journey__stage {
 }
 html:not(.js) .scene, .journey-static .scene { position: relative; height: 100vh; height: 100svh; }
 html:not(.js) .scene__door, .journey-static .scene__door { inset: 0; width: 100% !important; height: 100% !important; transform: none !important; visibility: visible !important; }
+html:not(.js) .unified-door__swing,
+.journey-static .unified-door__swing { inset: 0; width: 100% !important; height: 100% !important; transform: none !important; }
 .journey-static .unified-door__master,
 .journey-static .unified-door__leaf { object-fit: cover; }
+.journey-static .unified-door__swing,
 .journey-static .unified-door__leaf,
 .journey-static .unified-door__hardware { animation: none; }
 .journey-static .journey__hint,
 .journey-static .journey__knob-hit, .journey-static .journey__grain, html:not(.js) .journey__grain,
 html:not(.js) .journey__hint { display: none; }
 @media (prefers-reduced-motion: reduce) {
+  .unified-door__swing,
   .unified-door__leaf { transform: none; }
 }
 .journey-static .film { position: relative; visibility: visible; pointer-events: auto; aspect-ratio: 16 / 9; max-height: 100vh; }
@@ -209,26 +221,19 @@ html[data-page='home'] .shop-open__dock { background: #F5F4F2; }
 
 .hall {
   position: absolute; inset: 0; z-index: 1; visibility: hidden; overflow: hidden; pointer-events: none;
-  background: linear-gradient(#12245A, #0E1B3D);
+  background: #0E1B3D url('/assets/world/hallway.webp') center center / cover no-repeat;
 }
-.hall__pier {
-  position: absolute; left: 18%; top: -8%; bottom: 24%; width: 1px;
-  background: rgba(245, 239, 221, .55);
-}
-.hall__floor {
-  position: absolute; left: 6%; width: 28%; bottom: 16%; height: 1px;
-  background: rgba(245, 239, 221, .4);
-}
-.hall__light {
-  position: absolute; inset: 0;
-  background: linear-gradient(108deg, transparent 42%, rgba(245, 239, 221, .14) 78%, transparent 100%);
-}
+.hall__pier,
+.hall__floor,
+.hall__light { display: none; }
+.journey[data-act='flight'] .scene__world,
+.journey[data-act='flight'] .obj { visibility: hidden; }
 .hall__object {
   position: absolute; left: 0; top: 0; margin: 0; transform-origin: 50% 50%;
   will-change: transform;
 }
 .hall__object img {
-  width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 18%;
+  width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 50%;
   filter: drop-shadow(18px 24px 36px rgba(14, 27, 61, .38));
 }
 .scene__door { z-index: 2; }

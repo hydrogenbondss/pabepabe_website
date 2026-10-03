@@ -1,6 +1,6 @@
 import '../app/main.js';
 import '../styles/editorial.css';
-import { collectionsWithProducts } from '../lib/catalog.js';
+import { collectionsWithProducts, forShopGrid } from '../lib/catalog.js';
 import { assetImage } from '../lib/media.js';
 import { html, raw } from '../lib/format.js';
 
@@ -17,7 +17,7 @@ document.querySelector('[data-archive]').innerHTML = collectionsWithProducts()
           <h2 class="serif" id="entry-${c.id}">${heading}</h2>
           ${raw(c.text.map((t, i) => html`<p${raw(i === 0 ? ' class="archive-entry__lede"' : '')}>${t}</p>`).join(''))}
           <div class="archive-entry__objects">${raw(c.products.map(p => html`<a href="${p.href}">${p.name}</a>`).join(''))}</div>
-          <a class="link ui" href="/collection.html?collection=${c.id}">View the exhibition</a>
+          ${raw(forShopGrid(c.products).length ? html`<a class="link ui" href="/collection.html?collection=${c.id}">View the exhibition</a>` : '')}
         </div>
         <div class="archive-entry__img">
           <img src="${img.src}" srcset="${img.srcset}" sizes="(max-width: 860px) 100vw, 40vw" width="${img.w}" height="${img.h}" alt="${heading}" loading="lazy">
