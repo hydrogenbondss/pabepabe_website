@@ -3,10 +3,11 @@
 ## Current working order
 
 1. [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) — current findings, creative conflict register and release risks.
-2. [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md) — overall brand, product, campaign and commerce rules.
-3. [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md) — specific authority for the door, impossible architecture and KNOB Script Long Mini reveal.
-4. [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) — approved narrative order and user-path rules.
-5. [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) and [PHASE-ROADMAP.md](./PHASE-ROADMAP.md) — phase gates and acceptance criteria.
+2. [PHASE-01-CONCEPT-REVIEW.md](./PHASE-01-CONCEPT-REVIEW.md) — visual review, product-truth blockers, image format and rejection rubric.
+3. [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md) — overall brand, product, campaign and commerce rules.
+4. [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md) — specific authority for the door, impossible architecture and KNOB Script Long Mini reveal.
+5. [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) — approved narrative order and user-path rules.
+6. [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) and [PHASE-ROADMAP.md](./PHASE-ROADMAP.md) — phase gates and acceptance criteria.
 
 ## Current creative lock
 
