@@ -45,7 +45,7 @@ The door is the hero. Keep copy minimal. The door may hint at the physical logic
 
 Scrolling moves one camera through the threshold. Avoid discrete sections that fade or slide into one another.
 
-## ACT II — THE WORLD WAS MADE FOR THE OBJECT
+## 03. ACT II — THE WORLD WAS MADE FOR THE OBJECT
 
 The world is a specific invented architectural place. It must be photographically believable in material, lighting, shadow, scale, perspective, construction, camera and tactile finish, while containing an unmistakably impossible spatial relationship.
 
