@@ -1,135 +1,60 @@
-# Homepage Sequence — Locked Narrative
+# Homepage Sequence — Current Creative Lock
 
-**Canonical:** [`MASTER-CREATIVE-DIRECTION.md`](./MASTER-CREATIVE-DIRECTION.md) §§02–07, 19–20  
-**Status:** Sequence **LOCKED**. Film assets **NEEDS DECISION**.
+**Authority:** [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md) for overall brand/product/commerce; [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md) for the entrance, architecture and Long Mini reveal.  
+**Status:** Narrative locked; specific architectural concept and production assets still require approval.
 
-The homepage is one continuous narrative — not a stack of sections that fade into each other.
-
----
+The homepage must feel like one authored spatial trip—not a stack of sections that crossfade.
 
 ## Master arc
 
-```
-ARRIVE → ENTER → DISCOVER → EXPERIENCE → DESIRE → SHOP
-```
+**ARRIVE → ENTER → NOTICE IMPOSSIBILITY → RECOGNISE THE OBJECT → EXPERIENCE THE CAMPAIGN → SHOP**
 
-Mapped to dramatic acts:
+| Beat | Visitor question / feeling | What happens |
+|---|---|---|
+| Arrive | “Is this a real place?” | A designed architectural threshold: wall, frame, door leaf, floor, depth, real shadow and physically integrated KNOB hardware. Minimal copy. |
+| Enter | “What is beyond it?” | Scroll moves one camera through the real door/threshold; it must not feel like unrelated sections fading. |
+| Impossible world | “That architecture cannot work normally.” | One strong, coherent architectural impossibility expressed across the space. Photographic material truth; conceptually impossible spatial logic. The world is strange before the bag appears. |
+| Long Mini reveal | “Oh—the place was made for that object.” | The exact KNOB Script Long Mini appears as the protagonist. Its real silhouette, long straps, joins, seams, opening/closure or KNOB hardware clarify the architectural rule. It is not an ecommerce card or a random floating prop. |
+| Campaign | “The world is becoming a film.” | A real human/editorial PabePabe campaign, approximately 18–24 seconds, designed to match the final web frame. Product photography stays source-accurate. |
+| Shop | “What can I buy?” | The film resolves into a calm, legible product grid and normal commerce. The art direction remains PabePabe; shopping is never obstructed by the theatre. |
 
-| Beat | Act | What the visitor feels | What is on screen |
-|---|---|---|---|
-| **Arrive** | Act I — Entrance | Quiet curiosity; the door is the hero | Surreal, physical, slightly impossible door; KNOB integrated; almost no copy |
-| **Enter** | Act I → II | Camera travels through the threshold | Scroll-driven door open / pass-through; continuous spatial motion |
-| **Discover** | Act II — World | Objects found, not displayed | Night sky, Night Navy, cream marks, floating installation objects, restrained parallax |
-| **Experience** | Act III — Campaign film | The world becomes a PabePabe film | 18–24s campaign; match-cut entry; not a video block |
-| **Desire** | Act III → IV | Editorial desire → product reality | Film resolves toward recognisable object + stable surface |
-| **Shop** | Act IV — Shop | Calm commerce with PabePabe personality | Editorial ecommerce; Camper Lab discipline + surreal stars on scarce notables |
+## Creative law
 
-Locked principle:
+- **Photographic believability + architectural impossibility.** Correct lighting, material, scale, shadow, perspective and construction must sell the place; the underlying spatial relationship must be unmistakably impossible.
+- **One coherent rule, not one tiny detail.** A single source of impossibility can reshape multiple structural relationships. It cannot be a normal hallway with one quirky handle, or a collage of unrelated surreal props.
+- **Object specificity.** The architecture should lose its meaning if it could just as easily be for any other bag. The Long Mini must make the rule click without the scene becoming a literal handbag-shaped room.
+- **Product truth.** Creative naming uses KNOB Script Long Mini. Real catalog/source images must establish the exact SKU and construction. Never generate a substitute product or silently relabel the current KNOB Mini cutout.
+- **Real campaign.** Do not treat the site walkthrough as campaign footage. Do not use generated bag images as evidence of the actual product.
+- **Restraint.** No night-sky/floating-product collage, stars as world decoration, fog hiding weak architecture, neon/cyberpunk, generic luxury hotel interiors, marble showroom, glowing energy or gratuitous VFX.
 
-> Mouse-wheel / trackpad scroll drives a **camera journey**. Not: section A fades → section B fades → section C slides.
+## Entry and exit transition
 
----
+The last architectural frame, the Long Mini reveal and the first campaign frame must be designed as a sequence. The web scene and film should agree on composition, palette, light direction, object position, camera direction and spatial logic. The film must feel like the world changing state—not a video player appearing.
 
-## Act detail
+The film’s final frame and the first shop frame are a pair. Resolve into recognisable product reality and a stable surface/grid. If the necessary real film or match frames do not exist, keep the slot explicitly pending; do not fake completion.
 
-### Act I — The Entrance (Arrive / Enter)
+## Navigation and access rules
 
-- Door is cinematic, quiet, atmospheric, tactile, distinctly PabePabe.
-- Do not overload the opening with copy.
-- KNOB is physically in the scene and part of the interaction.
-- Scrolling is the obvious entry mechanism (hint allowed; tutorial not).
+- The story is an invitation, never a mandatory gate.
+- Provide a clear skip-to-shop path.
+- Returning visitors should not have to replay the intro by default.
+- Direct collection, product, campaign, search and email links must land directly at their intended destination.
+- Respect reduced motion, keyboard access, touch, and a usable static/no-JavaScript route.
+- On mobile, design a distinct crop, camera path and pace; do not shrink the desktop composition.
+- Keep the header, product labels, prices, availability and purchase paths clear when the visitor reaches commerce.
 
-### Act II — Enter the PabePabe World (Discover)
+## Commerce hierarchy after the film
 
-- Night sky · deep navy · warm cream highlights · subtle stars · strange objects · atmospheric depth.
-- Products appear as installation objects — **discovered rather than displayed**.
-- Motion: physical, slow, intentional, camera-based, slightly imperfect.
-- Hard avoid: particles, neon, cyberpunk, holographic UI, excessive glow, bouncing UI, exaggerated 3D, constant animation, generic “AI cinematic” polish.
+1. New/featured products with accurate packshots, product titles and current prices.
+2. A restrained, genuinely curated notable row; stars communicate importance/scarcity and are not applied to every card.
+3. Series/collection discovery.
+4. Gallery + Store.
+5. Art Stories and the remaining brand/footer information.
 
-### Act III — Campaign Film (Experience)
+Search, collections, PDPs, cart and checkout remain usable independently of the homepage journey.
 
-- Emotional centre of the homepage.
-- Sequence must read: **surreal world → PabePabe campaign → real objects**.
-- Visitor should feel: “the world I was inside has become a film” — **not** “a video player appeared.”
+## Acceptance criteria
 
-### Act IV — The Shop (Desire → Shop)
+The journey passes only when a first-time viewer can identify the door as architecture, notice an impossible spatial rule before the bag appears, understand why the KNOB Script Long Mini explains the rule, feel a deliberate transition into real campaign footage, and arrive at usable commerce. The same logic must remain comprehensible on mobile and under reduced motion.
 
-- Significantly calmer.
-- Reference attitude: Camper Lab experimental ecommerce — **not a Camper Lab copy**.
-- Stronger surreal personality, stranger copy, object-focused storytelling, distinctive stars, disciplined editorial composition.
-- Shopping paths must feel normal even when presentation is not.
-
----
-
-## Film entry / exit match principles (locked)
-
-### Entry (web → film)
-
-Shared between last surreal frame and first film frame:
-
-- palette · composition · lighting logic · object position · camera direction · spatial feeling
-
-Candidate mechanisms (choose after testing — **NEEDS DECISION**):
-
-1. Camera push → image fills frame → live action continues  
-2. Surreal object approaches camera → frame fills → becomes real campaign scene  
-3. Equivalent match-cut with the same continuity rules  
-
-### Exit (film → shop)
-
-Final film frame must leave:
-
-- a recognisable PabePabe object  
-- a clear visual surface / environment  
-- stable or slow-moving composition  
-- enough structure to land in ecommerce  
-
-Then resolve: **editorial campaign → product reality → ecommerce** via pull-back, matched composition, surface→grid ground, campaign object→product photography, or lighting→commerce palette.
-
-**The final film frame and the first ecommerce frame are designed as a pair.**
-
----
-
-## Locked homepage IA (first four stages immovable)
-
-From master §19:
-
-1. Surreal entrance  
-2. Scroll-driven entry  
-3. Surreal PabePabe world  
-4. Campaign film  
-5. Seamless transition into shop  
-6. Editorial ecommerce  
-7. Selected hot / notable products with surreal stars  
-8. Collection / product discovery  
-9. Gallery+Store  
-10. Art Stories  
-11. Stockists / social / footer  
-
-Stages 1–4 are **LOCKED**. Later commerce/editorial module order may refine in Phase 2–3.
-
----
-
-## Mobile (locked narrative, not shrunk desktop)
-
-Preserve: **door → dream → film → shop**
-
-Adapt:
-
-- stronger focal objects  
-- fewer simultaneous floaters  
-- shorter surreal journey  
-- clear camera movement  
-- strong campaign-film moment  
-- excellent browsing  
-- star markers still legible  
-
----
-
-## Relationship to current v5
-
-v5 prototypes **Arrive → Enter → Discover → Shop** (door → sky → seam → grid) and **skips Experience (film)**.
-
-`docs/v5-journey.mp4` documents that walkthrough. It is **not** Act III.
-
-Phase 2 must insert the film act as the emotional centre between world and shop — not bolt a `<video>` under the descent.
+**Current status:** The narrative is locked. The selected architectural concept, production plates, source-accurate Long Mini assets and real campaign film are not yet approved.
