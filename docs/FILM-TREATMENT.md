@@ -1,7 +1,7 @@
 # Campaign Film Treatment — Act III
 
 **Canonical:** [`MASTER-CREATIVE-DIRECTION.md`](./MASTER-CREATIVE-DIRECTION.md) §§04–06  
-**Status:** Creative brief **LOCKED**. Shoot / edit / deliverables **NEEDS DECISION**.
+**Status:** Campaign-film requirement retained; entrance transition must be replanned around the 11 October concept. Shoot / edit / deliverables **NEEDS DECISION**.
 
 ---
 
@@ -18,7 +18,7 @@
 
 ## Purpose
 
-Make the visitor feel that the surreal web world has **become** a PabePabe film — then resolve into product reality and shop.
+Make the visitor feel that the entrance's authored object story opens into a real PabePabe campaign — then resolve into product reality and shop.
 
 Communicate:
 
@@ -26,7 +26,7 @@ Communicate:
 
 Sequence read:
 
-**surreal world → PabePabe campaign → real objects**
+**same-knob context match → PabePabe campaign → real objects / shop**
 
 ---
 
