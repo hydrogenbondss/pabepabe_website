@@ -32,7 +32,7 @@ The following older directions are superseded for this iteration:
 |---|---|---|
 | Night-sky world, stars and floating installation objects in the old master brief and sequence | Makes the world generic and decorative | Superseded for the opening. Night Navy may remain a brand/UI token but is not a required sky-world scene. |
 | PR #9: empty passage, fold as the only spatial wrongness, no product before campaign | Does not align with the current approved story sequence | Treat PR #9 as historical; do not merge or implement it without a fresh technical and creative review. |
-| “KNOB Mini” naming in current journey code and cutout | It does not establish that the source asset is the target Long Mini | Treat as an unresolved asset/product mapping, not an acceptable substitute. |
+| “KNOB Mini” naming in current journey code and cutout | It does not establish that the asset matches the intended target product | Treat as an unresolved asset/product mapping, not an acceptable substitute. |
 | Generic luxury corridor / beige room / AI-surreal prop collage | The work could belong to any brand and has no specific point of view | Reject. Use an authored physical setting and an accurate, meaningful context shift around the real KNOB hardware. |
 
 The existing master brief remains the authority for broader brand, product, commerce and launch principles. The 11 October entrance brief governs the door, context match and storyboard wherever older wording conflicts.
@@ -48,7 +48,7 @@ The inspected candidate is the GitHub branch cursor/s-tier-pabepabe, not the def
 5. **The hardware is a blocker.** The current hardware image is documented as a provisional 98×98 crop, not a source-accurate high-resolution macro. The existing review candidates must not be silently promoted to production.
 6. **The campaign film is missing.** The repository explicitly says the film is pending and the v5 journey MP4 is a walkthrough, not Act III.
 7. **Automated tests do not settle art direction.** The project check script runs unit tests, a build and Playwright end-to-end tests. Those checks do not establish that the spatial idea is original, legible, product-accurate or visually S-tier. No local test/build run was performed during this GitHub-only audit.
-8. **The merchandising star is a commerce signal.** Preserve scarcity and curation; do not carry stars or floating accents into the architectural world as decorative filler.
+8. **The merchandising star is a commerce signal.** Preserve scarcity and curation; do not carry stars or floating accents into the entrance sequence as decorative filler.
 
 ## 4. Repository and release risk
 
@@ -79,7 +79,7 @@ The cinematic journey is an invitation, never a toll gate.
 **Pass when:** all directions agree, and branch lineage plus production asset gaps are documented. No visual concept is yet approved.
 
 ### Phase 01 — Concept design
-Create **4–6 genuinely different static architectural concepts**. Each must define the physical place, its single coherent impossibility, why that rule belongs to the KNOB Script Long Mini, the door/threshold relationship, composition, light/material logic and mobile feasibility. Judge concepts side by side. Do not animate or code the concepts. Select one—or reject all—before production asset work.
+Develop the six-beat storyboard and source-asset/capture plan specified in ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md. Verify the target SKU, current hardware source and campaign status. Do not generate final imagery, animate, or code before the storyboard and source requirements are reviewed.
 
 ### Phase 02 — Asset production and approval
 Only after the storyboard is approved, prepare an authored door/setting photograph, at least 2048-pixel source-accurate hardware macro, a matching door-handle frame, verified product photography, separately composed desktop/portrait assets and optimized derivatives. Verify the exact product SKU/variant and source imagery. Supply or commission the real campaign film and match frames. No walkthrough MP4, invented bag, unapproved review plate or placeholder may be called final.
