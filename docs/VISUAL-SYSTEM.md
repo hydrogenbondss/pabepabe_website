@@ -1,7 +1,7 @@
 # Visual System — Phase 0 Lock
 
 **Canonical:** [`MASTER-CREATIVE-DIRECTION.md`](./MASTER-CREATIVE-DIRECTION.md) §§08, 10–16, 21  
-**Status:** Palette, type roles, graphic vocab, photo states, copy voice, nav **LOCKED**.
+**Status:** Existing brand tokens and type roles are documented. The entrance scene's colour/material treatment is not locked; inspect current approved PabePabe visual references before selection.
 
 Older palette expansions in `ART-DIRECTION.md` (e.g. Night Blue `#12245A`, white commerce ground) remain useful engineering notes where they do not conflict. **Where they conflict, this master wins** — especially Night Navy as `#0E1B3D` and near-black for the commercial interface layer.
 
