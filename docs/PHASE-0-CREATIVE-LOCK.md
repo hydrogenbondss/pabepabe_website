@@ -2,15 +2,15 @@
 
 **Purpose:** establish one coherent brief, a trustworthy technical baseline and a user journey before concept production or code changes.  
 **Audit record:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md)  
-**Current entrance concept authority:** [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md)
+**Current entrance concept authority:** [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md)
 
 | # | Deliverable | Status | Gate |
 |---|---|---|---|
 | 1 | Brand and world principle | **LOCKED** | Functional surrealism; photographic believability with unmistakably impossible architecture. |
-| 2 | Homepage narrative | **LOCKED** | Real door → impossible architectural world → KNOB Script Long Mini reveal → real campaign → shop. |
-| 3 | Specific architectural concept | **LEAD FOR STATIC EXPLORATION** | One Room, Two Vanishing Points is the lead; compare the four mechanisms in the current brief. No visual asset is approved. |
+| 2 | Homepage narrative | **LEAD FOR STORYBOARD** | Normal door + actual KNOB hardware → context match cut → verified product / real campaign → shop. |
+| 3 | Entrance creative concept | **LEAD FOR STORYBOARD** | The Same Knob, Two Jobs; the former perspective-junction family is closed after A–D and final C failed. No visual asset is approved. |
 | 4 | Product source truth | **NEEDS VERIFICATION** | Map the exact Long Mini catalog product/variant and its real packshots/cutout. “KNOB Mini” is not an approved substitute. |
-| 5 | Door, world and hardware plates | **NOT APPROVED** | Existing candidates are pending/rejected; source-accurate hardware macro is an external dependency. |
+| 5 | Door / setting / hardware assets | **NOT APPROVED** | Old plates are rejected or pending; source-accurate KNOB macro and matching door shot are required. |
 | 6 | Campaign film | **MISSING / NEEDS PRODUCTION** | Real campaign film and match frames required; the walkthrough MP4 is not Act III. |
 | 7 | Typography, palette and ecommerce personality | **RETAIN WITH SCOPE** | Preserve the broader system where it serves the brand; no night-sky palette or old entrance artwork is approved for this background. Sample current approved brand assets before locking scene materials/colours. |
 | 8 | Motion and access rules | **PRESERVE, THEN RETEST** | Single camera where sound; scroll reversal, skip, returning-visitor bypass, reduced motion, keyboard and mobile must be verified. |
@@ -23,8 +23,9 @@
 - [x] Existing implementation and asset blockers inspected.
 - [x] Phase gates and user-path rules recorded.
 - [ ] Exact Long Mini catalog identity/source imagery verified.
-- [x] Lead direction and rejected routes recorded in ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md.
-- [ ] Static concept studies compared and final visual direction approved.
+- [x] Perspective-junction family A–D and final C test recorded as rejected.
+- [x] New lead direction and story sequence recorded in ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md.
+- [ ] Storyboard and required source images reviewed and approved.
 - [ ] Production branch lineage, test/build status and canonical domain verified before release.
 
 **No homepage implementation or asset promotion is authorized by this checklist alone.** Phase 01 may now produce static concept directions for review.
