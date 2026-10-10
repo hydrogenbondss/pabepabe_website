@@ -24,7 +24,7 @@ Build a decision-quality **storyboard pack** for the direction **THE SAME KNOB, 
 
 ### Before drawing the storyboard, audit the sources
 - Inspect `docs/ASSET-APPROVAL.md` and the actual files tracked in the repository.
-- Verify the target product's canonical Shopify SKU/title/variant. The public catalog lists “KNOB Script Bag Long”, “KNOB Script Bag Small”, “Knob Script Large”, “KNOB bag LARGE”, “KNOB bag SMALL” and “KNOB mini”. Do not invent “Long Mini” as an SKU, silently relabel a product, or substitute KNOB Mini for another product.
+- **Working product choice from creative direction: KNOB Script Bag Long — Black + Canvas.** Confirm this exact Shopify variant exists, is currently purchasable and has the correct live price/inventory. The public product page is https://pabepabeofficial.com/products/knob-script-bag-long. Do not use “KNOB Script Long Mini” unless an independently verified canonical SKU and live product route are supplied. Do not silently relabel a product or substitute KNOB Mini.
 - The current `knob-hardware-hires.png` is only a provisional 98×98 crop, according to the asset-approval doc. Confirm if a separate approved macro genuinely exists. Do not claim one exists unless you inspect it.
 - Record current door/threshold plates as unapproved unless the asset manifest says otherwise.
 - Record campaign footage as pending unless genuine approved footage exists.
