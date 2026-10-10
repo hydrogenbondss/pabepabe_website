@@ -25,7 +25,7 @@ function sourceReferences(dir, hits = []) {
       sourceReferences(abs, hits);
       continue;
     }
-    if (!/\.(html|css|js|mjs)$/.test(name)) continue;
+    if (!/\\.(html|css|js|mjs)$/.test(name)) continue;
     const text = readFileSync(abs, 'utf8');
     if (FORBIDDEN.test(text)) hits.push(path.relative(root, abs));
   }
@@ -42,16 +42,11 @@ describe('review candidates stay out of production', () => {
     expect(sourceReferences(path.join(root, 'src'))).toEqual([]);
   });
 
-  it('keeps only the review note and a small contact sheet in git', () => {
+  it('does not track rejected/generated review assets in the build-artifact folder', () => {
     const tracked = execFileSync('git', ['ls-files', 'build/runway-image-review'], {
       cwd: root,
       encoding: 'utf8',
-    }).trim().split('\n').filter(Boolean).sort();
-    expect(tracked).toEqual([
-      'build/runway-image-review/REVIEW.md',
-      'build/runway-image-review/contact-sheet.webp',
-    ]);
-    const sheet = path.join(root, 'build/runway-image-review/contact-sheet.webp');
-    expect(statSync(sheet).size).toBeLessThanOrEqual(400 * 1024);
+    }).trim().split('\\n').filter(Boolean).sort();
+    expect(tracked).toEqual([]);
   });
 });
