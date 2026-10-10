@@ -2,7 +2,7 @@
 
 **Status:** Canonical creative + product direction · current iteration  
 **Source:** Client / creative director master brief (sections 01–24)  
-**Specific visual authority:** [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md) governs the entrance, architectural world and KNOB Script Long Mini reveal; earlier night-sky / floating-installation and fold-only directions are superseded where conflicting.  
+**Specific entrance-background authority:** [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md) governs the current entrance art direction and static concept review. The old night-sky/floating-installation and bag-derived architecture instructions are rejected; [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md) is now a redirect to the current brief. 
 **Companions:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) · [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) · [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) · [FILM-TREATMENT.md](./FILM-TREATMENT.md) · [STAR-SYSTEM.md](./STAR-SYSTEM.md) · [VISUAL-SYSTEM.md](./VISUAL-SYSTEM.md) · [PHASE-ROADMAP.md](./PHASE-ROADMAP.md)
 
 > This document remains the source of truth for the overall brand, product, campaign, commerce and implementation standard. The specific surrealism direction governs Acts I–II where a prior general description conflicts.
@@ -45,21 +45,21 @@ The door is the hero. Keep copy minimal. The door may hint at the physical logic
 
 Scrolling moves one camera through the threshold. Avoid discrete sections that fade or slide into one another.
 
-## 03. ACT II — THE WORLD WAS MADE FOR THE OBJECT
+## 03. ACT II — THE SPATIAL WORLD
 
-The world is a specific invented architectural place. It must be photographically believable in material, lighting, shadow, scale, perspective, construction, camera and tactile finish, while containing an unmistakably impossible spatial relationship.
+The world is a specific invented architectural place. It must be photographically believable in material, lighting, shadow, scale, perspective, construction, camera and tactile finish, while containing an unmistakably impossible spatial relationship. The current lead concept for static exploration is **One Room, Two Vanishing Points**; the four concept mechanisms and review gate are documented in [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md).
 
-**The architecture itself is the surrealism.** Do not rely on a normal hallway plus one odd detail, a cosmic sky, random floating objects, stars as scene decoration, a hotel/gallery cliché or a collage of unrelated effects.
+**The architecture itself carries the surrealism.** Do not rely on a normal hallway plus one odd detail, a cosmic sky, random floating objects, stars as scene decoration, a hotel/gallery cliché or unrelated effects.
 
-The architectural rule must be coherent across the space, and it must exist before the bag arrives. When the exact KNOB Script Long Mini appears, real characteristics of the object—its elongated silhouette, long straps, seams, joins, opening/closure, tension or KNOB hardware—should make the rule click. Do not make a literal bag-shaped room; translate the object conceptually and structurally.
+The room's spatial rule is independent of the bag. Do not derive building geometry from its silhouette, long straps, seams, joins, panels, opening/closure or other construction details; do not create a literal bag-shaped room. The entrance door remains ordinary, upright and recognisable, and uses the actual KNOB hardware from the bag as its handle. Do not synthesize a substitute knob.
 
 The desired cognitive sequence is:
 
 1. “This is a physical place.”
 2. “Wait, the architecture cannot work like that.”
-3. “Oh—the world was made for that bag.”
+3. “I want to see what is beyond this threshold.”
 
-The reveal must preserve the real product's silhouette, construction and hardware. The bag is a protagonist, not a random floating prop and not a premature ecommerce card. Confirm the exact catalog product and source photography before wiring the reveal.
+The exact verified product may appear later in the homepage journey, using source-accurate imagery, but it does not explain, resolve or dictate the architectural impossibility. Do not wire a product reveal or promote a background asset until the static concept has been reviewed and approved.
 
 ## Motion and pacing
 
