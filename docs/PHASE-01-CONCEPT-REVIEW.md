@@ -1,52 +1,38 @@
-# Phase 01 — Entrance Concept Review and Visual Guardrails
+# Phase 01 — Entrance Storyboard Review and Visual Guardrails
 
-**Status:** Lead direction selected for static exploration; no concept image or live-site asset is approved.  
-**Canonical entrance brief:** [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md)  
-**Executor prompt:** [GROK-PHASE-01-STATIC-CONCEPT-PROMPT.md](./GROK-PHASE-01-STATIC-CONCEPT-PROMPT.md)
+**Status:** Current lead is storyboard-only; no final image, product composite or live-site asset is approved.  
+**Creative authority:** [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md)  
+**Execution prompt:** [GROK-PHASE-02-SAME-KNOB-TWO-JOBS.md](./GROK-PHASE-02-SAME-KNOB-TWO-JOBS.md)
 
-## Purpose
+## Decision
 
-Compare four genuinely different architectural mechanisms before asset production. Stop clean-looking but non-specific generated imagery from being mistaken for PabePabe art direction. This phase is concept-study work only: no homepage implementation, asset promotion, or deployment.
+The perspective-junction family is closed. Concepts A, B, C and D failed their unannotated still/blockout reviews; C's last grey test also failed. Do not make a fifth variation or spend more credits on this family. Keep its files as rejected experiments only.
 
-## Current direction
+## Current lead
 
-The lead is **One Room, Two Vanishing Points**: a continuous, photographically credible interior whose locally coherent perspective systems meet in a way that cannot physically exist. The continuous trim/junction is a supporting clue, not the whole concept.
+**The Same Knob, Two Jobs:** a source-accurate KNOB hardware design appears as the handle on an ordinary door and then in its actual position on the real bag. A deliberate match cut connects these contexts. It is an edit between real images, not a morph. The entrance still must have a coherent visual identity before motion is introduced.
 
-The door is ordinary and upright. The actual KNOB hardware from the bag is its handle. The background architecture must not be derived from the bag's silhouette, straps, seams, panels, closure or construction. The bag is not required to explain the spatial impossibility.
+## What must be proven in the storyboard
 
-## Concept mechanisms for the static comparison
+- The opening frame reads as an ordinary, upright door with the actual KNOB hardware design visible as its handle.
+- Composition, materials and type/graphic framing feel specifically authored for PabePabe, not like an empty box or a generic luxury doorway.
+- The transition from door hardware to bag hardware is clear at a glance because the real source imagery aligns in size, silhouette, angle, focus and light.
+- The full product reveal uses a verified product SKU and genuine photography.
+- Campaign content is real and approved; the website walkthrough file is not campaign footage.
+- Desktop and portrait arrangements are planned separately. Motion-off still works. Shop access is never gated by the introduction.
 
-1. **One Room, Two Vanishing Points** — two locally coherent perspective systems within one continuous room.
-2. **The Corner That Won't Stay a Corner** — a continuous architectural detail returns at an incompatible depth.
-3. **The Wall With Two Fronts** — a solid wall simultaneously presents surfaces that should belong to opposite sides of the same structure.
-4. **The Floor That Changes Its Destination** — a continuous floor grid arrives at an incompatible orientation.
+## Source truth and hard blockers
 
-Use the same general framing assumptions, door, source-accurate hardware where available, restrained materials and controlled lighting for the comparison. Differences should arise from the spatial mechanism, not unrelated palettes or decoration. Study plates must contain no typography, logo, labels, button or interface mock-up.
+Read `ASSET-APPROVAL.md`. The current hardware macro is a provisional 98×98 crop, the production door/threshold plates are unapproved, and the campaign film is pending. Obtain a genuine macro of at least 2048px on the long edge and a matching door-handle shot. Do not synthesize or upscale fake hardware.
 
-## Product / hardware truth
+The intended bag identity also needs confirmation. Public catalog names include KNOB Script Bag Long, KNOB Script Bag Small, Knob Script Large, KNOB bag LARGE, KNOB bag SMALL and KNOB mini. Never infer an SKU or substitute KNOB Mini without approval.
 
-Never use a model-invented or generic metallic knob. Use the exact real KNOB hardware from approved source imagery. If the necessary hardware crop is unavailable, mark that dependency clearly; do not fake it. Any later product reveal must use verified catalog identity and real source photography. Do not silently substitute KNOB Mini for another SKU.
+## References and learning
 
-## Hard rejects
+Use the Readymag references in the current entrance brief to learn from idea-first interaction, authored rhythm and meaningful visual sequencing. Do not copy another site's colour scheme, cursor, layout or animation.
 
-- Night sky, celestial motifs, stars, moons, clouds, cosmic scenery or floating objects.
-- Generic portals, endless portal rows, reflective resort pools, hotel/gallery corridors, empty beige boxes, neon/glow or glossy CGI.
-- Architecture shaped from the bag or its construction details.
-- Framed pictures of other rooms, paste-up collage edges, random surreal props, distorted textures or spatial noise used to conceal a weak idea.
-- Embedded typography or fake product/hardware.
+## Rejection criteria
 
-## Acceptance rubric
+Reject any proposal that depends on an impossible perspective room, a generated product/knob, object morphing, generic AI props, celestial/night-sky imagery, literal bag-shaped architecture, a conventional stock doorway with no authored context, or a match cut that fails without annotation.
 
-Score each plate 1–5 on:
-- immediate legibility of the impossibility;
-- photographic/material credibility;
-- composition and visual hierarchy;
-- distinction from common AI-surrealist imagery;
-- fit with PabePabe's everyday-object / functional-surrealism sensibility without literal product imitation;
-- desktop readability and potential for a deliberately art-directed mobile composition.
-
-A concept fails if the spatial contradiction is unclear or the physical construction lacks credibility. Show all four side by side and state the strongest and weakest aspect of each. A clean image is not automatically a passing concept.
-
-## Gate
-
-A lead direction exists for exploration, not final approval. The static plates must be reviewed before a final concept is chosen. No code changes, live asset promotion or deployment during this phase.
+No final image generation, paid credits, application edits or deployment are authorized at this stage.
