@@ -9,7 +9,7 @@
 
 ### Deliver
 - Current source-of-truth hierarchy and conflict register.
-- Door → impossible architecture → KNOB Script Long Mini reveal → real campaign → shop sequence.
+- Normal door with real KNOB hardware → impossible architecture → campaign/product experience → shop sequence.
 - Audit of current camera/state machine, asset checklist, product identity, commerce routes, motion/access paths and test coverage.
 - Branch lineage, CI/build status, production-domain dependencies and release risks.
 - Phase gates that distinguish creative approval from technical reachability.
@@ -30,14 +30,13 @@ No major visual implementation is part of Phase 00.
 
 ### Deliver
 - 4–6 genuinely different static architectural concepts, not small variations of one hallway.
-- Each concept explains its physical typology, one coherent impossibility, the causal relationship to the KNOB Script Long Mini, threshold/door logic, camera composition, lighting/materials and mobile feasibility.
-- A side-by-side contact sheet and written evaluation using brand specificity, visible impossibility, object connection, photographic credibility, architectural life, campaign transition potential and buildability.
+- Each concept explains its physical typology, one coherent impossibility, threshold/door logic, camera composition, lighting/materials and mobile feasibility. The background's geometry is independent of the bag; the normal door uses the actual KNOB hardware.
+- A side-by-side contact sheet and written evaluation using spatial legibility, photographic credibility, originality, composition, PabePabe fit, mobile feasibility and buildability.
 - A selected concept—or an explicit rejection of all concepts.
 
 ### Acceptance
 - A person understands the place as physical and notices the impossibility without explanatory copy.
-- The Long Mini reveals why the architecture behaves that way.
-- The concept cannot be swapped to another bag without losing its point.
+- The architectural impossibility reads without explanatory copy and does not require a product to explain it.
 - It avoids generic AI surrealism, hotel/gallery clichés, cosmic decoration and literal bag-shaped rooms.
 - Human approval is recorded before asset production starts.
 
