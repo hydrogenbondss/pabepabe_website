@@ -4,10 +4,10 @@ Items below are not approvals. The phase roadmap determines when each decision m
 
 ## Creative / production
 
-1. **Architectural concept** — Phase 01 must compare 4–6 materially different static concepts. Choose one or reject all before asset production.
+1. **Entrance concept** — One Room, Two Vanishing Points is the lead for exploration; compare the four mechanisms in ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md and approve a visual before asset production. The lead is not yet an approved image.
 2. **KNOB Script Long Mini source truth** — confirm the exact Shopify product/variant, canonical title, source packshots, on-body imagery and product cutout. The current “KNOB Mini” flight asset is not assumed to be correct.
 3. **Door and architecture** — source-accurate door master/leaf/jamb, approved world plates, a mobile crop and same-camera geometry are still required.
-4. **KNOB hardware** — current 98×98 crop is provisional. Supply a source-accurate macro at 2048 pixels or greater.
+4. **KNOB hardware** — use actual product hardware as the ordinary door handle; current 98×98 crop is provisional. A source-accurate high-resolution macro is required for final compositing. Do not generate a substitute.
 5. **Campaign film** — real 18–24 second human/editorial campaign footage is missing. Do not point the film slot at the website walkthrough MP4.
 6. **Film entry and exit frames** — choose the transition from real first/last frames after they exist; do not commit the experience to a placeholder-based match cut.
 7. **Launch without the final film** — decide explicitly whether to delay launch or remove/collapse the film beat. Never ship a fake campaign and call the act complete.
