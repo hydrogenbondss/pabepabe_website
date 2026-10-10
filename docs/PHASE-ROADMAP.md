@@ -25,23 +25,25 @@
 
 No major visual implementation is part of Phase 00.
 
-## PHASE 01 — Concept design
+## PHASE 01 — Entrance storyboard and source-asset audit
 
-**Purpose:** choose a singular, memorable world before spending effort on production assets or animation.
+**Purpose:** translate the new lead concept, The Same Knob, Two Jobs, into a source-accurate storyboard before final art or implementation.
 
 ### Deliver
-- 4–6 genuinely different static architectural concepts, not small variations of one hallway.
-- Each concept explains its physical typology, one coherent impossibility, threshold/door logic, camera composition, lighting/materials and mobile feasibility. The background's geometry is independent of the bag; the normal door uses the actual KNOB hardware.
-- A side-by-side contact sheet and written evaluation using spatial legibility, photographic credibility, originality, composition, PabePabe fit, mobile feasibility and buildability.
-- A selected concept—or an explicit rejection of all concepts.
+- Six-beat storyboard: door still → hardware focus → same-knob match cut → real full-product reveal → genuine campaign bridge if available → commerce.
+- A side-by-side visual route comparison retained in the creative direction document: typography-led (Wrong Manual), object/counterpart, and same-knob context match (lead).
+- Exact catalog SKU/variant check, actual hardware image audit, door-hardware capture brief, real product image availability, and campaign asset status.
+- Desktop/portrait composition plan, motion-off fallback, interaction purpose and direct-to-shop flow.
+- A review pack with a simple storyboard schematic and explicit blockers.
 
 ### Acceptance
-- A person understands the place as physical and notices the impossibility without explanatory copy.
-- The architectural impossibility reads without explanatory copy and does not require a product to explain it.
-- It avoids generic AI surrealism, hotel/gallery clichés, cosmic decoration and literal bag-shaped rooms.
-- Human approval is recorded before asset production starts.
+- The opening still works with motion disabled and looks authored for PabePabe rather than generic luxury fashion.
+- The same recognizable hardware design can be matched between the real door and real bag without a morph or invented detail.
+- Product SKU, hardware source and campaign assets are verified or clearly recorded as blocked.
+- The design does not rely on impossible-perspective architecture, night sky, floating objects or product-derived building geometry.
+- Human approval is recorded before final image production begins.
 
-No motion build, homepage code changes or final asset promotion during Phase 01.
+No paid image generation, motion build, homepage code changes, asset promotion or deployment during the storyboard phase.
 
 ## PHASE 02 — Asset production and approval
 
@@ -68,17 +70,17 @@ No motion build, homepage code changes or final asset promotion during Phase 01.
 
 ### Build
 - Architectural door/threshold and continuous camera pass.
-- Impossible-world reveal, followed by independently art-directed and source-accurate product/campaign content; the product does not explain or dictate the architectural rule.
+- Source-accurate match cut from the real door's KNOB hardware to the same recognizable hardware design on the verified bag, then into real product/campaign content.
 - Reversible scroll progression into the real campaign, with designed entry and exit matches.
 - Campaign-to-shop landing, with a clear direct skip and returning-visitor bypass.
 - Separate mobile composition, reduced-motion/static fallback, keyboard/touch support.
 - Accurate beat labels, product names and asset mappings; remove misleading KNOB Mini references when they do not identify the target SKU.
 
 ### Acceptance
-- Every beat is understandable at real scroll pace, with no sudden crossfade into an unrelated template.
-- Scrolling down advances; scrolling up reverses predictably.
+- Every beat is understandable at real scroll pace, and the context match uses genuine, source-accurate images rather than a morph.
+- Scrolling down advances; scrolling up reverses predictably where motion is used.
 - Skip, direct URLs, returning visitors, reduced-motion and no-JavaScript paths work.
-- The architecture remains legible, the real KNOB hardware is source-accurate, and any later product reveal remains source-accurate.
+- The door-hardware / bag-hardware correspondence remains legible and the full product reveal uses a verified SKU and source imagery.
 - Unit and E2E coverage verifies behavior, while manual rendered-frame review verifies the art direction.
 - No placeholder or review image is labelled production-ready.
 
