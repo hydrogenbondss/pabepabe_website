@@ -2,31 +2,35 @@
 
 ## Current working order
 
-1. [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) — current findings, creative conflict register and release risks.
-2. [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md) — current entrance art direction, concept comparison and hard visual guardrails.
-3. [PHASE-01-CONCEPT-REVIEW.md](./PHASE-01-CONCEPT-REVIEW.md) — static-study review gate, product-truth blockers and acceptance rubric.
-4. [GROK-PHASE-01-STATIC-CONCEPT-PROMPT.md](./GROK-PHASE-01-STATIC-CONCEPT-PROMPT.md) — copy-ready executor prompt for the four static concept studies.
-4. [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md) — overall brand, product, campaign and commerce rules.
-5. [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) — narrative order and user-path rules.
-6. [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) and [PHASE-ROADMAP.md](./PHASE-ROADMAP.md) — phase gates and acceptance criteria.
+1. [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) — repo baseline, conflicts and release risks.
+2. [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md) — current entrance idea, Readymag research, storyboard and source-asset gates.
+3. [GROK-PHASE-02-SAME-KNOB-TWO-JOBS.md](./GROK-PHASE-02-SAME-KNOB-TWO-JOBS.md) — copy-ready storyboard/source-audit task for Grok Bot.
+4. [PHASE-01-CONCEPT-REVIEW.md](./PHASE-01-CONCEPT-REVIEW.md) — current approval gate and source accuracy.
+5. [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md) — overall brand, product, campaign and commerce rules.
+6. [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) — current narrative order and access rules.
+7. [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) and [PHASE-ROADMAP.md](./PHASE-ROADMAP.md) — phase gates and acceptance criteria.
+8. [ASSET-APPROVAL.md](./ASSET-APPROVAL.md) and [OPEN-DECISIONS.md](./OPEN-DECISIONS.md) — approved/rejected assets and external dependencies.
 
-## Current creative lock
+## Current entrance direction
 
-**NORMAL DOOR + ACTUAL KNOB HARDWARE → IMPOSSIBLE ARCHITECTURE → PRODUCT / CAMPAIGN EXPERIENCE → SHOP**
+**NORMAL DOOR + ACTUAL KNOB HARDWARE → THE SAME KNOB, TWO JOBS MATCH CUT → VERIFIED PRODUCT / REAL CAMPAIGN → SHOP**
 
-The entrance must be photographically believable while its architecture is conceptually impossible. The door remains ordinary and uses the actual KNOB hardware as its handle; the background is not derived from the bag. The lead concept is for static exploration only; no visual asset is approved.
+The idea is a source-accurate visual correspondence between KNOB hardware as the handle on an ordinary door and the same recognizable hardware design in its actual position on a verified PabePabe bag. The transition is a deliberate cut between real images, not a morph or product transformation.
+
+The architectural-perspective family A–D and the final grey C test failed and is closed. Those studies are historical rejected experiments, not production candidates. The current direction is at storyboard/source-audit stage. No new entrance art or production asset is approved.
 
 ## Production implementation references
 
 - [PRODUCTION-ARCHITECTURE.md](./PRODUCTION-ARCHITECTURE.md) — stack, data, journey, deploy and tests.
-- [ASSET-APPROVAL.md](./ASSET-APPROVAL.md) — source-image status and human approval gates.
 - [FILM-TREATMENT.md](./FILM-TREATMENT.md) and [FILM-INTEGRATION.md](./FILM-INTEGRATION.md) — real campaign and transition requirements.
-- [OPEN-DECISIONS.md](./OPEN-DECISIONS.md) — product, domain and production dependencies.
 - [STAR-SYSTEM.md](./STAR-SYSTEM.md) — curated star merchandising rules.
-- [VISUAL-SYSTEM.md](./VISUAL-SYSTEM.md) — typography, palette, graphic language and commerce tone.
+- [VISUAL-SYSTEM.md](./VISUAL-SYSTEM.md) — typography, palette tokens, graphic language and commerce tone.
 
 ## Historical and superseded material
 
-Earlier prototype notes—including prior night-sky/floating-installation wording and the fold-only / empty-passage direction in PR #9—are historical where they conflict with the current creative lock. They may inform craft or provenance, but they are not implementation authority for the current entrance/world sequence.
+- [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md): rejected impossible-perspective concept family, retained for history only.
+- [GROK-PHASE-01-STATIC-CONCEPT-PROMPT.md](./GROK-PHASE-01-STATIC-CONCEPT-PROMPT.md): superseded execution prompt.
+- [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md): redirect to the current creative brief.
+- [ART-DIRECTION.md](./ART-DIRECTION.md): contains rejected night-sky directions; banner at top governs its historical status.
 
 The v5 journey MP4 is a website walkthrough, not the campaign film. Unapproved review plates are not production assets.
