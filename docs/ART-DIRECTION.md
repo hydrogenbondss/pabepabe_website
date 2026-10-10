@@ -1,4 +1,4 @@
-> **SUPERSEDED FOR THE ENTRANCE (2026-10-10):** This historical document specifies the rejected night-sky / floating-product concept. Do not execute those sections for the entrance. The current authority is [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md); overall rules live in [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md). Typography/graphic notes may be reused only if they do not contradict those current authorities.
+> **SUPERSEDED FOR THE ENTRANCE (2026-10-10):** This historical document specifies the rejected night-sky / floating-product concept. Do not execute those sections for the entrance. The current authority is [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md); overall rules live in [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md). Typography/graphic notes may be reused only if they do not contradict those current authorities.
 
 # PabePabe — Art Direction: "The Knob Door"
 
