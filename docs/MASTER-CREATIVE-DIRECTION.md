@@ -541,9 +541,9 @@ Collection cards must resolve to the correct PDP.
 
 Final homepage structure:
 
-1. Surreal entrance
-2. Scroll-driven entry
-3. Architecturally impossible world and later product/campaign experience
+1. Authored door entrance with verified KNOB hardware
+2. Hardware focus and same-knob context match cut
+3. Verified product reveal / editorial sequence
 4. Real campaign film
 5. Seamless transition into shop
 6. Editorial ecommerce
@@ -563,7 +563,7 @@ Mobile is NOT a shrunken desktop.
 
 It must preserve the same narrative:
 
-**door with actual KNOB hardware → impossible architecture → product/campaign experience → shop**
+**ordinary door + actual KNOB hardware → same-knob match cut → verified product / real campaign → shop**
 
 but with a composition designed specifically for phone screens.
 
@@ -626,7 +626,7 @@ Acceptance: the door composition works as a still; the hardware is source-accura
 
 ## PHASE 02 — ASSET PRODUCTION AND APPROVAL
 
-Produce the approved door/leaf/jamb, architecture plates, source-accurate hardware detail, responsive crops, derivatives and match frames. Map the exact Long Mini catalog SKU and use source-accurate product photography. Obtain or commission the real campaign film.
+Produce the approved door/setting photograph, source-accurate hardware macro, matched door-handle shot, responsive compositions and real product image. Verify the actual target SKU before using its canonical name. Obtain or commission genuine campaign film and match frames.
 
 Acceptance: human approval recorded for every production asset; product truth verified; campaign and transition frames exist. Rejected candidates and walkthrough footage stay out of production.
 
