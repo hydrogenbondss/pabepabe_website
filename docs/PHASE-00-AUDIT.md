@@ -1,28 +1,28 @@
 # Phase 00 — Audit and Journey Lock
 
 **Date:** 10 October 2026  
-**Status:** Audit established; concept and production assets are not approved by this document.  
+**Status:** Technical/repository audit established; its original entrance concept was superseded on 11 October 2026. Production assets remain unapproved.  
 **Scope:** Creative hierarchy, current candidate implementation, asset readiness, user paths, technical baseline and phase gates.
 
 This is the working record for the current PabePabe flagship iteration. It records what is established, what conflicts, and what must happen next. It does not approve any unreviewed image or claim that the current branch is launch-ready.
 
 ## 1. Governing creative direction
 
-The entrance and world are governed by [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md).
+The current entrance is governed by [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md). This audit's earlier architectural-perspective concept and narrative are historical and superseded.
 
-**Core proposition: THE WORLD WAS MADE FOR THE OBJECT.**
+**Current entrance proposition: THE SAME KNOB, TWO JOBS.**
 
-The homepage opening should read:
+The current opening sequence is:
 
-**REAL DOOR → THRESHOLD → PHYSICALLY IMPOSSIBLE ARCHITECTURE → KNOB SCRIPT LONG MINI REVEAL → AHA → REAL CAMPAIGN FILM → CALM COMMERCE**
+**ORDINARY DOOR + VERIFIED KNOB HARDWARE → MATCH CUT TO THE SAME RECOGNIZABLE HARDWARE DESIGN ON THE REAL BAG → VERIFIED PRODUCT / REAL CAMPAIGN → CALM COMMERCE**
 
-The world must look photographically believable in material, lighting, shadows, scale, perspective, camera and construction while containing an unmistakably impossible architectural relationship. The architecture is the surrealism; it is not a normal hallway plus a weird prop. The space must already be strange before the bag appears. When the Long Mini appears, its silhouette, straps, attachment, seams, closure or KNOB hardware should make the impossible rule suddenly make sense.
+The earlier impossible-perspective family (A–D and the final C grey test) failed unannotated review and is closed. Do not commission another variation. The entrance art direction is now about recontextualizing a real, recognizable everyday object through a precise edit between authentic images—not about an impossible building.
 
-The first frame must read as a real architectural threshold: wall, frame, door leaf, floor, depth, light and physical shadows, with source-accurate hardware integrated into the door. The door hints at the world beyond without explaining the whole idea at once.
+The opening still must read as a deliberate, physical, authored composition. The door remains ordinary and upright, and its handle uses the verified KNOB hardware design. The match cut must align real source images as closely as possible; no morph, fabricated handle, invented bag or generative product rendering.
 
-The product must be named **KNOB Script Long Mini** in the creative brief. That name does not authorize an invented product render: the exact Shopify product/variant, source photographs, product cutout and construction details must be mapped and verified before implementation.
+Do not call the full product **KNOB Script Long Mini** without verifying its canonical Shopify SKU/variant. The inspected public catalog uses names including KNOB Script Bag Long, KNOB Script Bag Small, Knob Script Large, KNOB bag LARGE, KNOB bag SMALL and KNOB mini. Product name, construction, source photography and any full-bag reveal must be confirmed before production.
 
-The campaign is a separate real human/editorial production. The intended master is approximately 18–24 seconds. A website walkthrough is not a campaign film, and generated bag imagery is never a substitute for source-accurate product photography.
+The campaign remains a separate real human/editorial production, currently pending. The website walkthrough is not a campaign film, and generated bag imagery is never a substitute for source-accurate product photography.
 
 ## 2. Conflicts resolved
 
@@ -30,19 +30,19 @@ The following older directions are superseded for this iteration:
 
 | Older instruction / artifact | Conflict | Current ruling |
 |---|---|---|
-| Night-sky world, stars and floating installation objects in the old master brief and sequence | Makes the world generic and decorative instead of architecturally object-specific | Superseded for the opening journey. Night Navy can remain part of the brand/UI palette; it is not a required sky-world scene. |
-| PR #9: empty passage, fold as the only spatial wrongness, no product before campaign | Prevents the Long Mini reveal and contradicts the agreed object-driven architecture | Do not merge or implement PR #9 as currently described. Its fold-only sequence is superseded. Preserve historical research where useful. |
+| Night-sky world, stars and floating installation objects in the old master brief and sequence | Makes the world generic and decorative | Superseded for the opening. Night Navy may remain a brand/UI token but is not a required sky-world scene. |
+| PR #9: empty passage, fold as the only spatial wrongness, no product before campaign | Does not align with the current approved story sequence | Treat PR #9 as historical; do not merge or implement it without a fresh technical and creative review. |
 | “KNOB Mini” naming in current journey code and cutout | It does not establish that the source asset is the target Long Mini | Treat as an unresolved asset/product mapping, not an acceptable substitute. |
-| Generic luxury corridor / beige room / AI-surreal prop collage | The world could belong to any brand and has no coherent physical reason | Reject. Build a specific place around one strong architectural impossibility tied to the actual object. |
+| Generic luxury corridor / beige room / AI-surreal prop collage | The work could belong to any brand and has no specific point of view | Reject. Use an authored physical setting and an accurate, meaningful context shift around the real KNOB hardware. |
 
-The existing master brief remains the authority for broader brand, product, commerce and launch principles. This phase record and the specific surrealism direction govern the entrance/world and journey sequence wherever older wording conflicts.
+The existing master brief remains the authority for broader brand, product, commerce and launch principles. The 11 October entrance brief governs the door, context match and storyboard wherever older wording conflicts.
 
 ## 3. Current implementation findings
 
 The inspected candidate is the GitHub branch cursor/s-tier-pabepabe, not the default branch.
 
 1. **A scroll-driven journey already exists.** The journey module uses one damped camera/state machine, with a reversible scroll journey and separate reduced-motion behavior. Preserve and adapt this where it survives visual and interaction QA; do not rebuild it simply for novelty.
-2. **The current sequence is not the creative lock.** The journey configuration orders the beats as door, flight, match, film and commerce, while its architecture comments describe an empty world. The HTML and configuration label the flying item “KNOB Mini”. The new work must make the approved architecture and the exact Long Mini reveal the source of truth.
+2. **The current sequence is not the creative lock.** The journey configuration orders the beats as door, flight, match, film and commerce, while its architecture comments describe an empty world. The HTML and configuration label the flying item “KNOB Mini”. The next work must replace that historical sequence only after the current storyboard and source-asset gates pass; no implementation is authorized yet.
 3. **The opening timing needs a rethink after concept approval.** Desktop segment lengths are currently 210 / 34 / 14 / 24 / 22 viewport-heights (304 total); the first segment is about 69% of that scroll distance. This is not a final pacing recommendation. Rebalance against the approved static frames and observed cognition, not arbitrary percentages.
 4. **Production plates are not approved.** The asset-approval checklist marks the door, door leaf, fixed jamb, hallway, match plate, mobile crop and derivatives as not approved or still pending.
 5. **The hardware is a blocker.** The current hardware image is documented as a provisional 98×98 crop, not a source-accurate high-resolution macro. The existing review candidates must not be silently promoted to production.
@@ -64,7 +64,7 @@ This audit does not merge branches, deploy, switch the live storefront or promot
 
 The cinematic journey is an invitation, never a toll gate.
 
-- First visit: door → impossible architecture → Long Mini realization → real campaign → shop.
+- First visit: ordinary door + KNOB hardware → same-knob context match → verified product / real campaign → shop.
 - Returning visitor: bypass the intro by default; do not replay the theatre on every visit.
 - Any visitor: offer an explicit skip-to-shop path. Respect reduced-motion preferences, keyboard access and a usable static/no-JavaScript fallback.
 - Product and campaign links from search, social, email and direct URLs must land on their destination—not force a homepage animation first.
@@ -82,10 +82,10 @@ The cinematic journey is an invitation, never a toll gate.
 Create **4–6 genuinely different static architectural concepts**. Each must define the physical place, its single coherent impossibility, why that rule belongs to the KNOB Script Long Mini, the door/threshold relationship, composition, light/material logic and mobile feasibility. Judge concepts side by side. Do not animate or code the concepts. Select one—or reject all—before production asset work.
 
 ### Phase 02 — Asset production and approval
-Only after a concept is selected, prepare source-accurate door master/leaf/jamb, at least 2048-pixel hardware detail, approved architectural world plates, matching camera/composition plates, responsive crops and optimized derivatives. Verify the exact product SKU/variant and source imagery. Supply or commission the real campaign film and design its entry/exit frames with the web scene and shop landing. No walkthrough MP4, invented bag, unapproved review plate or placeholder may be called final.
+Only after the storyboard is approved, prepare an authored door/setting photograph, at least 2048-pixel source-accurate hardware macro, a matching door-handle frame, verified product photography, separately composed desktop/portrait assets and optimized derivatives. Verify the exact product SKU/variant and source imagery. Supply or commission the real campaign film and match frames. No walkthrough MP4, invented bag, unapproved review plate or placeholder may be called final.
 
 ### Phase 03 — Build the complete homepage journey
-Adapt the existing camera/state-machine implementation around the approved assets. Implement the door threshold, architectural reveal, exact Long Mini beat, match into the real campaign, campaign exit and shop landing as one reversible journey. Rebalance timing from the actual frames. Keep skip, returning-visitor bypass, reduced motion, keyboard/touch and direct-commerce paths. Retain existing code only when it passes tests and visual review.
+Adapt the existing camera/state-machine implementation around approved assets only. Implement the door still, hardware focus, same-knob match cut, verified product/campaign transition and shop landing as one reversible journey. Rebalance timing from the actual frames. Keep skip, returning-visitor bypass, reduced motion, keyboard/touch and direct-commerce paths. Retain existing code only when it passes tests and visual review.
 
 ### Phase 04 — Commerce, QA and launch
 Validate navigation, series/collections, search/filter, product pages, variant state, price/availability, cart editing, persistence and Shopify checkout handoff. Curate notable products rather than starring every card. Test direct links, desktop, tablet and real phones; review screenshots at every journey beat; run unit tests, production build and E2E tests; check accessibility, performance, broken routes and deployment. Reconcile branches and canonical domain before release.
@@ -94,11 +94,12 @@ Validate navigation, series/collections, search/filter, product pages, variant s
 
 - [x] Agreed creative proposition and narrative sequence recorded.
 - [x] Conflicting night-sky and fold-only instructions identified as superseded.
+- [x] Failed A–D / final C perspective-junction studies marked rejected; current route is the same-knob context match.
 - [x] Existing journey architecture and naming/timing issues recorded.
 - [x] Unapproved production assets and missing campaign film recorded.
 - [x] Repository branch divergence and unrun test baseline disclosed.
-- [ ] Exact Long Mini source product/variant and image assets mapped to catalog truth.
-- [ ] Phase 01 concepts prepared and reviewed before selecting a direction.
+- [ ] Exact target KNOB source product/variant and image assets mapped to catalog truth.
+- [ ] Storyboard and source-accurate hardware/door images reviewed before final art.
 - [ ] Real campaign film source/shoot and transition frames approved before the experience is called complete.
 
 **Phase 00 is a documentation and decision gate, not a claim that the site is ready.** The next work is Phase 01: concept design—not animation polish, production coding or deployment.
