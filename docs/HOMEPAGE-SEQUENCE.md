@@ -7,7 +7,7 @@ The homepage must feel like one authored spatial trip—not a stack of sections 
 
 ## Master arc
 
-**ARRIVE → ENTER → NOTICE IMPOSSIBILITY → RECOGNISE THE OBJECT → EXPERIENCE THE CAMPAIGN → SHOP**
+**ARRIVE → ENTER → NOTICE IMPOSSIBILITY → EXPERIENCE THE BRAND → CAMPAIGN → SHOP**
 
 | Beat | Visitor question / feeling | What happens |
 |---|---|---|
