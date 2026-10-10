@@ -1,17 +1,11 @@
 # PabePabe — Surrealism & Spatial World Direction
 
-**Status:** Superseded for the entrance background as of 2026-10-10.  
-**Current authority:** [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md)  
-**Overall brand/product/commerce authority:** [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md)
+**Status:** Superseded for the entrance as of 2026-10-11.  
+**Current entrance source of truth:** [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md)  
+**Overall brand/product/commerce source:** [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md)
 
-The previous version of this document contained an abandoned night-sky/floating-installation concept and directions to derive the architecture from the KNOB Script Long Mini's construction. Those ideas are not current instructions and must not be executed.
+The previous direction specified impossible perspective architecture and a product-derived spatial reveal. The perspective-junction family has now failed the unannotated still/blockout tests and is closed. Do not execute or revive those concepts, their night-sky variants, or the instruction that a bag must explain the architecture.
 
-Current fixed constraints:
-- The door remains an ordinary, upright, recognisable door.
-- Its handle uses the actual KNOB hardware from the PabePabe bag.
-- The building/background geometry is independent of the bag's silhouette, straps, seams, panels, closure or construction.
-- No night sky, cosmic scenery, floating objects, generic portals, luxury-hotel corridor, or architecture that resembles a bag.
-- The lead concept for static exploration is **One Room, Two Vanishing Points**. It is not a visually approved asset.
-- Compare the four mechanisms recorded in the current entrance concept brief before production or implementation.
+The current lead is **THE SAME KNOB, TWO JOBS**: an ordinary door with source-accurate KNOB hardware as its handle, followed by a real-image match cut to the same verified hardware design on the actual bag. The background is not derived from the bag. No morphing, fake hardware, generated product photography or final hero image is approved.
 
-This file is retained as a stable repository link for older documents. Its former creative content is historical only. Use the current entrance concept brief above whenever there is a conflict.
+This redirect remains so older links do not break. For all current entrance work, use the 11 October creative direction and its storyboard/asset gate.
