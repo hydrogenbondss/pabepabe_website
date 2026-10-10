@@ -1,3 +1,7 @@
+> **SUPERSEDED (2026-10-11):** This document describes the rejected One Room, Two Vanishing Points / architectural-perspective concept family. A–D and the final C grey test failed. Do not execute these directions or produce a fifth variation. The current entrance source of truth is [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md). This file is retained as experiment history only.
+
+---
+
 # PabePabe Entrance Background — Concept Development
 **Date:** 2026-10-10  
 **Status:** LEAD DIRECTION FOR STATIC EXPLORATION — NOT A VISUAL APPROVAL  
