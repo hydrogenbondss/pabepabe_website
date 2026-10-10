@@ -98,7 +98,8 @@ This is a shot/experience plan, not a promise that the existing image library al
 
 - Cut or pull back to a genuine, source-accurate photograph of the verified target bag. Use the actual catalog SKU and current construction.
 - Do not generate, redraw, distort or silently substitute the bag.
-- Do not call the item “KNOB Script Long Mini” without verifying the canonical SKU/variant; the inspected public catalog names include “KNOB Script Bag Long”, “KNOB Script Bag Small” and “Knob Script Large”.
+- **Working product choice for the storyboard: KNOB Script Bag Long, Black + Canvas.** This is the shoppable public-store product, unlike the reported unavailable “KNOB Script Long Mini”. Black + Canvas is the recommended visual variant because the contrast of leather and canvas should read clearly in the full-bag reveal. Treat this as the current creative choice, not a verified stock/price lock: check the exact Shopify variant, live price and inventory before publishing. Official product page: https://pabepabeofficial.com/products/knob-script-bag-long.
+- Do not name or use “KNOB Script Long Mini” unless the canonical SKU/variant and a live purchasable path are independently verified. Do not silently rename or substitute products.
 
 ### 05 — Editorial / campaign bridge
 
@@ -130,11 +131,12 @@ Current repository evidence from `docs/ASSET-APPROVAL.md`:
 
 Product identity:
 - The inspected public catalog lists KNOB Bag Large, KNOB Bag Small, KNOB Mini, KNOB Script Bag Long, KNOB Script Bag Small and Knob Script Large.
-- The exact intended product/SKU for any full-bag reveal must be confirmed before storyboard assets are treated as product-accurate.
-- Do not silently substitute KNOB Mini or relabel KNOB Script Bag Long.
+- Use KNOB Script Bag Long, Black + Canvas as the current working choice for the storyboard.
+- Confirm the canonical Shopify variant, price and inventory before publishing. The indexed product page currently lists a base price of HK$2,500 and retains a pre-order note dated 20 June 2026, so that availability copy must also be checked.
+- Do not silently substitute KNOB Mini or relabel a different bag.
 
 Required source/capture plan:
-1. Verify target bag's canonical Shopify SKU/variant and approved product images.
+1. Confirm the KNOB Script Bag Long — Black + Canvas variant is currently purchasable, with correct price/inventory, and collect its approved full-bag source images.
 2. Obtain a sharp, source-accurate macro (at least 2048px on the long edge) showing the real KNOB hardware on the real bag; inspect angle and material details.
 3. Photograph or source-accurately composite the matching KNOB hardware design on the ordinary door. Obtain both straight-on and three-quarter views if needed for the planned match.
 4. Match scale, angle, highlight direction, focus and visual centre across door-handle and bag-hardware shots.
