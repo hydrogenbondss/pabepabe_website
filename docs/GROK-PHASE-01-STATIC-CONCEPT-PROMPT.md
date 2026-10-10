@@ -1,3 +1,7 @@
+> **SUPERSEDED (2026-10-11):** Do not run this prompt. The four architectural-perspective concepts failed. Current work is governed by [GROK-PHASE-02-SAME-KNOB-TWO-JOBS.md](./GROK-PHASE-02-SAME-KNOB-TWO-JOBS.md) and [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md). Retained for provenance only.
+
+---
+
 # Grok Bot — Phase 01 Static Entrance Concept Study
 
 **Repository:** `hydrogenbondss/pabepabe_website`  
