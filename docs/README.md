@@ -5,6 +5,7 @@
 1. [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) — repo baseline, conflicts and release risks.
 2. [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md) — current entrance idea, Readymag research, storyboard and source-asset gates.
 3. [GROK-PHASE-02-SAME-KNOB-TWO-JOBS.md](./GROK-PHASE-02-SAME-KNOB-TWO-JOBS.md) — copy-ready storyboard/source-audit task for Grok Bot.
+4. [PHASE-02-STORYBOARD-REVIEW.md](./PHASE-02-STORYBOARD-REVIEW.md) — current review status, working product choice and outstanding visual/source gates.
 4. [PHASE-01-CONCEPT-REVIEW.md](./PHASE-01-CONCEPT-REVIEW.md) — current approval gate and source accuracy.
 5. [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md) — overall brand, product, campaign and commerce rules.
 6. [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) — current narrative order and access rules.
