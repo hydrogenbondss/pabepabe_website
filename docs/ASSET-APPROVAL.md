@@ -1,3 +1,5 @@
+> **Current entrance direction (2026-10-11):** The live creative direction is [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md). The former impossible-perspective studies are rejected. The ordinary door + KNOB hardware match-cut route requires a source-accurate hardware macro (≥2048px on long edge) and a matching door-handle view. The current 98×98 crop is not production-ready. No door/setting, product macro or campaign image is newly approved by this note.
+
 # Asset approval
 
 The journey is reachable. These production assets are not approved. Do not replace `public/assets/world/door-master.webp`, `public/assets/world/door-leaf.webp`, or `public/assets/cutouts/knob-hardware-hires.png` from the Runway review folder.
