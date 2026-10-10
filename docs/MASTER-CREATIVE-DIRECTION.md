@@ -5,7 +5,7 @@
 **Specific entrance-background authority:** [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md) governs the current entrance art direction and static concept review. The old night-sky/floating-installation and bag-derived architecture instructions are rejected; [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md) is now a redirect to the current brief. 
 **Companions:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) · [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) · [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) · [FILM-TREATMENT.md](./FILM-TREATMENT.md) · [STAR-SYSTEM.md](./STAR-SYSTEM.md) · [VISUAL-SYSTEM.md](./VISUAL-SYSTEM.md) · [PHASE-ROADMAP.md](./PHASE-ROADMAP.md)
 
-> This document remains the source of truth for the overall brand, product, campaign, commerce and implementation standard. The specific surrealism direction governs Acts I–II where a prior general description conflicts.
+> This document remains the source of truth for the overall brand, product, campaign, commerce and implementation standard. The current entrance background and concept-study gate are governed by [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md); do not execute historical night-sky or bag-derived architecture language.
 
 ## 01. THE OBJECTIVE
 
@@ -33,9 +33,9 @@ The central principle:
 
 The homepage is one continuous spatial narrative:
 
-**REAL DOOR → THRESHOLD → PHYSICALLY IMPOSSIBLE ARCHITECTURE → KNOB SCRIPT LONG MINI REVEAL → AHA → CAMPAIGN FILM → SHOP**
+**REAL DOOR → THRESHOLD → PHYSICALLY IMPOSSIBLE ARCHITECTURE → PRODUCT / CAMPAIGN EXPERIENCE → SHOP**
 
-The story has to work in the visitor's head, not only in the scroll code. The place looks physically real; then the visitor notices that its architecture cannot work normally; when the KNOB Script Long Mini appears, the spatial rule suddenly makes sense.
+The story has to work in the visitor's head, not only in the scroll code. The place looks physically real; then the visitor notices that its architecture cannot work normally. Later product and campaign content expands the brand story but does not explain or cause the architectural impossibility.
 
 ## ACT I — THE ENTRANCE
 
@@ -406,7 +406,7 @@ Purpose:
 
 ## WORLD
 
-Editorial and art-directed photography. For the opening journey, the world is a designed architectural place whose spatial logic is physically impossible but photographed convincingly. The approved Long Mini reveal explains that architecture. Other editorial imagery can remain more expressive in its own context, but it must not dilute the opening's single causal idea.
+Editorial and art-directed photography. For the opening journey, the world is a designed architectural place whose spatial logic is physically impossible but photographed convincingly. The actual KNOB hardware on the ordinary door is the entrance's direct product connection; the bag does not explain or dictate the architecture. Other editorial imagery can remain more expressive in its own context, but it must not dilute the opening's single spatial idea.
 
 Purpose:
 
@@ -543,7 +543,7 @@ Final homepage structure:
 
 1. Surreal entrance
 2. Scroll-driven entry
-3. Architecturally impossible world and Long Mini reveal
+3. Architecturally impossible world and later product/campaign experience
 4. Real campaign film
 5. Seamless transition into shop
 6. Editorial ecommerce
@@ -563,7 +563,7 @@ Mobile is NOT a shrunken desktop.
 
 It must preserve the same narrative:
 
-**door → impossible architecture → Long Mini reveal → film → shop**
+**door with actual KNOB hardware → impossible architecture → product/campaign experience → shop**
 
 but with a composition designed specifically for phone screens.
 
@@ -620,9 +620,9 @@ Acceptance: source conflicts are resolved; known gaps are recorded; the release 
 
 ## PHASE 01 — CONCEPT DESIGN
 
-Produce 4–6 genuinely different static architectural concepts. Each must define the place, its coherent impossibility, the causal Long Mini relationship, the threshold/camera composition, material/light logic and mobile feasibility. Compare them side by side and select one—or reject all.
+Produce four genuinely different static spatial concepts as defined in ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md. Each defines the place, one coherent impossibility, the threshold/camera composition, material/light logic and mobile feasibility. The background is independent of bag construction. Compare them side by side and select one—or reject all.
 
-Acceptance: the impossible rule is visible without explanation; the Long Mini makes it make sense; the concept is product-specific, photographically convincing and unmistakably PabePabe. No animation or implementation during concept selection.
+Acceptance: the impossible spatial rule is visible without explanation; the scene is photographically convincing and authored for PabePabe without literal product imitation. No animation or implementation during concept selection.
 
 ## PHASE 02 — ASSET PRODUCTION AND APPROVAL
 
