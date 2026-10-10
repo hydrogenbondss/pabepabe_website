@@ -1,7 +1,8 @@
 # PabePabe Phase Roadmap — Acceptance Gates
 
 **Rule:** do not skip a gate because the code already exists. The code is a means to deliver the approved world, not a substitute for it.  
-**Audit record:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md)
+**Audit record:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md)  
+**Entrance authority:** [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md)
 
 ## PHASE 00 — Audit and journey lock
 
@@ -67,7 +68,7 @@ No motion build, homepage code changes or final asset promotion during Phase 01.
 
 ### Build
 - Architectural door/threshold and continuous camera pass.
-- Impossible-world reveal, then a source-accurate Long Mini reveal that makes the spatial rule click.
+- Impossible-world reveal, followed by independently art-directed and source-accurate product/campaign content; the product does not explain or dictate the architectural rule.
 - Reversible scroll progression into the real campaign, with designed entry and exit matches.
 - Campaign-to-shop landing, with a clear direct skip and returning-visitor bypass.
 - Separate mobile composition, reduced-motion/static fallback, keyboard/touch support.
@@ -77,7 +78,7 @@ No motion build, homepage code changes or final asset promotion during Phase 01.
 - Every beat is understandable at real scroll pace, with no sudden crossfade into an unrelated template.
 - Scrolling down advances; scrolling up reverses predictably.
 - Skip, direct URLs, returning visitors, reduced-motion and no-JavaScript paths work.
-- The architecture remains legible and the Long Mini remains source-accurate.
+- The architecture remains legible, the real KNOB hardware is source-accurate, and any later product reveal remains source-accurate.
 - Unit and E2E coverage verifies behavior, while manual rendered-frame review verifies the art direction.
 - No placeholder or review image is labelled production-ready.
 
