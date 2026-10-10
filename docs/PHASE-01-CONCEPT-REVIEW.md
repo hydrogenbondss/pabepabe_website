@@ -1,7 +1,8 @@
 # Phase 01 — Entrance Concept Review and Visual Guardrails
 
 **Status:** Lead direction selected for static exploration; no concept image or live-site asset is approved.  
-**Canonical entrance brief:** [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md)
+**Canonical entrance brief:** [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md)  
+**Executor prompt:** [GROK-PHASE-01-STATIC-CONCEPT-PROMPT.md](./GROK-PHASE-01-STATIC-CONCEPT-PROMPT.md)
 
 ## Purpose
 
