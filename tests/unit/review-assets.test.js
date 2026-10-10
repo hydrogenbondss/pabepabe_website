@@ -25,7 +25,7 @@ function sourceReferences(dir, hits = []) {
       sourceReferences(abs, hits);
       continue;
     }
-    if (!/\\.(html|css|js|mjs)$/.test(name)) continue;
+    if (!/\.(html|css|js|mjs)$/.test(name)) continue;
     const text = readFileSync(abs, 'utf8');
     if (FORBIDDEN.test(text)) hits.push(path.relative(root, abs));
   }
@@ -46,7 +46,7 @@ describe('review candidates stay out of production', () => {
     const tracked = execFileSync('git', ['ls-files', 'build/runway-image-review'], {
       cwd: root,
       encoding: 'utf8',
-    }).trim().split('\\n').filter(Boolean).sort();
+    }).trim().split('\n').filter(Boolean).sort();
     expect(tracked).toEqual([]);
   });
 });
