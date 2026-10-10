@@ -1,134 +1,110 @@
-# Phase Roadmap — Acceptance Gates
+# PabePabe Phase Roadmap — Acceptance Gates
 
-**Canonical:** [`MASTER-CREATIVE-DIRECTION.md`](./MASTER-CREATIVE-DIRECTION.md) §§22–24  
-**Rule:** Do **not** advance until the current phase passes its acceptance criteria.  
-**Working rule:** Prefer restraint over effects; preserve PabePabe personality without sacrificing usability.
+**Rule:** do not skip a gate because the code already exists. The code is a means to deliver the approved world, not a substitute for it.  
+**Audit record:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md)  
+**Entrance authority:** [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md)
 
----
+## PHASE 00 — Audit and journey lock
 
-## PHASE 0 — Creative Lock
-
-**Status:** Documentation package in progress / ready for human acknowledgement.
+**Purpose:** establish the actual repo baseline, resolve creative conflicts and lock the complete user journey.
 
 ### Deliver
-
-- Homepage visual direction  
-- Exact experience sequence  
-- Film treatment  
-- First-frame transition principles  
-- Final-frame transition principles  
-- Star system  
-- Typography  
-- Palette  
-- Motion rules  
-- No-go list  
+- Current source-of-truth hierarchy and conflict register.
+- Normal door with verified KNOB hardware → same-knob context match cut → verified product/real campaign → shop sequence.
+- Audit of current camera/state machine, asset checklist, product identity, commerce routes, motion/access paths and test coverage.
+- Branch lineage, CI/build status, production-domain dependencies and release risks.
+- Phase gates that distinguish creative approval from technical reachability.
 
 ### Acceptance
+- [x] Current creative conflict documented and superseded instructions named.
+- [x] Journey and user-access rules recorded.
+- [x] Asset and implementation blockers recorded.
+- [ ] Exact product SKU/variant and real source imagery mapped.
+- [ ] Candidate release base and unmerged branch differences reconciled before deployment.
+- [ ] Actual CI/build/E2E results obtained in a project runtime.
 
-- [x] Master brief in repo as source of truth  
-- [x] Actionable Phase 0 package docs exist  
-- [ ] Humans acknowledge open decisions (film assets / match-cut / scarcity SKUs)  
-- [ ] Explicit go to Phase 1  
+No major visual implementation is part of Phase 00.
 
-**No major code implementation until this is coherent.**
+## PHASE 01 — Entrance storyboard and source-asset audit
 
-Docs: `PHASE-0-CREATIVE-LOCK.md`, `HOMEPAGE-SEQUENCE.md`, `FILM-TREATMENT.md`, `STAR-SYSTEM.md`, `VISUAL-SYSTEM.md`, `V5-GAP-ANALYSIS.md`.
-
----
-
-## PHASE 1 — Technical Foundation
+**Purpose:** translate the new lead concept, The Same Knob, Two Jobs, into a source-accurate storyboard before final art or implementation.
 
 ### Deliver
-
-- Canonical production codebase  
-- Clean product data model  
-- Routing  
-- Asset structure  
-- Reusable components  
-- Responsive foundation  
-- Deployment pipeline  
+- Six-beat storyboard: door still → hardware focus → same-knob match cut → real full-product reveal → genuine campaign bridge if available → commerce.
+- A side-by-side visual route comparison retained in the creative direction document: typography-led (Wrong Manual), object/counterpart, and same-knob context match (lead).
+- Exact catalog SKU/variant check, actual hardware image audit, door-hardware capture brief, real product image availability, and campaign asset status.
+- Desktop/portrait composition plan, motion-off fallback, interaction purpose and direct-to-shop flow.
+- A review pack with a simple storyboard schematic and explicit blockers.
 
 ### Acceptance
+- The opening still works with motion disabled and looks authored for PabePabe rather than generic luxury fashion.
+- The same recognizable hardware design can be matched between the real door and real bag without a morph or invented detail.
+- Product SKU, hardware source and campaign assets are verified or clearly recorded as blocked.
+- The design does not rely on impossible-perspective architecture, night sky, floating objects or product-derived building geometry.
+- Human approval is recorded before final image production begins.
 
-The project can be developed **without depending on the old v5 loader architecture** (`boot.js` rehydrate, pinned CDN HTML, mystery CSS/JS bundles, disconnected Vercel core behaviour).
+No paid image generation, motion build, homepage code changes, asset promotion or deployment during the storyboard phase.
 
-**LOCKED requirement:** one source → one build → one deploy.
+## PHASE 02 — Asset production and approval
 
----
+**Purpose:** build the real source material for the approved concept.
 
-## PHASE 2 — Homepage Experience
+### Deliver
+- Human-approved door/setting photograph and separately composed portrait composition.
+- Source-accurate KNOB hardware macro at 2048 pixels or more; no enlargement of the provisional 98×98 crop.
+- Matched door-handle and bag-hardware frames, with production-size WebP/AVIF derivatives.
+- Exact target KNOB product SKU/variant and source packshots/body images mapped to catalog truth.
+- Real campaign film (approximately 18–24 seconds) or an agreed production plan, plus first/last frames deliberately matched to the web sequence and shop.
+- Asset manifest documenting source, crop, approval and intended use.
+
+### Acceptance
+- Every production plate is approved; review candidates are not mistaken for final assets.
+- Product silhouette, hardware, seams and construction are not invented or distorted.
+- The handle-to-bag match is legible with both desktop and separately art-directed mobile compositions.
+- Campaign remains real human/editorial product work, not generated substitute footage.
+- If the necessary images/film are unavailable, stop at the gate instead of faking completion.
+
+## PHASE 03 — Build the complete homepage journey
+
+**Purpose:** adapt the working camera/state machine to the approved narrative and source assets.
 
 ### Build
-
-**door → dream → film → shop**
-
-### Acceptance
-
-Transitions feel like **one continuous piece**.  
-Film feels native (not an inserted player).  
-Mobile preserves the same narrative with phone-specific composition.
-
-Blocked if campaign film assets are missing — scaffold only with explicit human approval; do not fake Act III with `v5-journey.mp4`.
-
----
-
-## PHASE 3 — Commerce
-
-### Build
-
-- Collection  
-- Filtering / sorting  
-- PDPs  
-- Variants  
-- Cart  
-- Checkout handoff  
-- Related products  
-- Stock states  
+- Architectural door/threshold and continuous camera pass.
+- Source-accurate match cut from the real door's KNOB hardware to the same recognizable hardware design on the verified bag, then into real product/campaign content.
+- Reversible scroll progression into the real campaign, with designed entry and exit matches.
+- Campaign-to-shop landing, with a clear direct skip and returning-visitor bypass.
+- Separate mobile composition, reduced-motion/static fallback, keyboard/touch support.
+- Accurate beat labels, product names and asset mappings; remove misleading KNOB Mini references when they do not identify the target SKU.
 
 ### Acceptance
+- Every beat is understandable at real scroll pace, and the context match uses genuine, source-accurate images rather than a morph.
+- Scrolling down advances; scrolling up reverses predictably where motion is used.
+- Skip, direct URLs, returning visitors, reduced-motion and no-JavaScript paths work.
+- The door-hardware / bag-hardware correspondence remains legible and the full product reveal uses a verified SKU and source imagery.
+- Unit and E2E coverage verifies behavior, while manual rendered-frame review verifies the art direction.
+- No placeholder or review image is labelled production-ready.
 
-Every shopping path works independently.  
-Product routing is data-driven (no hardcoded single-product pages).
+Reuse the current implementation only where it passes these gates; do not preserve code solely because it is already written.
 
----
+## PHASE 04 — Commerce, QA and launch
 
-## PHASE 4 — Visual Personality
+**Purpose:** ensure the distinctive entrance resolves into a reliable storefront.
 
-### Add
+### Deliver
+- Search, collection/series pages, PDPs, product options/variants, current price/availability, cart quantities/removal/persistence and Shopify checkout handoff.
+- Independent direct routes from search, social, emails and product links.
+- Curated notable product set (stars are a scarce signal, not decoration on every card).
+- Desktop/tablet/mobile screenshot review of the opening, each reveal, campaign transition, shop, collection, PDP and cart.
+- Accessibility, keyboard/touch, reduced-motion, performance, SEO/canonical links, broken-route and checkout smoke checks.
+- Passing project test suite, production build and E2E run; final branch/domain/deployment verification.
 
-- Surreal stars (scarcity + wobble)  
-- Editorial moments  
-- Micro-interactions  
-- Refined copy  
-- Photography treatments (OBJECT / BODY / WORLD)  
-- Remaining graphic vocabulary  
+### Acceptance
+- Shopping is never blocked by the story.
+- Product truth, prices, variants and availability come from the canonical Shopify/catalog source.
+- Site remains clear and fast after the cinematic sequence.
+- Branch lineage is reconciled, canonical domain/redirects are confirmed, production assets are approved and rollback is understood.
+- No launch claim is made on the basis of automated tests alone; human visual QA is complete.
 
-No feature added merely because it looks impressive.
+## Non-negotiable release rule
 
----
-
-## PHASE 5 — Full QA
-
-### Test
-
-First visit · returning visit · deep links · mouse scroll · trackpad · mobile · tablet · desktop · reduced motion · slow network · all product pages · cart · filters · navigation · broken links · performance · accessibility  
-
-### Finished only when (§23)
-
-| Gate | Standard |
-|---|---|
-| **BRAND** | Unmistakably PabePabe |
-| **EXPERIENCE** | Homepage is one continuous journey |
-| **FILM** | Native to the site, not inserted |
-| **COMMERCE** | Frictionless shopping |
-| **PERSONALITY** | Own graphic / copy language |
-| **RESTRAINT** | Nothing exists only to show off tech |
-| **MEMORABILITY** | Visitor remembers entrance, world, film, strange products |
-
----
-
-## Out of scope reminders
-
-- Phase 0: no Shopify theme build, no reinvented brand direction, no flashy effect pass.  
-- Do not polish around architectural problems — fix Phase 1 foundation first.  
-- Do not reinterpret the brand during implementation.
+A technically reachable sequence is not a creative pass. A beautiful still is not an approved asset. A green test suite is not a visual QA pass. Each phase advances only after its own acceptance criteria pass.

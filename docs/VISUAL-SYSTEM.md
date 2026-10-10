@@ -1,7 +1,7 @@
 # Visual System — Phase 0 Lock
 
 **Canonical:** [`MASTER-CREATIVE-DIRECTION.md`](./MASTER-CREATIVE-DIRECTION.md) §§08, 10–16, 21  
-**Status:** Palette, type roles, graphic vocab, photo states, copy voice, nav **LOCKED**.
+**Status:** Existing brand tokens and type roles are documented. The entrance scene's colour/material treatment is not locked; inspect current approved PabePabe visual references before selection.
 
 Older palette expansions in `ART-DIRECTION.md` (e.g. Night Blue `#12245A`, white commerce ground) remain useful engineering notes where they do not conflict. **Where they conflict, this master wins** — especially Night Navy as `#0E1B3D` and near-black for the commercial interface layer.
 
@@ -11,14 +11,14 @@ Older palette expansions in `ART-DIRECTION.md` (e.g. Night Blue `#12245A`, white
 
 | Token | Value | Role |
 |---|---|---|
-| **Night Navy** | `#0E1B3D` | Surreal world, entrance void, dream depth |
+| **Night Navy** | `#0E1B3D` | Existing brand token; do not assume a sky/void or force it into the entrance background |
 | **Warm Cream** | `#F5EFDD` | Highlights, stars/marks, type on navy, selected chrome |
 | **Near Black** | Near black (commerce UI) | Commercial interface / product layer framing |
 | **Product colour** | Brown, olive, yellow, pink, canvas, leather, metallic… | Comes from the objects |
 
 Rule:
 
-> The product should provide most of the colour. The interface frames it.
+> The product should provide most of the colour. The interface frames it. The entrance background's material and colour choices must be checked against current approved PabePabe visual assets; do not reuse the old night-sky colour treatment by default.
 
 Do not introduce arbitrary UI colours. Do not build a rainbow interface.
 

@@ -1,3 +1,7 @@
+> **ENTRANCE UPDATE (2026-10-11):** The former night-sky/architectural-world entry description below is historical and must not be used as the entrance art direction. Current authority: [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md). The new direction proposes a match cut between verified KNOB hardware on an ordinary door and the same recognizable hardware design on the real bag. This film integration spec must be revisited after the storyboard, source assets and campaign footage are approved; do not implement any previous entry mechanism based on the old sky-world instructions.
+
+---
+
 # Dropping in the campaign film
 
 The homepage already contains Act III as a real component. While the film is in production it plays a **development plate** — a timecoded slate labelled *not footage* — so entry, scrub and exit can be judged at real duration. It must never be presented as the campaign.
@@ -30,7 +34,7 @@ Nothing else changes. Run `npm run check` and review `?journey=1` on desktop and
 
 ## Matching the frames
 
-- **First frame** must continue the last world state: night navy, cream highlights, camera heading straight on, subject centred. With `push`, the frame arrives as a feathered plane whose edges harden as it fills the view; a first frame that shares the sky's palette will read as the world changing state. With `object`, the KNOB approaches until its leather fills the view — the first frame should open on that leather.
+- **First frame** must be selected after the current entrance storyboard is approved. The previous night-sky assumptions and entry mechanisms are not current instructions. The leading idea is a source-accurate cut between KNOB hardware on the ordinary door and the recognizable hardware on the real bag; do not commit to a transition until both source images and the campaign's actual first frame have been reviewed.
 - **Last frame** must hold still (or near still) on a recognisable object on a clear surface. It is shown in the dock at 4:5 on phones and roughly 3:4 on desktop, cropped with `object-fit: cover` — keep the object inside the central 60%.
 
 ## Launching without the film

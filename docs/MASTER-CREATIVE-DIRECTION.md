@@ -1,13 +1,11 @@
 # PabePabe Website Revamp — Master Creative + Product Direction
 
-**Status:** CANONICAL creative lock · Phase 0
-**Source:** Client / creative director master brief (sections 01–24)
-**Supersedes where conflicting:** `docs/ART-DIRECTION.md` and earlier prototype notes
-**Companions:** `docs/PHASE-0-CREATIVE-LOCK.md` · `docs/HOMEPAGE-SEQUENCE.md` · `docs/FILM-TREATMENT.md` · `docs/STAR-SYSTEM.md` · `docs/VISUAL-SYSTEM.md` · `docs/V5-GAP-ANALYSIS.md` · `docs/PHASE-ROADMAP.md`
+**Status:** Canonical creative + product direction · current iteration  
+**Source:** Client / creative director master brief (sections 01–24)  
+**Specific entrance authority:** [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md) governs the current entrance narrative and storyboard/asset gate. The earlier night-sky and impossible-perspective architecture concepts are rejected; [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md) and the 10 October concept brief are historical redirects/records. 
+**Companions:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) · [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) · [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) · [FILM-TREATMENT.md](./FILM-TREATMENT.md) · [STAR-SYSTEM.md](./STAR-SYSTEM.md) · [VISUAL-SYSTEM.md](./VISUAL-SYSTEM.md) · [PHASE-ROADMAP.md](./PHASE-ROADMAP.md)
 
-> Do not reinvent brand direction during implementation. This document is source of truth.
-
----
+> This document remains the source of truth for the overall brand, product, campaign, commerce and implementation standard. The current entrance background and concept-study gate are governed by [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md); do not execute historical night-sky or bag-derived architecture language.
 
 ## 01. THE OBJECTIVE
 
@@ -33,98 +31,41 @@ The central principle:
 
 ## 02. THE HOMEPAGE EXPERIENCE
 
-The homepage is one continuous narrative.
+The homepage is one continuous spatial narrative:
+
+**REAL DOOR + ACTUAL KNOB HARDWARE → SAME KNOB, TWO JOBS MATCH CUT → PRODUCT / CAMPAIGN EXPERIENCE → SHOP**
+
+The story has to work in the visitor's head, not only in the scroll code. The opening is an ordinary door with the actual KNOB hardware design as its handle. A deliberate match cut reveals the same recognizable hardware design in its real bag context, giving one visual detail two functions. The sequence is based on source-accurate imagery, not an impossible room or an animated product morph.
 
 ## ACT I — THE ENTRANCE
 
-The visitor initially lands on a surreal, dreamy door.
+The visitor first encounters an architectural threshold, not a floating door graphic or abstract logo. The opening frame contains a wall, frame, leaf, floor, depth, real light and shadows, and source-accurate KNOB hardware physically integrated with the door.
 
-The door should feel physical and slightly impossible:
+The door is the hero. Keep copy minimal. The door may hint at the physical logic of the place beyond it but must not explain the whole idea in the first frame.
 
-* cinematic
-* quiet
-* atmospheric
-* surreal
-* tactile
-* slightly mysterious
-* distinctly PabePabe
+Scrolling moves one camera through the threshold. Avoid discrete sections that fade or slide into one another.
 
-Do not overload the opening with copy.
+## 03. ACT II — THE SPATIAL WORLD
 
-The door is the hero.
+The entrance is a specific, carefully composed photographic setting with an ordinary, upright door. Its handle uses the verified PabePabe KNOB hardware design. The environment, light, framing and page-layer typography should express the brand's visual personality without relying on a geometrically impossible room.
 
-The KNOB is physically integrated into the scene and functions as part of the interaction.
+The key visual event is **THE SAME KNOB, TWO JOBS**: a source-accurate door-hardware image is matched to a real close-up of the recognizable hardware in its actual bag context. Make this a deliberate edit between two real image states. Never morph, melt, warp or redraw the product. Match position, scale, angle, focus and light only as closely as source photography permits; if it cannot be matched convincingly, stop and request the right photography.
 
-The user should immediately understand that scrolling is the mechanism for entering.
+The door and wider setting must not be derived from the bag's silhouette, straps, seams, panels, closure or construction. The door remains a normal door. No night sky, celestial decoration, floating products, generic portals or impossible-perspective room are part of the current direction.
 
-### Interaction
+The desired cognitive sequence is:
 
-Mouse-wheel scroll drives the scene.
+1. “That is a real door, with a peculiar but recognizable handle.”
+2. “I recognize that same hardware in a different context.”
+3. “This is a PabePabe object, understood through its relationship to everyday function.”
 
-The movement should feel like a camera physically travelling through the environment.
+The product context must use verified SKU information and real source imagery. Keep the opening still coherent with motion disabled. The match cut enhances the idea but does not rescue a weak composition.
 
-It must NOT feel like:
+## Motion and pacing
 
-* section A fades out
-* section B fades in
-* section C slides up
+The camera movement should feel physical, reversible and intentional, with enough pause for viewers to understand the architecture before the product appears. Timing must be set against the selected static concept and observed comprehension—not polished around unapproved images.
 
-It should feel like one continuous spatial journey.
-
----
-
-## 03. ACT II — ENTER THE PABEPABE WORLD
-
-Scrolling moves the user through the door and into a surreal PabePabe environment.
-
-Visual language:
-
-* night sky
-* deep navy
-* warm cream highlights
-* subtle stars
-* strange objects
-* atmospheric depth
-* slow physical movement
-* slight scale changes
-* objects appearing/disappearing in space
-* restrained parallax
-* subtle grain
-* occasional orbital elements
-
-Products are encountered like objects in an installation.
-
-They should not yet feel like ecommerce cards.
-
-They should feel:
-
-**discovered rather than displayed.**
-
-The environment should be beautiful, strange and playful without becoming psychedelic or technologically flashy.
-
-### Motion rules
-
-Motion should feel:
-
-* physical
-* slow
-* intentional
-* camera-based
-* slightly imperfect
-
-Avoid:
-
-* excessive particle effects
-* neon
-* cyberpunk
-* holographic UI
-* excessive glow
-* bouncing UI
-* exaggerated 3D
-* constant animation
-* generic cinematic “AI” effects
-
----
+No code should attempt to rescue a weak or unreadable architectural idea.
 
 ## 04. ACT III — CAMPAIGN FILM
 
@@ -457,7 +398,7 @@ Purpose:
 
 ## BODY
 
-Someone actually wearing/using the object.
+Someone actually wearing or using the object.
 
 Purpose:
 
@@ -465,19 +406,17 @@ Purpose:
 
 ## WORLD
 
-Editorial / surreal / art-directed photography.
+Editorial and art-directed photography. For the opening journey, use an ordinary, photographed door and the verified KNOB hardware design. The entrance's central idea is a context match cut between the hardware as a door handle and the same recognizable design in its actual bag context. The setting and graphic framing must feel authored; impossible perspective is not required. Other editorial imagery should extend this object/context relationship without turning into a conventional ad carousel.
 
 Purpose:
 
-**brand**
+**brand + narrative**
 
 The website should continuously move between:
 
 **object → person → world**
 
-This should become part of the PabePabe visual system.
-
----
+This is a PabePabe visual system, not permission to substitute generic AI imagery for source-accurate products or real campaign footage.
 
 ## 14. COPY
 
@@ -602,10 +541,10 @@ Collection cards must resolve to the correct PDP.
 
 Final homepage structure:
 
-1. Surreal entrance
-2. Scroll-driven entry
-3. Surreal PabePabe world
-4. Campaign film
+1. Authored door entrance with verified KNOB hardware
+2. Hardware focus and same-knob context match cut
+3. Verified product reveal / editorial sequence
+4. Real campaign film
 5. Seamless transition into shop
 6. Editorial ecommerce
 7. Selected hot/notable products with surreal stars
@@ -624,7 +563,7 @@ Mobile is NOT a shrunken desktop.
 
 It must preserve the same narrative:
 
-**door → dream → film → shop**
+**ordinary door + actual KNOB hardware → same-knob match cut → verified product / real campaign → shop**
 
 but with a composition designed specifically for phone screens.
 
@@ -665,113 +604,49 @@ Do not introduce:
 
 ## 22. IMPLEMENTATION PHASES
 
-## PHASE 0 — CREATIVE LOCK
+The implementation order is intentionally gated. Existing code can be reused, but it does not bypass creative or asset approval.
+
+## PHASE 00 — AUDIT AND JOURNEY LOCK
 
 Deliver:
 
-* homepage visual direction
-* exact experience sequence
-* film treatment
-* first-frame transition
-* final-frame transition
-* star system
-* typography
-* palette
-* motion rules
-* no-go list
+- current source-of-truth hierarchy and conflict register
+- exact visitor journey and direct-commerce paths
+- technical/branch baseline, existing implementation findings and test-coverage limits
+- product source-truth and asset dependency list
+- explicit acceptance criteria for the following phases
 
-No major code implementation until this is coherent.
+Acceptance: source conflicts are resolved; known gaps are recorded; the release branch is not chosen until divergence is reconciled.
 
----
+## PHASE 01 — CONCEPT DESIGN
 
-## PHASE 1 — TECHNICAL FOUNDATION
+Develop the six-beat storyboard and source-asset/capture plan in ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md. First verify the target SKU and actual hardware assets. The storyboard must demonstrate how the real door-hardware frame matches to the same recognizable hardware design on the real bag; no final artwork, app implementation or paid generation before review.
 
-Deliver:
+Acceptance: the door composition works as a still; the hardware is source-accurate; the match is intelligible without explanatory copy or morphing; product SKU and source imagery are verified; desktop and portrait are separately composed. Motion remains optional. No app implementation during storyboard review.
 
-* canonical production codebase
-* clean product data model
-* routing
-* asset structure
-* reusable components
-* responsive foundation
-* deployment pipeline
+## PHASE 02 — ASSET PRODUCTION AND APPROVAL
 
-Acceptance:
+Produce the approved door/setting photograph, source-accurate hardware macro, matched door-handle shot, responsive compositions and real product image. Verify the actual target SKU before using its canonical name. Obtain or commission genuine campaign film and match frames.
 
-The project can be developed without depending on the old V5 loader architecture.
+Acceptance: human approval recorded for every production asset; product truth verified; campaign and transition frames exist. Rejected candidates and walkthrough footage stay out of production.
 
----
+## PHASE 03 — BUILD THE COMPLETE HOMEPAGE JOURNEY
 
-## PHASE 2 — HOMEPAGE EXPERIENCE
+Adapt the existing one-camera/state-machine implementation to the approved visual sequence:
 
-Build:
+**ordinary door + actual KNOB hardware → same-knob match cut → verified product / real campaign → shop**
 
-**door → dream → film → shop**
+Implement reversible scroll behavior, pacing, transitions, skip, returning-visitor bypass, reduced-motion/static fallback, keyboard/touch behavior and a distinct mobile composition.
 
-Acceptance:
+Acceptance: each beat reads at actual scroll speed; scene and product stay source-accurate; every visitor can bypass the narrative; automated behavior tests and manual rendered-frame review pass.
 
-The transitions feel like one continuous piece.
+## PHASE 04 — COMMERCE, QA AND LAUNCH
 
----
+Complete and verify product/collection discovery, search, PDPs, variants, current stock/prices, cart and Shopify checkout. Curate star merchandising. Test direct product links, accessibility, performance, responsive rendering, broken paths, canonical URLs and deployment.
 
-## PHASE 3 — COMMERCE
+Acceptance: commerce is frictionless and independent of the theatre; current Shopify truth is preserved; branch lineage and domain are reconciled; unit tests, build, E2E and human screenshot review all pass.
 
-Build:
-
-* collection
-* filtering
-* sorting
-* PDPs
-* variants
-* cart
-* checkout handoff
-* related products
-* stock states
-
-Acceptance:
-
-Every shopping path works independently.
-
----
-
-## PHASE 4 — VISUAL PERSONALITY
-
-Add:
-
-* surreal stars
-* editorial moments
-* micro-interactions
-* refined copy
-* photography treatments
-* remaining PabePabe graphic language
-
-No feature should be added merely because it looks impressive.
-
----
-
-## PHASE 5 — FULL QA
-
-Test:
-
-* first visit
-* returning visit
-* deep links
-* mouse scroll
-* trackpad
-* mobile
-* tablet
-* desktop
-* reduced motion
-* slow network
-* all product pages
-* cart
-* filters
-* navigation
-* broken links
-* performance
-* accessibility
-
----
+Do not move forward because a phase is technically reachable. Move forward only when its acceptance criteria pass.
 
 ## 23. ACCEPTANCE STANDARD
 

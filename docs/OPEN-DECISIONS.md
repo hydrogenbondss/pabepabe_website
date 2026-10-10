@@ -1,33 +1,32 @@
-# Open decisions
+# Open decisions and external dependencies
 
-Human decisions the build is waiting on. Everything below has a working default so development is not blocked; none of the defaults should be read as the decision.
+Items below are not approvals. The phase roadmap determines when each decision must be settled.
 
 ## Creative / production
 
-1. **Campaign film** — shoot, cast, edit, deliver (`docs/FILM-INTEGRATION.md`). Until then the slot plays a labelled development plate.
-2. **Film entry mechanism** — `push` (camera push, frame fills) or `object` (KNOB approaches, leather fills). Both built; compare with `?entry=push` and `?entry=object`. Default: `push`. Final choice needs the real first frame.
-3. **Notable (star) products** — provisional set in `src/data/merchandising.js`: KNOB Bag Large, KNOB Script Bag Long, Ocarina Bag. Cap: 5. Also decide whether this stays hand-curated per drop or moves to a Shopify metafield.
-4. **Sound on the film** — default silent, no audio track.
-5. **Launch without film?** — `whenPending: 'collapse'` exists if needed.
+1. **Entrance concept** — The Same Knob, Two Jobs is the lead for storyboard/asset planning. No final image is approved; follow ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md.
+2. **Target KNOB product source truth** — working choice is **KNOB Script Bag Long, Black + Canvas** (https://pabepabeofficial.com/products/knob-script-bag-long). Confirm its exact Shopify variant, current purchasability, price/inventory and approved product photography. The indexed page shows HK$2,500 but retains a pre-order message dated 20 June 2026, so verify the live variant before publishing. Do not infer “Long Mini” or silently substitute KNOB Mini.
+3. **Door / setting photography** — create a deliberate door-and-setting photograph that suits the current storyboard; old door, jamb and impossible-perspective plates remain unapproved/rejected. Plan desktop and portrait compositions separately.
+4. **KNOB hardware match** — the current 98×98 crop is provisional. Capture a source-accurate macro at 2048px or more on the long edge and a matching view of the same verified hardware design on the ordinary door. No generation or upscale substitute.
+5. **Campaign film** — real 18–24 second human/editorial campaign footage is missing. Do not point the film slot at the website walkthrough MP4.
+6. **Film entry and exit frames** — choose the transition from real first/last frames after they exist; do not commit the experience to a placeholder-based match cut.
+7. **Launch without the final film** — decide explicitly whether to delay launch or remove/collapse the film beat. Never ship a fake campaign and call the act complete.
+8. **Notable products** — current provisional candidates are in the merchandising data; keep the set genuinely curated and capped at five. Confirm exact SKUs and whether this remains manually curated or moves to a Shopify metafield.
+9. **Sound** — default silent, with no autoplay audio unless explicitly approved.
 
-## Catalog mapping (made during the rebuild — confirm)
+## Catalog, operations and domain
 
-6. **Series for Furniture Print Net Bag and Scenario Tote** — created as series *Furniture Print* and *Scenario*.
-7. **Collection for KNOB Script (all three)** — assigned to Collection 10 — Living/Room.
-8. **Collection for Flute SOFT Bag** — assigned to Collection 07 — Sound Practice.
-9. **Scenario Tote's collection** — placed in a standalone *Scenario* entry (hidden from the exhibition archive until confirmed).
-10. **Single Rainboot photography** — the audit flagged reseller imagery. The site shows only Shopify images 0–3 (≥ 800 px); a reshoot is still recommended.
-11. **World cutouts** — the journey uses the existing product cutouts (cleaned of floor remnants). Studio cutouts from the PB14 masters would be sharper at close range.
-
-## Operational facts
-
-12. **Free shipping threshold** — HK$1,500 (`src/data/site.js`), carried over from the prototype.
-13. **Instagram / Xiaohongshu handles** — not linked until confirmed.
-14. **Returns window and dispatch times** — policy copy avoids specific numbers until confirmed.
-15. **Production domain** — `SITE.url` is `https://pabepabe.com` for canonical URLs.
+10. Confirm any uncertain series/collection mapping in the Shopify catalog before launch.
+11. Verify source quality and licensing for all product/body photography; reshoot if the only available image is reseller imagery.
+12. Confirm Instagram and Xiaohongshu handles before linking them.
+13. Confirm returns window, dispatch times and shipping policy against current business facts.
+14. **Canonical domain** — repository docs currently refer to pabepabe.com while Shopify is on pabepabeofficial.com. Verify the canonical storefront, redirects, canonical/SEO URLs and checkout handoff.
+15. **Release branch** — reconcile the candidate branch with the six commits present on cursor/pabepabe-production-2ab4 but absent from cursor/s-tier-pabepabe before production deployment.
 
 ## Technical decisions already made
 
-- Scrub playback by default: it guarantees the final frame is on screen when the dock begins. `playback: 'play'` is available if the edit's timing suffers under scrubbing.
-- Door-open clip from the prototype (`door-open.mp4`) not used: it morphs the bag between shapes mid-clip, which breaks the product-fidelity rule. The journey opens the door by cross-fading the two painted plates during the camera push.
-- Bag-free door plates used, so no AI-rendered product appears on the entrance. The painted brass knob is the integrated KNOB.
+- Preserve the one-camera/reversible journey implementation where behavior and visual QA justify it.
+- Keep a direct skip-to-shop and avoid forcing returning visitors through the cinematic sequence.
+- Respect reduced motion, keyboard input and mobile composition.
+- Do not use the rejected door-open clip if it morphs the product between shapes.
+- Do not promote any plate marked pending/rejected in the asset-approval checklist.
