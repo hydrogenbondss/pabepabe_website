@@ -1,3 +1,5 @@
+> **SUPERSEDED FOR THE ENTRANCE (2026-10-10):** This historical document specifies the rejected night-sky / floating-product concept. Do not execute those sections for the entrance. The current authority is [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md); overall rules live in [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md). Typography/graphic notes may be reused only if they do not contradict those current authorities.
+
 # PabePabe — Art Direction: "The Knob Door"
 
 > **Source of truth (Sept 2026):** [`MASTER-CREATIVE-DIRECTION.md`](./MASTER-CREATIVE-DIRECTION.md) is now the canonical creative lock (sections 01–24). Where this document conflicts with the master brief — especially homepage sequence (film act), palette emphasis (`#0E1B3D` Night Navy / `#F5EFDD` Warm Cream / near-black commerce), architecture (one source → one build → one deploy), or the hard no list — **the master wins**. This file remains valuable prototype specification and artist-mapping detail for the Knob Door world; treat it as superseded on conflicts, not deleted.
