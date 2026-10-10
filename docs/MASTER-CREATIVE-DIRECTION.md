@@ -2,7 +2,7 @@
 
 **Status:** Canonical creative + product direction · current iteration  
 **Source:** Client / creative director master brief (sections 01–24)  
-**Specific entrance-background authority:** [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md) governs the current entrance art direction and static concept review. The old night-sky/floating-installation and bag-derived architecture instructions are rejected; [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md) is now a redirect to the current brief. 
+**Specific entrance authority:** [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md) governs the current entrance narrative and storyboard/asset gate. The earlier night-sky and impossible-perspective architecture concepts are rejected; [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md) and the 10 October concept brief are historical redirects/records. 
 **Companions:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) · [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) · [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) · [FILM-TREATMENT.md](./FILM-TREATMENT.md) · [STAR-SYSTEM.md](./STAR-SYSTEM.md) · [VISUAL-SYSTEM.md](./VISUAL-SYSTEM.md) · [PHASE-ROADMAP.md](./PHASE-ROADMAP.md)
 
 > This document remains the source of truth for the overall brand, product, campaign, commerce and implementation standard. The current entrance background and concept-study gate are governed by [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md); do not execute historical night-sky or bag-derived architecture language.
@@ -33,9 +33,9 @@ The central principle:
 
 The homepage is one continuous spatial narrative:
 
-**REAL DOOR → THRESHOLD → PHYSICALLY IMPOSSIBLE ARCHITECTURE → PRODUCT / CAMPAIGN EXPERIENCE → SHOP**
+**REAL DOOR + ACTUAL KNOB HARDWARE → SAME KNOB, TWO JOBS MATCH CUT → PRODUCT / CAMPAIGN EXPERIENCE → SHOP**
 
-The story has to work in the visitor's head, not only in the scroll code. The place looks physically real; then the visitor notices that its architecture cannot work normally. Later product and campaign content expands the brand story but does not explain or cause the architectural impossibility.
+The story has to work in the visitor's head, not only in the scroll code. The opening is an ordinary door with the actual KNOB hardware design as its handle. A deliberate match cut reveals the same recognizable hardware design in its real bag context, giving one visual detail two functions. The sequence is based on source-accurate imagery, not an impossible room or an animated product morph.
 
 ## ACT I — THE ENTRANCE
 
@@ -47,19 +47,19 @@ Scrolling moves one camera through the threshold. Avoid discrete sections that f
 
 ## 03. ACT II — THE SPATIAL WORLD
 
-The world is a specific invented architectural place. It must be photographically believable in material, lighting, shadow, scale, perspective, construction, camera and tactile finish, while containing an unmistakably impossible spatial relationship. The current lead concept for static exploration is **One Room, Two Vanishing Points**; the four concept mechanisms and review gate are documented in [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md).
+The entrance is a specific, carefully composed photographic setting with an ordinary, upright door. Its handle uses the verified PabePabe KNOB hardware design. The environment, light, framing and page-layer typography should express the brand's visual personality without relying on a geometrically impossible room.
 
-**The architecture itself carries the surrealism.** Do not rely on a normal hallway plus one odd detail, a cosmic sky, random floating objects, stars as scene decoration, a hotel/gallery cliché or unrelated effects.
+The key visual event is **THE SAME KNOB, TWO JOBS**: a source-accurate door-hardware image is matched to a real close-up of the recognizable hardware in its actual bag context. Make this a deliberate edit between two real image states. Never morph, melt, warp or redraw the product. Match position, scale, angle, focus and light only as closely as source photography permits; if it cannot be matched convincingly, stop and request the right photography.
 
-The room's spatial rule is independent of the bag. Do not derive building geometry from its silhouette, long straps, seams, joins, panels, opening/closure or other construction details; do not create a literal bag-shaped room. The entrance door remains ordinary, upright and recognisable, and uses the actual KNOB hardware from the bag as its handle. Do not synthesize a substitute knob.
+The door and wider setting must not be derived from the bag's silhouette, straps, seams, panels, closure or construction. The door remains a normal door. No night sky, celestial decoration, floating products, generic portals or impossible-perspective room are part of the current direction.
 
 The desired cognitive sequence is:
 
-1. “This is a physical place.”
-2. “Wait, the architecture cannot work like that.”
-3. “I want to see what is beyond this threshold.”
+1. “That is a real door, with a peculiar but recognizable handle.”
+2. “I recognize that same hardware in a different context.”
+3. “This is a PabePabe object, understood through its relationship to everyday function.”
 
-The exact verified product may appear later in the homepage journey, using source-accurate imagery, but it does not explain, resolve or dictate the architectural impossibility. Do not wire a product reveal or promote a background asset until the static concept has been reviewed and approved.
+The product context must use verified SKU information and real source imagery. Keep the opening still coherent with motion disabled. The match cut enhances the idea but does not rescue a weak composition.
 
 ## Motion and pacing
 
@@ -406,7 +406,7 @@ Purpose:
 
 ## WORLD
 
-Editorial and art-directed photography. For the opening journey, the world is a designed architectural place whose spatial logic is physically impossible but photographed convincingly. The actual KNOB hardware on the ordinary door is the entrance's direct product connection; the bag does not explain or dictate the architecture. Other editorial imagery can remain more expressive in its own context, but it must not dilute the opening's single spatial idea.
+Editorial and art-directed photography. For the opening journey, use an ordinary, photographed door and the verified KNOB hardware design. The entrance's central idea is a context match cut between the hardware as a door handle and the same recognizable design in its actual bag context. The setting and graphic framing must feel authored; impossible perspective is not required. Other editorial imagery should extend this object/context relationship without turning into a conventional ad carousel.
 
 Purpose:
 
@@ -620,9 +620,9 @@ Acceptance: source conflicts are resolved; known gaps are recorded; the release 
 
 ## PHASE 01 — CONCEPT DESIGN
 
-Produce four genuinely different static spatial concepts as defined in ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md. Each defines the place, one coherent impossibility, the threshold/camera composition, material/light logic and mobile feasibility. The background is independent of bag construction. Compare them side by side and select one—or reject all.
+Develop the six-beat storyboard and source-asset/capture plan in ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md. First verify the target SKU and actual hardware assets. The storyboard must demonstrate how the real door-hardware frame matches to the same recognizable hardware design on the real bag; no final artwork, app implementation or paid generation before review.
 
-Acceptance: the impossible spatial rule is visible without explanation; the scene is photographically convincing and authored for PabePabe without literal product imitation. No animation or implementation during concept selection.
+Acceptance: the door composition works as a still; the hardware is source-accurate; the match is intelligible without explanatory copy or morphing; product SKU and source imagery are verified; desktop and portrait are separately composed. Motion remains optional. No app implementation during storyboard review.
 
 ## PHASE 02 — ASSET PRODUCTION AND APPROVAL
 
@@ -634,7 +634,7 @@ Acceptance: human approval recorded for every production asset; product truth ve
 
 Adapt the existing one-camera/state-machine implementation to the approved visual sequence:
 
-**door → impossible architecture → Long Mini reveal → real campaign film → shop**
+**ordinary door + actual KNOB hardware → same-knob match cut → verified product / real campaign → shop**
 
 Implement reversible scroll behavior, pacing, transitions, skip, returning-visitor bypass, reduced-motion/static fallback, keyboard/touch behavior and a distinct mobile composition.
 
