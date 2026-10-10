@@ -2,7 +2,7 @@
 
 **Rule:** do not skip a gate because the code already exists. The code is a means to deliver the approved world, not a substitute for it.  
 **Audit record:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md)  
-**Entrance authority:** [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md)
+**Entrance authority:** [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md)
 
 ## PHASE 00 — Audit and journey lock
 
@@ -10,7 +10,7 @@
 
 ### Deliver
 - Current source-of-truth hierarchy and conflict register.
-- Normal door with real KNOB hardware → impossible architecture → campaign/product experience → shop sequence.
+- Normal door with verified KNOB hardware → same-knob context match cut → verified product/real campaign → shop sequence.
 - Audit of current camera/state machine, asset checklist, product identity, commerce routes, motion/access paths and test coverage.
 - Branch lineage, CI/build status, production-domain dependencies and release risks.
 - Phase gates that distinguish creative approval from technical reachability.
@@ -50,17 +50,17 @@ No paid image generation, motion build, homepage code changes, asset promotion o
 **Purpose:** build the real source material for the approved concept.
 
 ### Deliver
-- Human-approved door master, leaf, frame/jamb, threshold and mobile crop, all aligned to the same camera/geometry.
+- Human-approved door/setting photograph and separately composed portrait composition.
 - Source-accurate KNOB hardware macro at 2048 pixels or more; no enlargement of the provisional 98×98 crop.
-- Approved world/architecture plates and match frames, with production-size WebP/AVIF derivatives.
-- Exact Long Mini SKU/variant and source packshots/body images mapped to catalog truth.
+- Matched door-handle and bag-hardware frames, with production-size WebP/AVIF derivatives.
+- Exact target KNOB product SKU/variant and source packshots/body images mapped to catalog truth.
 - Real campaign film (approximately 18–24 seconds) or an agreed production plan, plus first/last frames deliberately matched to the web sequence and shop.
 - Asset manifest documenting source, crop, approval and intended use.
 
 ### Acceptance
 - Every production plate is approved; review candidates are not mistaken for final assets.
-- Product silhouette, straps, closure, hardware, seams and construction are not invented or distorted.
-- Desktop and mobile crops preserve the architectural idea.
+- Product silhouette, hardware, seams and construction are not invented or distorted.
+- The handle-to-bag match is legible with both desktop and separately art-directed mobile compositions.
 - Campaign remains real human/editorial product work, not generated substitute footage.
 - If the necessary images/film are unavailable, stop at the gate instead of faking completion.
 
