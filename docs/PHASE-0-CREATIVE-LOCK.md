@@ -6,10 +6,10 @@
 
 | # | Deliverable | Status | Gate |
 |---|---|---|---|
-| 1 | Brand and world principle | **LOCKED** | Functional surrealism; photographic believability with unmistakably impossible architecture. |
+| 1 | Brand and world principle | **LOCKED** | Functional surrealism expressed through real everyday objects, authored context shifts and source-accurate product imagery. |
 | 2 | Homepage narrative | **LEAD FOR STORYBOARD** | Normal door + actual KNOB hardware → context match cut → verified product / real campaign → shop. |
 | 3 | Entrance creative concept | **LEAD FOR STORYBOARD** | The Same Knob, Two Jobs; the former perspective-junction family is closed after A–D and final C failed. No visual asset is approved. |
-| 4 | Product source truth | **NEEDS VERIFICATION** | Map the exact Long Mini catalog product/variant and its real packshots/cutout. “KNOB Mini” is not an approved substitute. |
+| 4 | Product source truth | **NEEDS VERIFICATION** | Confirm the exact target KNOB product SKU/variant and its source packshots. Do not infer “Long Mini” or silently substitute KNOB Mini. |
 | 5 | Door / setting / hardware assets | **NOT APPROVED** | Old plates are rejected or pending; source-accurate KNOB macro and matching door shot are required. |
 | 6 | Campaign film | **MISSING / NEEDS PRODUCTION** | Real campaign film and match frames required; the walkthrough MP4 is not Act III. |
 | 7 | Typography, palette and ecommerce personality | **RETAIN WITH SCOPE** | Preserve the broader system where it serves the brand; no night-sky palette or old entrance artwork is approved for this background. Sample current approved brand assets before locking scene materials/colours. |
@@ -22,7 +22,7 @@
 - [x] Current conflicts and approved creative principle recorded.
 - [x] Existing implementation and asset blockers inspected.
 - [x] Phase gates and user-path rules recorded.
-- [ ] Exact Long Mini catalog identity/source imagery verified.
+- [ ] Exact target KNOB catalog identity/source imagery verified.
 - [x] Perspective-junction family A–D and final C test recorded as rejected.
 - [x] New lead direction and story sequence recorded in ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md.
 - [ ] Storyboard and required source images reviewed and approved.
