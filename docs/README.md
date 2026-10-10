@@ -11,7 +11,7 @@
 
 ## Current creative lock
 
-**REAL DOOR → IMPOSSIBLE ARCHITECTURE → KNOB SCRIPT LONG MINI REVEAL → REAL CAMPAIGN FILM → SHOP**
+**NORMAL DOOR + ACTUAL KNOB HARDWARE → IMPOSSIBLE ARCHITECTURE → PRODUCT / CAMPAIGN EXPERIENCE → SHOP**
 
 The entrance must be photographically believable while its architecture is conceptually impossible. The door remains ordinary and uses the actual KNOB hardware as its handle; the background is not derived from the bag. The lead concept is for static exploration only; no visual asset is approved.
 
