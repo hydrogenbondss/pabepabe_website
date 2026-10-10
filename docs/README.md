@@ -3,17 +3,17 @@
 ## Current working order
 
 1. [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) — current findings, creative conflict register and release risks.
-2. [PHASE-01-CONCEPT-REVIEW.md](./PHASE-01-CONCEPT-REVIEW.md) — visual review, product-truth blockers, image format and rejection rubric.
-3. [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md) — overall brand, product, campaign and commerce rules.
-4. [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md) — specific authority for the door, impossible architecture and KNOB Script Long Mini reveal.
-5. [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) — approved narrative order and user-path rules.
+2. [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md) — current entrance art direction, concept comparison and hard visual guardrails.
+3. [PHASE-01-CONCEPT-REVIEW.md](./PHASE-01-CONCEPT-REVIEW.md) — static-study review gate, product-truth blockers and acceptance rubric.
+4. [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md) — overall brand, product, campaign and commerce rules.
+5. [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) — narrative order and user-path rules.
 6. [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) and [PHASE-ROADMAP.md](./PHASE-ROADMAP.md) — phase gates and acceptance criteria.
 
 ## Current creative lock
 
 **REAL DOOR → IMPOSSIBLE ARCHITECTURE → KNOB SCRIPT LONG MINI REVEAL → REAL CAMPAIGN FILM → SHOP**
 
-The world must feel photographically believable while its architecture is conceptually impossible. The Long Mini explains why the world behaves that way. Specific concept and production assets remain unapproved.
+The entrance must be photographically believable while its architecture is conceptually impossible. The door remains ordinary and uses the actual KNOB hardware as its handle; the background is not derived from the bag. The lead concept is for static exploration only; no visual asset is approved.
 
 ## Production implementation references
 
