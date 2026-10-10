@@ -1,77 +1,51 @@
-# Phase 01 — Concept Review and Visual Guardrails
+# Phase 01 — Entrance Concept Review and Visual Guardrails
 
-**Status:** Early studies rejected; concept not approved.  
-**Purpose:** stop clean-looking but non-specific generated imagery from being mistaken for PabePabe art direction.
+**Status:** Lead direction selected for static exploration; no concept image or live-site asset is approved.  
+**Canonical entrance brief:** [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md)
 
-## Honest review of the first image attempts
+## Purpose
 
-The first two generated images are **rejected as concept directions**, not merely in need of polish. Their generic portal/sky/reflective-water language could sell a hotel, resort or any fashion label. The generic black bag and generic metallic knob break product truth. The typography overlays look like a finished mock-ad before the idea has been proven. A clean image is not automatically a brand-specific image.
+Compare four genuinely different architectural mechanisms before asset production. Stop clean-looking but non-specific generated imagery from being mistaken for PabePabe art direction. This phase is concept-study work only: no homepage implementation, asset promotion, or deployment.
 
-A later architecture-only study also does **not** count as a passing concept: architecture without the exact object cannot prove the causal Long Mini reveal, and the physical impossibility still has to earn its place.
+## Current direction
 
-Do not put these images into the site, a client deck, or asset approval as approved creative.
+The lead is **One Room, Two Vanishing Points**: a continuous, photographically credible interior whose locally coherent perspective systems meet in a way that cannot physically exist. The continuous trim/junction is a supporting clue, not the whole concept.
 
-## Brand test
+The door is ordinary and upright. The actual KNOB hardware from the bag is its handle. The background architecture must not be derived from the bag's silhouette, straps, seams, panels, closure or construction. The bag is not required to explain the spatial impossibility.
 
-PabePabe describes its territory as **functional surrealism**: sculptural everyday objects behaving in unexpected but purposeful ways. The relevant idea is not “a dreamy interior.” It is a believable constructed place whose physical logic is changed by the actual KNOB Script Long Mini.
+## Concept mechanisms for the static comparison
 
-The creative sequence must be legible:
+1. **One Room, Two Vanishing Points** — two locally coherent perspective systems within one continuous room.
+2. **The Corner That Won't Stay a Corner** — a continuous architectural detail returns at an incompatible depth.
+3. **The Wall With Two Fronts** — a solid wall simultaneously presents surfaces that should belong to opposite sides of the same structure.
+4. **The Floor That Changes Its Destination** — a continuous floor grid arrives at an incompatible orientation.
 
-1. The visitor believes the physical construction.
-2. The visitor notices a clear architectural impossibility before the bag arrives.
-3. The exact real bag makes the impossible rule make sense.
+Use the same general framing assumptions, door, source-accurate hardware where available, restrained materials and controlled lighting for the comparison. Differences should arise from the spatial mechanism, not unrelated palettes or decoration. Study plates must contain no typography, logo, labels, button or interface mock-up.
 
-If the bag can be swapped for a generic black handbag and the scene still works, the direction fails the brand-specificity test.
+## Product / hardware truth
 
-## Product truth is presently a blocker
+Never use a model-invented or generic metallic knob. Use the exact real KNOB hardware from approved source imagery. If the necessary hardware crop is unavailable, mark that dependency clearly; do not fake it. Any later product reveal must use verified catalog identity and real source photography. Do not silently substitute KNOB Mini for another SKU.
 
-The production source tree currently maps the product IDs knob-script-bag-long and knob-mini, but no catalog entry named KNOB Script Long Mini was found in the inspected product editorial data. The public Shopify page likewise identifies the existing item as [KNOB Script Bag Long](https://pabepabeofficial.com/products/knob-script-bag-long), with its own dimensions and expandable construction. That listing is **not proof** that it is the same as the intended Long Mini.
+## Hard rejects
 
-Therefore:
-
-- Do not use the existing knob-mini cutout as a substitute.
-- Do not relabel knob-script-bag-long as “Long Mini.”
-- Do not have an image model redraw the bag or its hardware.
-- Confirm the exact SKU / variant and source images before producing a scene that claims to feature the Long Mini.
-- Use a source-accurate, sufficiently high-resolution hardware macro for the door; do not synthesize a generic gold/brass knob from text.
-
-This verification is required before the final concept can pass. Until then, architecture-only plates may be used for exploration but must be labelled as background studies, not complete PabePabe concepts.
-
-## Format and art-direction rules for the next round
-
-- **No embedded typography.** No logo, labels, title, tagline, caption, button or interface mock-up in any concept image. Add designed copy later in the actual page.
-- **Desktop master:** native landscape 16:9, full-bleed composition. Compose the whole spatial rule to read at desktop size and keep the later real object reveal from becoming a tiny detail.
-- **Mobile:** a deliberately art-directed vertical crop or companion composition that retains the same idea. Do not promise that one wide master can be used unchanged fullscreen on a portrait phone.
-- **No fake product or hardware.** The product and door hardware must be composited from actual source imagery after the concept is selected and product identity verified.
-- **One spatial rule, clearly visible.** It must change the geometry or construction of the place, not simply add a weird accessory to a normal corridor.
-- **Physical specificity:** show wall thickness, floor/ceiling relationships, reveals, joints, structural members, believable scale, material response and shadows. Keep the weirdness visible; darkness cannot hide a weak idea.
-- **Hard rejects:** clouds indoors, celestial/space motifs, floating rocks, reflective resort pools, endless portal rows, generic luxury hallways, minimal gallery corridors, empty beige boxes, neon/glow, decorative particles, literal handbag-shaped rooms and unconnected surreal props.
-
-## Five concept mechanisms to test
-
-These are design hypotheses, not approved concepts or finished prompts. The exact item construction must be confirmed before the object-specific mechanism is locked.
-
-1. **Expandable chamber** — if the target Long Mini retains the Script Long's side-expansion construction, a narrow entry opens into a chamber whose width is physically impossible given the entry. The folded architectural side planes follow one coherent expansion rule.
-2. **Tension room** — multiple load-bearing planes appear to be pulled between offset attachment points, changing the room's dimensions. The relationship should derive from real strap/attachment geometry, not literal straps drawn on walls.
-3. **Continuous seam** — one construction joint crosses wall, floor and ceiling, where ordinary building geometry could not connect, and becomes understandable through the bag's actual seam and panel construction.
-4. **Closure chamber** — overlapping planes behave like an opening/closure mechanism at an architectural scale; the depth and hinge logic are impossible but consistent, not a giant literal bag.
-5. **Impossible long axis** — an elongated passage appears physically continuous but its repeated structural axes cannot share the same perspective. The real silhouette / proportion of the Long Mini resolves the contradiction.
+- Night sky, celestial motifs, stars, moons, clouds, cosmic scenery or floating objects.
+- Generic portals, endless portal rows, reflective resort pools, hotel/gallery corridors, empty beige boxes, neon/glow or glossy CGI.
+- Architecture shaped from the bag or its construction details.
+- Framed pictures of other rooms, paste-up collage edges, random surreal props, distorted textures or spatial noise used to conceal a weak idea.
+- Embedded typography or fake product/hardware.
 
 ## Acceptance rubric
 
-Score each concept 1–5 on:
+Score each plate 1–5 on:
+- immediate legibility of the impossibility;
+- photographic/material credibility;
+- composition and visual hierarchy;
+- distinction from common AI-surrealist imagery;
+- fit with PabePabe's everyday-object / functional-surrealism sensibility without literal product imitation;
+- desktop readability and potential for a deliberately art-directed mobile composition.
 
-| Criterion | Pass condition |
-|---|---|
-| PabePabe specificity | Could not plausibly be another brand's generic surreal fashion set. |
-| Visible impossibility | The viewer notices the architecture cannot exist normally without explanatory copy. |
-| Object causality | The actual Long Mini makes the rule click; substituting another bag breaks the idea. |
-| Product / hardware accuracy | All visible bag and knob details come from real source imagery, not model invention. |
-| Photographic credibility | Light, materials, perspective, shadows, construction and scale feel physical. |
-| Architectural life | The location has a credible typology, threshold, thickness, floor, ceiling and connected structure. |
-| Desktop / mobile | The 16:9 master reads fullscreen and the mobile treatment preserves the idea. |
-| Campaign transition | A real campaign shot could continue the same composition/light/spatial logic. |
+A concept fails if the spatial contradiction is unclear or the physical construction lacks credibility. Show all four side by side and state the strongest and weakest aspect of each. A clean image is not automatically a passing concept.
 
-A concept cannot pass by averaging away a product-truth or brand-specificity failure. Those are hard gates.
+## Gate
 
-**Next action:** verify the exact Long Mini source item and assets while exploring architectural plates. Present 4–6 genuinely different, text-free 16:9 options; do not call any of them complete until the actual object and hardware have been composited and reviewed.
+A lead direction exists for exploration, not final approval. The static plates must be reviewed before a final concept is chosen. No code changes, live asset promotion or deployment during this phase.
