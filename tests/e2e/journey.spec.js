@@ -240,8 +240,10 @@ test.describe('reduced motion', () => {
     await expect(page.locator('[data-door-master]')).toBeVisible();
     await expect(page.getByText(/not campaign footage/i)).toHaveCount(0);
     await expect(page.locator('[data-film-video]')).toHaveJSProperty('paused', true);
-    await expect(page.getByRole('link', { name: 'Shop all objects' })).toBeAttached();
-    const link = page.getByRole('link', { name: 'Shop all objects' });
+    // The current entrance CTA is "Skip to the shop"; the older
+    // "Shop all objects" wording is no longer part of the homepage.
+    const link = page.getByRole('link', { name: 'Skip to the shop' });
+    await expect(link).toHaveAttribute('href', '#shop');
     await link.scrollIntoViewIfNeeded();
     await expect(link).toBeVisible();
     await expect(page.locator('[data-stage]')).toHaveCSS('position', 'relative');
