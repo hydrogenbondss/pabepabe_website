@@ -5,6 +5,7 @@
 1. [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) — current findings, creative conflict register and release risks.
 2. [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md) — current entrance art direction, concept comparison and hard visual guardrails.
 3. [PHASE-01-CONCEPT-REVIEW.md](./PHASE-01-CONCEPT-REVIEW.md) — static-study review gate, product-truth blockers and acceptance rubric.
+4. [GROK-PHASE-01-STATIC-CONCEPT-PROMPT.md](./GROK-PHASE-01-STATIC-CONCEPT-PROMPT.md) — copy-ready executor prompt for the four static concept studies.
 4. [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md) — overall brand, product, campaign and commerce rules.
 5. [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) — narrative order and user-path rules.
 6. [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) and [PHASE-ROADMAP.md](./PHASE-ROADMAP.md) — phase gates and acceptance criteria.
