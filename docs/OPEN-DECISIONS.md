@@ -5,7 +5,7 @@ Items below are not approvals. The phase roadmap determines when each decision m
 ## Creative / production
 
 1. **Entrance concept** — The Same Knob, Two Jobs is the lead for storyboard/asset planning. No final image is approved; follow ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md.
-> **Updated 15 Oct 2026 (Art Director):** the entrance bag is now the croc black Long Mini, filed as KNOB Script Baguette Mini (croc-black), not KNOB Script Bag Long Black + Canvas. Text below kept as history.
+> **Updated 15 Oct 2026 (Art Director):** the entrance bag is now the black croc KNOB Script Long Mini (photos filed under `knob-script-baguette-mini/croc-black`), not KNOB Script Bag Long Black + Canvas. Text below kept as history.
 
 2. **Target KNOB product source truth** — working choice is **KNOB Script Bag Long, Black + Canvas** (https://pabepabeofficial.com/products/knob-script-bag-long). Confirm its exact Shopify variant, current purchasability, price/inventory and approved product photography. The indexed page shows HK$2,500 but retains a pre-order message dated 20 June 2026, so verify the live variant before publishing. Do not infer “Long Mini” or silently substitute KNOB Mini.
 3. **Door / setting photography** — create a deliberate door-and-setting photograph that suits the current storyboard; old door, jamb and impossible-perspective plates remain unapproved/rejected. Plan desktop and portrait compositions separately.

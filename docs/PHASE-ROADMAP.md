@@ -51,7 +51,7 @@ No paid image generation, motion build, homepage code changes, asset promotion o
 
 ### Deliver
 - Human-approved door/setting photograph and separately composed portrait composition.
-- Source-accurate KNOB hardware macro at 2048 pixels or more; no enlargement of the provisional 98×98 crop.
+- Source-accurate KNOB hardware macro at 2048 px or more on the long edge; no enlargement of the provisional 98×98 crop.
 - Matched door-handle and bag-hardware frames, with production-size WebP/AVIF derivatives.
 - Exact target KNOB product SKU/variant and source packshots/body images mapped to catalog truth.
 - Real campaign film (approximately 18–24 seconds) or an agreed production plan, plus first/last frames deliberately matched to the web sequence and shop.

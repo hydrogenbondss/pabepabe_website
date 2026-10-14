@@ -30,7 +30,7 @@ Outstanding concerns:
 
 ## Working product decision
 
-> **Updated 15 Oct 2026 (Art Director):** the entrance bag is now the croc black Long Mini, filed as KNOB Script Baguette Mini (croc-black), not KNOB Script Bag Long Black + Canvas. Text below kept as history.
+> **Updated 15 Oct 2026 (Art Director):** the entrance bag is now the black croc KNOB Script Long Mini (photos filed under `knob-script-baguette-mini/croc-black`), not KNOB Script Bag Long Black + Canvas. Text below kept as history.
 
 **KNOB Script Bag Long — Black + Canvas** is the recommended working product/colorway for the storyboard.
 

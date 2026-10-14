@@ -98,7 +98,7 @@ This is a shot/experience plan, not a promise that the existing image library al
 
 - Cut or pull back to a genuine, source-accurate photograph of the verified target bag. Use the actual catalog SKU and current construction.
 - Do not generate, redraw, distort or silently substitute the bag.
-> **Updated 15 Oct 2026 (Art Director):** the entrance bag is now the croc black Long Mini, filed as KNOB Script Baguette Mini (croc-black), not KNOB Script Bag Long Black + Canvas. Text below kept as history.
+> **Updated 15 Oct 2026 (Art Director):** the entrance bag is now the black croc KNOB Script Long Mini (photos filed under `knob-script-baguette-mini/croc-black`), not KNOB Script Bag Long Black + Canvas. Text below kept as history.
 
 - **Working product choice for the storyboard: KNOB Script Bag Long, Black + Canvas.** This is the shoppable public-store product, unlike the reported unavailable “KNOB Script Long Mini”. Black + Canvas is the recommended visual variant because the contrast of leather and canvas should read clearly in the full-bag reveal. Treat this as the current creative choice, not a verified stock/price lock: check the exact Shopify variant, live price and inventory before publishing. Official product page: https://pabepabeofficial.com/products/knob-script-bag-long.
 - Do not name or use “KNOB Script Long Mini” unless the canonical SKU/variant and a live purchasable path are independently verified. Do not silently rename or substitute products.
@@ -127,7 +127,7 @@ This is a shot/experience plan, not a promise that the existing image library al
 
 Current repository evidence from `docs/ASSET-APPROVAL.md`:
 - No current entrance plate is approved for production.
-- The current KNOB hardware crop is only 98 × 98 and provisional; an accurate macro of at least 2048px is an external dependency.
+- The current KNOB hardware crop is only 98 × 98 and provisional; an accurate macro of at least 2048 px on the long edge is an external dependency.
 - The production door master, door leaf, fixed jamb, and hallway/world plates are not approved.
 - The campaign film is pending.
 

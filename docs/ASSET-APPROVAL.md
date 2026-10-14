@@ -36,6 +36,6 @@ These are not approvals.
 
 ## Hardware
 
-`hardwareProvisional` stays true while `knob-hardware-hires.png` is the 98×98 source crop. A source-accurate clasp macro of at least 2048px is an external dependency. Product photography in this repo does not contain that crop.
+`hardwareProvisional` stays true while `knob-hardware-hires.png` is the 98×98 source crop. A source-accurate clasp macro of at least 2048 px on the long edge is an external dependency. Product photography in this repo does not contain that crop.
 
 The gate for replacing provisional threshold plates is not passed.
