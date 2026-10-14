@@ -24,6 +24,11 @@
     try { seen = +localStorage.getItem('pabe:journey:seen') || 0; } catch (e) {}
     var returning = seen && Date.now() - seen < 2592e6;
     if (q.get('journey') === '0' || (returning && q.get('journey') !== '1') || location.hash) d.classList.add('journey-skip');
+    /* The old door journey only runs on ?journey=1. On the normal path it takes
+       no space, so the shop is at the top on first paint (no blank block, no
+       jump). Reduced motion (static journey) and ?knobcut= test modes keep
+       their existing layout. */
+    if (q.get('journey') !== '1' && !q.get('knobcut') && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('journey-off');
   })();
 </script>
 <script type="module" src="/pages/home.js"></script>
