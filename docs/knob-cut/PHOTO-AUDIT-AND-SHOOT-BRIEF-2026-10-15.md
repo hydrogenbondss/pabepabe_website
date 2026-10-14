@@ -12,7 +12,7 @@ Concept: a normal, upright door with the real KNOB, a 400 ms hold, one hard cut,
 
 | Source | What was checked | Result |
 |---|---|---|
-| Live Shopify, `pabepabeofficial.com/products/knob-script-bag-long.json`, read 14 Oct 2026 23:59 HKT | All 52 product images | Every image is 800 × 800. The Black + Canvas variant photo is `IMG_6288.jpg`; its lock is about 30 px wide. Too small for the cut (needs ≥ 2048 px on the long edge). |
+| Live Shopify, `pabepabeofficial.com/products/knob-script-bag-long.json`, read 14 Oct 2026 23:59 HKT | All 52 product images (earlier target, Black + Canvas; now superseded by the croc black Baguette Mini) | Every image is 800 × 800. The Black + Canvas variant photo is `IMG_6288.jpg`; its lock is about 30 px wide. Too small for the cut (needs ≥ 2048 px on the long edge). |
 | Repo `references/pb14-products/` | All 211 images, measured | Only 2 images reach 2048 px (horn bag, ocarina); neither is a KNOB product. Everything else is an 800 px web export. There is no KNOB Script Bag Long folder at all. `IMG_3662` (KNOB Script baguette mini, black) is 800 px. |
 | PB14 full-size masters (`大图`, ~743 MB) | Named in `references/pb14-products/README.md`, not in the repo | Held by the brand. They are PB14 products, so they would not contain the Bag Long either. |
 | Door photo | Any photo of a real KNOB lock fitted as a door handle | None exists anywhere. |
@@ -35,7 +35,9 @@ Each in two framings: tall (phone, 9:16) and wide (desktop, 16:9). Source ≥ 20
 - Deliver: `door-phone`, `door-desktop`, `bag-phone`, `bag-desktop` as full-res masters plus WebP exports, into `public/assets/knob-cut/`, then fill `src/experience/knob-cut-config.js` (after approval per `docs/ASSET-APPROVAL.md`).
 - Retouching: dust and exposure only. No AI alteration of the hardware.
 
-## 4. Hardware sourcing: message to the brand (DRAFT, NOT SENT; written for the earlier Bag Long, needs updating to the croc Baguette Mini before use)
+## 4. Hardware sourcing: message to the brand (SUPERSEDED 15 Oct 2026, UNSENT)
+
+> **SUPERSEDED (unsent).** This draft was written for the earlier target, KNOB Script Bag Long in Black + Canvas. The entrance bag is now the croc black Long Mini (filed as KNOB Script Baguette Mini, croc-black). The draft was never sent and must not be sent as written; a new draft naming the croc Baguette Mini needs Jeffrey's approval and recipient.
 
 No supplier or brand-stock contact is recorded in the repo or the team notes. This draft is for Jeffrey to approve and to say who it goes to.
 

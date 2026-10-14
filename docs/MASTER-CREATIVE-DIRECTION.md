@@ -63,6 +63,8 @@ The product context must use verified SKU information and real source imagery. K
 
 ## Motion and pacing
 
+
+> **SUPERSEDED 15 Oct 2026 by Art Director: not part of the current hard-cut entrance.** Any entrance camera movement / walk-in through architecture described in this section is out. Current entrance: normal door, 400 ms hold, one hard cut, 600 ms bag-hardware hold, then shop (1.5 s max).
 The camera movement should feel physical, reversible and intentional, with enough pause for viewers to understand the architecture before the product appears. Timing must be set against the selected static concept and observed comprehension—not polished around unapproved images.
 
 No code should attempt to rescue a weak or unreadable architectural idea.
@@ -142,6 +144,8 @@ The web scene and film must share:
 * object position
 * camera direction
 * spatial feeling
+
+> **SUPERSEDED 15 Oct 2026 by Art Director: not part of the current hard-cut entrance.** The entrance no longer flows into the film: the camera-push / object-approaches-camera transition from the entrance into the film below is out. The separate campaign-film deliverable is NOT superseded and stays a live, distinct deliverable.
 
 The transition should ideally use a visual match.
 

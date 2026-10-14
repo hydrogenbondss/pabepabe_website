@@ -98,6 +98,8 @@ This is a shot/experience plan, not a promise that the existing image library al
 
 - Cut or pull back to a genuine, source-accurate photograph of the verified target bag. Use the actual catalog SKU and current construction.
 - Do not generate, redraw, distort or silently substitute the bag.
+> **Updated 15 Oct 2026 (Art Director):** the entrance bag is now the croc black Long Mini, filed as KNOB Script Baguette Mini (croc-black), not KNOB Script Bag Long Black + Canvas. Text below kept as history.
+
 - **Working product choice for the storyboard: KNOB Script Bag Long, Black + Canvas.** This is the shoppable public-store product, unlike the reported unavailable “KNOB Script Long Mini”. Black + Canvas is the recommended visual variant because the contrast of leather and canvas should read clearly in the full-bag reveal. Treat this as the current creative choice, not a verified stock/price lock: check the exact Shopify variant, live price and inventory before publishing. Official product page: https://pabepabeofficial.com/products/knob-script-bag-long.
 - Do not name or use “KNOB Script Long Mini” unless the canonical SKU/variant and a live purchasable path are independently verified. Do not silently rename or substitute products.
 

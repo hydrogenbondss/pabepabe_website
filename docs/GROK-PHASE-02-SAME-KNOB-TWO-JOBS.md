@@ -24,6 +24,8 @@ Build a decision-quality **storyboard pack** for the direction **THE SAME KNOB, 
 
 ### Before drawing the storyboard, audit the sources
 - Inspect `docs/ASSET-APPROVAL.md` and the actual files tracked in the repository.
+> **Updated 15 Oct 2026 (Art Director):** the entrance bag is now the croc black Long Mini, filed as KNOB Script Baguette Mini (croc-black), not KNOB Script Bag Long Black + Canvas. Text below kept as history.
+
 - **Working product choice from creative direction: KNOB Script Bag Long — Black + Canvas.** Confirm this exact Shopify variant exists, is currently purchasable and has the correct live price/inventory. The public product page is https://pabepabeofficial.com/products/knob-script-bag-long. Do not use “KNOB Script Long Mini” unless an independently verified canonical SKU and live product route are supplied. Do not silently relabel a product or substitute KNOB Mini.
 - The current `knob-hardware-hires.png` is only a provisional 98×98 crop, according to the asset-approval doc. Confirm if a separate approved macro genuinely exists. Do not claim one exists unless you inspect it.
 - Record current door/threshold plates as unapproved unless the asset manifest says otherwise.

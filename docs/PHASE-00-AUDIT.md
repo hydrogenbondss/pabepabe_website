@@ -42,6 +42,8 @@ The existing master brief remains the authority for broader brand, product, comm
 The inspected candidate is the GitHub branch cursor/s-tier-pabepabe, not the default branch.
 
 1. **A scroll-driven journey already exists.** The journey module uses one damped camera/state machine, with a reversible scroll journey and separate reduced-motion behavior. Preserve and adapt this where it survives visual and interaction QA; do not rebuild it simply for novelty.
+> **SUPERSEDED 15 Oct 2026 by Art Director: not part of the current hard-cut entrance.** The door → flight → match → film journey and the flying bag described in this audit item are history; the old journey is QA-only at `?journey=1`.
+
 2. **The current sequence is not the creative lock.** The journey configuration orders the beats as door, flight, match, film and commerce, while its architecture comments describe an empty world. The HTML and configuration label the flying item “KNOB Mini”. The next work must replace that historical sequence only after the current storyboard and source-asset gates pass; no implementation is authorized yet.
 3. **The opening timing needs a rethink after concept approval.** Desktop segment lengths are currently 210 / 34 / 14 / 24 / 22 viewport-heights (304 total); the first segment is about 69% of that scroll distance. This is not a final pacing recommendation. Rebalance against the approved static frames and observed cognition, not arbitrary percentages.
 4. **Production plates are not approved.** The asset-approval checklist marks the door, door leaf, fixed jamb, hallway, match plate, mobile crop and derivatives as not approved or still pending.

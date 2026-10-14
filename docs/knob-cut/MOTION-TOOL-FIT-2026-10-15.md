@@ -8,4 +8,4 @@ Verdict only. Nothing installed, no prototype built, no dependency added.
 
 The current entrance is a hard cut between two still photos (400 ms door hold, one cut, 600 ms bag-hardware hold, then shop; 1.5 s max). It needs no motion library.
 
-The X post Jeffrey shared and the linked Remotion article are research inputs only. They are not permission to add dependencies or spend Higgsfield credits.
+The X post Jeffrey shared (https://x.com/skunzu/status/2110097012339200134) and the linked Remotion article are research inputs only. They are not permission to add dependencies or spend Higgsfield credits.
