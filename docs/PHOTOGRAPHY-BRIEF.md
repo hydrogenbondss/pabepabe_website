@@ -83,7 +83,7 @@ Everything below exists to make one moment feel expensive: **hover a card, the p
 | Background | Seamless off-white sweep (paper or cove), #FFFFFF–#F5F4F2. No visible wall/floor seam, no household surfaces. |
 | Shadow | Soft natural contact shadow under the product. **No floating cutouts, no hard flash shadows on walls** (both exist in the current library). |
 | Angle set (per SKU) | ① Front, eye-level — the grid hero · ② 45° three-quarter · ③ Side profile · ④ Signature-hardware macro (the knob, the socket, the flute, the strings) · ⑤ Interior top-down, open, showing lining + pockets |
-| Aspect ratio | **4:5 portrait, 2400×3000px minimum.** Compose centered with generous headroom — straps and handles must survive a center crop to 1:1 for legacy placements. (Current library is 1:1; the 2023 campaign portraits at 3800×5067 crop cleanly to 4:5.) |
+| Aspect ratio | **4:5 portrait. Hard minimum 2048 px on the long edge (standard set 15 Oct 2026); 2400×3000px preferred.** Compose centered with generous headroom — straps and handles must survive a center crop to 1:1 for legacy placements. (Current library is 1:1; the 2023 campaign portraits at 3800×5067 crop cleanly to 4:5.) |
 | Lighting | One large soft key from upper left + white fill card opposite. Goal: leather grain readable, hardware highlights controlled, no specular blowout on the metal. |
 | Capture | RAW/ProRAW, tripod, fixed distance marks taped on the floor per product size class so every bag sits at the same scale in-frame. |
 | Color | sRGB, one shared edit preset (white balance locked to the sweep, not auto). |
@@ -122,7 +122,7 @@ The audit found the site's strongest brand asset is its **bold typographic banne
 
 - Single product + single model, off-center composition, **generous negative space on one side** for headline type.
 - Same off-white sweep world as the product imagery; campaign color enters through the product (red Rainboot, orange EarPod charm) and type, not through set design.
-- 16:9 or 3:1 crops at 3000px+ wide; shoot loose so both desktop hero and mobile crop survive.
+- 16:9 or 3:1 crops; hard minimum 2048 px on the long edge (15 Oct 2026), 3000px+ wide preferred; shoot loose so both desktop hero and mobile crop survive.
 - One hero per series per season is enough — 4 heroes cover the homepage.
 
 ---
