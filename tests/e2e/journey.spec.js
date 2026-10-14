@@ -9,8 +9,10 @@ async function goToProgress(page, p) {
 }
 
 test.describe('homepage journey', () => {
-  test('first visit lands on the door, not the shop', async ({ page }) => {
-    await page.goto('/');
+  /* The default entrance is now the knob match cut (tests/e2e/knob-cut.spec.js);
+     ?journey=1 keeps the legacy door journey reachable for QA. */
+  test('legacy door journey (?journey=1) lands on the door, not the shop', async ({ page }) => {
+    await page.goto('/?journey=1');
     await expect(page.locator('[data-journey]')).toHaveAttribute('data-act', 'door');
     await expect(page.locator('[data-door-master]')).toBeVisible();
     await expect(page.locator('[data-header]')).toHaveClass(/is-over/);
@@ -104,7 +106,7 @@ test.describe('homepage journey', () => {
   });
 
   test('skip goes straight to the shop and is remembered', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/?journey=1');
     await page.getByRole('link', { name: 'Skip to the shop' }).click();
     await expect(page.locator('[data-home-new] .card').first()).toBeInViewport();
     await page.goto('/');

@@ -21,6 +21,17 @@
 <!-- @include header -->
 <main id="main">
 
+  <!-- ENTRANCE: "The Same Knob, Two Jobs". ASSET SLOT — awaiting the matched
+       door-knob / bag-KNOB photo pair (src/experience/knob-cut-config.js).
+       Hidden unless both photos load; otherwise visitors land in the shop. -->
+  <div class="knob-cut" data-match-cut data-frame="idle" hidden>
+    <figure class="knob-cut__frame" data-cut-slot="door" data-asset-slot="knob-cut/door"><img alt="" decoding="async"></figure>
+    <figure class="knob-cut__frame" data-cut-slot="bag" data-asset-slot="knob-cut/bag"><img alt="" decoding="async"></figure>
+    <p class="knob-cut__test-label mono" aria-hidden="true">Test mode · placeholder slates, not photography</p>
+    <button class="knob-cut__advance" type="button" data-cut-advance aria-label="Continue to the shop"></button>
+    <a class="knob-cut__skip journey__skip ui" href="#shop" data-cut-skip>Skip to the shop</a>
+  </div>
+
   <!-- ACT I–III: one stage, one camera. Door → dream world → campaign film. -->
   <section class="journey" id="journey" aria-label="Entrance" data-journey data-journey-commerce data-beat="door" data-act="door">
     <div class="journey__stage" data-stage>
