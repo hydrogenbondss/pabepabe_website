@@ -4,8 +4,19 @@
 <!-- @include head -->
 <title>PabePabe — Functional Surrealism</title>
 <meta name="description" content="PabePabe makes everyday objects into sculptural leather bags. Door knobs, rain boots, sockets and instruments — designed in Hong Kong since 2018.">
-<link rel="preload" as="image" href="/assets/world/door-master.webp" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/cutouts/knob-mini.webp">
+<script>
+  /* The old door journey is QA-only (?journey=1); only then preload its images,
+     so the normal shop path does not download them up front. */
+  (function () {
+    if (new URLSearchParams(location.search).get('journey') !== '1') return;
+    [['/assets/world/door-master.webp', 'high'], ['/assets/cutouts/knob-mini.webp', '']].forEach(function (a) {
+      var l = document.createElement('link');
+      l.rel = 'preload'; l.as = 'image'; l.href = a[0];
+      if (a[1]) l.setAttribute('fetchpriority', a[1]);
+      document.head.appendChild(l);
+    });
+  })();
+</script>
 <script>
   /* Returning visitors and ?journey=0 start in the shop; ?journey=1 forces the door. */
   (function () {

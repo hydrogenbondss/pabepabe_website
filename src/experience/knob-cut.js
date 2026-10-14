@@ -8,12 +8,21 @@
  *
  * Test mode (?knobcut=test) swaps in labelled placeholder slates — not
  * photography — so the sequence can be exercised before the pair exists.
- * ?knobcut=test-fail simulates an image failure.
+ * ?knobcut=test-fail simulates an image failure. ?knobcut=test-net loads the
+ * slates from /__knobcut-test/*.svg, which only exist when a browser test
+ * serves them, so tests can delay or fail real network loads.
+ *
+ * Lifecycle: while the two photos preload and decode, the entrance stays
+ * hidden and the shop stays fully usable. The entrance is revealed (and the
+ * content behind it locked) only once both are ready. If either fails, the
+ * deadline passes, or the visitor has already interacted, scrolled or left,
+ * the cut is cancelled for good and never appears late.
  */
 import { KNOB_CUT } from './knob-cut-config.js';
 
 const SEEN_KEY = 'pabe:journey:seen';
 const SLOT_KEYS = ['door', 'bag'];
+const TEST_MODES = ['test', 'test-fail', 'test-net'];
 
 export function slotsComplete(cfg = KNOB_CUT) {
   return SLOT_KEYS.every(k => {
@@ -26,7 +35,7 @@ export function slotsComplete(cfg = KNOB_CUT) {
 export function decideEntrance({ cfg = KNOB_CUT, mode = null, reducedMotion = false, skipped = false, legacy = false } = {}) {
   if (legacy) return 'legacy';
   if (reducedMotion || skipped) return 'shop';
-  if (mode === 'test' || mode === 'test-fail') return 'preload';
+  if (TEST_MODES.includes(mode)) return 'preload';
   return slotsComplete(cfg) ? 'preload' : 'shop';
 }
 
@@ -34,15 +43,20 @@ export function pickFraming(cfg, width) {
   return width <= cfg.phoneMaxWidth ? 'phone' : 'desktop';
 }
 
-/** Resolves true only if every url loads within timeoutMs. */
-export function preloadAll(urls, timeoutMs, load = loadImage) {
-  if (!urls.length || urls.some(u => !u)) return Promise.resolve(false);
+/** Resolves 'ready' | 'failed' | 'timeout'. Settles once; later loads are ignored. */
+export function preloadStatus(urls, timeoutMs, load = loadImage) {
+  if (!urls.length || urls.some(u => !u)) return Promise.resolve('failed');
   return new Promise(resolve => {
     let done = false;
-    const finish = ok => { if (!done) { done = true; clearTimeout(timer); resolve(ok); } };
-    const timer = setTimeout(() => finish(false), timeoutMs);
-    Promise.all(urls.map(u => load(u))).then(() => finish(true), () => finish(false));
+    const finish = r => { if (!done) { done = true; clearTimeout(timer); resolve(r); } };
+    const timer = setTimeout(() => finish('timeout'), timeoutMs);
+    Promise.all(urls.map(u => load(u))).then(() => finish('ready'), () => finish('failed'));
   });
+}
+
+/** Resolves true only if every url loads within timeoutMs. */
+export function preloadAll(urls, timeoutMs, load = loadImage) {
+  return preloadStatus(urls, timeoutMs, load).then(r => r === 'ready');
 }
 
 function loadImage(src) {
@@ -78,6 +92,11 @@ export function testSlots(mode) {
     door: { phone: phone.door, desktop: desktop.door, alt: '' },
     bag: { phone: phone.bag, desktop: desktop.bag, alt: '' },
   };
+  if (mode === 'test-net') {
+    const net = (k, f) => ({ src: `/__knobcut-test/${k}-${f}.svg`, width: f === 'phone' ? 1080 : 1920, height: f === 'phone' ? 1920 : 1080 });
+    slots.door = { phone: net('door', 'phone'), desktop: net('door', 'desktop'), alt: '' };
+    slots.bag = { phone: net('bag', 'phone'), desktop: net('bag', 'desktop'), alt: '' };
+  }
   if (mode === 'test-fail') {
     const broken = { src: '/assets/knob-cut/__missing-test-image__.webp', width: 1, height: 1 };
     slots.bag = { phone: broken, desktop: broken, alt: '' };
@@ -93,7 +112,7 @@ export function initKnobCut({ root = document, cfg = KNOB_CUT, location = window
   const html = document.documentElement;
   const q = new URLSearchParams(location.search);
   const rawMode = q.get('knobcut');
-  const mode = rawMode === 'test' || rawMode === 'test-fail' ? rawMode : null;
+  const mode = TEST_MODES.includes(rawMode) ? rawMode : null;
   const reducedMotion = html.classList.contains('reduce-motion')
     || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const legacy = q.get('journey') === '1';
@@ -110,16 +129,44 @@ export function initKnobCut({ root = document, cfg = KNOB_CUT, location = window
   const framing = pickFraming(cfg, window.innerWidth);
   const door = slots.door[framing], bag = slots.bag[framing];
   if (mode) el.dataset.cutMode = 'test';
-  el.hidden = false;
-  lockBehind(el, true);
+
+  /* Preload with the page usable. Any sign the visitor has started browsing
+     (pointer, touch, wheel, key, hash change, leaving the tab) cancels the cut
+     permanently, so it can never appear late. Scroll events alone are ignored:
+     the page scrolls itself on load, and every user scroll starts with one of
+     the inputs above. */
+  let cancelled = false;
+  const stopWatching = () => {
+    INTERACTIONS.forEach(ev => window.removeEventListener(ev, onInteract, true));
+    window.removeEventListener('hashchange', onInteract);
+    document.removeEventListener('visibilitychange', onHidden);
+    window.removeEventListener('pagehide', onInteract);
+  };
+  const cancel = reason => {
+    if (cancelled) return;
+    cancelled = true; stopWatching();
+    finish(el, html, reason, onDone, false);
+  };
+  function onInteract() { cancel('interacted'); }
+  function onHidden() { if (document.visibilityState === 'hidden') cancel('interacted'); }
+  INTERACTIONS.forEach(ev => window.addEventListener(ev, onInteract, { capture: true, passive: true }));
+  window.addEventListener('hashchange', onInteract);
+  document.addEventListener('visibilitychange', onHidden);
+  window.addEventListener('pagehide', onInteract);
 
   const t = cfg.timing;
-  preloadAll([door?.src, bag?.src], t.preloadTimeoutMs).then(ok => {
-    if (!ok) { finish(el, html, 'load-failed', onDone, false); return; }
+  preloadStatus([door?.src, bag?.src], t.preloadTimeoutMs).then(status => {
+    if (cancelled) return; /* visitor already browsing: never reveal late */
+    if (status !== 'ready') { cancel(status === 'timeout' ? 'load-timeout' : 'load-failed'); return; }
+    cancelled = true; stopWatching();
+    el.hidden = false;
+    lockBehind(el, true);
     run(el, html, { door, bag, slots }, t, onDone);
   });
   return { decision };
 }
+
+const INTERACTIONS = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
 
 function run(el, html, { door, bag, slots }, t, onDone) {
   const doorImg = el.querySelector('[data-cut-slot="door"] img');
@@ -128,21 +175,30 @@ function run(el, html, { door, bag, slots }, t, onDone) {
   setImg(bagImg, bag, slots.bag.alt);
   const advance = el.querySelector('[data-cut-advance]');
   const skip = el.querySelector('[data-cut-skip]');
-  let frame = 'door', ended = false;
-  const timers = [];
+  let frame = 'door', ended = false, doorTimer = 0, bagTimer = 0, ceilingTimer = 0;
   const startedAt = performance.now();
 
   const show = f => { frame = f; el.dataset.frame = f; html.dataset.knobCut = f; };
   const end = reason => {
     if (ended) return; ended = true;
-    timers.forEach(clearTimeout);
+    clearTimeout(doorTimer); clearTimeout(bagTimer); clearTimeout(ceilingTimer);
     window.removeEventListener('keydown', onKey, true);
     el.dataset.elapsedMs = String(Math.round(performance.now() - startedAt));
     finish(el, html, reason, onDone, true);
   };
-  const next = () => (frame === 'door' ? (show('bag'), timers.push(setTimeout(() => end('complete'), t.bagHoldMs))) : end('advanced'));
+  /* Door -> bag happens once, by timer or by the visitor; whichever comes first
+     cancels the other, so the bag always gets its full hold unless the visitor
+     advances again. */
+  const toBag = () => {
+    if (ended || frame !== 'door') return;
+    clearTimeout(doorTimer);
+    show('bag');
+    bagTimer = setTimeout(() => end('complete'), t.bagHoldMs);
+  };
+  const next = () => (frame === 'door' ? toBag() : end('advanced'));
   const onKey = e => {
     if (e.key !== 'Enter' && e.key !== ' ' && e.code !== 'Space') return;
+    if (e.repeat) { e.preventDefault(); return; }
     const a = document.activeElement;
     if (a && a !== document.body && a !== advance && !el.contains(a)) return; /* leave header controls alone */
     if (a === skip) return; /* native link activation */
@@ -154,8 +210,8 @@ function run(el, html, { door, bag, slots }, t, onDone) {
   advance.addEventListener('click', next);
   skip.addEventListener('click', e => { e.preventDefault(); end('skip'); });
   window.addEventListener('keydown', onKey, true);
-  timers.push(setTimeout(next, t.doorHoldMs));
-  timers.push(setTimeout(() => end('ceiling'), t.maxTotalMs));
+  doorTimer = setTimeout(toBag, t.doorHoldMs);
+  ceilingTimer = setTimeout(() => end('ceiling'), t.maxTotalMs);
 }
 
 function setImg(img, asset, alt) {

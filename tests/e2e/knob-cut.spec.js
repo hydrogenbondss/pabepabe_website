@@ -163,3 +163,119 @@ test.describe('reduced motion', () => {
     });
   });
 });
+
+/* Real network delay: ?knobcut=test-net loads /__knobcut-test/*.svg, served
+   here after a deliberate delay. */
+const SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><rect width="100%" height="100%" fill="#222"/></svg>';
+async function slowSlates(page, delayMs) {
+  await page.route('**/__knobcut-test/*.svg', async route => {
+    await new Promise(r => setTimeout(r, delayMs));
+    await route.fulfill({ status: 200, contentType: 'image/svg+xml', body: SVG }).catch(() => {});
+  });
+}
+async function expectShopUsable(page) {
+  await expect(page.locator('[data-match-cut]')).toBeHidden();
+  await expect(page.locator('main [inert]')).toHaveCount(0);
+  await expect(page.locator('main [aria-hidden="true"][data-knob-cut-locked]')).toHaveCount(0);
+  const card = page.locator('[data-home-new] .card a, [data-home-new] a').first();
+  await expect(card).toBeVisible();
+  await card.focus();
+  await expect(card).toBeFocused();
+}
+
+test.describe('delayed image loading', () => {
+  test('shop stays usable during preload; entrance appears only once both photos are ready', async ({ page }) => {
+    await slowSlates(page, 1500);
+    await page.goto('/?knobcut=test-net', { waitUntil: 'domcontentloaded' }); /* load event would wait for the slow photos */
+    await expect(page.locator('html')).toHaveAttribute('data-knob-cut', 'loading');
+    /* sampled through the delay: never a blank navy overlay, shop never locked */
+    for (let i = 0; i < 4; i++) {
+      expect(await page.locator('[data-match-cut]').isHidden()).toBe(true);
+      expect(await page.locator('main [inert]').count()).toBe(0);
+      await page.waitForTimeout(250);
+    }
+    await expect(page.locator('[data-home-new] .card').first()).toBeVisible();
+    await expect(page.locator('[data-match-cut]')).toHaveAttribute('data-frame', /door|bag/, { timeout: 5000 });
+    await expect(page.locator('[data-match-cut]')).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-knob-cut', 'done', { timeout: 5000 });
+    await expectShop(page);
+  });
+
+  test('a timed-out entrance never appears later', async ({ page }) => {
+    await slowSlates(page, 4000);
+    await page.goto('/?knobcut=test-net', { waitUntil: 'domcontentloaded' }); /* load event would wait for the slow photos */
+    await expectShopUsable(page);
+    await expect(page.locator('html')).toHaveAttribute('data-knob-cut-reason', 'load-timeout', { timeout: 4000 });
+    await page.waitForTimeout(3000); /* past the moment the slow photos arrive */
+    await expect(page.locator('[data-match-cut]')).toBeHidden();
+    await expect(page.locator('html')).toHaveAttribute('data-knob-cut-reason', 'load-timeout');
+    await expectShopUsable(page);
+  });
+
+  test('browsing during preload cancels the cut for good', async ({ page }) => {
+    await slowSlates(page, 1500);
+    await page.goto('/?knobcut=test-net', { waitUntil: 'domcontentloaded' }); /* load event would wait for the slow photos */
+    await expect(page.locator('html')).toHaveAttribute('data-knob-cut', 'loading');
+    await page.keyboard.press('Tab');
+    await expect(page.locator('html')).toHaveAttribute('data-knob-cut-reason', 'interacted');
+    await page.waitForTimeout(2500);
+    await expect(page.locator('[data-match-cut]')).toBeHidden();
+    await expectShopUsable(page);
+  });
+
+  test('scrolling during preload cancels the cut for good', async ({ page }) => {
+    await slowSlates(page, 1500);
+    await page.goto('/?knobcut=test-net', { waitUntil: 'domcontentloaded' }); /* load event would wait for the slow photos */
+    await page.mouse.wheel(0, 600);
+    await expect(page.locator('html')).toHaveAttribute('data-knob-cut-reason', 'interacted');
+    await page.waitForTimeout(2500);
+    await expect(page.locator('[data-match-cut]')).toBeHidden();
+  });
+});
+
+test.describe('manual advance timing', () => {
+  for (const how of ['click', 'Enter']) {
+    test(`${how} at 100ms: the bag frame still gets its full 600ms hold`, async ({ page }) => {
+      await freezeClock(page);
+      await page.goto('/?knobcut=test');
+      const cut = page.locator('[data-match-cut]');
+      await expect(cut).toHaveAttribute('data-frame', 'door');
+      await page.clock.runFor(100);
+      if (how === 'click') await page.locator('[data-cut-advance]').click();
+      else await page.keyboard.press('Enter');
+      await expect(cut).toHaveAttribute('data-frame', 'bag');
+      await page.clock.runFor(350); /* t=450: the old door timer must not advance again */
+      await expect(cut).toHaveAttribute('data-frame', 'bag');
+      await expect(page.locator('html')).toHaveAttribute('data-knob-cut', 'bag');
+      await page.clock.runFor(200); /* t=650: bag shown 550ms */
+      await expect(cut).toHaveAttribute('data-frame', 'bag');
+      await page.clock.runFor(100); /* t=750: bag hold of 600ms done */
+      await expect(page.locator('html')).toHaveAttribute('data-knob-cut-reason', 'complete');
+      await expectShop(page);
+    });
+  }
+
+  test('automatic sequence: door 400ms, bag 600ms, done by 1000ms', async ({ page }) => {
+    await freezeClock(page);
+    await page.goto('/?knobcut=test');
+    const cut = page.locator('[data-match-cut]');
+    await expect(cut).toHaveAttribute('data-frame', 'door');
+    await page.clock.runFor(390);
+    await expect(cut).toHaveAttribute('data-frame', 'door');
+    await page.clock.runFor(20);
+    await expect(cut).toHaveAttribute('data-frame', 'bag');
+    await page.clock.runFor(570);
+    await expect(cut).toHaveAttribute('data-frame', 'bag');
+    await page.clock.runFor(30);
+    await expect(page.locator('html')).toHaveAttribute('data-knob-cut-reason', 'complete');
+  });
+
+  test('the cut is always over by 1.5s', async ({ page }) => {
+    await freezeClock(page);
+    await page.goto('/?knobcut=test');
+    const cut = page.locator('[data-match-cut]');
+    await expect(cut).toHaveAttribute('data-frame', 'door');
+    await page.clock.runFor(1500);
+    await expect(page.locator('html')).toHaveAttribute('data-knob-cut', 'done');
+  });
+});
