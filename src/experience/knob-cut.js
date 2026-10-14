@@ -111,6 +111,7 @@ export function initKnobCut({ root = document, cfg = KNOB_CUT, location = window
   const door = slots.door[framing], bag = slots.bag[framing];
   if (mode) el.dataset.cutMode = 'test';
   el.hidden = false;
+  lockBehind(el, true);
 
   const t = cfg.timing;
   preloadAll([door?.src, bag?.src], t.preloadTimeoutMs).then(ok => {
@@ -164,10 +165,35 @@ function setImg(img, asset, alt) {
   img.alt = alt || '';
 }
 
+/* While the cut covers the page, everything behind it in <main> (the journey
+   and the shop) is unreachable by keyboard and assistive tech. The header stays
+   reachable. `inert` where supported, aria-hidden as the fallback. */
+function lockBehind(el, on) {
+  const main = el?.parentElement;
+  if (!main) return;
+  for (const node of main.children) {
+    if (node === el) continue;
+    if (on) {
+      if (node.hasAttribute('inert') || node.dataset.knobCutLocked) continue;
+      node.dataset.knobCutLocked = '1';
+      node.inert = true;
+      node.setAttribute('inert', '');
+      node.setAttribute('aria-hidden', 'true');
+    } else if (node.dataset.knobCutLocked) {
+      delete node.dataset.knobCutLocked;
+      node.inert = false;
+      node.removeAttribute('inert');
+      node.removeAttribute('aria-hidden');
+    }
+  }
+}
+
 function finish(el, html, reason, onDone, wasShown) {
-  if (el) { el.hidden = true; el.dataset.frame = 'done'; }
+  const focusWasInCut = !!(el && el.contains(document.activeElement));
+  if (el) { lockBehind(el, false); el.hidden = true; el.dataset.frame = 'done'; }
   html.dataset.knobCut = reason === 'complete' || reason === 'advanced' || reason === 'skip' || reason === 'ceiling' ? 'done' : 'bypassed';
   html.dataset.knobCutReason = reason;
+  if (!wasShown && focusWasInCut) document.getElementById('shop')?.focus?.({ preventScroll: true });
   if (wasShown) {
     try { localStorage.setItem(SEEN_KEY, String(Date.now())); } catch (e) { /* private mode */ }
     const shop = document.getElementById('shop');
