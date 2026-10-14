@@ -236,8 +236,19 @@ test.describe('unified door', () => {
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  test('renders a static journey with a user-started film', async ({ page }) => {
+  test('normal visit lands on the shop at the top, usable (no static journey block)', async ({ page }) => {
     await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-knob-cut-reason', 'reduced-motion');
+    await expect(page.locator('[data-journey]')).toBeHidden();
+    expect(await page.evaluate(() => Math.round(scrollY))).toBe(0);
+    const shopTop = await page.evaluate(() => Math.round(document.getElementById('shop').getBoundingClientRect().top));
+    expect(shopTop).toBeLessThan(page.viewportSize().height / 2);
+    await expect(page.locator('[data-home-new] .card').first()).toBeVisible();
+  });
+
+  /* The old static journey now only renders on the QA path (?journey=1). */
+  test('renders a static journey with a user-started film (?journey=1)', async ({ page }) => {
+    await page.goto('/?journey=1');
     await expect(page.locator('html')).toHaveClass(/journey-static/);
     await expect(page.locator('[data-door-master]')).toBeVisible();
     await expect(page.getByText(/not campaign footage/i)).toHaveCount(0);
