@@ -188,6 +188,8 @@ test.describe('delayed image loading', () => {
     await slowSlates(page, 1500);
     await page.goto('/?knobcut=test-net', { waitUntil: 'domcontentloaded' }); /* load event would wait for the slow photos */
     await expect(page.locator('html')).toHaveAttribute('data-knob-cut', 'loading');
+    /* the page has already scrolled itself to the shop during init; that must not cancel */
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0);
     /* sampled through the delay: never a blank navy overlay, shop never locked */
     for (let i = 0; i < 4; i++) {
       expect(await page.locator('[data-match-cut]').isHidden()).toBe(true);
@@ -278,4 +280,27 @@ test.describe('manual advance timing', () => {
     await page.clock.runFor(1500);
     await expect(page.locator('html')).toHaveAttribute('data-knob-cut', 'done');
   });
+});
+
+test.describe('scrolling during preload', () => {
+  test('a scroll with no pointer event (as a native scrollbar drag can be) cancels the cut', async ({ page }) => {
+    await slowSlates(page, 1500);
+    await page.goto('/?knobcut=test-net', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('data-knob-cut', 'loading');
+    await page.waitForTimeout(150); /* past the two-frame arming delay */
+    await page.evaluate(() => window.scrollBy(0, -400)); /* scroll only: no pointer, wheel or key */
+    await expect(page.locator('html')).toHaveAttribute('data-knob-cut-reason', 'scrolled');
+    await page.waitForTimeout(2500);
+    await expect(page.locator('[data-match-cut]')).toBeHidden();
+    await expectShopUsable(page);
+  });
+
+  test('a tiny scroll nudge under 24px does not cancel the cut', async ({ page }) => {
+    await slowSlates(page, 1200);
+    await page.goto('/?knobcut=test-net', { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(150);
+    await page.evaluate(() => window.scrollBy(0, -10));
+    await expect(page.locator('[data-match-cut]')).toBeVisible({ timeout: 5000 });
+  });
+
 });

@@ -132,15 +132,23 @@ export function initKnobCut({ root = document, cfg = KNOB_CUT, location = window
 
   /* Preload with the page usable. Any sign the visitor has started browsing
      (pointer, touch, wheel, key, hash change, leaving the tab) cancels the cut
-     permanently, so it can never appear late. Scroll events alone are ignored:
-     the page scrolls itself on load, and every user scroll starts with one of
-     the inputs above. */
-  let cancelled = false;
+     permanently, so it can never appear late.
+     Scrolling counts too, because a native scrollbar drag fires no pointer
+     event in some browsers. The page scrolls itself while it initialises (the
+     journey jumps to the shop), so scroll watching only arms after two frames,
+     and it measures how far the shop moved on screen rather than scrollY:
+     browser scroll anchoring keeps the shop still when content above it
+     changes size, so only a real scroll moves it. */
+  let cancelled = false, armed = false, shopTop = 0, armFrame = 0;
+  const shopEl = document.getElementById('shop');
+  const shopY = () => (shopEl ? shopEl.getBoundingClientRect().top : -window.scrollY);
   const stopWatching = () => {
     INTERACTIONS.forEach(ev => window.removeEventListener(ev, onInteract, true));
     window.removeEventListener('hashchange', onInteract);
     document.removeEventListener('visibilitychange', onHidden);
     window.removeEventListener('pagehide', onInteract);
+    window.removeEventListener('scroll', onScroll, true);
+    cancelAnimationFrame(armFrame);
   };
   const cancel = reason => {
     if (cancelled) return;
@@ -149,10 +157,15 @@ export function initKnobCut({ root = document, cfg = KNOB_CUT, location = window
   };
   function onInteract() { cancel('interacted'); }
   function onHidden() { if (document.visibilityState === 'hidden') cancel('interacted'); }
+  function onScroll() { if (armed && Math.abs(shopY() - shopTop) > SCROLL_CANCEL_PX) cancel('scrolled'); }
   INTERACTIONS.forEach(ev => window.addEventListener(ev, onInteract, { capture: true, passive: true }));
   window.addEventListener('hashchange', onInteract);
   document.addEventListener('visibilitychange', onHidden);
   window.addEventListener('pagehide', onInteract);
+  window.addEventListener('scroll', onScroll, { capture: true, passive: true });
+  armFrame = requestAnimationFrame(() => {
+    armFrame = requestAnimationFrame(() => { if (!cancelled) { shopTop = shopY(); armed = true; } });
+  });
 
   const t = cfg.timing;
   preloadStatus([door?.src, bag?.src], t.preloadTimeoutMs).then(status => {
@@ -167,6 +180,7 @@ export function initKnobCut({ root = document, cfg = KNOB_CUT, location = window
 }
 
 const INTERACTIONS = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+const SCROLL_CANCEL_PX = 24;
 
 function run(el, html, { door, bag, slots }, t, onDone) {
   const doorImg = el.querySelector('[data-cut-slot="door"] img');
