@@ -102,7 +102,7 @@ This is a shot/experience plan, not a promise that the existing image library al
 
 - Cut or pull back to a genuine, source-accurate photograph of the verified target bag. Use the actual catalog SKU and current construction.
 - Do not generate, redraw, distort or silently substitute the bag.
-- **Locked product choice for the entrance: KNOB Script Bag Long, Black + Canvas.** This is the shoppable public-store product identified in the repository's catalog read (product ID `9071191228568`, variant ID `48863316902040`, observed HK$2,500 and `available: true` on 14 Oct 2026). Recheck live stock and price before making current commerce claims, and obtain approved full-resolution product imagery. The Long Mini is unreleased in the repository evidence and is not the selected SKU. Official product page: https://pabepabeofficial.com/products/knob-script-bag-long.
+- **Locked product choice for the entrance: KNOB Script Bag Long, Black + Canvas.** This is the selected catalog product (product ID `9071191228568`, variant ID `48863316902040`). The repository's 14 Oct 2026 catalog read reported HK$2,500 and `available: true`; a 17 Oct public-page check still showed HK$2,500 and “Add to cart” but also retained a pre-order notice dated for delivery after 20 June 2026. Current variant-level purchasability is **UNRESOLVED** pending a current Shopify/variant-specific confirmation. The Long Mini is unreleased in the repository evidence and is not the selected SKU. Official product page: https://pabepabeofficial.com/products/knob-script-bag-long.
 - Do not name or use “KNOB Script Long Mini” unless the canonical SKU/variant and a live purchasable path are independently verified. Do not silently rename or substitute products.
 
 ### 05 — Editorial / campaign bridge
@@ -136,7 +136,7 @@ Current repository evidence from `docs/ASSET-APPROVAL.md`:
 Product identity:
 - The inspected public catalog lists KNOB Bag Large, KNOB Bag Small, KNOB Mini, KNOB Script Bag Long, KNOB Script Bag Small and Knob Script Large.
 - Use KNOB Script Bag Long, Black + Canvas as the current working choice for the storyboard.
-- Confirm the canonical Shopify variant, price and inventory before publishing. The indexed product page currently lists a base price of HK$2,500 and retains a pre-order note dated 20 June 2026, so that availability copy must also be checked.
+- Confirm the canonical Shopify variant and live inventory before publishing. As checked on 17 Oct 2026, the public page lists HK$2,500 and an “Add to cart” control but also retains an old pre-order notice promising delivery after 20 June 2026. Treat variant-level availability as unresolved until verified directly in Shopify or via a variant-specific cart check.
 - Do not silently substitute KNOB Mini or relabel a different bag.
 
 Required source/capture plan:
