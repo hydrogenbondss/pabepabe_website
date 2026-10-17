@@ -22,7 +22,7 @@ The earlier impossible-perspective family (A–D and the final C grey test) fail
 
 The opening still must read as a deliberate, physical, authored composition. The door remains ordinary and upright, and its handle uses the verified KNOB hardware design. The match cut must align real source images as closely as possible; no morph, fabricated handle, invented bag or generative product rendering.
 
-The locked entrance product is **KNOB Script Bag Long, Black + Canvas**, Shopify product ID `9071191228568`, variant ID `48863316902040`. The repository's 14 Oct 2026 catalog read reported HK$2,500 and `available: true`, but this must be rechecked before current commerce claims. The selected product's source images are only 800 × 800 and do not verify the exact hardware identity. The black croc KNOB Script Long Mini remains a comparison reference only, not an approved substitution.
+The locked entrance product is **KNOB Script Bag Long, Black + Canvas**, Shopify product ID `9071191228568`, variant ID `48863316902040`. The 14 Oct 2026 repository catalog read reported HK$2,500 and `available: true`. On 17 Oct, the public PDP still showed HK$2,500 and “Add to cart”, but its pre-order notice promises delivery after 20 June 2026, a date already past; current variant-level purchasability is **UNRESOLVED** and must be verified before launch. The selected product's source images are only 800 × 800 and do not verify the exact hardware identity. The black croc KNOB Script Long Mini remains a comparison reference only, not an approved substitution.
 
 The campaign remains a separate real human/editorial production, currently pending. The website walkthrough is not a campaign film, and generated bag imagery is never a substitute for source-accurate product photography.
 
