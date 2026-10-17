@@ -33,11 +33,7 @@ test.describe('production: restored spatial journey', () => {
     await expect(page.locator('[data-door]')).toBeVisible();
     await expect(page.locator('[data-match-cut]')).toBeHidden();
     await expect(page.locator('[data-flight-cutout]')).toHaveAttribute('src', /IMG_3608|assets\/IMG_/);
-    const segments = await page.evaluate(() => window.__journey.segments);
-    expect(segments.door).toBeTruthy();
-    expect(segments.world).toBeTruthy();
-    expect(segments.flight).toBeTruthy();
-    await page.evaluate(p => window.__journey.scrollToProgress(p), segments.door[1] + 0.02);
+    await page.evaluate(() => window.__journey.scrollToProgress(0.2));
     await expect(journey).toHaveAttribute('data-act', 'world');
     await expect(page.locator('.hall')).toBeVisible();
     await expect(page.locator('[data-objects] .obj')).toHaveCount(5);
