@@ -1,38 +1,45 @@
 import { test, expect } from '@playwright/test';
 
-/* Regression: with the entrance photo slots empty, a normal home visit must land
-   on the shop at the top of the viewport on first view, with no tall empty block
-   above it and no later jump. Runs on desktop and on a 390x844 iPhone viewport. */
-const VIEWPORTS = [{ name: 'desktop', width: 1440, height: 900 }, { name: 'iphone-390', width: 390, height: 844 }];
-const CASES = [
-  ...VIEWPORTS.map(vp => ({ vp, motion: 'no-preference', reason: 'bypass' })),
-  ...VIEWPORTS.map(vp => ({ vp, motion: 'reduce', reason: 'reduced-motion' })),
+/* The restored production experience starts with a visible centered door.
+   Regression: normal desktop/phone visits must not hide the scroll journey,
+   render a blank block, or jump the page away from the door. */
+const VIEWPORTS = [
+  { name: 'desktop', width: 1440, height: 900 },
+  { name: 'phone-390', width: 390, height: 844 },
 ];
-for (const { vp, motion, reason } of CASES) {
-  test(`photos missing: shop at top on first view, no blank block, no jump (${vp.name}, motion ${motion})`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: motion });
-    await page.setViewportSize({ width: vp.width, height: vp.height });
-    await page.goto('/', { waitUntil: 'commit' });
-    /* first view = as soon as the entrance has made its decision (module ran) */
-    await expect(page.locator('html')).toHaveAttribute('data-knob-cut-reason', reason, { timeout: 15000 });
-    const sample = () => page.evaluate(() => ({
-      y: Math.round(window.scrollY),
-      shopTop: Math.round(document.getElementById('shop').getBoundingClientRect().top),
-      headerTop: Math.round(document.querySelector('header')?.getBoundingClientRect().top ?? 0),
-      docH: document.documentElement.scrollHeight,
-      shopDocTop: Math.round(document.getElementById('shop').getBoundingClientRect().top + window.scrollY),
-    }));
-    const first = await sample();
-    expect(first.shopDocTop, 'no tall block above the shop').toBeLessThan(vp.height / 2);
-    expect(first.y).toBe(0);
-    expect(first.shopTop).toBeLessThan(vp.height / 2);
-    expect(first.headerTop).toBeGreaterThanOrEqual(0);
-    expect(first.headerTop).toBeLessThan(vp.height / 4);
-    // Past the 2.5 s preload timeout: nothing moved.
-    await page.waitForTimeout(3000);
-    const later = await sample();
-    expect(later.y).toBe(first.y);
-    expect(later.shopTop).toBe(first.shopTop);
-    expect(later.shopDocTop).toBe(first.shopDocTop);
-  });
+const MOTIONS = ['no-preference', 'reduce'];
+
+for (const vp of VIEWPORTS) {
+  for (const motion of MOTIONS) {
+    test(`first view is the centered door without a blank block (${vp.name}, motion ${motion})`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: motion });
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await page.goto('/', { waitUntil: 'commit' });
+      const journey = page.locator('[data-journey]');
+      const door = page.locator('[data-door]');
+      await expect(journey).toHaveAttribute('data-act', 'door', { timeout: 15000 });
+      await expect(journey).toBeVisible();
+      await expect(door).toBeVisible();
+      await expect(page.locator('[data-match-cut]')).toBeHidden();
+      expect(await page.evaluate(() => Math.round(scrollY))).toBe(0);
+      const doorRect = await door.evaluate(el => {
+        const r = el.getBoundingClientRect();
+        return { top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) };
+      });
+      expect(doorRect.bottom).toBeGreaterThan(0);
+      expect(doorRect.top).toBeLessThan(vp.height);
+      expect(doorRect.left).toBeGreaterThanOrEqual(-1);
+      expect(doorRect.right).toBeLessThanOrEqual(vp.width + 1);
+      await expect(page.locator('[data-header]')).toBeVisible();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      expect(overflow).toBeLessThanOrEqual(1);
+      if (motion === 'reduce') {
+        await expect(page.locator('html')).toHaveClass(/reduce-motion/);
+        await expect(page.getByRole('link', { name: 'Skip to the shop' })).toBeVisible();
+      }
+      /* No change in first-view position after the initial render settles. */
+      await page.waitForTimeout(500);
+      expect(await page.evaluate(() => Math.round(scrollY))).toBe(0);
+    });
+  }
 }
