@@ -5,30 +5,33 @@
 <title>PabePabe — Functional Surrealism</title>
 <meta name="description" content="PabePabe makes everyday objects into sculptural leather bags. Door knobs, rain boots, sockets and instruments — designed in Hong Kong since 2018.">
 <script>
-  /* The old door journey is QA-only (?journey=1); only then preload its images,
-     so the normal shop path does not download them up front. */
+  /* Preload the normal first-visit door/world assets. The PB14 Script Long Mini
+     is imported by journey.js as a blocking reference; it is not a commerce SKU. */
   (function () {
-    if (new URLSearchParams(location.search).get('journey') !== '1') return;
-    [['/assets/world/door-master.webp', 'high'], ['/assets/cutouts/knob-mini.webp', '']].forEach(function (a) {
+    var q = new URLSearchParams(location.search);
+    if (q.get('knobcut') || q.get('journey') === '0') return;
+    [
+      ['/assets/world/door-master.webp', 'high'],
+      ['/assets/world/door-leaf.webp', ''],
+      ['/assets/world/hallway.webp', ''],
+      ['/assets/cutouts/knob-hardware-hires.png', ''],
+    ].forEach(function (a) {
       var l = document.createElement('link');
       l.rel = 'preload'; l.as = 'image'; l.href = a[0];
       if (a[1]) l.setAttribute('fetchpriority', a[1]);
       document.head.appendChild(l);
     });
   })();
-</script>
-<script>
-  /* Returning visitors and ?journey=0 start in the shop; ?journey=1 forces the door. */
+  /* First visit runs the spatial journey; return visitors, ?journey=0 and URL hashes bypass to commerce. ?journey=1 forces the journey for QA. */
   (function () {
     var q = new URLSearchParams(location.search), d = document.documentElement, seen = 0;
     try { seen = +localStorage.getItem('pabe:journey:seen') || 0; } catch (e) {}
     var returning = seen && Date.now() - seen < 2592e6;
     if (q.get('journey') === '0' || (returning && q.get('journey') !== '1') || location.hash) d.classList.add('journey-skip');
-    /* The old door journey only runs on ?journey=1. On the normal path it takes
-       no space, so the shop is at the top on first paint (no blank block, no
-       jump), with or without reduced motion. ?knobcut= test modes keep their
-       existing layout. */
-    if (q.get('journey') !== '1' && !q.get('knobcut')) d.classList.add('journey-off');
+    /* Only hard-cut test modes suppress the spatial journey. Normal first
+       visits must keep the centered door at the top of the page. */
+    if (q.get('knobcut')) d.classList.add('journey-off');
+    else d.classList.remove('journey-off');
   })();
 </script>
 <script type="module" src="/pages/home.js"></script>
@@ -48,7 +51,7 @@
     <a class="knob-cut__skip journey__skip ui" href="#shop" data-cut-skip>Skip to the shop</a>
   </div>
 
-  <!-- LEGACY QA JOURNEY ONLY (?journey=1). This older one-camera door/dream/film sequence is not the production entrance; normal visits hide it and use the separate two-frame hard cut above. -->
+  <!-- Main scroll-led spatial journey: centered door, surreal wall, PB14 Script Long Mini flight, hallway-to-campaign transition, then shop. -->
   <section class="journey" id="journey" aria-label="Entrance" data-journey data-journey-commerce data-beat="door" data-act="door">
     <div class="journey__stage" data-stage>
       <div class="scene" data-scene>
@@ -68,7 +71,7 @@
           <div class="hall__floor"></div>
           <div class="hall__light"></div>
           <figure class="hall__object" data-flight-object>
-            <img src="/assets/cutouts/knob-mini.webp" alt="KNOB Mini" width="444" height="459" data-flight-cutout>
+            <img alt="" width="800" height="800" decoding="async" data-flight-cutout>
           </figure>
         </div>
         <div class="scene__door unified-door" data-door data-door-state="closed" aria-label="PabePabe entrance">
