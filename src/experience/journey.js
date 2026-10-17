@@ -107,7 +107,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   const query = new URLSearchParams(location.search);
   const entryMechanism = ['push', 'object'].includes(query.get('entry')) ? query.get('entry') : filmConfig.entry.mechanism;
 
-  let mobile, phone, layout, comp, film, seg, vw, vh, cover, gapOff, doorGeom, objects, titles, entryObject, arch, plate, surface;
+  let mobile, phone, layout, comp, film, seg, vw, vh, cover, gapOff, doorGeom, objects, stars, titles, entryObject, arch, plate, surface;
   let target = 0;
   let current = 0;
   let raf = 0;
