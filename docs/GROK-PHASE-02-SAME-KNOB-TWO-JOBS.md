@@ -11,7 +11,7 @@
 
 The idea is **The Same Knob, Two Jobs**: a real, functional KNOB hardware design is first seen on an ordinary door, then in its actual position on the selected real PabePabe bag. One hard cut lets the viewer recognize the relationship. No morph, fake transformation or explanatory copy.
 
-The selected product is **KNOB Script Bag Long, Black + Canvas**, Shopify product ID `9071191228568`, variant ID `48863316902040`. The repository's 14 Oct 2026 Shopify read reported HK$2,500 and `available: true`; recheck live price/availability before launch. Do not substitute the unreleased black croc KNOB Script Long Mini or KNOB Mini.
+The selected product is **KNOB Script Bag Long, Black + Canvas**, Shopify product ID `9071191228568`, variant ID `48863316902040`. The 14 Oct 2026 Shopify read reported HK$2,500 and `available: true`, but the 17 Oct public page still displays an old pre-order notice promising delivery after 20 June 2026. Do not assume current variant-level purchasability; verify before launch. Do not substitute the unreleased black croc KNOB Script Long Mini or KNOB Mini.
 
 **Runtime:** door still for 400 ms → one hard cut → bag-hardware still for 600 ms → shop. Maximum 1.5 seconds. There is no camera walk-in, scroll journey, flying-bag beat or transition into the campaign film. The campaign film is a separate homepage deliverable.
 
