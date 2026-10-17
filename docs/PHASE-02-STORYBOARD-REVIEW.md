@@ -32,7 +32,7 @@ Outstanding concerns:
 
 **KNOB Script Bag Long — Black + Canvas** is the locked product/colorway for the entrance.
 
-Reason: it is the identified shoppable catalog product (Shopify product ID `9071191228568`, variant ID `48863316902040`), and the Black + Canvas contrast should keep the full bag legible in the reveal. The repository's 14 Oct 2026 read reported HK$2,500 and `available: true`, but current stock/price must be rechecked before publication. The 800 × 800 source images do not support the required hardware macro; approved high-resolution imagery and verification of the exact lock remain blockers.
+Reason: it is the identified public catalog product (Shopify product ID `9071191228568`, variant ID `48863316902040`), and the Black + Canvas contrast should keep the full bag legible in the reveal. The repository's 14 Oct 2026 read reported HK$2,500 and `available: true`; a 17 Oct page check showed the same price and an “Add to cart” control but also an outdated pre-order notice promising delivery after 20 June 2026. Current variant-level purchasability is **UNRESOLVED** until confirmed directly. The 800 × 800 source images do not support the required hardware macro; approved high-resolution imagery and verification of the exact lock remain blockers.
 
 Official product page: https://pabepabeofficial.com/products/knob-script-bag-long
 
