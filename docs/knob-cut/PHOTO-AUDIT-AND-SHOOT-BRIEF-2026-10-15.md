@@ -1,18 +1,18 @@
 # The Same Knob, Two Jobs: photo audit and shoot brief (15 Oct 2026)
 
-> **Updated 15 Oct 2026 (Jeffrey, Art Director order).** Entrance bag is now the **black croc KNOB Script Long Mini** (photos filed under `knob-script-baguette-mini/croc-black`). Minimum resolution for every shot in this brief: **2048 px on the long edge**. The audit in section 1 below was written against the earlier bag (KNOB Script Bag Long, Black + Canvas) and is kept as history.
+> **Product decision locked (17 Oct 2026):** use the shoppable **KNOB Script Bag Long, Black + Canvas**, Shopify product ID `9071191228568`, variant ID `48863316902040`. This supersedes the conflicting Long Mini change added to later working notes; no approved change to the selected SKU was established. Minimum source resolution: **2048 px on the long edge**. The selected product's current Shopify images remain 800 × 800 and are not production-quality for this macro.
 
-Entrance product: black croc KNOB Script Long Mini. References (photos filed under `knob-script-baguette-mini/croc-black`): `references/pb14-products/knob-script-baguette-mini/croc-black/IMG_3608`–`IMG_3637`. These are 800 px reference images only, not usable as final photography. **Not on Shopify yet.**
+Entrance product: KNOB Script Bag Long, Black + Canvas. The Shopify read recorded on 14 Oct 2026 reported HK$2,500 and `available: true`; verify current price and inventory again before publication. The black croc KNOB Script Long Mini images under `references/pb14-products/knob-script-baguette-mini/croc-black/` are comparison-only reference assets, each 800 px, and are **not** the selected entrance product.
 Shop only (not the entrance): Flute Boston Croc, black (`references/pb14-products/flute-boston/black/`). Its hardware is the flute bar, not KNOB. **Not on Shopify yet.**
-Concept: a normal, upright door with the real KNOB, a 400 ms hold, one hard cut, the same KNOB hardware on the bag held 600 ms, then the shop (1.5 s maximum). The four photo slots stay empty until real approved images exist.
+Concept: an ordinary, upright door with genuine verified KNOB production hardware, a 400 ms hold, one hard cut, the same verified hardware design on the actual selected bag held 600 ms, then shop (1.5 s maximum). All four photo slots stay empty until real images are approved.
 
-**Hard rule:** the knob on the door must be cut from the exact croc bag photo used after the cut, at the same size, angle and light.
+**Hard rule:** the door must use a genuine production hardware unit whose model and finish have been verified against the selected Bag Long. Match the photographed hardware through real camera position, scale and light; do not digitally transplant, redraw or fabricate it. The two shots must show the same hardware design, but do not claim they show the same individual physical unit unless that is true.
 
 ## 1. Does a genuine matched photo pair exist? No.
 
 | Source | What was checked | Result |
 |---|---|---|
-| Live Shopify, `pabepabeofficial.com/products/knob-script-bag-long.json`, read 14 Oct 2026 23:59 HKT | All 52 product images (earlier target, Black + Canvas; now superseded by the black croc KNOB Script Long Mini) | Every image is 800 × 800. The Black + Canvas variant photo is `IMG_6288.jpg`; its lock is about 30 px wide. Too small for the cut (needs ≥ 2048 px on the long edge). |
+| Live Shopify, `pabepabeofficial.com/products/knob-script-bag-long.json`, read 14 Oct 2026 23:59 HKT | All 52 images for the selected Black + Canvas target | Every image is 800 × 800. The variant photo is `IMG_6288.jpg`; its lock is about 30 px wide. Too small for the cut (needs ≥ 2048 px on the long edge). |
 | Repo `references/pb14-products/` | All 211 images, measured | Only 2 images reach 2048 px (horn bag, ocarina); neither is a KNOB product. Everything else is an 800 px web export. There is no KNOB Script Bag Long folder at all. `IMG_3662` (KNOB Script baguette mini, black) is 800 px. |
 | PB14 full-size masters (`大图`, ~743 MB) | Named in `references/pb14-products/README.md`, not in the repo | Held by the brand. They are PB14 products, so they would not contain the Bag Long either. |
 | Door photo | Any photo of a real KNOB lock fitted as a door handle | None exists anywhere. |
@@ -21,8 +21,8 @@ Evidence only (not usable as final photography): `IMG_6288` (Shopify) shows a ro
 
 ## 2. Missing shots (both required)
 
-1. **Bag shot.** The real black croc KNOB Script Long Mini. Macro, straight-on, KNOB centred, lock in the closed position.
-2. **Door shot.** A normal, upright door with the KNOB taken from that exact bag photo (or the genuine production lock photographed to match it), at the edge of the door where a handle sits. Same size, angle and light as the bag shot. Not a lookalike knob.
+1. **Bag shot.** The real KNOB Script Bag Long, Black + Canvas. Capture a high-resolution macro, straight-on, KNOB centred, lock in the closed position.
+2. **Door shot.** A normal, upright door fitted with a genuine spare of the exact production hardware model/finish verified on the selected bag. Match size, angle and lighting to the bag macro. No lookalike and no digital cut-out substituted for the physical door hardware.
 
 Each in two framings: tall (phone, 9:16) and wide (desktop, 16:9). Source ≥ 2048 px on the long edge. Door and knob inside the middle third so they survive the phone crop. No text, price or logo overlay.
 
@@ -35,14 +35,16 @@ Each in two framings: tall (phone, 9:16) and wide (desktop, 16:9). Source ≥ 20
 - Deliver: `door-phone`, `door-desktop`, `bag-phone`, `bag-desktop` as full-res masters plus WebP exports, into `public/assets/knob-cut/`, then fill `src/experience/knob-cut-config.js` (after approval per `docs/ASSET-APPROVAL.md`).
 - Retouching: dust and exposure only. No AI alteration of the hardware.
 
-## 4. Hardware sourcing: message to the brand (SUPERSEDED 15 Oct 2026, UNSENT)
+## 4. Hardware sourcing and production dependency (no contact authorized)
 
-> **SUPERSEDED (unsent).** This draft was written for the earlier target, KNOB Script Bag Long in Black + Canvas. The entrance bag is now the black croc KNOB Script Long Mini (photos filed under `knob-script-baguette-mini/croc-black`). The draft was never sent and must not be sent as written; a new draft naming the black croc KNOB Script Long Mini needs Jeffrey's approval and recipient.
+The target remains KNOB Script Bag Long, Black + Canvas. The public Shopify photo is too small to establish the exact hardware model/finish, so the part must be verified from a sharp bag macro or reliable production source before the door is photographed. The Long Mini reference imagery is not sufficient evidence to declare the selected product's part identical.
 
-No supplier or brand-stock contact is recorded in the repo or the team notes. This draft is for Jeffrey to approve and to say who it goes to.
+No supplier or brand contact, purchase, loan request, photographer booking or paid commission is authorized by this brief. Do not ask the user to source the part. The next internal step is to establish the production hardware identity and prepare a specific sourcing recommendation for approval; do not contact anyone or spend money without explicit authorization.
+
+The following remains an **unapproved, unsent draft only** and must not be sent until both the hardware model and recipient are verified:
 
 > Hi, for the PabePabe website entrance we need to photograph the real KNOB turn-lock fitted to a door. Could you supply one spare production KNOB lock (the round polished-silver turn-lock with keyhole used on the KNOB Script Bag Long, Black + Canvas), loaned or bought? We'd also like one KNOB Script Bag Long in Black + Canvas for a macro shoot of the same lock. If you have full-resolution masters of the Bag Long (the IMG_52xx / IMG_62xx series on the store), those would help too. Thank you.
 
 ## 5. Next production step
 
-Jeffrey approves the draft above and names the recipient; once the lock and the bag are in hand, the Photo Shoot Producer shortlists photographers for his approval. Nothing is bought, booked or sent until then.
+Blocker: source-quality photography of the selected Bag Long and a verified matching production hardware unit are not available in the repository. Keep the four production slots empty. Only after the exact hardware is verified and external outreach/spend is explicitly approved should a producer plan the capture; nothing is bought, booked, commissioned or sent by this document.
