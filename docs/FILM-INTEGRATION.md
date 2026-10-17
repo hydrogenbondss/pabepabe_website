@@ -1,4 +1,4 @@
-> **CURRENT RULING (17 Oct 2026):** The entrance is a two-frame hard cut that ends at the shop; the campaign film is a separate homepage deliverable. Do not connect the door-to-bag cut directly to the film or reintroduce the old camera-push/object-fill treatment. This file describes future film-module needs only and is not an approval to implement them.
+> **CURRENT RULING (18 Oct 2026):** The restored spatial journey leads from the centered door through the surreal hallway and flying PB14 Script Long Mini into the real campaign film. The transition is part of the intended homepage narrative. The film's first frame must be art-directed with the hallway/flight trajectory; its last frame must prepare the shop handoff. The actual film remains pending.
 
 ---
 
@@ -23,15 +23,15 @@ Put them in `public/assets/film/`.
 
 Do not switch the film to `ready`, or choose an `entry`/ `exit` mechanism, until the genuine cut, approved poster/frames, actual homepage placement and current configuration schema have been reviewed. The `push` and `object` approaches below are historical options, not currently approved settings.
 
-Before enabling the module, verify the implementation against the actual film assets, then run the current project checks and review the rendered result on desktop and a real phone. The legacy entrance journey at `?journey=1` is QA-only; it is not a film integration route.
+Before enabling the module, verify the implementation against the actual film assets, then run the current project checks and review the rendered result on desktop and a real phone. The spatial journey is intended to run on the normal first-visit homepage. The current branch hides it outside `?journey=1`; that is a code gap to fix, not the desired release behavior.
 
 ## Matching the frames
 
-- **First frame** must be selected after the real film exists and its homepage placement is approved. The door-to-bag entrance ends at the shop and does not flow into the campaign film. Do not assume the first film frame should match either entrance still.
+- **First frame** must be planned with the final hallway composition. Match the camera axis, vanishing point, light direction, scale and direction of travel of the Script Long Mini so the hallway arrives naturally inside the real film.
 - **Last frame** must hold still (or near still) on a recognisable object on a clear surface. It is shown in the dock at 4:5 on phones and roughly 3:4 on desktop, cropped with `object-fit: cover` — keep the object inside the central 60%.
 
 ## Launching without the film
 
-`whenPending: 'collapse'` removes the film module if the current implementation supports that state. Treat this as a separate homepage/content decision; it does not control the two-frame entrance. Do not delay the entrance asset work or make an empty film slot obstruct commerce.
+`whenPending: 'collapse'` or an approved static poster/campaign-entry card may provide the safe fallback while the real film is missing. Do not simulate a seamless transition into an obvious placeholder. Give visitors a clear Skip to shop route and never block commerce.
 
 To regenerate the development plate: `npm run assets:dev-plate`.
