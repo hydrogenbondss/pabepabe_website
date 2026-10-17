@@ -120,7 +120,7 @@ const journey = initJourney({
   product: productMarkup,
 });
 
-/* Reduced motion renders the static journey; the entrance still lands in the shop. */
+/* Reduced-motion users bypass the entrance and land on the shop. Keep this final jump deterministic if legacy journey code has changed scroll position. */
 if (knobCut.decision === 'shop' && document.documentElement.dataset.knobCutReason === 'reduced-motion') {
   document.getElementById('shop')?.scrollIntoView({ behavior: 'auto', block: 'start' });
 }
