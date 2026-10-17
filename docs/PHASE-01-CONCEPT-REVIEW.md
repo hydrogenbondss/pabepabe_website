@@ -1,37 +1,28 @@
-# Phase 01 — Entrance Storyboard Review and Visual Guardrails
+# Phase 01 — Spatial Journey Concept Review
 
-**Status (17 Oct 2026):** The two-frame entrance runtime and selected product are locked, but no final image, product composite or live-site asset is approved. PR #11 contains an unmerged implementation with a shop-first fallback. Production remains blocked by the source-quality hardware macro and matching real door photograph.  
-**Creative authority:** [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md)  
-**Asset / storyboard brief:** [GROK-PHASE-02-SAME-KNOB-TWO-JOBS.md](./GROK-PHASE-02-SAME-KNOB-TWO-JOBS.md) (filename retained for history; current brief applies to the selected two-frame entrance).
+**Status (18 October 2026):** Working direction restored from the creator's repeated brief. Final artwork, source masters and the campaign film remain pending.  
+**Creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md)  
+**Commerce proposal:** [COMMERCE-EXPERIENCES-2026-10-18.md](./COMMERCE-EXPERIENCES-2026-10-18.md)
 
-## Decision
+## Concept
 
-The perspective-junction family is closed. Concepts A, B, C and D failed their unannotated still/blockout reviews; C's last grey test also failed. Do not make a fifth variation or spend more credits on this family. Keep its files as rejected experiments only.
+The whole first-visit experience is one scroll-led story: a door centered in a surreal wall; a threshold the visitor passes through; the unreleased PB14 Script Long Mini leading the camera down a hallway with its two long handles as wings; a corridor that becomes increasingly PabePabe-esque; and a seamless entry into the real campaign film before the shop appears.
 
-## Current lead
+The 11–17 October hard-cut-only version is not the selected experience. The current PR #11 code remains unmerged and should not be treated as creative approval.
 
-**The Same Knob, Two Jobs:** a source-accurate KNOB hardware design appears as the handle on an ordinary door and then in its actual position on the real bag. A deliberate match cut connects these contexts. It is an edit between real images, not a morph. The entrance still must have a coherent visual identity without requiring motion. Current runtime is ordinary door still (400 ms), one hard cut, bag-hardware still (600 ms), then shop; maximum 1.5 seconds. There is no camera walk-in, flying-bag beat or campaign-film transition inside this entrance.
+## What makes it Surrealist
 
-## What must be proven before production photography is approved
+The contradiction must mean something. The hardware does an ordinary job as a door handle and is then recognized on the bag. The bag's two real handles become wings. The hallway gradually develops dream logic using actual PabePabe product forms and materials. The viewer should experience a familiar object made strange, not a set of random floating props or a generic portal effect.
 
-- The door frame reads as an ordinary, upright door in a specifically authored PabePabe setting.
-- The second frame is a genuine macro of the selected KNOB Script Bag Long, Black + Canvas in its actual construction.
-- A real production hardware source establishes that the design/model/finish can be matched on the door; do not infer identity from the 800×800 catalogue image or the 98×98 crop.
-- Real source images align in hardware position, scale, angle, focus and light closely enough for one deliberate hard cut. No morph or digitally transplanted handle.
-- Desktop and phone frames are composed separately; the 400 ms / 600 ms holds fit within the 1.5-second limit.
-- A missing or failed asset always falls back directly to the shop. Reduced motion, skip, keyboard/touch and returning-visitor bypass remain usable.
-- Campaign content is a separate deliverable, not part of the entrance. The website walkthrough is not campaign footage.
+## Acceptance gates
 
-## Source truth and hard blockers
+- The door is physically believable, centered within the composition; the handle itself remains near the latch edge at normal handle height.
+- The wall supplies the first surreal contradiction, and the corridor's surrealism increases progressively through object/material relationships.
+- The actual Script Long Mini source is used; its silhouette, twin handles, hardware and material remain faithful.
+- Camera path, door operation and corridor remain spatially continuous and scroll-controlled.
+- The campaign seam is designed from the actual film's first frame; the end frame is designed for the shop handoff.
+- Desktop and portrait compositions are authored separately.
+- Reduced motion, keyboard/touch, skip-to-shop and direct-commerce routes remain usable.
+- No final product image, placeholder film or generated storyboard is treated as approved production material.
 
-Read `ASSET-APPROVAL.md` and `knob-cut/PHOTO-AUDIT-AND-SHOOT-BRIEF-2026-10-15.md`. The selected entrance product is KNOB Script Bag Long, Black + Canvas (Shopify product 9071191228568 / variant 48863316902040). The 14 Oct 2026 repository read reported HK$2,500 and `available: true`; on 17 Oct the public PDP still showed that price and “Add to cart” but also a pre-order notice promising delivery after 20 June 2026. Current variant-level purchasability is unresolved. Its 800×800 images and the 98×98 crop do not verify the production lock. A genuine macro at least 2048 px on the long edge and a matching real door-hardware shot are still missing. Do not substitute the Long Mini or KNOB Mini.
-
-## References and learning
-
-Use the Readymag references in the current entrance brief to learn from idea-first interaction, authored rhythm and meaningful visual sequencing. Do not copy another site's colour scheme, cursor, layout or animation.
-
-## Rejection criteria
-
-Reject any proposal that depends on an impossible perspective room, a generated product/knob, object morphing, generic AI props, celestial/night-sky imagery, literal bag-shaped architecture, a conventional stock doorway with no authored context, or a match cut that fails without annotation.
-
-No final image generation, paid credits, asset promotion, merge or deployment are authorized by this review. The code candidate is already in PR #11; it remains unmerged and does not enable the entrance while the production image slots are empty.
+The next visual review should refine the storyboard and art-direct the wall/hall against source images. Do not commission another unrelated concept family or add motion libraries before the story is proven.
