@@ -111,7 +111,10 @@ function initGalleryStore() {
 /* ---------- journey ---------- */
 
 /* Entrance decision runs first: it may hand the visitor straight to the shop. */
-const knobCut = initKnobCut();
+const knobCutQuery = new URLSearchParams(window.location.search).get('knobcut');
+const knobCut = ['test', 'test-fail', 'test-net'].includes(knobCutQuery)
+  ? initKnobCut()
+  : { decision: 'journey' }; /* the production entrance is the spatial journey, not the test hard cut */
 window.__knobCut = knobCut;
 
 const journey = initJourney({
