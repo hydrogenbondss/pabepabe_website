@@ -4,6 +4,8 @@
 **Supersedes for the entrance:** the failed perspective-junction family documented in the 10 October concept brief.  
 **Repository:** `hydrogenbondss/pabepabe_website`
 
+**Current execution and asset gate (17 Oct 2026):** the selected product is **KNOB Script Bag Long, Black + Canvas** (Shopify product ID `9071191228568`, variant ID `48863316902040`). The Long Mini is reference material only, not the chosen SKU. Runtime pacing supersedes the early six-beat storyboard below: ordinary door still, 400 ms hold, one hard cut, bag-hardware still, 600 ms hold, then shop; maximum 1.5 seconds. There is no camera walk-in or film transition inside this entrance. The campaign film is a separate homepage deliverable. The door/bag asset slots stay empty until source-accurate, high-resolution photographs are approved. The hardware identity is still unverified from the 800 px catalog image, so the creative idea is selected but production remains blocked.
+
 ## Decision
 
 Close the current architectural-perspective concept family after the failed A still, the B/C/D grey blockouts and the final C grey test. Do not commission a fifth variation of the same perspective/junction premise. Preserve those studies as rejected experiments; do not promote them to production.
@@ -73,6 +75,8 @@ Start with an ordinary, upright door and the real KNOB hardware design used as i
 
 This is a shot/experience plan, not a promise that the existing image library already supports it.
 
+**Storyboard note:** the six beats below document the earlier concept-development pass; they are not the current entrance runtime. The 1.5-second hard-cut rule and separate campaign-film dependency above take precedence.
+
 ### 01 — The door, as a still
 
 - Full-screen opening composition: one normal, upright, recognizable door in a physical, art-directed setting.
@@ -98,7 +102,7 @@ This is a shot/experience plan, not a promise that the existing image library al
 
 - Cut or pull back to a genuine, source-accurate photograph of the verified target bag. Use the actual catalog SKU and current construction.
 - Do not generate, redraw, distort or silently substitute the bag.
-- **Working product choice for the storyboard: KNOB Script Bag Long, Black + Canvas.** This is the shoppable public-store product, unlike the reported unavailable “KNOB Script Long Mini”. Black + Canvas is the recommended visual variant because the contrast of leather and canvas should read clearly in the full-bag reveal. Treat this as the current creative choice, not a verified stock/price lock: check the exact Shopify variant, live price and inventory before publishing. Official product page: https://pabepabeofficial.com/products/knob-script-bag-long.
+- **Locked product choice for the entrance: KNOB Script Bag Long, Black + Canvas.** This is the selected catalog product (product ID `9071191228568`, variant ID `48863316902040`). The repository's 14 Oct 2026 catalog read reported HK$2,500 and `available: true`; a 17 Oct public-page check still showed HK$2,500 and “Add to cart” but also retained a pre-order notice dated for delivery after 20 June 2026. Current variant-level purchasability is **UNRESOLVED** pending a current Shopify/variant-specific confirmation. The Long Mini is unreleased in the repository evidence and is not the selected SKU. Official product page: https://pabepabeofficial.com/products/knob-script-bag-long.
 - Do not name or use “KNOB Script Long Mini” unless the canonical SKU/variant and a live purchasable path are independently verified. Do not silently rename or substitute products.
 
 ### 05 — Editorial / campaign bridge
@@ -125,14 +129,14 @@ This is a shot/experience plan, not a promise that the existing image library al
 
 Current repository evidence from `docs/ASSET-APPROVAL.md`:
 - No current entrance plate is approved for production.
-- The current KNOB hardware crop is only 98 × 98 and provisional; an accurate macro of at least 2048px is an external dependency.
+- The current KNOB hardware crop is only 98 × 98 and provisional; an accurate macro of at least 2048 px on the long edge is an external dependency.
 - The production door master, door leaf, fixed jamb, and hallway/world plates are not approved.
 - The campaign film is pending.
 
 Product identity:
 - The inspected public catalog lists KNOB Bag Large, KNOB Bag Small, KNOB Mini, KNOB Script Bag Long, KNOB Script Bag Small and Knob Script Large.
 - Use KNOB Script Bag Long, Black + Canvas as the current working choice for the storyboard.
-- Confirm the canonical Shopify variant, price and inventory before publishing. The indexed product page currently lists a base price of HK$2,500 and retains a pre-order note dated 20 June 2026, so that availability copy must also be checked.
+- Confirm the canonical Shopify variant and live inventory before publishing. As checked on 17 Oct 2026, the public page lists HK$2,500 and an “Add to cart” control but also retains an old pre-order notice promising delivery after 20 June 2026. Treat variant-level availability as unresolved until verified directly in Shopify or via a variant-specific cart check.
 - Do not silently substitute KNOB Mini or relabel a different bag.
 
 Required source/capture plan:

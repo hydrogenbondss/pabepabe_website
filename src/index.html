@@ -4,8 +4,19 @@
 <!-- @include head -->
 <title>PabePabe — Functional Surrealism</title>
 <meta name="description" content="PabePabe makes everyday objects into sculptural leather bags. Door knobs, rain boots, sockets and instruments — designed in Hong Kong since 2018.">
-<link rel="preload" as="image" href="/assets/world/door-master.webp" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/cutouts/knob-mini.webp">
+<script>
+  /* The old door journey is QA-only (?journey=1); only then preload its images,
+     so the normal shop path does not download them up front. */
+  (function () {
+    if (new URLSearchParams(location.search).get('journey') !== '1') return;
+    [['/assets/world/door-master.webp', 'high'], ['/assets/cutouts/knob-mini.webp', '']].forEach(function (a) {
+      var l = document.createElement('link');
+      l.rel = 'preload'; l.as = 'image'; l.href = a[0];
+      if (a[1]) l.setAttribute('fetchpriority', a[1]);
+      document.head.appendChild(l);
+    });
+  })();
+</script>
 <script>
   /* Returning visitors and ?journey=0 start in the shop; ?journey=1 forces the door. */
   (function () {
@@ -13,6 +24,11 @@
     try { seen = +localStorage.getItem('pabe:journey:seen') || 0; } catch (e) {}
     var returning = seen && Date.now() - seen < 2592e6;
     if (q.get('journey') === '0' || (returning && q.get('journey') !== '1') || location.hash) d.classList.add('journey-skip');
+    /* The old door journey only runs on ?journey=1. On the normal path it takes
+       no space, so the shop is at the top on first paint (no blank block, no
+       jump), with or without reduced motion. ?knobcut= test modes keep their
+       existing layout. */
+    if (q.get('journey') !== '1' && !q.get('knobcut')) d.classList.add('journey-off');
   })();
 </script>
 <script type="module" src="/pages/home.js"></script>
@@ -21,7 +37,18 @@
 <!-- @include header -->
 <main id="main">
 
-  <!-- ACT I–III: one stage, one camera. Door → dream world → campaign film. -->
+  <!-- ENTRANCE: "The Same Knob, Two Jobs". ASSET SLOT — awaiting the matched
+       door-knob / bag-KNOB photo pair (src/experience/knob-cut-config.js).
+       Hidden unless both photos load; otherwise visitors land in the shop. -->
+  <div class="knob-cut" data-match-cut data-frame="idle" hidden>
+    <figure class="knob-cut__frame" data-cut-slot="door" data-asset-slot="knob-cut/door"><img alt="" decoding="async"></figure>
+    <figure class="knob-cut__frame" data-cut-slot="bag" data-asset-slot="knob-cut/bag"><img alt="" decoding="async"></figure>
+    <p class="knob-cut__test-label mono" aria-hidden="true">Test mode · placeholder slates, not photography</p>
+    <button class="knob-cut__advance" type="button" data-cut-advance aria-label="Continue to the shop"></button>
+    <a class="knob-cut__skip journey__skip ui" href="#shop" data-cut-skip>Skip to the shop</a>
+  </div>
+
+  <!-- LEGACY QA JOURNEY ONLY (?journey=1). This older one-camera door/dream/film sequence is not the production entrance; normal visits hide it and use the separate two-frame hard cut above. -->
   <section class="journey" id="journey" aria-label="Entrance" data-journey data-journey-commerce data-beat="door" data-act="door">
     <div class="journey__stage" data-stage>
       <div class="scene" data-scene>

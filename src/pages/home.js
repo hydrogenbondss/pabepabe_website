@@ -4,6 +4,7 @@ import '../styles/journey-type.css';
 import '../styles/storytelling-scenes.css';
 import '../styles/unified-door.css';
 import '../styles/home.css';
+import '../styles/knob-cut.css';
 /* Query keeps this copy in the homepage bundle after journey.css and home.css.
    The shared import in main.js is deduped into the earlier chunk. */
 import '../styles/commerce-brand-overrides.css?home';
@@ -14,6 +15,7 @@ import { assetImage } from '../lib/media.js';
 import { html, raw } from '../lib/format.js';
 import { FILM } from '../data/film.js';
 import { initJourney } from '../experience/journey.js';
+import { initKnobCut } from '../experience/knob-cut.js';
 import { initStorytellingScenes } from '../experience/storytelling-controller.js';
 
 /* ---------- shop sections ---------- */
@@ -108,11 +110,20 @@ function initGalleryStore() {
 
 /* ---------- journey ---------- */
 
+/* Entrance decision runs first: it may hand the visitor straight to the shop. */
+const knobCut = initKnobCut();
+window.__knobCut = knobCut;
+
 const journey = initJourney({
   root: document.querySelector('[data-journey]'),
   film: FILM,
   product: productMarkup,
 });
+
+/* Reduced-motion users bypass the entrance and land on the shop. Keep this final jump deterministic if legacy journey code has changed scroll position. */
+if (knobCut.decision === 'shop' && document.documentElement.dataset.knobCutReason === 'reduced-motion') {
+  document.getElementById('shop')?.scrollIntoView({ behavior: 'auto', block: 'start' });
+}
 
 /* Test / QA handle: window.__journey.scrollToProgress(0.5) */
 window.__journey = journey;

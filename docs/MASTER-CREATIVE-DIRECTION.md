@@ -2,10 +2,11 @@
 
 **Status:** Canonical creative + product direction · current iteration  
 **Source:** Client / creative director master brief (sections 01–24)  
-**Specific entrance authority:** [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md) governs the current entrance narrative and storyboard/asset gate. The earlier night-sky and impossible-perspective architecture concepts are rejected; [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md) and the 10 October concept brief are historical redirects/records. 
+**Specific entrance authority:** [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md) governs the current entrance concept and asset gate. The earlier night-sky and impossible-perspective architecture concepts are rejected; [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md) and the 10 October concept brief are historical redirects/records.  
+**Locked entrance product:** KNOB Script Bag Long, Black + Canvas (Shopify variant ID `48863316902040`). The Long Mini images are comparison references only, not the chosen target.
 **Companions:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) · [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) · [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) · [FILM-TREATMENT.md](./FILM-TREATMENT.md) · [STAR-SYSTEM.md](./STAR-SYSTEM.md) · [VISUAL-SYSTEM.md](./VISUAL-SYSTEM.md) · [PHASE-ROADMAP.md](./PHASE-ROADMAP.md)
 
-> This document remains the source of truth for the overall brand, product, campaign, commerce and implementation standard. The current entrance background and concept-study gate are governed by [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md); do not execute historical night-sky or bag-derived architecture language.
+> This document remains the source of truth for the overall brand, product, campaign, commerce and implementation standard. The current entrance concept and asset-approval gate are governed by [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md); the current 1.5-second runtime, photo requirements and hardware blocker are recorded in [knob-cut/PHOTO-AUDIT-AND-SHOOT-BRIEF-2026-10-15.md](./knob-cut/PHOTO-AUDIT-AND-SHOOT-BRIEF-2026-10-15.md). The 10 October concept file is historical, not current authority.
 
 ## 01. THE OBJECTIVE
 
@@ -33,9 +34,11 @@ The central principle:
 
 The homepage is one continuous spatial narrative:
 
-**REAL DOOR + ACTUAL KNOB HARDWARE → SAME KNOB, TWO JOBS MATCH CUT → PRODUCT / CAMPAIGN EXPERIENCE → SHOP**
+**REAL DOOR + VERIFIED KNOB HARDWARE → ONE HARD CUT TO THE SELECTED BAG → SHOP**
 
-The story has to work in the visitor's head, not only in the scroll code. The opening is an ordinary door with the actual KNOB hardware design as its handle. A deliberate match cut reveals the same recognizable hardware design in its real bag context, giving one visual detail two functions. The sequence is based on source-accurate imagery, not an impossible room or an animated product morph.
+The campaign film remains a separate, later homepage deliverable; it is not a beat in the 1.5-second entrance.
+
+The story has to work in the visitor's head, not only in the interaction code. The opening is an ordinary door with the actual KNOB hardware design as its handle. One deliberate hard cut reveals the same recognizable hardware design in its real bag context, giving one visual detail two functions. The sequence is based on source-accurate imagery, not an impossible room or an animated product morph.
 
 ## ACT I — THE ENTRANCE
 
@@ -43,7 +46,7 @@ The visitor first encounters an architectural threshold, not a floating door gra
 
 The door is the hero. Keep copy minimal. The door may hint at the physical logic of the place beyond it but must not explain the whole idea in the first frame.
 
-Scrolling moves one camera through the threshold. Avoid discrete sections that fade or slide into one another.
+The entrance itself does not use scroll to move a camera through the threshold. It is a bounded photographic edit: door still → one hard cut to the selected bag's matching hardware → shop. Later homepage/editorial modules may have their own interactions, but they are not part of this entrance.
 
 ## 03. ACT II — THE SPATIAL WORLD
 
@@ -63,31 +66,19 @@ The product context must use verified SKU information and real source imagery. K
 
 ## Motion and pacing
 
-The camera movement should feel physical, reversible and intentional, with enough pause for viewers to understand the architecture before the product appears. Timing must be set against the selected static concept and observed comprehension—not polished around unapproved images.
+
+> **SUPERSEDED 15 Oct 2026 by Art Director: not part of the current hard-cut entrance.** Any entrance camera movement / walk-in through architecture described in this section is out. Current entrance: normal door, 400 ms hold, one hard cut, 600 ms bag-hardware hold, then shop (1.5 s max).
+The current entrance does not use camera movement or a reversible scroll journey. Its pacing is locked to a 400 ms door still, one hard cut, a 600 ms bag-hardware still, then shop (maximum 1.5 seconds). The old camera-movement guidance is retained only as historical context and must not be implemented in this entrance.
 
 No code should attempt to rescue a weak or unreadable architectural idea.
 
-## 04. ACT III — CAMPAIGN FILM
+## 04. CAMPAIGN FILM — SEPARATE HOMEPAGE DELIVERABLE
 
-The surreal world transitions seamlessly into a PabePabe campaign film for the new collection.
+The real PabePabe campaign film remains an important, separate homepage module. It is **not** the continuation or next beat of the 1.5-second door-to-bag entrance; that entrance lands on the shop.
 
-This film is not an inserted video block.
+When the film is produced and its homepage placement is designed, it should feel like a deliberate piece of PabePabe editorial—not an arbitrary video widget. Its entry and exit treatment must be art-directed for its own surrounding homepage modules and must never reintroduce the superseded entrance walk-in or flying-bag sequence.
 
-It is the emotional centre of the homepage.
-
-The sequence must read as:
-
-**surreal world → PabePabe campaign → real objects**
-
-The transition should make the user feel that the world has changed state.
-
-Not:
-
-“Now we are watching a video.”
-
-Instead:
-
-“The world I was inside has become a PabePabe film.”
+The film remains pending until genuine, approved campaign footage exists. A website walkthrough, generated substitute footage or product imagery reconstructed by AI is not a campaign film.
 
 ## Film target
 
@@ -130,34 +121,11 @@ Humour and oddness are welcome.
 
 ---
 
-## 05. FILM TRANSITION — ENTRY
+## 05. CAMPAIGN FILM — ENTRY TREATMENT (SEPARATE FROM THE ENTRANCE)
 
-The first frame of the film must be deliberately designed around the final state of the surreal website environment.
+The campaign film's opening frame should be designed in context with whichever homepage module immediately precedes it after the main site structure and film placement are approved. No particular camera push, object-to-camera move or match cut is locked.
 
-The web scene and film must share:
-
-* palette
-* composition
-* lighting logic
-* object position
-* camera direction
-* spatial feeling
-
-The transition should ideally use a visual match.
-
-Possible mechanisms:
-
-**camera push → image fills frame → live action continues**
-
-or
-
-**surreal object approaches camera → frame fills → becomes real campaign scene**
-
-or another equivalent match-cut.
-
-The implementation team must choose the cleanest solution after testing, but the principle is locked:
-
-> The viewer must not feel that a video player suddenly appeared.
+The 15 October ruling supersedes the old entrance-to-film transition: the door-to-bag entrance ends at the shop and does not flow into the campaign film. If a visual match or other editorial transition is later proposed for the film module, it must be judged from real, approved footage and the actual surrounding homepage layout. Do not imply the film already exists or build around placeholders.
 
 ---
 
@@ -539,21 +507,19 @@ Collection cards must resolve to the correct PDP.
 
 ## 19. HOMEPAGE INFORMATION ARCHITECTURE
 
-Final homepage structure:
+Homepage structure — current entrance and later modules:
 
-1. Authored door entrance with verified KNOB hardware
-2. Hardware focus and same-knob context match cut
-3. Verified product reveal / editorial sequence
-4. Real campaign film
-5. Seamless transition into shop
-6. Editorial ecommerce
-7. Selected hot/notable products with surreal stars
-8. Collection/product discovery
-9. Gallery/Store
-10. Art Stories
-11. Stockists/social/footer
+1. **Entrance:** ordinary door with genuine, verified KNOB production hardware → one hard cut to the same verified hardware design on the selected real KNOB Script Bag Long, Black + Canvas → shop. Hold 400 ms before the cut and 600 ms after it; 1.5 seconds maximum.
+2. **Shop-first fallback:** until all four approved door/bag desktop/phone images exist, land directly on the shop. The old entrance camera journey is QA-only.
+3. **Separate campaign film:** a genuine 18–24 second editorial film remains a separate homepage deliverable. Its placement and its own entry/exit treatment are not part of the door entrance and are not yet locked.
+4. Editorial ecommerce.
+5. Selected notable products with the surreal-star signal used sparingly.
+6. Collection/product discovery.
+7. Gallery/Store.
+8. Art Stories.
+9. Stockists/social/footer.
 
-The exact ordering of later ecommerce/editorial modules can be refined during implementation, but the first four stages are locked.
+The order and interaction of later ecommerce/editorial modules can be refined during implementation. The entrance runtime and its shop landing are locked; the unproduced campaign film is not treated as a completed transition.
 
 ---
 
@@ -561,19 +527,18 @@ The exact ordering of later ecommerce/editorial modules can be refined during im
 
 Mobile is NOT a shrunken desktop.
 
-It must preserve the same narrative:
+It must preserve the two-frame entrance narrative with a composition designed specifically for phone screens:
 
-**ordinary door + actual KNOB hardware → same-knob match cut → verified product / real campaign → shop**
+**ordinary door + verified KNOB hardware → one hard cut to the selected bag's matching hardware → shop**
 
-but with a composition designed specifically for phone screens.
+The campaign film appears as a separate homepage module, not as the next beat of the entrance.
 
 Priorities:
 
 * strong focal objects
-* fewer simultaneous floating elements
-* shorter surreal journey
-* clear camera movement
-* strong campaign-film moment
+* separately art-directed phone crops, not desktop crops scaled down
+* no camera-movement requirement in the entrance
+* an immediate and usable shop fallback when entrance photos are unavailable
 * excellent product browsing
 * star markers remain effective
 
@@ -620,25 +585,25 @@ Acceptance: source conflicts are resolved; known gaps are recorded; the release 
 
 ## PHASE 01 — CONCEPT DESIGN
 
-Develop the six-beat storyboard and source-asset/capture plan in ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md. First verify the target SKU and actual hardware assets. The storyboard must demonstrate how the real door-hardware frame matches to the same recognizable hardware design on the real bag; no final artwork, app implementation or paid generation before review.
+The six-beat storyboard below the current execution note is a historical concept-development record, not the current brief. The active Phase 01 deliverable is a source-accurate two-frame capture plan for the selected KNOB Script Bag Long, Black + Canvas and the ordinary door: confirm the product SKU, verify its production hardware model/finish, define the matching macro and separately composed phone/desktop frames. No final artwork, app implementation or paid generation before the source/asset gate passes.
 
 Acceptance: the door composition works as a still; the hardware is source-accurate; the match is intelligible without explanatory copy or morphing; product SKU and source imagery are verified; desktop and portrait are separately composed. Motion remains optional. No app implementation during storyboard review.
 
 ## PHASE 02 — ASSET PRODUCTION AND APPROVAL
 
-Produce the approved door/setting photograph, source-accurate hardware macro, matched door-handle shot, responsive compositions and real product image. Verify the actual target SKU before using its canonical name. Obtain or commission genuine campaign film and match frames.
+Produce and approve the selected Bag Long's source-accurate hardware macro, matching real door-hardware photograph, full-product frame and separate phone/desktop compositions. Minimum source resolution for the hardware is 2048 px on the long edge; do not enlarge the provisional 98×98 crop or transplant a digital knob onto the door. The campaign film is a separate deliverable with its own approval gate, not a transition asset for this entrance.
 
-Acceptance: human approval recorded for every production asset; product truth verified; campaign and transition frames exist. Rejected candidates and walkthrough footage stay out of production.
+Acceptance: human approval is recorded for every entrance asset; the selected SKU and hardware design are source-verified; desktop and mobile crops both read clearly. Campaign-film completion is tracked separately. Rejected candidates and walkthrough footage stay out of production.
 
-## PHASE 03 — BUILD THE COMPLETE HOMEPAGE JOURNEY
+## PHASE 03 — ENABLE THE TWO-FRAME ENTRANCE AFTER APPROVAL
 
-Adapt the existing one-camera/state-machine implementation to the approved visual sequence:
+Retain the bounded hard-cut implementation in PR #11 as the current code candidate. Populate and enable its four image slots only after the selected Bag Long macro and the genuine matching door-hardware images are approved. Do not rebuild the entrance as a one-camera scroll journey.
 
-**ordinary door + actual KNOB hardware → same-knob match cut → verified product / real campaign → shop**
+**ordinary door + verified KNOB production hardware (400 ms) → one hard cut to the selected bag's same verified hardware design (600 ms) → shop**
 
-Implement reversible scroll behavior, pacing, transitions, skip, returning-visitor bypass, reduced-motion/static fallback, keyboard/touch behavior and a distinct mobile composition.
+Preserve the safe shop-first fallback while assets are absent or fail preloading; skip, user-interaction cancellation, reduced motion, keyboard/touch and direct-to-commerce routes must remain usable. The older door → flight → match → film journey stays QA-only at `?journey=1`.
 
-Acceptance: each beat reads at actual scroll speed; scene and product stay source-accurate; every visitor can bypass the narrative; automated behavior tests and manual rendered-frame review pass.
+Acceptance: all four real stills are approved and source-accurate; the hard cut reads clearly at actual desktop and portrait viewports; no blank cover or late surprise appears on failure; automated checks and manual rendered-frame review pass.
 
 ## PHASE 04 — COMMERCE, QA AND LAUNCH
 
@@ -662,7 +627,7 @@ It unmistakably feels like PabePabe.
 
 ### EXPERIENCE
 
-The homepage feels like one continuous journey.
+The homepage should feel like one coherent PabePabe experience. The entrance itself is deliberately brief and resolves into the shop; any later campaign film or editorial interaction is a separate module with its own asset and approval gate.
 
 ### FILM
 
