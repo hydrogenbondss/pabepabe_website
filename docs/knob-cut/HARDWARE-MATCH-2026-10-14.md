@@ -3,7 +3,8 @@
 ## Live Shopify listing (public JSON, fetched 2026-10-14 ~00:45 HKT)
 - URL: https://pabepabeofficial.com/products/knob-script-bag-long.json (+ `.js` for availability)
 - Product: **KNOB Script Bag Long**, product id 9071191228568, handle `knob-script-bag-long`
-- Variant **Black + Canvas**: id **48863316902040**, price **HK$2,500.00** (store currency HKD per `/cart.js`), `available: true`
+- Variant **Black + Canvas**: id **48863316902040**, price **HK$2,500.00** (store currency HKD per `/cart.js`), `available: true` in the captured 14 Oct 2026 data.
+- **17 Oct 2026 follow-up:** the public product page still displays HK$2,500 and an “Add to cart” control but also retains a stale pre-order notice promising deliveries after 20 June 2026. This does not establish current variant-level inventory or a trustworthy delivery promise; verify directly before launch.
 - Variant photo: `IMG_6288.jpg` (800×800, image id 52577530937496)
 - Live storefront was only read. Nothing on Shopify was changed.
 
