@@ -64,7 +64,7 @@ test.describe('journey → commerce desktop', () => {
     expect(segments).toBeTruthy();
     expect(segments.door).toBeTruthy();
     expect(segments.commerce).toBeTruthy();
-    for (const name of ['flight', 'match', 'film', 'commerce']) {
+    for (const name of ['world', 'flight', 'match', 'film', 'commerce']) {
       expect(segments[name][1]).toBeGreaterThan(segments[name][0]);
     }
 
