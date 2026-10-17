@@ -68,31 +68,17 @@ The product context must use verified SKU information and real source imagery. K
 
 
 > **SUPERSEDED 15 Oct 2026 by Art Director: not part of the current hard-cut entrance.** Any entrance camera movement / walk-in through architecture described in this section is out. Current entrance: normal door, 400 ms hold, one hard cut, 600 ms bag-hardware hold, then shop (1.5 s max).
-The camera movement should feel physical, reversible and intentional, with enough pause for viewers to understand the architecture before the product appears. Timing must be set against the selected static concept and observed comprehension—not polished around unapproved images.
+The current entrance does not use camera movement or a reversible scroll journey. Its pacing is locked to a 400 ms door still, one hard cut, a 600 ms bag-hardware still, then shop (maximum 1.5 seconds). The old camera-movement guidance is retained only as historical context and must not be implemented in this entrance.
 
 No code should attempt to rescue a weak or unreadable architectural idea.
 
-## 04. ACT III — CAMPAIGN FILM
+## 04. CAMPAIGN FILM — SEPARATE HOMEPAGE DELIVERABLE
 
-The surreal world transitions seamlessly into a PabePabe campaign film for the new collection.
+The real PabePabe campaign film remains an important, separate homepage module. It is **not** the continuation or next beat of the 1.5-second door-to-bag entrance; that entrance lands on the shop.
 
-This film is not an inserted video block.
+When the film is produced and its homepage placement is designed, it should feel like a deliberate piece of PabePabe editorial—not an arbitrary video widget. Its entry and exit treatment must be art-directed for its own surrounding homepage modules and must never reintroduce the superseded entrance walk-in or flying-bag sequence.
 
-It is the emotional centre of the homepage.
-
-The sequence must read as:
-
-**surreal world → PabePabe campaign → real objects**
-
-The transition should make the user feel that the world has changed state.
-
-Not:
-
-“Now we are watching a video.”
-
-Instead:
-
-“The world I was inside has become a PabePabe film.”
+The film remains pending until genuine, approved campaign footage exists. A website walkthrough, generated substitute footage or product imagery reconstructed by AI is not a campaign film.
 
 ## Film target
 
@@ -135,36 +121,11 @@ Humour and oddness are welcome.
 
 ---
 
-## 05. FILM TRANSITION — ENTRY
+## 05. CAMPAIGN FILM — ENTRY TREATMENT (SEPARATE FROM THE ENTRANCE)
 
-The first frame of the film must be deliberately designed around the final state of the surreal website environment.
+The campaign film's opening frame should be designed in context with whichever homepage module immediately precedes it after the main site structure and film placement are approved. No particular camera push, object-to-camera move or match cut is locked.
 
-The web scene and film must share:
-
-* palette
-* composition
-* lighting logic
-* object position
-* camera direction
-* spatial feeling
-
-> **SUPERSEDED 15 Oct 2026 by Art Director: not part of the current hard-cut entrance.** The entrance no longer flows into the film: the camera-push / object-approaches-camera transition from the entrance into the film below is out. The separate campaign-film deliverable is NOT superseded and stays a live, distinct deliverable.
-
-The transition should ideally use a visual match.
-
-Possible mechanisms:
-
-**camera push → image fills frame → live action continues**
-
-or
-
-**surreal object approaches camera → frame fills → becomes real campaign scene**
-
-or another equivalent match-cut.
-
-The implementation team must choose the cleanest solution after testing, but the principle is locked:
-
-> The viewer must not feel that a video player suddenly appeared.
+The 15 October ruling supersedes the old entrance-to-film transition: the door-to-bag entrance ends at the shop and does not flow into the campaign film. If a visual match or other editorial transition is later proposed for the film module, it must be judged from real, approved footage and the actual surrounding homepage layout. Do not imply the film already exists or build around placeholders.
 
 ---
 
@@ -546,21 +507,19 @@ Collection cards must resolve to the correct PDP.
 
 ## 19. HOMEPAGE INFORMATION ARCHITECTURE
 
-Final homepage structure:
+Homepage structure — current entrance and later modules:
 
-1. Authored door entrance with verified KNOB hardware
-2. Hardware focus and same-knob context match cut
-3. Verified product reveal / editorial sequence
-4. Real campaign film
-5. Seamless transition into shop
-6. Editorial ecommerce
-7. Selected hot/notable products with surreal stars
-8. Collection/product discovery
-9. Gallery/Store
-10. Art Stories
-11. Stockists/social/footer
+1. **Entrance:** ordinary door with genuine, verified KNOB production hardware → one hard cut to the same verified hardware design on the selected real KNOB Script Bag Long, Black + Canvas → shop. Hold 400 ms before the cut and 600 ms after it; 1.5 seconds maximum.
+2. **Shop-first fallback:** until all four approved door/bag desktop/phone images exist, land directly on the shop. The old entrance camera journey is QA-only.
+3. **Separate campaign film:** a genuine 18–24 second editorial film remains a separate homepage deliverable. Its placement and its own entry/exit treatment are not part of the door entrance and are not yet locked.
+4. Editorial ecommerce.
+5. Selected notable products with the surreal-star signal used sparingly.
+6. Collection/product discovery.
+7. Gallery/Store.
+8. Art Stories.
+9. Stockists/social/footer.
 
-The exact ordering of later ecommerce/editorial modules can be refined during implementation, but the first four stages are locked.
+The order and interaction of later ecommerce/editorial modules can be refined during implementation. The entrance runtime and its shop landing are locked; the unproduced campaign film is not treated as a completed transition.
 
 ---
 
@@ -568,19 +527,18 @@ The exact ordering of later ecommerce/editorial modules can be refined during im
 
 Mobile is NOT a shrunken desktop.
 
-It must preserve the same narrative:
+It must preserve the two-frame entrance narrative with a composition designed specifically for phone screens:
 
-**ordinary door + actual KNOB hardware → same-knob match cut → verified product / real campaign → shop**
+**ordinary door + verified KNOB hardware → one hard cut to the selected bag's matching hardware → shop**
 
-but with a composition designed specifically for phone screens.
+The campaign film appears as a separate homepage module, not as the next beat of the entrance.
 
 Priorities:
 
 * strong focal objects
-* fewer simultaneous floating elements
-* shorter surreal journey
-* clear camera movement
-* strong campaign-film moment
+* separately art-directed phone crops, not desktop crops scaled down
+* no camera-movement requirement in the entrance
+* an immediate and usable shop fallback when entrance photos are unavailable
 * excellent product browsing
 * star markers remain effective
 
