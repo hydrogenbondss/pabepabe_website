@@ -6,7 +6,7 @@ Entrance product: KNOB Script Bag Long, Black + Canvas. The 14 Oct 2026 Shopify 
 Shop only (not the entrance): Flute Boston Croc, black (`references/pb14-products/flute-boston/black/`). Its hardware is the flute bar, not KNOB. **Not on Shopify yet.**
 Concept: an ordinary, upright door with genuine verified KNOB production hardware, a 400 ms hold, one hard cut, the same verified hardware design on the actual selected bag held 600 ms, then shop (1.5 s maximum). All four photo slots stay empty until real images are approved.
 
-**Visual capture aid:** [Frame-alignment board](./FRAME-ALIGNMENT-BOARD.svg) — technical schematic only, not a product rendering, reference photograph or approved launch asset. It shows the four separate outputs and centered hardware target. Use it to coordinate framing; the actual selected product and matching door hardware must still be photographed and verified.
+**Visual capture aid:** [Frame-alignment board](./FRAME-ALIGNMENT-BOARD.svg) — technical schematic only, not a product rendering, reference photograph or approved launch asset. It separates the hardware's normal physical position on the door from its screen-space position inside a close-up crop.
 
 **Hard rule:** the door must use a genuine production hardware unit whose model and finish have been verified against the selected Bag Long. Match the photographed hardware through real camera position, scale and light; do not digitally transplant, redraw or fabricate it. The two shots must show the same hardware design, but do not claim they show the same individual physical unit unless that is true.
 
@@ -28,10 +28,20 @@ Evidence only (not usable as final photography): `IMG_6288` (Shopify) shows a ro
 
 Each in two framings: tall (phone, 9:16) and wide (desktop, 16:9). Source ≥ 2048 px on the long edge. Door and knob inside the middle third so they survive the phone crop. No text, price or logo overlay.
 
+## 2A. Composition correction and remaining client approval
+
+The door hardware belongs at ordinary handle height on the latch-side stile, near the door edge. It must **not** be installed in the centre of the full door leaf. "Centred in frame" means only the location of the hardware inside a photograph's close-up crop.
+
+There is a genuine tension in the working documents: the master creative direction describes a full architectural threshold (wall, frame, door leaf, floor, depth and light), while the later 2-frame brief asks for closely matched hardware macros. A wide shot makes this small fitting hard to recognize—especially on a phone—whereas an abstract macro would lose the ordinary-door context.
+
+**Art-director recommendation:** photograph a tight architectural detail around the latch-side stile at its normal physical position. Retain the real door edge/jamb, door-leaf surface and enough environmental light/context for it to read as an ordinary door; align the hardware within the crop to the same screen-space target and apparent scale as the bag lock. Do not add an intermediate zoom or a third runtime frame.
+
+This is a recommended reconciliation, **not evidence of final client approval**. If the client requires the full door to be visible in the first still, the scale-match requirement must be reconsidered rather than silently implying that a wide establishing shot and a same-scale macro satisfy both constraints. The final compositions must be explicitly approved before the four production slots are populated.
+
 ## 3. Shoot brief
 
 - Same camera on a locked tripod, same macro lens, same focal length, same working distance, same straight-on angle for both shots.
-- KNOB at the exact same point in frame (centre); keyhole at the same rotation.
+- Align the hardware to the same marked screen-space point within the two close-up crops; match keyhole rotation. This target is a crop alignment rule only—the fitting remains physically near the latch edge at normal handle height on the door.
 - One soft key light from the same side in both, so the highlight on the polished silver sits in the same place.
 - Shoot the bag first; that frame is also the close-up that confirms the hardware match against the croc-black references (`IMG_3608`–`IMG_3637`). If the lock differs, stop before the door shot.
 - Deliver: `door-phone`, `door-desktop`, `bag-phone`, `bag-desktop` as full-res masters plus WebP exports, into `public/assets/knob-cut/`, then fill `src/experience/knob-cut-config.js` (after approval per `docs/ASSET-APPROVAL.md`).
