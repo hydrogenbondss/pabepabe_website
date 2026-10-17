@@ -6,9 +6,9 @@
 <g id="target"><circle r="36" class="fine"/><circle r="24" class="fine"/><path d="M-48 0H48M0 -48V48" class="guide"/><circle r="3" class="navy"/></g>
 </defs>
 <rect class="bg" width="1800" height="1280"/>
-<text x="70" y="67" class="small navy">PABEPABE / KNOB ENTRANCE / ART-DIRECTION REVIEW</text>
+<text x="70" y="67" class="small navy">ARCHIVE / PREVIOUS TWO-FRAME STUDY / NOT CURRENT ART DIRECTION</text>
 <text x="70" y="132" class="title ink">The Same Knob, Two Jobs</text>
-<text x="72" y="172" class="label muted">CAPTURE GUIDE · REVISION 02</text>
+<text x="72" y="172" class="label muted">ARCHIVED 18 OCT 2026</text>
 <rect x="1212" y="52" width="518" height="66" class="tag"/><text x="1471" y="91" text-anchor="middle" class="small" fill="#f4f1eb">SCHEMATIC ONLY — NOT LAUNCH PHOTOGRAPHY</text>
 <path d="M70 204H1730" class="rule"/>
 <text x="70" y="244" class="label ink">01 / PHYSICAL PLACEMENT</text>
@@ -52,6 +52,6 @@
 <rect x="1172" y="900" width="174" height="226" class="dark"/><path d="M1188 928Q1210 958 1230 970H1288Q1308 958 1330 928" fill="none" stroke="#5b5852" stroke-width="2.5"/><path d="M1188 928L1206 1126M1330 928L1312 1126" fill="none" stroke="#5a5751" stroke-width="2"/><path d="M1172 1010H1346M1259 900V1126" class="guide"/><use href="#target" x="1259" y="1010"/><use href="#lock" x="1259" y="1010"/>
 <text x="1380" y="970" class="tiny ink">Use the same target point and</text><text x="1380" y="991" class="tiny ink">apparent lock size as frame C.</text><text x="1380" y="1036" class="tiny muted">No fabricated hardware; source</text><text x="1380" y="1057" class="tiny muted">macro must resolve its real detail.</text>
 <path d="M70 1187H1730" class="rule"/>
-<text x="70" y="1224" class="small navy">LOCKED SEQUENCE</text><text x="270" y="1224" class="small ink">REAL DOOR + VERIFIED KNOB → ONE HARD CUT → SELECTED BAG → SHOP</text>
-<text x="70" y="1253" class="tiny muted">400 ms door hold · 600 ms bag hold · max 1.5 s · normal physical placement · final composition requires client approval</text>
+<text x="70" y="1224" class="small navy">SUPERSEDED STUDY</text><text x="270" y="1224" class="small ink">OLD HARD-CUT STUDY — NOT THE RESTORED JOURNEY</text>
+<text x="70" y="1253" class="tiny muted">Archived two-frame diagram. Current authority: CREATIVE-DIRECTION-RESET-2026-10-18.md</text>
 </svg>
