@@ -1,23 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1260" viewBox="0 0 1920 1260">
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1280" viewBox="0 0 1800 1280">
 <defs><style>
-.ink{fill:#171717}.navy{fill:#111b3c}.muted{fill:#6b6a66}.rule{stroke:#c9c5bd;stroke-width:2;fill:none}.fine{stroke:#9b9890;stroke-width:1.5;fill:none}.label{font-family:Arial,Helvetica,sans-serif;font-size:22px;letter-spacing:2px}.small{font-family:Arial,Helvetica,sans-serif;font-size:18px;letter-spacing:1px}.tiny{font-family:Arial,Helvetica,sans-serif;font-size:15px;letter-spacing:1px}.title{font-family:Georgia,'Times New Roman',serif;font-size:54px;font-weight:normal}.frame{fill:#e7e4dd;stroke:#b5b1a8;stroke-width:2}.guide{stroke:#8f8c83;stroke-width:1.5;stroke-dasharray:8 8;fill:none}.metal{fill:#d2d1cc;stroke:#5c5a55;stroke-width:3}.metal-dark{fill:#8b8983;stroke:#4f4d48;stroke-width:2}
-</style><g id="target"><circle r="39" class="fine"/><circle r="28" class="fine"/><path d="M-58 0H58M0 -58V58" class="guide"/><circle r="4" class="navy"/></g></defs>
-<rect width="1920" height="1260" fill="#f4f1eb"/>
-<text x="82" y="86" class="small navy">PABEPABE / KNOB ENTRANCE / PRODUCTION PLANNING</text>
-<text x="82" y="158" class="title ink">The Same Knob, Two Jobs</text>
-<text x="84" y="199" class="label muted">FRAME-ALIGNMENT BOARD</text>
-<rect x="1335" y="80" width="503" height="66" rx="1" class="navy"/><text x="1586" y="121" text-anchor="middle" class="small" fill="#f4f1eb">CAPTURE SCHEMATIC — NOT PHOTOGRAPHY</text>
-<path d="M82 232H1838" class="rule"/>
-<text x="82" y="278" class="label ink">01 / DESKTOP</text><text x="1838" y="278" text-anchor="end" class="small muted">OUTPUT TARGET: 16:9 • SOURCE MASTER: 3840 × 2160 RECOMMENDED</text>
-<rect x="82" y="306" width="840" height="472" class="frame"/><rect x="998" y="306" width="840" height="472" class="frame"/>
-<text x="110" y="342" class="small ink">A / DOOR — REAL HARDWARE INSTALLED</text><text x="1026" y="342" class="small ink">B / BAG — ACTUAL SELECTED SKU</text>
-<rect x="110" y="367" width="784" height="382" fill="#d5d1c8" stroke="#aaa69d" stroke-width="2"/><path d="M112 392H892M112 720H892M818 367V749" fill="none" stroke="#b2aea5" stroke-width="2"/><path d="M502 367V749M82 542H922" class="guide"/><use href="#target" x="502" y="542"/>
-<circle cx="502" cy="542" r="25" class="metal"/><circle cx="502" cy="542" r="14" class="metal-dark"/><path d="M502 533v18" stroke="#222" stroke-width="4" stroke-linecap="round"/>
-<path d="M1050 468 Q1070 436 1110 436H1726Q1766 436 1786 468V749H1050Z" fill="#2d2c2a" stroke="#171717" stroke-width="3"/><path d="M1210 436L1260 514H1576L1626 436" fill="none" stroke="#53514c" stroke-width="4"/><path d="M1338 436V514H1498V436" fill="#20201e" stroke="#55534d" stroke-width="2"/><path d="M1388 514L1418 543L1448 514" fill="none" stroke="#5c5a54" stroke-width="2"/><path d="M998 542H1838M1418 367V749" class="guide"/><use href="#target" x="1418" y="542"/><circle cx="1418" cy="542" r="24" class="metal"/><circle cx="1418" cy="542" r="13" class="metal-dark"/><path d="M1418 534v16" stroke="#222" stroke-width="4" stroke-linecap="round"/>
-<text x="502" y="806" text-anchor="middle" class="tiny muted">DOOR / HARDWARE CENTERED</text><text x="1418" y="806" text-anchor="middle" class="tiny muted">BAG / SAME HARDWARE CENTERED</text>
-<text x="82" y="856" class="label ink">02 / PHONE</text><text x="1838" y="856" text-anchor="end" class="small muted">OUTPUT TARGET: 9:16 • SOURCE MASTER: 2160 × 3840 RECOMMENDED</text>
-<rect x="82" y="882" width="410" height="273" fill="none" stroke="#d4d0c8" stroke-width="1"/><rect x="219" y="890" width="136" height="242" class="frame"/><rect x="221" y="914" width="132" height="194" fill="#d5d1c8" stroke="#aaa69d" stroke-width="1.5"/><path d="M287 914V1108M221 1011H353" class="guide"/><circle cx="287" cy="1011" r="12" class="metal"/><circle cx="287" cy="1011" r="6" class="metal-dark"/><path d="M287 1007v8" stroke="#222" stroke-width="2.2" stroke-linecap="round"/>
-<rect x="1428" y="882" width="410" height="273" fill="none" stroke="#d4d0c8" stroke-width="1"/><rect x="1565" y="890" width="136" height="242" class="frame"/><path d="M1580 950 Q1593 930 1614 930H1650Q1670 930 1684 950L1696 1108H1569Z" fill="#2d2c2a" stroke="#171717" stroke-width="2"/><path d="M1615 930L1626 963H1645L1654 930" fill="none" stroke="#57554f" stroke-width="2"/><path d="M1565 1011H1701" class="guide"/><circle cx="1633" cy="1011" r="12" class="metal"/><circle cx="1633" cy="1011" r="6" class="metal-dark"/><path d="M1633 1007v8" stroke="#222" stroke-width="2.2" stroke-linecap="round"/>
-<text x="287" y="1185" text-anchor="middle" class="tiny muted">C / DOOR — 9:16</text><text x="1633" y="1185" text-anchor="middle" class="tiny muted">D / BAG — 9:16</text>
-<text x="82" y="1228" class="tiny ink">LOCKED CAMERA • SAME PART / FINISH • KEYHOLE ROTATION MATCHED • SOFT KEY FROM CAMERA-LEFT • NO DIGITAL TRANSPLANT</text><text x="1838" y="1228" text-anchor="end" class="tiny navy">400 ms → HARD CUT → 600 ms → SHOP</text>
+.bg{fill:#f4f1eb}.ink{fill:#171717}.navy{fill:#111b3c}.muted{fill:#6b6a66}.rule{stroke:#c9c5bd;stroke-width:2;fill:none}.fine{stroke:#9b9890;stroke-width:1.5;fill:none}.guide{stroke:#8f8c83;stroke-width:1.5;stroke-dasharray:7 7;fill:none}.title{font-family:Georgia,'Times New Roman',serif;font-size:50px;font-weight:normal}.label{font-family:Arial,Helvetica,sans-serif;font-size:21px;letter-spacing:1.7px}.small{font-family:Arial,Helvetica,sans-serif;font-size:17px;letter-spacing:.6px}.tiny{font-family:Arial,Helvetica,sans-serif;font-size:14px;letter-spacing:.35px}.panel{fill:#e9e6df;stroke:#b8b3aa;stroke-width:2}.door{fill:#d1cdc4;stroke:#918d84;stroke-width:3}.line{fill:none;stroke:#aaa69d;stroke-width:2}.jamb{fill:#aaa69d;stroke:#817d75;stroke-width:2}.metal{fill:#d2d1cc;stroke:#5c5a55;stroke-width:3}.metal2{fill:#8b8983;stroke:#4f4d48;stroke-width:2}.dark{fill:#292825;stroke:#171717;stroke-width:2}.stitch{fill:none;stroke:#77736b;stroke-width:2;stroke-dasharray:3 5}.arrow{stroke:#111b3c;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}.tag{fill:#111b3c}
+</style>
+<g id="lock"><circle r="21" class="metal"/><circle r="12" class="metal2"/><path d="M0 -4V5" stroke="#222" stroke-width="3" stroke-linecap="round"/></g>
+<g id="target"><circle r="36" class="fine"/><circle r="24" class="fine"/><path d="M-48 0H48M0 -48V48" class="guide"/><circle r="3" class="navy"/></g>
+</defs>
+<rect class="bg" width="1800" height="1280"/>
+<text x="70" y="67" class="small navy">PABEPABE / KNOB ENTRANCE / ART-DIRECTION REVIEW</text>
+<text x="70" y="132" class="title ink">The Same Knob, Two Jobs</text>
+<text x="72" y="172" class="label muted">CAPTURE GUIDE · REVISION 02</text>
+<rect x="1212" y="52" width="518" height="66" class="tag"/><text x="1471" y="91" text-anchor="middle" class="small" fill="#f4f1eb">SCHEMATIC ONLY — NOT LAUNCH PHOTOGRAPHY</text>
+<path d="M70 204H1730" class="rule"/>
+<text x="70" y="244" class="label ink">01 / PHYSICAL PLACEMENT</text>
+<text x="70" y="274" class="small muted">Latch side · ordinary handle height · not the centre of the full door leaf.</text>
+<rect x="70" y="294" width="730" height="450" class="panel"/>
+<rect x="112" y="322" width="140" height="382" fill="#e3dfd7" stroke="#bcb7ad" stroke-width="2"/>
+<rect x="252" y="314" width="34" height="398" class="jamb"/>
+<rect x="286" y="314" width="468" height="398" class="door"/>
+<rect x="310" y="338" width="420" height="350" class="line"/>
+<path d="M310 446H730M310 566H730" class="line"/>
+<rect x="294" y="392" width="11" height="42" rx="2" fill="#817d75"/><rect x="294" y="620" width="11" height="42" rx="2" fill="#817d75"/>
+<use href="#lock" x="694" y="560"/>
+<path d="M694 560L640 517L521 517" class="arrow"/>
+<rect x="356" y="490" width="168" height="54" class="tag"/><text x="440" y="512" text-anchor="middle" class="tiny" fill="#f4f1eb">LATCH-SIDE STILE</text><text x="440" y="531" text-anchor="middle" class="tiny" fill="#f4f1eb">NORMAL HANDLE HEIGHT</text>
+<rect x="668" y="525" width="65" height="70" class="guide"/>
+<text x="112" y="729" class="tiny muted">FULL-DOOR REFERENCE: hardware is physically near the edge at a plausible operating height.</text>
+<text x="845" y="244" class="label ink">02 / MATCH-CUT DETAIL CROPS</text>
+<text x="845" y="274" class="small muted">Match the close-up crops; keep door-edge cues visible.</text>
+<rect x="845" y="294" width="885" height="450" class="panel"/>
+<text x="871" y="326" class="small ink">A / DOOR DETAIL</text><text x="1320" y="326" class="small ink">B / BAG DETAIL</text>
+<rect x="871" y="346" width="408" height="360" fill="#d1cdc4" stroke="#aaa69d" stroke-width="2"/>
+<path d="M886 376H1255M886 676H1255" class="line"/>
+<rect x="1200" y="346" width="28" height="360" class="jamb"/><rect x="1228" y="346" width="51" height="360" fill="#e3dfd7" stroke="#bcb7ad" stroke-width="2"/>
+<path d="M871 526H1279M1066 346V706" class="guide"/><use href="#target" x="1066" y="526"/><use href="#lock" x="1066" y="526"/>
+<text x="1075" y="730" text-anchor="middle" class="tiny muted">Keep latch-edge / jamb cues visible.</text>
+<rect x="1310" y="346" width="394" height="360" class="dark"/>
+<path d="M1335 376Q1370 422 1412 447H1600Q1647 422 1680 376" fill="none" stroke="#5b5852" stroke-width="3"/>
+<path d="M1335 376L1377 706M1680 376L1638 706" fill="none" stroke="#5a5751" stroke-width="2"/>
+<path d="M1347 388Q1380 431 1417 456H1596Q1632 431 1668 388" class="stitch"/>
+<path d="M1310 526H1704M1507 346V706" class="guide"/><use href="#target" x="1507" y="526"/><use href="#lock" x="1507" y="526"/>
+<path d="M1283 526H1300M1290 518L1301 526L1290 534" class="arrow"/>
+<text x="1507" y="730" text-anchor="middle" class="tiny muted">Match size, rotation, highlight and screen position.</text>
+<path d="M70 785H1730" class="rule"/>
+<text x="70" y="826" class="label ink">03 / PHONE CROPS</text>
+<text x="1730" y="826" text-anchor="end" class="small muted">9:16 OUTPUT · COMPOSE SEPARATELY · DO NOT AUTO-CROP THE DESKTOP MASTERS</text>
+<rect x="70" y="850" width="800" height="310" class="panel"/><rect x="900" y="850" width="830" height="310" class="panel"/>
+<text x="96" y="882" class="small ink">C / DOOR — VERTICAL DETAIL</text><text x="926" y="882" class="small ink">D / BAG — VERTICAL DETAIL</text>
+<rect x="278" y="900" width="174" height="226" class="door"/><rect x="414" y="900" width="14" height="226" class="jamb"/><rect x="428" y="900" width="24" height="226" fill="#e3dfd7" stroke="#bcb7ad" stroke-width="1.5"/>
+<path d="M288 928H414M288 1099H414" class="line"/><path d="M278 1010H452M365 900V1126" class="guide"/><use href="#target" x="365" y="1010"/><use href="#lock" x="365" y="1010"/>
+<text x="488" y="970" class="tiny ink">At normal physical placement;</text><text x="488" y="991" class="tiny ink">keep latch edge in the crop.</text><text x="488" y="1036" class="tiny muted">Center-in-frame describes only</text><text x="488" y="1057" class="tiny muted">the photograph, not the door.</text>
+<rect x="1172" y="900" width="174" height="226" class="dark"/><path d="M1188 928Q1210 958 1230 970H1288Q1308 958 1330 928" fill="none" stroke="#5b5852" stroke-width="2.5"/><path d="M1188 928L1206 1126M1330 928L1312 1126" fill="none" stroke="#5a5751" stroke-width="2"/><path d="M1172 1010H1346M1259 900V1126" class="guide"/><use href="#target" x="1259" y="1010"/><use href="#lock" x="1259" y="1010"/>
+<text x="1380" y="970" class="tiny ink">Use the same target point and</text><text x="1380" y="991" class="tiny ink">apparent lock size as frame C.</text><text x="1380" y="1036" class="tiny muted">No fabricated hardware; source</text><text x="1380" y="1057" class="tiny muted">macro must resolve its real detail.</text>
+<path d="M70 1187H1730" class="rule"/>
+<text x="70" y="1224" class="small navy">LOCKED SEQUENCE</text><text x="270" y="1224" class="small ink">REAL DOOR + VERIFIED KNOB → ONE HARD CUT → SELECTED BAG → SHOP</text>
+<text x="70" y="1253" class="tiny muted">400 ms door hold · 600 ms bag hold · max 1.5 s · normal physical placement · final composition requires client approval</text>
 </svg>
