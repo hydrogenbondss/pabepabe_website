@@ -146,13 +146,9 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       el.objects.append(fig);
       return { ...o, def, node: fig, orbit: fig.querySelector('[data-orbit]'), label: fig.querySelector('.obj__label'), ring: fig.querySelector('.obj__ring'), w, h, seed: i * 1.7, fog: FOG };
     }).filter(Boolean);
-    stars = comp.stars.map(([x, y, z, size]) => {
-      const node = document.createElement('span');
-      node.className = 'wstar';
-      node.innerHTML = STAR_SVG;
-      el.stars.append(node);
-      return { x, y, z, size, node };
-    });
+    /* Star/orbit marks remain a scarce signature, not a generic star field.
+       The first restored hallway iteration uses actual product-object motifs. */
+    stars = [];
     titles = comp.titles.map(t => {
       const node = document.createElement('div');
       node.className = `wtitle wtitle--${t.kind}`;
@@ -315,7 +311,8 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     const pose = flightPose(u);
     const reach = phone ? 0.62 : 0.72;
     const baseW = reach * vw * 0.5;
-    const baseH = baseW * (459 / 444);
+    const imgAspect = (el.knobMini.naturalWidth || 800) / (el.knobMini.naturalHeight || 800);
+    const baseH = baseW / imgAspect;
     const [sx, sy] = project(pose.x * vh, pose.y * vh, 0, 0, pose.z);
     el.hall.style.visibility = 'visible';
     if (el.hallPier) {
