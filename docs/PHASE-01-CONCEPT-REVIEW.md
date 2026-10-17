@@ -24,7 +24,7 @@ The perspective-junction family is closed. Concepts A, B, C and D failed their u
 
 ## Source truth and hard blockers
 
-Read `ASSET-APPROVAL.md` and `knob-cut/PHOTO-AUDIT-AND-SHOOT-BRIEF-2026-10-15.md`. The selected entrance product is KNOB Script Bag Long, Black + Canvas (Shopify product 9071191228568 / variant 48863316902040). The 14 Oct 2026 repository read reported HK$2,500 and `available: true`; recheck current availability/price before launch. Its 800×800 images and the 98×98 crop do not verify the production lock. A genuine macro at least 2048 px on the long edge and a matching real door-hardware shot are still missing. Do not substitute the Long Mini or KNOB Mini.
+Read `ASSET-APPROVAL.md` and `knob-cut/PHOTO-AUDIT-AND-SHOOT-BRIEF-2026-10-15.md`. The selected entrance product is KNOB Script Bag Long, Black + Canvas (Shopify product 9071191228568 / variant 48863316902040). The 14 Oct 2026 repository read reported HK$2,500 and `available: true`; on 17 Oct the public PDP still showed that price and “Add to cart” but also a pre-order notice promising delivery after 20 June 2026. Current variant-level purchasability is unresolved. Its 800×800 images and the 98×98 crop do not verify the production lock. A genuine macro at least 2048 px on the long edge and a matching real door-hardware shot are still missing. Do not substitute the Long Mini or KNOB Mini.
 
 ## References and learning
 
