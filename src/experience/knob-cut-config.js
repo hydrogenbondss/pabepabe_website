@@ -10,7 +10,7 @@
  *
  * Both shots: same camera angle, lens and distance; KNOB centred at the same
  * point with the keyhole at the same rotation; similar light direction;
- * source >= 2048 px on the short side; separate phone (portrait) and desktop
+ * source >= 2048 px on the long edge; separate phone (portrait) and desktop
  * (wide) framings. No title, price or copy inside either photo.
  *
  * Filled slot shape: { src: '/assets/knob-cut/door-phone.webp', width, height }
@@ -18,8 +18,10 @@
  */
 export const KNOB_CUT = {
   status: 'awaiting-matched-photo-pair',
-  /* Verified against the live store on 2026-10-14 (see PR / docs). Title and
-     price are page-layer data, never part of the photographs. */
+  /* Product/variant IDs recorded from the 2026-10-14 catalog read.
+     The 2026-10-17 public PDP has a conflicting stale pre-order notice, so
+     current variant purchasability remains unverified. Title and price are
+     page-layer data, never part of the photographs. */
   product: {
     handle: 'knob-script-bag-long',
     title: 'KNOB Script Bag Long',
