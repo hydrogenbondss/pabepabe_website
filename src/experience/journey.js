@@ -359,21 +359,48 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   function render(p, t, dt) {
     const beat = beatOf(p);
     const td = range(p, ...seg.door);
+    const tw = range(p, ...seg.world);
+    const flightU = range(p, ...seg.flight);
+    const tm = range(p, ...seg.match);
+    const tf = range(p, ...seg.film);
     const tx = seg.commerce ? range(p, ...seg.commerce) : 0;
     root.dataset.act = beat;
     root.dataset.beat = beat;
+    root.dataset.worldProgress = tw.toFixed(3);
+    root.style.setProperty('--world-progress', tw.toFixed(3));
     if (beat === 'door') delete root.dataset.transitionState;
     else root.dataset.transitionState = beat;
 
-    /* Door camera only. The room behind it is the plate, not the sky. */
+    /* The door plane and world path meet just beyond the threshold. After
+       crossing, the same camera follows the hall's vanishing point. */
     const aim = smooth(range(td, 0.08, 0.7));
     const doorZ = doorDepth(td);
-    const camZ = doorZ;
-    const camX = gapOff.x * aim;
-    const camY = gapOff.y * aim;
+    const wc = worldCamera(tw, comp.path.keys);
+    const inDoor = beat === 'door';
+    const camZ = inDoor ? doorZ : wc.z;
+    const camX = inDoor ? gapOff.x * aim : gapOff.x + wc.x * vh;
+    const camY = inDoor ? gapOff.y * aim : gapOff.y + wc.y * vh;
     if (el.sky) el.sky.style.visibility = 'hidden';
 
-    /* ACT I — door */
+    /* The corridor is the environment after the door. Its tonality and
+       perspective shift with scroll; the product forms are placed in the
+       same camera space so they feel part of the hall, not UI stickers. */
+    const hallVisible = ['world', 'flight'].includes(beat);
+    if (el.hall) {
+      el.hall.style.visibility = hallVisible ? 'visible' : 'hidden';
+      el.hall.style.setProperty('--hall-progress', tw.toFixed(3));
+      if (hallVisible) {
+        const push = beat === 'world' ? tw : 1;
+        el.hall.style.transform = `translate3d(0, ${(-push * vh * 0.018).toFixed(1)}px, 0) scale(${(1 + push * 0.045).toFixed(4)})`;
+        el.hall.style.filter = `brightness(${(1 - push * 0.14).toFixed(3)}) saturate(${(1 - push * 0.18).toFixed(3)})`;
+      } else {
+        el.hall.style.transform = 'none';
+        el.hall.style.filter = 'none';
+      }
+    }
+
+    /* ACT I — door. Hardware stays in a normal physical place near the latch
+       edge; the page composition, not the handle's real placement, is centered. */
     const dzDoor = 1 - doorZ;
     const doorVisible = beat === 'door' && dzDoor > 0.035;
     el.door.style.visibility = doorVisible ? 'visible' : 'hidden';
@@ -393,67 +420,67 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       el.door.style.transform = `translate3d(${(sx - cover.w / 2).toFixed(2)}px, ${(sy - cover.h / 2).toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
     }
 
-    /* Hardware is the entry control only while the door is shut.
-       It lives inside the door, so the camera scale carries it. */
     const knobActive = state === 'closed' && td < 0.08 && !html.classList.contains('journey-static');
     el.knobHit.hidden = !knobActive;
     el.hint.style.opacity = (1 - smooth(range(td, 0.01, 0.07))).toFixed(3);
     el.hintTurn.style.transform = `rotate(${(-50 * smooth(range(td, 0, 0.06))).toFixed(1)}deg)`;
     el.hintTurn.style.transformOrigin = '14px 14px';
 
-    /* Flight, match, film, commerce. */
-    const reach = phone ? 0.62 : 0.72;
-    if (el.filmFrame) el.filmFrame.style.setProperty('--match-w', `${(reach * 100).toFixed(2)}%`);
-    const pendingPlate = film.config.status !== 'ready';
-    if (beat === 'flight') {
+    /* ACT II — object-world. Motifs progress through the hallway by depth;
+       they fade behind the flight path rather than multiplying randomly. */
+    if (beat === 'world') {
+      el.flightObject.style.visibility = 'hidden';
       hideFilm();
-      renderFlight(range(p, ...seg.flight), dt, 1);
+      renderWorld(camX, camY, camZ, 1, t, dt);
+    } else if (beat === 'flight') {
+      renderWorld(camX, camY, camZ, 1 - smooth(range(flightU, 0.04, 0.72)), t, dt);
+      hideFilm();
+      renderFlight(flightU, dt, 1);
     } else if (beat === 'match') {
+      const reach = phone ? 0.62 : 0.72;
+      if (el.filmFrame) el.filmFrame.style.setProperty('--match-w', `${(reach * 100).toFixed(2)}%`);
+      const pendingPlate = film.config.status !== 'ready';
       if (pendingPlate) {
         hideFlight();
         hideFilm();
         parkFilmFrame();
       } else {
-        const tm = range(p, ...seg.match);
-        const frameOpacity = smooth(range(tm, 0.08, 0.78));
-        renderFlight(1, dt, 1 - smooth(range(tm, 0.45, 0.92)));
+        renderWorld(camX, camY, camZ, 0, t, dt);
+        renderFlight(1, dt, 1 - smooth(range(tm, 0.28, 0.85)));
         parkFilmFrame();
         film.show('first');
         film.setActive(false);
-        showFilmBox(frameOpacity.toFixed(3), `scale(${lerp(1.04, 1, smooth(tm)).toFixed(4)})`);
+        showFilmBox(smooth(range(tm, 0.06, 0.8)).toFixed(3), `scale(${lerp(1.04, 1, smooth(tm)).toFixed(4)})`);
       }
     } else if (beat === 'film') {
       hideFlight();
       parkFilmFrame();
+      const pendingPlate = film.config.status !== 'ready';
       if (pendingPlate) {
         hideFilm();
       } else {
-        const tf = range(p, ...seg.film);
         film.show(film.video.readyState >= 2 ? 'video' : 'first');
         if (film.mode === 'scrub') film.scrub(tf);
         else film.setActive(true);
         showFilmBox('1', 'none');
       }
-    } else if (beat === 'commerce') {
-      hideFlight();
-      hideFilm();
-      parkFilmFrame();
     } else {
       hideFlight();
       hideFilm();
       parkFilmFrame();
+      for (const o of objects) o.node.style.visibility = 'hidden';
+      for (const s of stars) s.node.style.visibility = 'hidden';
+      for (const ti of titles) ti.node.style.visibility = 'hidden';
     }
 
-    /* Pending film is the knob cutout on a sliced navy plate. It is not a
-       shop hero. Clear that plate so the grid is what arrives. */
-    const shopInstead = pendingPlate && (beat === 'match' || beat === 'film' || beat === 'commerce');
+    const pendingPlate = film.config.status !== 'ready';
+    const shopInstead = pendingPlate && ['match', 'film', 'commerce'].includes(beat);
     const shopTop = tx > 0 ? shopOpen.getBoundingClientRect().top : vh;
     stage.style.setProperty('--ground-edge', shopInstead ? '0px' : `${clamp(shopTop, 0, vh).toFixed(1)}px`);
     stage.dataset.exitState = tx <= 0 ? 'film' : tx < 0.14 ? 'hold' : tx < 0.82 ? 'docking' : tx < 0.96 ? 'aligned' : 'handoff';
     shopOpen.dataset.dockReady = tx >= 0.96 ? 'true' : 'false';
     const done = p >= 0.999;
     stage.style.visibility = done ? 'hidden' : 'visible';
-    /* A visible film punches through a hidden stage. Hide the slot itself. */
     if (done) {
       el.film.hidden = true;
       el.film.style.visibility = 'hidden';
