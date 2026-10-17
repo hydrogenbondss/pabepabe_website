@@ -30,6 +30,6 @@
 .knob-cut[data-cut-mode='test'] .knob-cut__test-label { display: block; }
 @media (prefers-reduced-motion: reduce) { .knob-cut { display: none !important; } }
 
-/* Outside ?journey=1 the old journey section must not take layout space. */
+/* Only hard-cut test modes suppress the scroll-led journey. */
 html.journey-off .journey { display: none; }
 html.journey-off [data-shop-open] { margin-top: 0 !important; }
