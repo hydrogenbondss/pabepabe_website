@@ -14,7 +14,7 @@
  * (wide) framings. No title, price or copy inside either photo.
  *
  * Filled slot shape: { src: '/assets/knob-cut/door-phone.webp', width, height }
- * While ANY slot is null, production bypasses the entrance and lands in the shop.
+ * This module is test-only. The production homepage uses the scroll-led journey in journey.js.
  */
 export const KNOB_CUT = {
   status: 'awaiting-matched-photo-pair',
