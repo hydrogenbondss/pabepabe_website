@@ -1,116 +1,62 @@
-# Campaign Film Treatment — Act III
+# Campaign Film Treatment — Act III at the End of the Spatial Journey
 
-**Canonical:** [`MASTER-CREATIVE-DIRECTION.md`](./MASTER-CREATIVE-DIRECTION.md) §§04–06  
-**Status (17 Oct 2026):** campaign-film requirement retained as a separate homepage deliverable. The two-frame entrance ends at the shop and does not transition into this film. Film placement, shoot/edit plan and any film-specific transitions **NEED DECISION**.
+**Status (18 October 2026):** the real 18–24 second campaign film is still missing. Its role is now explicitly the destination of the spatial journey—not a separate module. The opening frame must continue the hallway/flight trajectory; the final frame must lead naturally into ecommerce.
 
----
+**Canonical:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) · [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md) · [FILM-INTEGRATION.md](./FILM-INTEGRATION.md)
 
-## Critical distinction (do not confuse)
+## Critical distinction
 
 | Asset | What it is | What it is not |
 |---|---|---|
-| **Campaign film (Act III)** | 18–24s Collection / brand film; emotional centre of the homepage | A UI demo |
-| **`docs/v5-journey.mp4`** | Site walkthrough of the v5 scroll journey (door → sky → shop) | The campaign film |
+| Real campaign film | 18–24 second PabePabe fashion/editorial film, based on approved product and campaign footage | A UI demo |
+| docs/v5-journey.mp4 | Website walkthrough of an older site prototype | Campaign footage |
+| Current development plate | Timecoded placeholder for testing the video pipeline | Campaign footage |
+| AI/generated storyboard | Concept exploration used to discuss art direction | Product photography or approved campaign film |
 
-**Phase 0 / Phase 2 rule:** never treat `v5-journey.mp4` as a stand-in for Act III in client decks or production. It may remain a **prototype documentation** asset only.
+Never represent a walkthrough, slate or generated storyboard as the campaign.
 
----
+## Role in the journey
 
-## Purpose
+The homepage begins with a centered door in a surreal wall. Scroll carries the visitor through that threshold. The unreleased KNOB Script Long Mini flies ahead using its two long handles as wings, leading down a hallway that becomes progressively PabePabe-esque. The corridor's vanishing point becomes the opening composition of the campaign film.
 
-Make a later homepage encounter feel like a real PabePabe campaign—human, playful, authored and physically grounded. This film is not the continuation of the door-to-bag entrance. Its position relative to product modules and commerce must be decided using the actual homepage structure.
+**Door → threshold → flight → PabePabe hallway → real campaign film → shop.**
 
-Communicate:
+The campaign should feel like the space opened into a real PabePabe film, not like a video player appeared over the site.
 
-> PabePabe is an actual cultural / design / fashion object brand — not merely a novelty bag shop.
+## Film brief
 
-Sequence read, once the film's surrounding homepage modules are decided:
+**Target duration:** approximately 18–24 seconds.
 
-**PabePabe campaign → real objects / product discovery**
+The film should feel fashion/editorial, playful, surreal, human, irreverent, visually distinctive and physically real. Products are worn, carried, handled, moved and encountered. The film should communicate that PabePabe is a genuine cultural/design/fashion-object brand, not merely a novelty bag shop.
 
-Do not use the entrance match cut as the film's opening by default; it ends at the shop.
+Avoid perfume-commercial seriousness, excessive slow motion, generic model posing, generic product shots, aspirational-luxury copy, overproduced CGI, conventional luxury-fashion clichés, neon/cyberpunk, glossy futuristic style and AI-looking surrealism.
 
----
+## ENTRY — hallway to film
 
-## Target length
+Design and capture the film's first frame in relation to the final hallway/flight frame. Align:
+- camera axis and horizon/vanishing point;
+- movement direction and apparent speed;
+- scale and location of the Script Long Mini or the object that it leads toward;
+- light direction, contrast and surface character.
 
-**Approximately 18–24 seconds.**
+The final seam must be verified with the real edit and real frame exports. Do not select a match frame from a placeholder. It should feel continuous but need not be an invisible trick if a deliberate editorial match is stronger.
 
-Short enough that it never becomes an obstacle to shopping. Exact cut length may flex with the edit.
+## EXIT — film to shop
 
----
+Plan the film's last frame and the first ecommerce frame together. Preferred options are a matching object composition, a stable campaign object that resolves into the first product image, or a material/lighting handoff that reduces the visual intensity and reveals the shop. The end should not create an unclickable visual dead zone: Skip to shop and direct commerce remain accessible throughout.
 
-## Qualities (locked)
+## Required deliverables
 
-The film should feel:
-
-- fashion / editorial  
-- playful  
-- surreal  
-- human  
-- irreverent  
-- visually distinctive  
-- physically real  
-
-Products should be **worn, carried, handled, moved, encountered**.
-
-Humour and oddness are welcome.
-
----
-
-## Hard nos (locked)
-
-Do not:
-
-- perfume-commercial seriousness  
-- excessive slow motion  
-- generic model posing  
-- generic studio product shots  
-- “aspirational luxury” copy  
-- overproduced CGI  
-- conventional luxury-fashion clichés  
-
-Also inherit site hard nos that apply to tone: neon, cyberpunk, AI-looking surrealism, glossy futurism.
-
----
-
-## ENTRY — film-module opening (NOT YET LOCKED)
-
-The film's first frame must be chosen after its actual placement in the homepage is decided. It may begin cleanly as a film/editorial module or use a deliberate visual relationship to the real images next to it.
-
-No camera push, object-fills-frame move or match cut is currently approved. The old options assumed a surreal entrance environment and are not applicable to the locked two-frame entrance. Test any later proposal against genuine footage, its surrounding modules, phone framing, reduced-motion and a direct route to the products. Do not design around a placeholder video or claim that a transition is complete before the source frames exist.
-
----
-
-## EXIT — film to product discovery (NOT YET LOCKED)
-
-Only if the final homepage layout places the film immediately before product discovery, design its end frame with the next real module. A direct product link or ordinary editorial end card may be more appropriate than a cinematic transition.
-
-Any film-to-commerce transition is a separate decision and must be built from approved footage and actual product assets; it is not part of the entrance runtime. No camera pull-back, surface transformation or matched frame is approved at this stage.
-
----
-
-## Assets still needed (human / production)
-
-| Need | Status | Owner action |
+| Asset | Requirement | Status |
 |---|---|---|
-| Real Collection campaign film (18–24s master) | **MISSING** | Commission shoot / edit or supply existing approved cut |
-| Film opening frame, composed for its approved homepage placement | **MISSING** | Design after placement and genuine footage are available |
-| Film end frame and adjacent module, if a transition is warranted | **MISSING** | Decide after the actual homepage sequence and cut exist |
-| Poster / poster frame for reduced-motion / skip path | **MISSING** | Still that preserves brand without autoplay |
-| Mobile crop / 9:16 or safe framing notes | **MISSING** | Same narrative, phone-first composition |
-| Sound policy | **LOCKED default: no audio on site** (existing art direction); film may be silent or muted-by-default — **confirm** | Decide mute / optional sound / captions |
-| Temporary Phase 2 scaffold | **NEEDS DECISION** | Approve or forbid placeholder while film is in production |
+| Campaign master | 18–24 sec, approved product/campaign footage | Missing |
+| 16:9 version | 1920×1080, H.264, keyframes suitable for scroll scrubbing, fast-start, target ≤6 MB | Missing |
+| 9:16 version | 1080×1920, separately framed for phone | Missing |
+| Exact first-frame still | Matched to the final hallway frame | Missing |
+| Exact last-frame still | Matched to product/shop handoff | Missing |
+| Poster | Used for reduced motion, slow connections and fallback | Missing |
+| Captions / sound decision | Silent by default; captions and optional sound behaviour approved | Pending |
 
-Until the campaign film exists, do not implement or enable film hooks/transitions merely to create a feeling of progress. Never ship a fake “AI film” or recycle the walkthrough MP4 as Act III.
+## Launch without the film
 
----
-
-## Acceptance (when Phase 2 claims film done)
-
-From master §23:
-
-- The film feels **native** to the website rather than inserted into it.  
-- Entry and exit do not read as a player chrome moment.  
-- Duration never blocks shopping.  
-- Visitor remembers the film as part of the journey.
+If the real film is not ready, the site must not pretend it is. Choose an approved static campaign entry or collapse the incomplete film destination while keeping the door/hall/shop path coherent and the shop fully accessible. Do not call a placeholder transition “seamless.”
