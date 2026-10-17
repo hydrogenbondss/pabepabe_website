@@ -1,10 +1,10 @@
 /**
- * "The Same Knob, Two Jobs" — a hard cut between a real door knob and the same
- * KNOB hardware on the bag, then the shop. No fade, morph, zoom or flash.
+ * Test harness for the superseded two-frame hard-cut candidate.
  *
- * Production: runs only when all four photo slots are filled AND both photos
- * for the current viewport have loaded. Otherwise the visitor lands in the
- * shop. Reduced motion always lands in the shop.
+ * The public entrance is the scroll-led spatial journey in journey.js. This
+ * module remains available only under ?knobcut=test* to exercise image preload,
+ * skip, failure and accessibility fallback behavior. It is not the production
+ * homepage experience.
  *
  * Test mode (?knobcut=test) swaps in labelled placeholder slates — not
  * photography — so the sequence can be exercised before the pair exists.
