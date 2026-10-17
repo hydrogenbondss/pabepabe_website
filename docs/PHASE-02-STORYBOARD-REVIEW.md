@@ -1,10 +1,10 @@
 # Phase 02 — Storyboard Review Notes (11 October 2026)
 
-**Status:** Text-based preliminary assessment only. The actual storyboard PDF, contact sheet and schematic were supplied through a private Google Drive folder that this review environment could not access. No claim is made that the six visual panels have been inspected.
+**Status:** Historical text-based review of the 11 October concept-development pass. The actual storyboard PDF, contact sheet and schematic were supplied through a private Google Drive folder that this review environment could not access; no claim is made that the six visual panels were inspected. On 15 October, the executable entrance direction was narrowed to a two-frame hard cut (400 ms door, cut, 600 ms bag-hardware, then shop; 1.5 seconds maximum), and the selected product remains KNOB Script Bag Long, Black + Canvas. This file preserves the reasoning record; its six-beat sequence is not current runtime authority.
 
-## Assessment of Grok Bot's report
+## Assessment at the time of the original storyboard report
 
-The six-beat structure is directionally sensible:
+The six-beat structure was a useful early concept-development outline, but it is superseded as an executable entrance sequence by the two-frame hard-cut ruling recorded above.
 1. Door as an independent still.
 2. Attention moves to the actual door hardware.
 3. A hard match cut to the recognizable KNOB hardware design in the real bag context.
@@ -51,8 +51,4 @@ The report says the files are in a private Drive and local workspace; they are n
 
 ## Gate
 
-Do not generate a final entrance image, spend paid credits, start motion tests, change application code or deploy until:
-1. The actual storyboard is directly inspectable and reviewed.
-2. The target variant is confirmed live/purchasable.
-3. The source-accurate hardware macro and matching door-hardware capture plan are approved.
-4. The door/setting composition has a clear visual identity independent of the transition.
+At the original review date, these were concept-stage gates. The implementation now exists as an unmerged PR candidate, and its safe shop-first fallback has automated test evidence. The remaining production gates are unchanged: verify current variant availability/price; directly inspect and approve the actual source-quality bag macro and door-hardware frame; verify the hardware model/finish; and approve the desktop and phone compositions. No final art or public deployment is approved by this historical review.
