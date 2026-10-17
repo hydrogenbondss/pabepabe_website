@@ -2,10 +2,11 @@
 
 **Status:** Canonical creative + product direction · current iteration  
 **Source:** Client / creative director master brief (sections 01–24)  
-**Specific entrance authority:** [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md) governs the current entrance narrative and storyboard/asset gate. The earlier night-sky and impossible-perspective architecture concepts are rejected; [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md) and the 10 October concept brief are historical redirects/records. 
+**Specific entrance authority:** [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md) governs the current entrance concept and asset gate. The earlier night-sky and impossible-perspective architecture concepts are rejected; [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md) and the 10 October concept brief are historical redirects/records.  
+**Locked entrance product:** KNOB Script Bag Long, Black + Canvas (Shopify variant ID `48863316902040`). The Long Mini images are comparison references only, not the chosen target.
 **Companions:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) · [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) · [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) · [FILM-TREATMENT.md](./FILM-TREATMENT.md) · [STAR-SYSTEM.md](./STAR-SYSTEM.md) · [VISUAL-SYSTEM.md](./VISUAL-SYSTEM.md) · [PHASE-ROADMAP.md](./PHASE-ROADMAP.md)
 
-> This document remains the source of truth for the overall brand, product, campaign, commerce and implementation standard. The current entrance background and concept-study gate are governed by [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md); do not execute historical night-sky or bag-derived architecture language.
+> This document remains the source of truth for the overall brand, product, campaign, commerce and implementation standard. The current entrance concept and asset-approval gate are governed by [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md); the current 1.5-second runtime, photo requirements and hardware blocker are recorded in [knob-cut/PHOTO-AUDIT-AND-SHOOT-BRIEF-2026-10-15.md](./knob-cut/PHOTO-AUDIT-AND-SHOOT-BRIEF-2026-10-15.md). The 10 October concept file is historical, not current authority.
 
 ## 01. THE OBJECTIVE
 
@@ -33,7 +34,9 @@ The central principle:
 
 The homepage is one continuous spatial narrative:
 
-**REAL DOOR + ACTUAL KNOB HARDWARE → SAME KNOB, TWO JOBS MATCH CUT → PRODUCT / CAMPAIGN EXPERIENCE → SHOP**
+**REAL DOOR + VERIFIED KNOB HARDWARE → ONE HARD CUT TO THE SELECTED BAG → SHOP**
+
+The campaign film remains a separate, later homepage deliverable; it is not a beat in the 1.5-second entrance.
 
 The story has to work in the visitor's head, not only in the scroll code. The opening is an ordinary door with the actual KNOB hardware design as its handle. A deliberate match cut reveals the same recognizable hardware design in its real bag context, giving one visual detail two functions. The sequence is based on source-accurate imagery, not an impossible room or an animated product morph.
 
