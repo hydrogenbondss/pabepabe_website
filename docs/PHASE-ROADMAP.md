@@ -2,7 +2,8 @@
 
 **Rule:** do not skip a gate because the code already exists. The code is a means to deliver the approved world, not a substitute for it.  
 **Audit record:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md)  
-**Entrance authority:** [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md)
+**Entrance authority:** [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md)  
+**Runtime authority:** [knob-cut/PHOTO-AUDIT-AND-SHOOT-BRIEF-2026-10-15.md](./knob-cut/PHOTO-AUDIT-AND-SHOOT-BRIEF-2026-10-15.md). PR #11's last executable code commit is `8d5c4e59`; CI run [38601266383](https://github.com/hydrogenbondss/pabepabe_website/actions/runs/38601266383) passed on that commit. The PR remains unmerged. The current implementation safely bypasses the entrance because approved production photos do not exist.
 
 ## PHASE 00 — Audit and journey lock
 
@@ -10,7 +11,7 @@
 
 ### Deliver
 - Current source-of-truth hierarchy and conflict register.
-- Normal door with verified KNOB hardware → same-knob context match cut → verified product/real campaign → shop sequence.
+- Current entrance runtime: ordinary door still (400 ms) → one hard cut to the same verified hardware design on the selected bag (600 ms) → shop. Maximum 1.5 seconds; no camera walk-in or campaign-film transition in this entrance.
 - Audit of current camera/state machine, asset checklist, product identity, commerce routes, motion/access paths and test coverage.
 - Branch lineage, CI/build status, production-domain dependencies and release risks.
 - Phase gates that distinguish creative approval from technical reachability.
@@ -30,15 +31,15 @@ No major visual implementation is part of Phase 00.
 **Purpose:** translate the new lead concept, The Same Knob, Two Jobs, into a source-accurate storyboard before final art or implementation.
 
 ### Deliver
-- Six-beat storyboard: door still → hardware focus → same-knob match cut → real full-product reveal → genuine campaign bridge if available → commerce.
+- Two-frame entrance composition and capture plan: door with genuine production KNOB hardware → close-up of that verified hardware design in its actual position on KNOB Script Bag Long, Black + Canvas → shop. The older six-beat/camera-push sequence is historical, not the current runtime.
 - A side-by-side visual route comparison retained in the creative direction document: typography-led (Wrong Manual), object/counterpart, and same-knob context match (lead).
 - Exact catalog SKU/variant check, actual hardware image audit, door-hardware capture brief, real product image availability, and campaign asset status.
-- Desktop/portrait composition plan, motion-off fallback, interaction purpose and direct-to-shop flow.
+- Separate desktop/portrait compositions for the two frames, reduced-motion/skip behavior, and the unconditional safe direct-to-shop fallback until all four approved image slots are populated.
 - A review pack with a simple storyboard schematic and explicit blockers.
 
 ### Acceptance
 - The opening still works with motion disabled and looks authored for PabePabe rather than generic luxury fashion.
-- The same recognizable hardware design can be matched between the real door and real bag without a morph or invented detail.
+- The selected SKU is KNOB Script Bag Long, Black + Canvas (variant ID `48863316902040`). Exact hardware identity is either verified from a source-quality macro or explicitly blocked; it must never be inferred from the 800 px store image.
 - Product SKU, hardware source and campaign assets are verified or clearly recorded as blocked.
 - The design does not rely on impossible-perspective architecture, night sky, floating objects or product-derived building geometry.
 - Human approval is recorded before final image production begins.
@@ -51,10 +52,10 @@ No paid image generation, motion build, homepage code changes, asset promotion o
 
 ### Deliver
 - Human-approved door/setting photograph and separately composed portrait composition.
-- Source-accurate KNOB hardware macro at 2048 px or more on the long edge; no enlargement of the provisional 98×98 crop.
+- Source-accurate macro of the selected Bag Long's production hardware at 2048 px or more on the long edge; no enlargement of the provisional 98×98 crop.
 - Matched door-handle and bag-hardware frames, with production-size WebP/AVIF derivatives.
 - Exact target KNOB product SKU/variant and source packshots/body images mapped to catalog truth.
-- Real campaign film (approximately 18–24 seconds) or an agreed production plan, plus first/last frames deliberately matched to the web sequence and shop.
+- A separate real 18–24 second campaign film or an approved production plan. This film is not a prerequisite for or transition inside the 1.5-second entrance; its later homepage placement and film-to-commerce treatment are a separate decision.
 - Asset manifest documenting source, crop, approval and intended use.
 
 ### Acceptance
@@ -64,27 +65,25 @@ No paid image generation, motion build, homepage code changes, asset promotion o
 - Campaign remains real human/editorial product work, not generated substitute footage.
 - If the necessary images/film are unavailable, stop at the gate instead of faking completion.
 
-## PHASE 03 — Build the complete homepage journey
+## PHASE 03 — Complete the hard-cut entrance and verify the storefront
 
-**Purpose:** adapt the working camera/state machine to the approved narrative and source assets.
+**Purpose:** finish the approved two-frame entrance only after production photography is available; do not rebuild it as a scroll-driven camera journey.
 
-### Build
-- Architectural door/threshold and continuous camera pass.
-- Source-accurate match cut from the real door's KNOB hardware to the same recognizable hardware design on the verified bag, then into real product/campaign content.
-- Reversible scroll progression into the real campaign, with designed entry and exit matches.
-- Campaign-to-shop landing, with a clear direct skip and returning-visitor bypass.
-- Separate mobile composition, reduced-motion/static fallback, keyboard/touch support.
-- Accurate beat labels, product names and asset mappings; remove misleading KNOB Mini references when they do not identify the target SKU.
+### Build / verify
+- Retain PR #11's bounded hard-cut implementation as the current candidate. It is not merged and is not enabled with empty production assets.
+- Supply the actual selected Bag Long macro and a real door photograph using the verified matching production hardware design, with independently art-directed phone and desktop crops.
+- Populate the four production slots only after human asset approval; until then keep the shop-first bypass.
+- Verify skip, preload cancellation, keyboard/touch interaction, reduced-motion, returning-visitor bypass, direct commerce routes and failure/time-out behavior.
+- Keep the campaign film separate. Do not reintroduce the old walk-in, flying-bag or film-transition beats into the entrance.
 
 ### Acceptance
-- Every beat is understandable at real scroll pace, and the context match uses genuine, source-accurate images rather than a morph.
-- Scrolling down advances; scrolling up reverses predictably where motion is used.
-- Skip, direct URLs, returning visitors, reduced-motion and no-JavaScript paths work.
-- The door-hardware / bag-hardware correspondence remains legible and the full product reveal uses a verified SKU and source imagery.
-- Unit and E2E coverage verifies behavior, while manual rendered-frame review verifies the art direction.
+- Both real stills read clearly at actual viewport size and their hardware identity is verified from source evidence.
+- The door-to-bag correspondence is legible without a morph, digital hardware transplant or invented product detail.
+- All visitors can reach the shop immediately; no blank cover or late entrance appears after failed preload or user interaction.
+- Current-head CI and manual screenshot review are recorded. Automated tests are not claimed as art-direction sign-off.
 - No placeholder or review image is labelled production-ready.
 
-Reuse the current implementation only where it passes these gates; do not preserve code solely because it is already written.
+The campaign film, its own entry/exit treatment, and any wider homepage storytelling remain separate deliverables with independent approval gates.
 
 ## PHASE 04 — Commerce, QA and launch
 
@@ -94,7 +93,7 @@ Reuse the current implementation only where it passes these gates; do not preser
 - Search, collection/series pages, PDPs, product options/variants, current price/availability, cart quantities/removal/persistence and Shopify checkout handoff.
 - Independent direct routes from search, social, emails and product links.
 - Curated notable product set (stars are a scarce signal, not decoration on every card).
-- Desktop/tablet/mobile screenshot review of the opening, each reveal, campaign transition, shop, collection, PDP and cart.
+- Desktop/tablet/mobile screenshot review of the safe shop bypass, approved two-frame entrance when available, shop, collection, PDP and cart. A real-iPhone/Safari and screen-reader check must be reported as unperformed until actually completed.
 - Accessibility, keyboard/touch, reduced-motion, performance, SEO/canonical links, broken-route and checkout smoke checks.
 - Passing project test suite, production build and E2E run; final branch/domain/deployment verification.
 
