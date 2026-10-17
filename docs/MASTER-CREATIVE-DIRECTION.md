@@ -597,7 +597,7 @@ Produce the restored journey's real source assets: the approved surreal-wall/cen
 
 Acceptance: every public plate is source-accurate and approved; the bag's hardware, silhouette, twin handles and material are faithful; the wall/corridor surrealism is authored and brand-specific; the film seam is based on real approved frames; the shop handoff works on desktop and separately composed phone screens.
 
-## PHASE 03 — ENABLE THE TWO-FRAME ENTRANCE AFTER APPROVAL
+## PHASE 03 — RESTORE THE SCROLL-LED SPATIAL JOURNEY
 
 Restore and refine the existing single-progress scroll journey in src/experience/journey.js. Remove the normal-visit rule that hides it; the hard-cut implementation in PR #11 is not the accepted user experience and must not be merged as the production entrance. Replace the current KNOB Mini flight object with the genuine PB14 Script Long Mini source, add purposeful PabePabe-specific hallway motifs, and align the camera/film entry/exit. The true campaign film must remain clearly pending until delivered; do not call the development slate “seamless.”
 
