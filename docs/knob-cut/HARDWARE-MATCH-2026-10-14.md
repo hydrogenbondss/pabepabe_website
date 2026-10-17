@@ -20,6 +20,8 @@
 ## Status: **UNRESOLVED**
 Both photos show the same kind of hardware. But at 800 px the Shopify photo is too small to confirm that it is the same part, and the keyhole slot in it looks differently rotated. That could just be the turn-lock in a different position. A real close-up, or the physical bag, is needed to confirm.
 
-> **Updated 15 Oct 2026 (Art Director):** the entrance bag is now the black croc KNOB Script Long Mini (photos filed under `knob-script-baguette-mini/croc-black`), not KNOB Script Bag Long Black + Canvas. Text below kept as history.
+## Product selection and hardware status
 
-**Decision for Jeffrey:** which bag appears in the second photo of the pair. Either the shoppable KNOB Script Bag Long in Black + Canvas, or the unreleased black KNOB Script Long Mini from IMG_3662. The Long Mini has no live, purchasable Shopify page.
+The selected entrance product is locked to **KNOB Script Bag Long, Black + Canvas** (Shopify variant ID `48863316902040`). The Long Mini image `IMG_3662` is a comparison reference only, not an alternate target.
+
+**Hardware identity remains UNRESOLVED.** The two 800 px images show a similar round silver turn-lock, but the selected Bag Long's lock is only about 30 px wide in its source image. The keyhole also appears differently rotated. Do not claim the hardware is the same production part until a high-resolution source or physical inspection verifies the model and finish.
