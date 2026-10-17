@@ -1,41 +1,32 @@
-> **Current entrance direction (2026-10-11):** The live creative direction is [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md). The former impossible-perspective studies are rejected. The ordinary door + KNOB hardware match-cut route requires a source-accurate hardware macro (≥2048px on long edge) and a matching door-handle view. The current 98×98 crop is not production-ready. No door/setting, product macro or campaign image is newly approved by this note.
+# Asset Approval — Spatial Journey
 
-# Asset approval
+**Current creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md).  
+**Status:** No final assets for the restored spatial journey are approved. Existing files may support technical blocking but must not be mistaken for approved campaign art.
 
-The journey is reachable. These production assets are not approved. Do not replace `public/assets/world/door-master.webp`, `public/assets/world/door-leaf.webp`, or `public/assets/cutouts/knob-hardware-hires.png` from the Runway review folder.
+## Current narrative assets
 
-Review plates live in git history at `7ce2b5d`. On this branch only `build/runway-image-review/REVIEW.md` and `build/runway-image-review/contact-sheet.webp` stay tracked. The large PNGs are gitignored with `build/` and must not be copied into `public/` or emitted into `dist/`.
+| Asset | Current source/status | Approval gate |
+|---|---|---|
+| Centered door in surreal wall | Existing door-master.webp wall plate and door-leaf.webp isolated leaf are prototype materials. Wall is not yet art-directed to the restored concept. | Approve full-door composition, wall anomaly, material/light and real hardware position. |
+| KNOB hardware | public/assets/cutouts/knob-hardware-hires.png is a provisional 98×98 crop. | Verify exact production part/finish against a source-quality macro of the PB14 Script Long Mini. No invented/transplanted details. |
+| Flight bag | PB14 reference folder references/pb14-products/knob-script-baguette-mini/croc-black/ includes IMG_3608.JPG and IMG_3608.png, both 800 px references. | Obtain full-resolution master/cutout and approve handle-as-wing motion without altering real bag construction. |
+| Hallway / PabePabe world | Existing architecture prototype is not yet the requested progressive world. | Approve a story-driven sequence from plausible space to curated surreal object/material relationships. |
+| Campaign film | src/data/film.js marks real campaign as pending; the dev plate is a test fixture only. | Approve real campaign master plus first/last frames designed for hallway entry and shop exit. |
+| Mobile / reduced motion | Existing QA screens are browser simulations. | Approve separately composed portrait journey and purposeful reduced-motion/static experience; test real device later. |
+| Try-on 3D assets | No try-on pilot assets approved. | Source a current shoppable bag with dimensions and true-to-scale model/capture inputs. |
 
-Film status stays `pending`. Do not point the film slot at `docs/v5-journey.mp4`.
+## File discipline
 
-## Checklist
+- Keep the large review candidates in the gitignored build/runway-image-review/ directory out of public/ and dist/.
+- Preserve the current PB14 references unaltered. Crops/resizes for blocking must be labelled as derivatives and must never be promoted to final masters.
+- Do not use generated imagery to invent the product, hardware or campaign. Generated storyboard frames are concept explorations only.
+- Maintain an asset manifest with exact source path, dimensions measured, source/owner, variant or product identity, consent/licensing, target use, and approved/rejected/pending state.
+- Production assets require explicit human approval. CI passing does not approve images.
 
-- [ ] door master approved by human
-- [ ] leaf derived from same camera/geometry
-- [ ] fixed jamb matches master camera
-- [ ] hardware source-accurate macro supplied
-- [ ] mobile crop approved
-- [ ] hallway plate approved
-- [ ] match plate contains no invented product
-- [ ] production WebP/AVIF derivatives generated
-- [ ] desktop and mobile screenshots reviewed
+## Current rejected / historical plates
 
-## Decided review verdicts
+The old impossible-perspective A–D studies and their variants remain closed as execution routes. The specific old hallway-02 nested/bright-left plates and old match/commerce plates with invented bags or people remain rejected. This does not mean surrealism, an uncanny wall, or the progressive hallway concept is rejected; the current brief explicitly requires those elements through a new, coherent execution.
 
-These are not approvals.
+## Explicit gate before release
 
-- door-master-candidate-01: reference direction only, not approved for production. Conventional, slightly plastic.
-- door-leaf-candidate-02: correct extraction type, edge fringe must be fixed before any production use. Not approved.
-- door-leaf-candidate-01: rejected, different door.
-- both jambs: rejected, camera does not match.
-- hallway-candidate-02: plate reference only, not approved. Bright left slit competes with the product path.
-- hallway-candidate-01: rejected. Infinite nested portal.
-- both match plates: rejected (invented bag / person).
-- commerce-bridge-candidate-01: empty compositing test only, diagonal wedge is not the final bridge.
-- commerce-bridge-candidate-02: rejected. Invented bag.
-
-## Hardware
-
-`hardwareProvisional` stays true while `knob-hardware-hires.png` is the 98×98 source crop. A source-accurate clasp macro of at least 2048 px on the long edge is an external dependency. Product photography in this repo does not contain that crop.
-
-The gate for replacing provisional threshold plates is not passed.
+The door/wall, PB14 Script Long Mini flight asset, hallway environment, real campaign film and all relevant desktop/mobile variants must be reviewed in context. The hardware model/finish and new product's public-use timing must be confirmed. No public asset activation, release merge or production deployment is approved by this checklist.
