@@ -24,27 +24,38 @@ async function noBannedEntranceCopy(page) {
   await expect(page.getByText(/scroll to enter/i)).toHaveCount(0);
 }
 
-test.describe('production: photo pair missing', () => {
-  test('desktop bypasses straight to the shop', async ({ page }) => {
+test.describe('production: restored spatial journey', () => {
+  test('desktop starts at the door and scroll reveals the object-world', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('html')).toHaveAttribute('data-knob-cut-reason', 'bypass');
-    await expectShop(page);
+    const journey = page.locator('[data-journey]');
+    await expect(journey).toHaveAttribute('data-act', 'door');
+    await expect(journey).toBeVisible();
+    await expect(page.locator('[data-door]')).toBeVisible();
+    await expect(page.locator('[data-match-cut]')).toBeHidden();
+    await expect(page.locator('[data-flight-cutout]')).toHaveAttribute('src', /IMG_3608|assets\/IMG_/);
+    const segments = await page.evaluate(() => window.__journey.segments);
+    expect(segments.door).toBeTruthy();
+    expect(segments.world).toBeTruthy();
+    expect(segments.flight).toBeTruthy();
+    await page.evaluate(p => window.__journey.scrollToProgress(p), segments.door[1] + 0.02);
+    await expect(journey).toHaveAttribute('data-act', 'world');
+    await expect(page.locator('.hall')).toBeVisible();
+    await expect(page.locator('[data-objects] .obj')).toHaveCount(5);
     await noBannedEntranceCopy(page);
-    await shot(page, 'desktop-1440-production-bypass');
+    await shot(page, 'desktop-1440-restored-world');
   });
 
   test.describe('phone', () => {
     test.use(PHONE);
-    test('390x844 bypasses to the shop with the 52px header bar and no overflow', async ({ page }) => {
+    test('390x844 starts with centered door and no horizontal overflow', async ({ page }) => {
       await page.goto('/');
-      await expect(page.locator('html')).toHaveAttribute('data-knob-cut-reason', 'bypass');
-      await expectShop(page);
-      /* 52px bar (+1px rule, unchanged from the base branch) */
+      await expect(page.locator('[data-journey]')).toHaveAttribute('data-act', 'door');
+      await expect(page.locator('[data-door]')).toBeVisible();
       const h = await page.locator('[data-header] .header__bar').evaluate(e => e.getBoundingClientRect().height);
       expect(Math.round(h)).toBe(52);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       expect(overflow).toBeLessThanOrEqual(1);
-      await shot(page, 'phone-390-production-bypass');
+      await shot(page, 'phone-390-restored-door');
     });
   });
 });
