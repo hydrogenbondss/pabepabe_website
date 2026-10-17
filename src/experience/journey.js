@@ -11,7 +11,7 @@ import { DOOR, COMPOSITIONS, DAMPING, JOURNEY_SEEN_KEY, BEAT_ORDER, OBJECTS, FOG
 import { FilmSlot } from './film-slot.js';
 import { doorStateAt, hardwareOpacity, leafTurnDegrees } from './unified-door.js';
 import { setHeaderOver } from '../app/header.js';
-import { orbitMarkup, stepOrbit } from '../components/star.js';
+import { orbitMarkup } from '../components/star.js';
 import SCRIPT_LONG_MINI_BLOCKING from '../../references/pb14-products/knob-script-baguette-mini/croc-black/IMG_3608.png';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -643,7 +643,7 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
       o.node.style.zIndex = depthIndex(dz);
       o.node.style.opacity = alpha.toFixed(3);
       if (o.label) o.label.style.opacity = bell(dz, 1.5, 1.1, 0.75, 0.5).toFixed(3);
-      if (o.orbit) stepOrbit(o.orbit, t, dt);
+      /* Orbit elements, when added to a composition, use the shared star controller. */
     }
 
     for (const ti of titles) {
