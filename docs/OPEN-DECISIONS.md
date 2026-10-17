@@ -2,6 +2,8 @@
 
 Items below are not approvals. The phase roadmap determines when each decision must be settled.
 
+**Composition issue recorded 17 Oct 2026:** the master creative direction's architectural-threshold opening and the later same-scale hardware-macro brief are in tension under the shortened two-still runtime. The fitting must be physically at normal handle height near the latch edge, never centred on the whole door leaf. Art-director recommendation: a tight but contextual latch-side detail, keeping door-edge/jamb cues, matched to the selected bag's lock close-up. This reconciles readability and visual matching, but the exact composition has **not** been confirmed as final client-approved artwork. Keep all four slots empty until that approval is recorded.
+
 ## Creative / production
 
 1. **Entrance concept and product** — The Same Knob, Two Jobs is the selected two-frame concept; runtime is door hold 400 ms → one hard cut → bag-hardware hold 600 ms → shop (1.5 s maximum). The selected product is **KNOB Script Bag Long, Black + Canvas**, Shopify variant ID `48863316902040`. The black croc KNOB Script Long Mini is reference material only and is not an approved substitute. No production image is yet approved.
