@@ -1,37 +1,31 @@
-# PabePabe website
+# PabePabe Website — Current Working Order
 
-## Current working order
+## Canonical direction
 
-1. [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) — repo baseline, conflicts and release risks.
-2. [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md) — current entrance idea, Readymag research, storyboard and source-asset gates.
-3. [GROK-PHASE-02-SAME-KNOB-TWO-JOBS.md](./GROK-PHASE-02-SAME-KNOB-TWO-JOBS.md) — retained storyboard/source-audit brief (the filename is historical; it is not a requirement to use another agent).
-4. [PHASE-02-STORYBOARD-REVIEW.md](./PHASE-02-STORYBOARD-REVIEW.md) — historical review record, current product selection and remaining source/asset blockers.
-5. [PHASE-01-CONCEPT-REVIEW.md](./PHASE-01-CONCEPT-REVIEW.md) — concept approval gate and source accuracy.
-6. [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md) — overall brand, product, campaign and commerce rules.
-7. [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) — current hard-cut entrance runtime, asset gate and access rules.
-8. [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) and [PHASE-ROADMAP.md](./PHASE-ROADMAP.md) — phase gates and acceptance criteria.
-9. [ASSET-APPROVAL.md](./ASSET-APPROVAL.md) and [OPEN-DECISIONS.md](./OPEN-DECISIONS.md) — approved/rejected assets and external dependencies.
+1. [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) — current spatial journey and visual rules: centered door in surreal wall → scroll threshold → Script Long Mini flight → PabePabe hallway → campaign → shop.
+2. [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md) — brand, product, campaign, commerce and implementation standards.
+3. [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) — scroll beat sequence, access rules and source-accuracy gates.
+4. [PHASE-ROADMAP.md](./PHASE-ROADMAP.md) — implementation and production acceptance gates.
+5. [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) and [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) — audit and creative-lock state.
+6. [PHASE-01-CONCEPT-REVIEW.md](./PHASE-01-CONCEPT-REVIEW.md) and [PHASE-02-STORYBOARD-REVIEW.md](./PHASE-02-STORYBOARD-REVIEW.md) — storyboard and source-accuracy requirements.
+7. [knob-cut/PHOTO-AUDIT-AND-SHOOT-BRIEF-2026-10-15.md](./knob-cut/PHOTO-AUDIT-AND-SHOOT-BRIEF-2026-10-15.md) — rewritten source/shot requirements for the full scroll journey.
+8. [COMMERCE-EXPERIENCES-2026-10-18.md](./COMMERCE-EXPERIENCES-2026-10-18.md) — product-page try-on and membership proposals.
+9. [OPEN-DECISIONS.md](./OPEN-DECISIONS.md) — source, availability, production and integration dependencies.
+10. [ASSET-APPROVAL.md](./ASSET-APPROVAL.md) — approval status for real source assets.
 
-## Current entrance direction
+## Current creative sequence
 
-**ORDINARY DOOR + VERIFIED KNOB PRODUCTION HARDWARE (400 ms) → ONE HARD CUT TO THE SELECTED BAG'S MATCHING HARDWARE (600 ms) → SHOP; MAXIMUM 1.5 SECONDS**
+**Centered door in a surreal wall → scroll through the threshold → unreleased PB14 KNOB Script Long Mini in flight, two handles as wings → hallway becomes increasingly PabePabe-esque → seamless entry to the real campaign film → shop.**
 
-The selected product is **KNOB Script Bag Long, Black + Canvas** (Shopify variant ID `48863316902040`). The entrance is one deliberate cut between real source images—not a scroll-driven camera journey, a morph or a product transformation. Campaign film is a separate homepage deliverable, not the next beat of this 1.5-second intro.
+The former hard-cut-only interpretation is superseded. It was an assistant-authored narrowing, not a change requested by the creator. PR #11 contains that hard-cut-only implementation and must not be merged as the production entrance.
 
-The architectural-perspective family A–D and the final grey C test failed and is closed. Those studies are historical rejected experiments, not production candidates. The entrance runtime and selected product are locked, but the exact hardware identity and approved production photographs are still blocked. The site therefore bypasses the entrance and lands on the shop. No final entrance artwork is approved.
+## Current asset truth
 
-## Production implementation references
+The PB14 Script Long Mini source images are 800 px references; the full-resolution master and precise hardware verification are still needed. The real campaign film is not yet available as an approved asset. Generated storyboard imagery is exploratory only, not product photography or campaign footage.
 
-- [PRODUCTION-ARCHITECTURE.md](./PRODUCTION-ARCHITECTURE.md) — stack, data, journey, deploy and tests.
-- [FILM-TREATMENT.md](./FILM-TREATMENT.md) and [FILM-INTEGRATION.md](./FILM-INTEGRATION.md) — real campaign and transition requirements.
-- [STAR-SYSTEM.md](./STAR-SYSTEM.md) — curated star merchandising rules.
-- [VISUAL-SYSTEM.md](./VISUAL-SYSTEM.md) — typography, palette tokens, graphic language and commerce tone.
+## Archived records
 
-## Historical and superseded material
-
-- [ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md](./ENTRANCE-CONCEPT-DEVELOPMENT-2026-10-10.md): rejected impossible-perspective concept family, retained for history only.
-- [GROK-PHASE-01-STATIC-CONCEPT-PROMPT.md](./GROK-PHASE-01-STATIC-CONCEPT-PROMPT.md): superseded execution prompt.
-- [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md): redirect to the current creative brief.
-- [ART-DIRECTION.md](./ART-DIRECTION.md): contains rejected night-sky directions; banner at top governs its historical status.
-
-The v5 journey MP4 is a website walkthrough, not the campaign film. Unapproved review plates are not production assets.
+- [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md) — archived redirect, not current authority.
+- [GROK-PHASE-02-SAME-KNOB-TWO-JOBS.md](./GROK-PHASE-02-SAME-KNOB-TWO-JOBS.md) — legacy filename/redirect only.
+- [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md) — surrealism principles are active again; exact previous perspective-junction tests are not the target.
+- [knob-cut/FRAME-ALIGNMENT-BOARD.svg](./knob-cut/FRAME-ALIGNMENT-BOARD.svg) — archived two-frame framing exercise, not the current journey storyboard.
