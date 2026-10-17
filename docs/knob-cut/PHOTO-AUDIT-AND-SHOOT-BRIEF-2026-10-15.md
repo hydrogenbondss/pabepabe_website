@@ -6,6 +6,8 @@ Entrance product: KNOB Script Bag Long, Black + Canvas. The 14 Oct 2026 Shopify 
 Shop only (not the entrance): Flute Boston Croc, black (`references/pb14-products/flute-boston/black/`). Its hardware is the flute bar, not KNOB. **Not on Shopify yet.**
 Concept: an ordinary, upright door with genuine verified KNOB production hardware, a 400 ms hold, one hard cut, the same verified hardware design on the actual selected bag held 600 ms, then shop (1.5 s maximum). All four photo slots stay empty until real images are approved.
 
+**Visual capture aid:** [Frame-alignment board](./FRAME-ALIGNMENT-BOARD.svg) — technical schematic only, not a product rendering, reference photograph or approved launch asset. It shows the four separate outputs and centered hardware target. Use it to coordinate framing; the actual selected product and matching door hardware must still be photographed and verified.
+
 **Hard rule:** the door must use a genuine production hardware unit whose model and finish have been verified against the selected Bag Long. Match the photographed hardware through real camera position, scale and light; do not digitally transplant, redraw or fabricate it. The two shots must show the same hardware design, but do not claim they show the same individual physical unit unless that is true.
 
 ## 1. Does a genuine matched photo pair exist? No.
