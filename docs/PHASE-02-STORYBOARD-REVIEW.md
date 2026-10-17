@@ -30,11 +30,9 @@ Outstanding concerns:
 
 ## Working product decision
 
-> **Updated 15 Oct 2026 (Art Director):** the entrance bag is now the black croc KNOB Script Long Mini (photos filed under `knob-script-baguette-mini/croc-black`), not KNOB Script Bag Long Black + Canvas. Text below kept as history.
+**KNOB Script Bag Long — Black + Canvas** is the locked product/colorway for the entrance.
 
-**KNOB Script Bag Long — Black + Canvas** is the recommended working product/colorway for the storyboard.
-
-Reason: it is a product listed in the current public shop, unlike the reported unavailable “KNOB Script Long Mini”; the Black + Canvas colour contrast should preserve readability of the full bag in the reveal. This is a creative selection, not an inventory lock. Verify the exact Shopify variant, title, current price, availability and approved source image before publication.
+Reason: it is the identified shoppable catalog product (Shopify product ID `9071191228568`, variant ID `48863316902040`), and the Black + Canvas contrast should keep the full bag legible in the reveal. The repository's 14 Oct 2026 read reported HK$2,500 and `available: true`, but current stock/price must be rechecked before publication. The 800 × 800 source images do not support the required hardware macro; approved high-resolution imagery and verification of the exact lock remain blockers.
 
 Official product page: https://pabepabeofficial.com/products/knob-script-bag-long
 
