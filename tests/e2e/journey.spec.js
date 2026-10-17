@@ -236,17 +236,20 @@ test.describe('unified door', () => {
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  test('normal visit lands on the shop at the top, usable (no static journey block)', async ({ page }) => {
+  test('normal visit presents the static door and a clear route to shop', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('html')).toHaveAttribute('data-knob-cut-reason', 'reduced-motion');
-    await expect(page.locator('[data-journey]')).toBeHidden();
+    await expect(page.locator('html')).toHaveClass(/reduce-motion/);
+    await expect(page.locator('[data-journey]')).toBeVisible();
+    await expect(page.locator('[data-door-master]')).toBeVisible();
+    await expect(page.locator('[data-match-cut]')).toBeHidden();
     expect(await page.evaluate(() => Math.round(scrollY))).toBe(0);
-    const shopTop = await page.evaluate(() => Math.round(document.getElementById('shop').getBoundingClientRect().top));
-    expect(shopTop).toBeLessThan(page.viewportSize().height / 2);
-    await expect(page.locator('[data-home-new] .card').first()).toBeVisible();
+    const skip = page.getByRole('link', { name: 'Skip to the shop' });
+    await expect(skip).toBeVisible();
+    await skip.click();
+    await expect(page.locator('[data-home-new] .card').first()).toBeInViewport();
   });
 
-  /* The old static journey now only renders on the QA path (?journey=1). */
+  /* The reduced-motion version remains a static door with a usable direct-to-shop action. */
   test('renders a static journey with a user-started film (?journey=1)', async ({ page }) => {
     await page.goto('/?journey=1');
     await expect(page.locator('html')).toHaveClass(/journey-static/);
