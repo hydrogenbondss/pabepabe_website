@@ -7,10 +7,12 @@
  * No section fades: the viewer travels. The dream world is empty architecture;
  * the one wrongness is the fold onto the campaign scaffold.
  */
-import { DOOR, COMPOSITIONS, DAMPING, JOURNEY_SEEN_KEY, BEAT_ORDER } from './config.js';
+import { DOOR, COMPOSITIONS, DAMPING, JOURNEY_SEEN_KEY, BEAT_ORDER, OBJECTS, FOG } from './config.js';
 import { FilmSlot } from './film-slot.js';
 import { doorStateAt, hardwareOpacity, leafTurnDegrees } from './unified-door.js';
 import { setHeaderOver } from '../app/header.js';
+import { orbitMarkup, stepOrbit } from '../components/star.js';
+import SCRIPT_LONG_MINI_BLOCKING from '../../references/pb14-products/knob-script-baguette-mini/croc-black/IMG_3608.png';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -18,6 +20,8 @@ const smooth = t => t * t * (3 - 2 * t);
 const inOut = t => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const range = (t, a, b) => clamp((t - a) / (b - a));
 const bell = (v, a, b, c, d) => smooth(range(v, a, b)) * (1 - smooth(range(v, c, d)));
+const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pabe-star"/></svg>';
+const depthIndex = z => Math.round(1000 - z * 100);
 
 /* Door camera. td 0→1 maps onto depth, ending just past the door plane (z = 1).
    Immediate slope (first scroll moves), a hesitation, then a rush through. */
@@ -90,6 +94,8 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
     film: $('[data-film]'),
     filmFrame: $('[data-film-frame]'),
   };
+  el.knobMini.src = SCRIPT_LONG_MINI_BLOCKING;
+  el.knobMini.alt = '';
   el.shade = document.createElement('div');
   el.shade.className = 'scene__shade';
   el.shade.dataset.shade = '';
@@ -124,8 +130,36 @@ export function initJourney({ root, film: filmConfig, product, onShop }) {
   function buildWorld() {
     el.objects.replaceChildren();
     el.stars.replaceChildren();
-    objects = [];
-    titles = [];
+    objects = comp.objects.map((o, i) => {
+      const def = OBJECTS[o.key];
+      if (!def) return null;
+      const fig = document.createElement('figure');
+      fig.className = 'obj obj--world';
+      fig.dataset.objectKey = o.key;
+      const h = o.size * vh;
+      const w = (h * def.w) / def.h;
+      fig.style.width = `${w}px`;
+      fig.style.height = `${h}px`;
+      fig.innerHTML = `<img src="${def.src}" alt="" width="${def.w}" height="${def.h}" decoding="async">`
+        + (o.orbit ? orbitMarkup(`world-${o.key}`, { variant: 'world' }) : '')
+        + (o.ring ? '<span class="obj__ring"></span>' : '');
+      el.objects.append(fig);
+      return { ...o, def, node: fig, orbit: fig.querySelector('[data-orbit]'), label: fig.querySelector('.obj__label'), ring: fig.querySelector('.obj__ring'), w, h, seed: i * 1.7, fog: FOG };
+    }).filter(Boolean);
+    stars = comp.stars.map(([x, y, z, size]) => {
+      const node = document.createElement('span');
+      node.className = 'wstar';
+      node.innerHTML = STAR_SVG;
+      el.stars.append(node);
+      return { x, y, z, size, node };
+    });
+    titles = comp.titles.map(t => {
+      const node = document.createElement('div');
+      node.className = `wtitle wtitle--${t.kind}`;
+      node.textContent = t.text || '';
+      el.objects.append(node);
+      return { ...t, node };
+    });
     arch = null;
     plate?.node.remove();
     plate?.behind.remove();
