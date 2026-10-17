@@ -11,7 +11,7 @@
 
 The full sequence is capped at **1.5 seconds**. It does not scroll through a camera journey, fly a bag into frame, morph the hardware, or transition into the campaign film. The intro resolves to the shop.
 
-The selected product is **KNOB Script Bag Long, Black + Canvas**, Shopify product ID `9071191228568`, variant ID `48863316902040`. The repository's 14 Oct 2026 catalog read reported HK$2,500 and `available: true`; recheck current stock and price before launch. This selection must not be silently replaced by the unreleased black croc KNOB Script Long Mini.
+The selected product is **KNOB Script Bag Long, Black + Canvas**, Shopify product ID `9071191228568`, variant ID `48863316902040`. The 14 Oct 2026 catalog read reported HK$2,500 and `available: true`; a 17 Oct public PDP check still showed HK$2,500 and “Add to cart” but also a pre-order notice dated for delivery after 20 June 2026. Current variant-level purchasability is **UNRESOLVED** until verified directly. This selection must not be silently replaced by the unreleased black croc KNOB Script Long Mini.
 
 | Frame | Job | Production requirement |
 |---|---|---|
