@@ -60,33 +60,34 @@ It ties the impossible action to PabePabe's real product language: the official 
 
 **Current judgement:** Strongest first test only because the KNOB can be the cause of the contradiction. This is not yet demonstrated. If the source-true fitting cannot be made legible and causal in the still, A fails and should not advance.
 
-## Hypothesis B — The Room Has Script Capacity
+## Hypothesis B — The Doorway Doesn't Measure the Room
 
 **Product-led challenger.**
 
 ### One impossible rule
 
-A normal-sized door opens onto a room whose usable interior space exceeds what its exterior footprint could contain. Its capacity seems to change without the outer architecture growing.
+The exterior of the doorway gives one clear, fixed measure. Once it opens, the room's interior dimension visibly exceeds that measure while the exterior frame remains unchanged. This is an expansion along one explicit axis—not a general deep room, an accordion wall or an arbitrary warped perspective.
 
 ### Product connection
 
-The idea comes from the actual Script Small and Large bags' documented expandable capacity. The room borrows that functional principle at architectural scale; do not copy the bags' form, make a giant handbag or invent a pleating/gusset detail without inspecting the actual product construction.
+The official Script Small page lists a length of 33 cm expanding to 47 cm when fully opened; the Script Large lists 41 cm expanding to 56 cm. The product's own expandable design is the source for the idea. This is specifically a change in listed length—not evidence that every dimension or volume expands, and not a licence to copy the bags' construction literally into architecture. Sources: [Script Small](https://pabepabeofficial.com/products/knob-script-bag-small) · [Script Large](https://pabepabeofficial.com/products/knob-script-large).
 
 ### Art Deco contribution
 
-Precise spatial measurements and repeated architectural intervals make the mismatch legible. One continuous reference line, edge or measured frame should show that the exterior stays fixed while interior depth/width becomes impossible. The framing should be disciplined, not a stack of generic portals.
+Use precise measurement logic: one strong reference line, a controlled interval and restrained geometric framing establish the exterior measure. The impossible interior extension should make that fixed reference visibly wrong. Do not use rulers, numbers or labels as explanatory UI; the composition should communicate through geometry and perspective alone.
 
 ### Scroll story
 
-The first view gives the viewer enough evidence of a small exterior footprint. As the door opens, the interior resolves at a materially impossible scale while the door, jamb and camera axis remain consistent. The camera crosses the threshold into the room where fruit weather is contained.
+The first view establishes a fixed door and the space available around it. As the door opens, the room extends farther along one axis than the exterior architecture could contain; the jamb, door thickness, light and camera remain continuous. The camera crosses into the disproportioned space, where the fruit-weather scene is contained.
 
 ### Risks / rejection criteria
 
-- “Bigger on the inside” is familiar fantasy shorthand. A generic deep room or TARDIS-like reveal is not enough.
-- Do not solve the premise with page fins, accordion walls, a giant bag or arbitrary warped architecture.
-- It fails if the product connection can only be explained verbally and cannot be seen in the composition.
+- This can easily become generic 'bigger on the inside' fantasy architecture. If the image resembles a familiar magic room / TARDIS reveal, reject it.
+- The expansion must have a visible reference that stays fixed while the interior dimension disagrees. A deep perspective shot alone does not count.
+- Do not use literal accordion walls, page fins, a giant handbag or a 1:1 architectural recreation of the bag's mechanism.
+- It fails if the documented length expansion is merely a verbal inspiration and no viewer can perceive the relation in the frame.
 
-**Current judgement:** Strongest direct link to the Script family's documented function, but more cliché-prone than A. Advance only if the spatial mismatch has a visually distinctive mechanism grounded in the actual expansion feature.
+**Current judgement:** Stronger product-function link than a generic doorway, but more familiar as a fantasy trope. Keep as a challenger, not the default fallback. Advance only if the fixed exterior measure and impossible interior extension read immediately without copy.
 
 ## Hypothesis C — The Script Calls the Weather
 
@@ -118,7 +119,7 @@ The closed-door still hints at the written cue; the door opens and the cue's eve
 
 ## Comparison
 
-| Test | A — KNOB Turns the Shadow | B — Room Has Script Capacity | C — Script Calls the Weather |
+| Test | A — KNOB Turns the Shadow | B — Doorway Doesn't Measure the Room | C — Script Calls the Weather |
 |---|---|---|---|
 | Immediate contradiction | Strong if shadow/KNOB cause is legible | Medium–strong if exterior/interior size mismatch reads | Medium; risks requiring copy |
 | PabePabe specificity | KNOB hardware + opening state | Script expandability | Script bags + writing/performance |
