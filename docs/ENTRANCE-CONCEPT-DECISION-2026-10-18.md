@@ -90,9 +90,13 @@ Do not attempt to fix a weak still by animating it.
 
 **Candidate image model:** Nano Banana 2 (Higgsfield model catalogue supports 16:9 and image references). Stage 1 output target: one 2K still, one result only. Use the KNOB Mini photo as an image reference to guide the hardware. This model choice is a candidate, not a guarantee of source-faithful hardware.
 
+**Public price reference:** Higgsfield's published guide lists Nano Banana 2 at 2 credits (about US$0.10) for a 1K/2K image outside an active unlimited window. Plan limits and current account pricing may differ ([Higgsfield pricing guide, 21 September 2026](https://higgsfield.ai/blog/unlimited-nano-banana-2-plans)). This is not a live in-account quote; check the actual price/allowance before submission.
+
 ### Stage 2: separate future five-second video brief
 
 Only if the still is approved: test one 5-second, 720p, 16:9 Seedance 2.5 image-to-video clip, silent, with the door staying closed. Use a slow 2–3% camera push-in and minimal parallax from the physical depth. Do not animate the fold, open the door, add props or change the KNOB in the first test. Reject any movement that mutates the architecture, creeps the wood grain or changes the fitting.
+
+**Public price reference:** Higgsfield's Seedance 2.5 image-to-video playground currently lists roughly US$0.4622 per second for a 16:9, 720p clip before discounts, or about US$2.31 for five seconds; 480p is listed at roughly US$0.2056 per second, or about US$1.03 for five seconds. Actual account pricing, plan allowances and billing route may differ. Obtain a fresh in-account quote before submission ([official Seedance 2.5 pricing](https://open.higgsfield.ai/models/bytedance/seedance-2.5/image-to-video/playground)).
 
 Public price references are not an account quote. At the actual Higgsfield stage, check the creator's in-account price and allowance; show the exact model, reference image, prompt, output settings, live quote and risks. Do not combine the still and video into one paid run.
 
