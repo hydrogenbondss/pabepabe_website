@@ -38,11 +38,11 @@ This should read as an ambitious, handcrafted fashion set—not a luxury home, n
 
 ## Door and hardware — geometry correction
 
-The earlier entrance sheet proposed placing the knob 60–65% down from the top of the door. That was too low for a standard door and is corrected here.
+The earlier entrance sheet used a fixed percentage for handle height; that was false precision. The production set must be laid out from the finished floor and the real door dimensions, not an arbitrary crop percentage.
 
 - Use the real silver KNOB-style hardware from the approved bag source, not a generic door lever or a larger decorative substitute.
-- Mount it at normal human handle height. As a first layout reference, centre the fitting about 46–52% down from the top of the door leaf, then confirm against real door construction and the actual fitting. Do not use the percentage as a substitute for physical measurement.
-- Place it close to the right-hand latch edge, approximately 7–9% of the door-leaf width inward from that edge as a starting guide.
+- Mount it at normal human handle height, slightly below the physical door’s vertical midpoint. A common residential reference is about 36 inches / 914 mm from the finished floor to the centre of the knob, but this is a convention rather than a universal rule; use the chosen door’s actual dimensions and local set construction as the authority. [Reference: door-hardware height guidance](https://www.thisoldhouse.com/home-safety/how-to-install-a-lockset).
+- Place it close to the right-hand latch edge. Use the actual hardware backset / mounting requirements; about 2⅜–2¾ inches from the edge is common for conventional locksets, but the real fitting and set design must determine the final position.
 - “Middle-right” describes the knob's place on the physical door. It must not be centred on the door panel, and the full door—not the knob—is centred in the viewport.
 - Hardware identity, finish, orientation, scale and mounting remain unverified until a sharp real-product source is inspected. No final macro may be drawn, transplanted or generated.
 
