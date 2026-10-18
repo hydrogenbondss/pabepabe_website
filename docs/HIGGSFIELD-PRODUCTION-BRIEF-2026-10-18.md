@@ -1,9 +1,9 @@
 # Historical Higgsfield Production Notes — Original Five-Scene PabePabe Draft (Superseded)
 
 **Date:** 18 October 2026  
-**Status:** Historical production research only. Its original five-scene allocation and early entrance assumptions are superseded. The generated entrance proof was not approved as hero art. The night-storm / reverse-fruit entrance proposal described in later notes is also withdrawn; the current conditional study is [An Umbrella Catches a Cloud](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.svg), documented with [rationale and rejection tests](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.md). Do not use this historical brief's entrance prompt or old campaign assignments for a new generation. No new image or video generation is authorised.
+**Status:** Historical production research only. Its original five-scene allocation and early entrance assumptions are superseded. The generated entrance proof was not approved as hero art. The night-storm / reverse-fruit entrance proposal described in later notes is also withdrawn; the current conditional study is [An Umbrella Catches a Cloud](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-V02-2026-10-18.svg), documented with [rationale and rejection tests](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-V02-2026-10-18.md). Do not use this historical brief's entrance prompt or old campaign assignments for a new generation. No new image or video generation is authorised.
 
-**Current creative authority:** [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) · [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) · [Evergreen KNOB Campaign Review](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) · [Umbrella–Cloud Composition Study](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.md)
+**Current creative authority:** [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) · [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) · [Evergreen KNOB Campaign Review](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) · [Umbrella–Cloud Composition Study](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-V02-2026-10-18.md)
 
 ## 1. Decision and workflow
 
