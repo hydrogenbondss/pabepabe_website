@@ -34,7 +34,7 @@ The V&A's account of Tim Walker's set-design collaboration with Shona Heath give
 ### Rules for this exploration
 
 1. **Let dream logic lead.** A cloud can have weight; weather can occupy an impossible place; an everyday object may behave like a celestial body. We do not have to rationalise the entire world.
-2. **One dominant contradiction, not a diagram.** The viewer should notice the impossible relationship intuitively; we do not have to explain a mechanism, hinge, seam or architectural construction.
+2. **Dream logic, not a diagram.** Let the image be irrational; it does not owe the viewer a physical explanation. A few incongruous elements can coexist if their atmosphere, scale, lighting or placement make a memorable dream-image. Do not turn them into a checklist or a random prop collage.
 3. **The door stays anchored.** It is a functional threshold in the scene, not a door sticker floating on a background sky.
 4. **Do not derive the wall/sky's shape from the bag.** No forced flap, pocket, strap, closure, giant bag or other product silhouette in the environment.
 5. **Avoid generic “AI surrealism.”** A dark sky plus random floating objects, a moon, stars and fog is not an art direction. Choose forms because their scale, placement, lighting or relationship makes the image memorable.
@@ -45,15 +45,15 @@ The V&A's account of Tim Walker's set-design collaboration with Shona Heath give
 
 These are starting points for art direction, not prompts ready for generation.
 
-### A. Lead territory — “The Sky Has Come Down”
+### A. Lead territory — “The Night Before Fruit Weather”
 
-**Image premise:** A normal wooden door stands upright and grounded on a small, believable threshold or strip of pavement. There is no conventional feature wall. The dark sky drops all the way to ground level: clouds occupy both the distant sky and the immediate foreground, so the expected separation between atmosphere and ground stops working. A few cloud masses pass at different scales and distances, with enough ordinary environmental detail to establish that the door is planted in a real place. No one explains why the sky is so low.
+**Image premise:** Keep the accepted ordinary wooden door centered and firmly planted on a short strip of real, slightly wet pavement or stone. There is no need for a complete feature wall behind it. The scene is deep night: a real dark sky with several naturally irregular cloud masses at different depths, some high and distant, some so low that their volume nearly meets the pavement. The sky has become an environment with depth and presence, not a flat navy backdrop. One or two pieces of fruit—the quietest possible hint of the upcoming Fruit Weather scene—hang suspended at different heights as though the weather has paused before deciding which way gravity works. Do not create fruit wallpaper or a tidy constellation; one well-placed fruit may be stronger than several. A small amount of warm threshold light and wet-ground reflection establishes where the door stands.
 
-**The contradiction:** the sky is simultaneously atmosphere and place—a world you stand in, not just a backdrop above you.
+**The surreal feeling:** the storm is already here, but it has not started. The weather seems to be holding its breath. The viewer sees a normal doorway in a world in which the ordinary rules of weather and falling have become uncertain.
 
-**Why this is worth developing:** It makes the dark sky a necessary part of the world, gives the door a real threshold, leaves room for unusual cloud forms and object associations, and stops the wall from being a sculptural product metaphor.
+**Why this is worth developing:** It gives the dark sky a narrative role, lets the blue emerge naturally from the night, grounds the door in a real threshold, and makes a subtle bridge to the existing first campaign scene without turning the set into a bag metaphor or product display.
 
-**Risk:** Low clouds can become generic fog or an ordinary cloud-landscape. It must feel like a deliberately staged impossibility, not simply mist around a door. The object/lighting relationship that makes it specific still needs to be found.
+**Risk:** Floating fruit can still look like familiar fashion-surrealism if staged as a decorative trick. The cloud forms, fruit placement, light source and ground reflection need an authored composition, not a checklist of surreal objects. The fruit-weather reference is optional; remove it if the image becomes more generic rather than more specific.
 
 ### B. Challenger — “The Wrong Things Are in the Weather”
 
