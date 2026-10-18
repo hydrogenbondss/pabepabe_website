@@ -27,7 +27,7 @@ Entrance design and motion authority: [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.m
 
 ### Current Scene 01 story test — Weather at the Threshold
 
-**Current direction:** Preserve the centered plain wooden door and actual KNOB Mini hardware. The first wall-fold attempt read as peeling plaster and failed. The proposed pocket-wall concept is withdrawn because it repeats the error of forcing bag-derived construction into the set. Preserve the centered door and actual hardware; explore a dark-sky world with a distinctive dream-logic relationship before preparing another prompt. Let the brand colour emerge naturally from the atmosphere. The fruit-weather event remains the current Scene 01 story test and does not by itself solve the entrance concept.
+**Current direction:** Preserve the centered plain wooden door and actual KNOB Mini hardware. The first wall-fold attempt read as peeling plaster and failed; the pocket-wall concept is withdrawn because it forced bag-derived construction into the set. The working entrance composition is **The Storm Has Its Direction Wrong**: a credible small entrance under irregular night clouds, with a few pieces of fruit rising from wet ground into a low storm cloud. This offers a subtle bridge to Scene 01 without putting bags in the sky. Review the [rough composition study](./ENTRANCE-SKY-COMPOSITION-STUDY-2026-10-18.svg). This concept still needs approval before any generation.
 
 The existing SVG is a hand-authored blocking schematic with placeholders for the two Script-size roles. Its page-like manuscript-stage wall is superseded and must not be polished into the final set. The door, figures and bags remain placeholders—not approved casting or accurate product drawings. The current decision is wall-first: use [Wall-First Entrance Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) to test the wall's spatial contradiction before selecting materials or making wall artwork.
 
@@ -49,7 +49,7 @@ The existing SVG is a hand-authored blocking schematic with placeholders for the
 
 The archive-wall idea is an earlier alternative, not a current lead direction. Do not commit to any previous wall idea before the object-led visual-grammar tests identify a stronger, PabePabe-specific premise.
 
-**Decision gate:** keep the centered door and source-faithful KNOB Mini fitting. Explore the dark-sky route at concept level first; do not force the surrounding world to imitate bag construction, and do not force #00072D into a flat background. The old 2.5-credit quote was for the withdrawn pocket-wall edit and must not be reused. No second image or video is approved. Verify the model routing and obtain a fresh in-account quote only after a concept is ready.
+**Decision gate:** keep the centered door and source-faithful KNOB Mini fitting. Develop the reverse-weather sky composition in the [blocking study](./ENTRANCE-SKY-COMPOSITION-STUDY-2026-10-18.svg), then prepare an exact still prompt. Do not force the surrounding world to imitate bag construction or force #00072D into a flat background. The old 2.5-credit quote was for the withdrawn pocket-wall edit and must not be reused. No second image or video is approved. Verify model routing and get a fresh in-account quote only after the concept is ready.
 
 Product-specific reference paths and first colourway candidates are mapped in [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md). Treat its colourways as recommendations pending sellable-variant confirmation.
 
