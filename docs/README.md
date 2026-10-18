@@ -4,11 +4,11 @@
 
 ## Creative review — current priority
 
-1. [ENTRANCE-CONCEPT-GATE-2026-10-19.md](./ENTRANCE-CONCEPT-GATE-2026-10-19.md) and [comparison board](./ENTRANCE-CONCEPT-COMPARISON-2026-10-19.svg) — **current entrance review gate**: compare the provisional umbrella-cloud lead with a cloud-at-threshold challenger; no concept is locked, no new still/video is approved and no generation is authorised. The [18 October reset](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) preserves the accepted door and rejected concepts.
+1. [ENTRANCE-CONCEPT-GATE-2026-10-19.md](./ENTRANCE-CONCEPT-GATE-2026-10-19.md), [concept comparison](./ENTRANCE-CONCEPT-COMPARISON-2026-10-19.svg) and [entrance-to-Fruit-Weather continuity test](./ENTRANCE-THRESHOLD-CONTINUITY-TEST-2026-10-19.svg) — **current entrance review gate**: the umbrella-cloud route remains the provisional lead; the cloud-at-threshold is the challenger. Next is a three-quarter physical-set blocking pass, not image generation. The [18 October reset](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) preserves the accepted door and rejected concepts.
 2. [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) — research authority for functional surrealism, constructed-set principles and disciplined contemporary Art Deco.
 3. [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) — earlier research/history; the shadow-room candidate is demoted and the shifted-groove SVG is not final art.
    - [WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg](./WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg) — schematic only, superseded by the refined direction brief.
-4. [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md) — grounded entry, the current cloud-vessel composition test, and continuous scroll approach → opening → crossing.
+4. [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md) — grounded entry and continuous scroll approach → opening → crossing. Its sequence is now tested against the [five-beat continuity storyboard](./ENTRANCE-THRESHOLD-CONTINUITY-TEST-2026-10-19.svg).
 5. [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) — current four-scene product allocation and source rules.
 6. [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md) — official-site product references, PB14 sources and variant caveats.
 7. [ENTRANCE-ROUTE-A-STORYBOARD-2026-10-18.md](./ENTRANCE-ROUTE-A-STORYBOARD-2026-10-18.md) and [ENTRANCE-ROUTE-A-STORYBOARD.svg](./ENTRANCE-ROUTE-A-STORYBOARD.svg) — historical blocking-only fruit-weather sketch; the page-like wall is not approved.
