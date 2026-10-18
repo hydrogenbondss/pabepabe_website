@@ -13,11 +13,14 @@ Do not begin with video and do not batch-generate the campaign. Begin with one l
 
 ### Palette reset — required before v02
 
-The first image used Night Navy and Warm Cream because those colours exist as website/interface tokens. That was a weak substitution for campaign art direction. The rendered result looked generic, and the exact set palette was never grounded in a comparative review of PabePabe's own product and campaign imagery. **Do not carry the v01 navy/cream palette into another generation by default.**
+The creator confirmed `#00072D` as one of PabePabe's main colours. Treat it as the **Brand Ink** anchor across the campaign, not as an instruction to fill the entire entrance with navy. The previous image used an older interface token (`#0E1B3D`) plus generic cream. That choice was not checked against the real collection and was rejected. Do not reuse that palette by default.
 
-The canonical [Visual System](./VISUAL-SYSTEM.md) explicitly says the entrance background's colour must be checked against approved PabePabe assets and that Night Navy must not be forced into the entrance. The canonical [Entrance Art Direction](./ENTRANCE-ART-DIRECTION-2026-10-18.md) also keeps the palette open.
+The canonical [Visual System](./VISUAL-SYSTEM.md) now separates Brand Ink from the legacy interface token. See the [Entrance Palette Review](./ENTRANCE-PALETTE-REVIEW-2026-10-18.md) for three source-led palette relationships:
+1. Brand Ink + official Olive Canvas + sampled raw material neutral + silver hardware (recommended first to test).
+2. Brand Ink + one exact fruit-skin accent selected for Scene 01 + sampled material neutral + silver.
+3. Brand Ink + official Coffee/Nubuck Brown + verified Smog Blue product accent + silver.
 
-Before v02, review official PabePabe product/campaign images across multiple families and derive three genuinely differentiated palette routes from actual materials/colour relationships. Evaluate each with the cream/neutral door, silver hardware, the navy token only as a control—not a preferred option—and the entire campaign's five scene colours. Do not choose a replacement colour by intuition alone. Present the palettes as flat swatches with short rationale first; no extra generation until the palette is deliberately chosen and cost is quoted.
+Before v02, sample supporting colours from the exact official product/campaign images. Show these as flat swatches beside the products and the full five-scene sequence. Avoid generic navy/cream, gold, arbitrary fashionable accent colours, neon, gradients, glow or rainbow treatment. Do not submit another generation until one relationship is deliberately selected, the new prompt corrects the failed symmetry/panel/floor details, and a fresh exact cost quote is shown.
 
 ## 2. Product naming and collection-source correction
 
@@ -102,7 +105,7 @@ These are prompt-ready art-direction briefs, not generation submissions. Add the
 
 **v01 status:** the prompt below is recorded as-run for traceability, not an approved art direction. Its navy/cream palette is historical only and must not be automatically reused for v02.
 
-**Composition (v01):** 16:9 landscape, near-frontal camera. One plain, upright, warm-cream full-height door centred horizontally, occupying roughly 70–76% of frame height. Show latch edge, jamb and a little threshold depth.
+**Composition (v01 as-run, not approved):** 16:9 landscape, near-frontal camera. One plain, upright, warm-cream full-height door centred horizontally, occupying roughly 70–76% of frame height. Show latch edge, jamb and a little threshold depth. This is a record of the rejected first test, not a palette/door-colour decision for v02.
 
 **Set:** a monumental matte Night Navy scenic wall-skin folds through itself asymmetrically behind the door, with a thick visible edge and Warm Cream reverse face. One side sweeps out of frame, passes behind itself and appears at an impossible depth above/right of the door. This is the entire surreal idea: no symmetric arch or decorative portal.
 
@@ -172,6 +175,6 @@ The existing hero prompt is the baseline test, not a final approved recipe. Do n
 - The exact official-site image URL and non-black variant for KNOB Script Long Mini must be selected visually. The current official sitemap/storefront search did not expose a separate Long Mini listing, so do not treat a sibling SKU or a PB14 photo as a confirmed reference.
 - The On-Off Black variant is currently listed unavailable in the repository catalogue snapshot. The campaign can portray it if approved, but the purchase handoff must not imply stock.
 - PB14 assets are 800 px exports. Obtain full-size masters for final campaign production.
-- Entrance palette and artwork remain unapproved. Navy/cream is not the approved palette; derive and compare routes from authentic PabePabe imagery before v02.
+- Entrance palette and artwork remain unapproved. `#00072D` is a confirmed main brand colour; supporting hues and door colour must be sampled/decided from real PabePabe imagery. Do not assume the old navy/cream pairing.
 - Campaign model reference photos do not yet exist; the casting bible is a proposal, not completed casting.
 - One entrance still has been generated as a paid proof-of-direction. No additional generations have been submitted or authorised.
