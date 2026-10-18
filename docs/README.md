@@ -4,7 +4,7 @@
 
 ## Creative review — current priority
 
-1. [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) — **current entrance authority**: the centred door passed initial review; the peeling-wall, pocket-wall and night-storm / reverse-fruit premises are withdrawn. The conditional study is **An Umbrella Catches a Cloud**. One still was generated earlier; no further still or video is approved. See the [study](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.svg) and [rejection tests](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.md).
+1. [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) — **current entrance authority**: the centred door passed initial review; the peeling-wall, pocket-wall and night-storm / reverse-fruit premises are withdrawn. The conditional study is **An Umbrella Catches a Cloud**. One still was generated earlier; no further still or video is approved. See the [study](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-V02-2026-10-18.svg) and [rejection tests](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-V02-2026-10-18.md).
 2. [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) — research authority for functional surrealism, constructed-set principles and disciplined contemporary Art Deco.
 3. [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) — earlier research/history; the shadow-room candidate is demoted and the shifted-groove SVG is not final art.
    - [WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg](./WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg) — schematic only, superseded by the refined direction brief.
