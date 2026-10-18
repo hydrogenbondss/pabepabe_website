@@ -57,7 +57,7 @@ The wall gives the entrance a strong, authored silhouette and a real spatial puz
 - If it needs many nested corners or multiple doorways to read, simplify or reject it.
 - If the entrance cannot transition through the real wooden door into Scene 01, reject it.
 
-**Current judgement:** Best first test because it corrects the hierarchy: the wall carries the idea; the door stays simple.
+**Current judgement:** This broad territory is retained only in refined form. The original shifted-groove blocking does not yet communicate impossible space. See [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) for the selected development direction, “The Wall Refuses to Turn.”
 
 ## Hypothesis B — The Wall Casts a Room That Isn't There
 
@@ -84,7 +84,7 @@ As the camera approaches, the wall's apparent shadow-depth changes with perspect
 - If the wall shadow and the room beyond do not connect perceptually, reject it.
 - If it works only after motion or copy explains it, reject it.
 
-**Current judgement:** Keep as a fair challenger. It may be easier to compose than A, but is more at risk of becoming a wall graphic instead of architecture.
+**Current judgement:** Demoted. It risks reading as a projection or mural rather than impossible architecture, and is less well connected to the material logic of the entrance. Do not develop it in parallel unless the selected direction fails.
 
 ## Motion viability for a later Higgsfield test
 
@@ -131,6 +131,6 @@ Prepare one front view and one three-quarter view for each candidate, then at le
 
 ### Decision
 
-**Test A first and B second. Neither is approved.** This is a wall-first correction, not permission to make polished artwork. If both fail at thumbnail scale or cannot maintain spatial continuity, develop another wall-centred premise rather than reverting automatically to the old door-shadow concept. After a still passes, test one five-second Higgsfield microfilm with restricted movement; the animation must preserve the still and the exact KNOB hardware.
+**Decision:** The two original candidates are not a final choice set. Refine the corner territory as **The Wall Refuses to Turn** according to [the entrance decision brief](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md). The previous SVG's simple misaligned grooves are not sufficient; the impossible depth order must be re-specified before a still is made. Do not develop the shadow-room idea in parallel at this stage.
 
 No wall material, palette, typography, motion polish, image generation, production code change, merge or deployment is approved by this document.
