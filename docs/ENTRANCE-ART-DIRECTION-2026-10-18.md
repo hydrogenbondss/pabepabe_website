@@ -54,16 +54,18 @@ Explore:
 
 Do not apply literal bag seams, straps or hardware to the architecture. Material echoes of leather, canvas, lacquer or sculptural bag forms may appear later in the campaign; the entrance should establish the first contradiction through the wall itself.
 
-## Palette — proposal, not locked
+## Palette — source-led; not locked
 
-Start with the existing PabePabe visual system and real product materials:
-- Night Navy (#0E1B3D) as a possible deep set ground;
-- Warm Cream (#F5EFDD) as a possible door/scenic contrast;
-- near-black, silver and colours/materials that are present in the actual bags.
+**Brand anchor confirmed by creator:** `#00072D`. It is one of PabePabe's main colours and should visibly recur, but it is not a rule to fill the whole background in flat navy. Avoid another generic navy/cream block composition.
 
-Test a muted oxblood or olive accent only if the set needs one deliberate theatrical note. Do not combine every suggested colour in equal measure. Avoid arbitrary rainbow backgrounds, a full night-sky/nebula treatment, neon, glow, glossy chrome walls and luxury-home neutrals that make the set read like a hotel or mansion.
+Use the [Entrance Palette Review](./ENTRANCE-PALETTE-REVIEW-2026-10-18.md) as the decision document. The first still's `#0E1B3D`/Warm Cream pairing was an exploratory UI-token shortcut and was rejected as generic, not an approved direction.
 
-The final palette remains open until tested beside authentic PabePabe product images and the rest of the homepage. **The 18 October v01 still's Night Navy/Warm Cream combination was only a test and was judged too generic; it is not a recommendation or default for v02.** The current website tokens are interface references, not automatic campaign palette choices. Build a small palette comparison from actual PabePabe product/campaign imagery before another generation; do not just replace navy with another fashionable colour.
+Compare source-derived relationships before the next generation:
+- **Route A (recommended first test): Brand Ink + actual Olive Canvas + raw material neutral + silver hardware.** Sample the olive and neutral directly from official product images. Keep the door neutral only if its material colour is distinctive beside the ink and olive; do not default to a pale cream block.
+- **Route B: Brand Ink + one fruit-skin accent + raw material neutral + silver.** Choose the fruit and sample the accent first; this creates a deliberate bridge to the fruit-rain scene rather than an arbitrary bright colour.
+- **Route C: Brand Ink + actual Coffee/Nubuck Brown + Smog Blue product accent + silver.** Use exact official/new-collection references as applicable and test the ensemble against the sunflower and cloud scenes.
+
+Do not use supporting hex values until sampled from the exact source images. No gold trim, generic luxury beige, arbitrary oxblood, neon, rainbow backgrounds, gradients, glow, or chrome architecture. The set geometry, material and light—not a colour-block recipe—must carry the surrealism. The palette remains unapproved until compared with the full five-scene journey.
 
 ## Light and camera
 
