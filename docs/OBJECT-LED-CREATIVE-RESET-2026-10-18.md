@@ -41,6 +41,18 @@ This gives the campaign a single story rule:
 
 The door remains the website's entry mechanism, and its round silver KNOB hardware remains real and correctly positioned. But the door is no longer enough of a concept by itself; it should serve as the literal threshold into this object-led world, not sit inside a generic impossible wall.
 
+## First entrance hypothesis to sketch — “The Machine Behind the Knob”
+
+**Status:** Strongest current sketch candidate, not approved art direction.
+
+Keep the door itself ordinary and operational. The single surreal event is that its working mechanism has become absurdly monumental: an exposed latch/strike assembly travels through the surrounding architecture along a physically impossible route, as if a normal door and its tiny round silver KNOB fitting must operate an entire building. The actual PabePabe fitting remains a real, correctly scaled product detail; the mechanism is a fabricated set, not a new bag or a product redesign.
+
+The visual should be one clean, readable contradiction: **a perfectly ordinary handle appears to operate an impossibly elaborate piece of architecture.** Make the mechanism look fabricated and tactile, with real cut edges, contact shadows, painted surfaces and actual metallic highlights. Do not turn it into steampunk gears, a technical diagram, pipes, a sci-fi machine, random hardware collage or a generic folded wall.
+
+Use `#00072D` as an ink-dark interior/cavity or shadow plane where it supports the mechanism, not as a flat full-frame background. Any other tones should come from source material samples and the physical mechanism itself. This premise needs a rough frontal sketch and one perspective/mechanism sketch before prompting; compare it with two conceptually different alternatives before selecting.
+
+Why this is more promising than v01: it grows directly from PabePabe's KNOB motif and the door's actual function. The set has a narrative reason to exist, rather than being surreal decoration around a door. It is still only a hypothesis: if the sketch reads like generic industrial design or does not create an immediate emotional response, reject it before generation.
+
 ## Scene audit against the working thesis
 
 | Existing scene | Current strength | Creative decision needed |
