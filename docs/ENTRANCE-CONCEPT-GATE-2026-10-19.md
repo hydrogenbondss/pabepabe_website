@@ -83,14 +83,14 @@ Scores below are qualitative art-direction estimates out of five, not measurable
 
 ## Decision and next gate
 
-1. Compare Candidate 01 and Candidate 02 at the same door scale, camera axis and frame proportions. Keep the comparison monochrome/limited-palette enough that palette cannot disguise a weak premise.
-2. Reject either candidate if its one impossible relationship cannot be understood in a thumbnail or if the door loses primary focus.
-3. For the surviving concept, prepare the first still, a three-quarter physical-set view and the opening/threshold-crossing beats. These are composition and continuity studies, not campaign artwork.
-4. Reconcile the opening-to-Scene-01 details against the four-scene brief before producing a photographic prompt: the entrance should establish the weather world, and Fruit Weather must become visible through the door without cluttering the entrance with arbitrary bags or fruit.
-5. Only after a concept passes these tests should a production preflight be prepared with source references, model/settings, fidelity risks and a fresh live cost quote. Show the exact preflight and wait for separate explicit user approval before any generation.
+The same-scale [concept comparison board](./ENTRANCE-CONCEPT-COMPARISON-2026-10-19.svg) and the [five-beat entrance-to-Fruit-Weather continuity test](./ENTRANCE-THRESHOLD-CONTINUITY-TEST-2026-10-19.svg) are now recorded. The continuity test exposes the key difference: A has the clearer still; B is more integrated with the threshold but is at risk of reading as fog.
+
+1. **Advance Candidate 01 — the umbrella-cloud route — to a three-quarter physical-set blocking pass**, while keeping Candidate 02 as the final challenger. No image-generation prompt yet.
+2. The next drawing must keep the whole centered door legible, keep the umbrella-cloud fully off its silhouette, show the door's hinge/latch geometry in perspective, and demonstrate the same door beginning to open onto Fruit Weather.
+3. If the premise only works in a flat front-view diagram or the opening sequence makes the umbrella feel irrelevant, retire it rather than polish the vector indefinitely. Use Candidate 02 only if it can show one sculptural cloud without becoming floor fog or blocking the opening.
+4. Verify exact official product/hardware references before using them in detailed blocking. Entrance framing must lead naturally into Scene 01 without arbitrary bags or fruit in the closed-door hero.
+5. Only after the three-quarter blocking passes should a production preflight be prepared with reference images, model/settings, fidelity risks and a fresh live cost quote. Wait for separate explicit user approval before any generation.
 
 ## Canon and exclusions
 
-The following remains unchanged: centered wooden door; real KNOB Mini fitting; welcoming dark-sky exploration; four-scene evergreen KNOB campaign in the documented order; source-accurate product silhouettes and hardware; direct shopping access, Skip to shop, reduced-motion and separately composed mobile experiences.
-
-Nothing in this concept comparison approves the umbrella, selects a final palette, authorizes paid production or changes the live website.
+The centered wooden door, actual KNOB Mini fitting, welcoming dark-sky exploration, four-scene evergreen KNOB campaign and source-accurate product rules remain unchanged. No entrance artwork, final palette, paid production, production-code change, merge or deployment is approved by this review.
