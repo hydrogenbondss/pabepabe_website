@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+  <title id="title">PabePabe entrance composition study — An Umbrella Catches a Cloud</title>
+  <desc id="desc">A hand-authored composition blocking study, not final artwork. A grounded wooden door is centred in a small ordinary entrance under an inviting blue-violet evening sky. One upside-down umbrella acts as a vessel for a soft cloud. No people, storm, rain, stars or horror lighting.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4eee3"/><stop offset="1" stop-color="#e7dfd2"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.15" y2="1"><stop offset="0" stop-color="#111b3f"/><stop offset="0.40" stop-color="#39466f"/><stop offset="0.75" stop-color="#827d9e"/><stop offset="1" stop-color="#e6ad91"/></linearGradient>
+    <radialGradient id="horizonGlow" cx="0.18" cy="0.64" r="0.56"><stop offset="0" stop-color="#f7c5a1" stop-opacity="0.75"/><stop offset="0.43" stop-color="#eaa8a0" stop-opacity="0.28"/><stop offset="1" stop-color="#eaa8a0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="facade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cab9a6"/><stop offset="0.18" stop-color="#e2d2bd"/><stop offset="0.8" stop-color="#d9c8b4"/><stop offset="1" stop-color="#b8a692"/></linearGradient>
+    <linearGradient id="doorWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5f3e31"/><stop offset="0.18" stop-color="#92664a"/><stop offset="0.47" stop-color="#a87753"/><stop offset="0.75" stop-color="#80563f"/><stop offset="1" stop-color="#5b3c31"/></linearGradient>
+    <linearGradient id="umbrella" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#e8a18d"/><stop offset="0.55" stop-color="#c86f67"/><stop offset="1" stop-color="#a85457"/></linearGradient>
+    <linearGradient id="cloudGlow" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#fff5df"/><stop offset="0.65" stop-color="#e9dce0"/><stop offset="1" stop-color="#c3c5d7"/></linearGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+    <filter id="cloudSoft" x="-15%" y="-25%" width="130%" height="150%"><feGaussianBlur stdDeviation="0.5"/></filter>
+    <clipPath id="photo"><rect x="80" y="120" width="1440" height="810"/></clipPath>
+  </defs>
+  <rect width="1600" height="1120" fill="url(#paper)"/>
+  <text x="80" y="45" fill="#6f6256" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="3.4">PABEPABE · ENTRANCE / STUDY 01</text>
+  <text x="80" y="88" fill="#171a2d" font-family="Georgia, 'Times New Roman', serif" font-size="38">An Umbrella Catches a Cloud</text>
+  <text x="1518" y="52" fill="#6f6256" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="1.7" text-anchor="end">COMPOSITION BLOCKING</text>
+  <text x="1518" y="77" fill="#6f6256" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end">Not final art · no image generation</text>
+  <g clip-path="url(#photo)">
+    <rect x="80" y="120" width="1440" height="810" fill="url(#sky)"/>
+    <rect x="80" y="120" width="1440" height="810" fill="url(#horizonGlow)"/>
+    <path d="M91 364 C120 337 151 326 185 342 C219 307 259 322 275 348 C296 343 321 354 333 372 C305 397 253 398 218 388 C175 408 123 393 91 381 Z" fill="#c9bfd0" opacity=".16"/>
+    <path d="M1010 298 C1040 269 1069 264 1099 282 C1126 247 1166 247 1190 272 C1214 258 1254 265 1270 290 C1304 280 1342 293 1368 316 C1328 342 1275 339 1238 329 C1191 347 1138 331 1108 319 C1071 330 1033 321 1010 298 Z" fill="#d4c9d8" opacity=".21"/>
+    <path d="M1092 438 C1119 416 1148 416 1173 434 C1190 411 1217 405 1240 421 C1264 404 1299 417 1310 438 C1340 428 1365 440 1382 458 C1340 478 1286 477 1246 465 C1196 479 1139 469 1092 452 Z" fill="#f0c9b9" opacity=".18"/>
+    <path d="M210 244 C240 221 274 219 296 241 C321 222 349 226 366 246 C388 238 413 250 427 268 C398 291 355 296 322 282 C280 296 240 277 210 260 Z" fill="#aeb9d3" opacity=".12"/>
+    <path d="M80 528 C121 506 150 504 179 520 C207 499 239 505 260 525 C285 515 313 525 333 540 C365 532 394 544 416 557 C370 578 325 577 282 565 C231 583 160 571 122 563 L80 569 Z" fill="#ebc4ba" opacity=".27"/>
+    <path d="M1006 531 C1031 508 1066 507 1090 524 C1114 501 1147 503 1172 524 C1204 507 1239 514 1258 535 C1298 518 1348 533 1384 555 C1349 578 1305 578 1265 567 C1209 585 1159 572 1116 565 C1078 570 1037 556 1006 544 Z" fill="#d9c3d2" opacity=".20"/>
+    <path d="M80 675 C300 664 473 681 640 674 C839 664 1004 678 1197 670 C1328 664 1433 669 1520 662 L1520 930 L80 930 Z" fill="#b7ab9a"/>
+    <path d="M80 675 C300 664 473 681 640 674 C839 664 1004 678 1197 670 C1328 664 1433 669 1520 662 L1520 711 C1240 716 992 705 760 714 C500 721 290 704 80 717 Z" fill="#d2c0ac" opacity=".72"/>
+    <path d="M727 694 L862 692 L1000 930 L592 930 Z" fill="#d8c6b1" opacity=".92"/>
+    <path d="M742 708 L850 706 M755 743 L873 741 M776 796 L902 794 M798 855 L932 852" fill="none" stroke="#b2a08d" stroke-width="2" opacity=".38"/>
+    <path d="M80 794 Q330 777 525 793 M1032 790 Q1260 774 1520 778 M80 864 Q340 847 530 862 M1055 859 Q1288 847 1520 850" fill="none" stroke="#8e8379" stroke-width="1.5" opacity=".18"/>
+    <ellipse cx="800" cy="696" rx="265" ry="22" fill="#5b4b49" opacity=".17" filter="url(#softShadow)"/>
+    <path d="M555 440 L776 376 L1015 434 L1002 451 L777 399 L568 460 Z" fill="#79554b"/>
+    <path d="M566 440 L777 385 L1005 436 L997 444 L777 397 L573 453 Z" fill="#a87561"/>
+    <path d="M573 453 L997 444 L997 676 L585 682 Z" fill="url(#facade)"/>
+    <path d="M997 444 L1030 460 L1030 682 L997 676 Z" fill="#a79582"/>
+    <path d="M585 682 L997 676 L1030 682 L604 691 Z" fill="#897765" opacity=".75"/>
+    <path d="M594 493 L997 486 M602 629 L997 623" stroke="#b6a38f" stroke-width="2" opacity=".3"/>
+    <rect x="920" y="510" width="42" height="67" fill="#8e725c"/>
+    <rect x="925" y="515" width="32" height="56" fill="#433f50"/>
+    <rect x="928" y="518" width="26" height="50" fill="#ebc09a" opacity=".85"/>
+    <path d="M941 518 L941 568 M928 544 L954 544" stroke="#7c6b61" stroke-width="2"/>
+    <rect x="915" y="574" width="52" height="5" fill="#b5a18d"/>
+    <path d="M608 540 L650 539 M608 614 L652 613" stroke="#efe0cd" stroke-width="2" opacity=".2"/>
+    <path d="M679 451 L899 447 L907 461 L674 466 Z" fill="#eee0cb"/>
+    <path d="M674 466 L907 461 L907 674 L674 678 Z" fill="#725642"/>
+    <path d="M686 473 L896 469 L896 673 L686 677 Z" fill="#41302c"/>
+    <path d="M695 479 L887 475 L887 672 L695 676 Z" fill="url(#doorWood)"/>
+    <path d="M712 482 C708 540 717 609 712 668 M745 481 C750 541 739 613 747 671 M781 480 C776 548 788 611 781 672 M817 480 C826 544 813 614 821 671 M854 478 C849 544 859 607 854 673" fill="none" stroke="#c28f68" stroke-width="2" opacity=".22"/>
+    <path d="M696 480 L886 476 L886 485 L696 489 Z" fill="#c18b65" opacity=".42"/>
+    <path d="M887 475 L897 469 L897 673 L887 672 Z" fill="#372924" opacity=".65"/>
+    <circle cx="853" cy="574" r="8.5" fill="#6a6663"/>
+    <circle cx="851" cy="572" r="6.5" fill="#d6d7d7"/>
+    <ellipse cx="849" cy="570" rx="2.3" ry="3.3" fill="#f5f3e9" opacity=".85"/>
+    <rect x="666" y="675" width="250" height="11" fill="#b6a28f"/>
+    <rect x="653" y="686" width="274" height="8" fill="#897765"/>
+    <ellipse cx="790" cy="690" rx="150" ry="11" fill="#4c3732" opacity=".17"/>
+    <path d="M696 676 L696 668 L787 681 L887 675 L930 696 L658 698 Z" fill="#f0b77e" opacity=".1"/>
+    <path d="M225 699 C242 674 252 683 256 700 C269 672 283 686 281 705 C301 690 315 700 316 711 L220 714 Z" fill="#667663" opacity=".78"/>
+    <path d="M1165 694 C1181 670 1194 683 1194 701 C1209 675 1223 685 1220 704 C1240 688 1250 700 1251 710 L1160 712 Z" fill="#71806a" opacity=".82"/>
+    <ellipse cx="416" cy="337" rx="104" ry="12" fill="#252c50" opacity=".13" filter="url(#softShadow)"/>
+    <g filter="url(#cloudSoft)">
+      <path d="M351 267 C345 252 359 239 375 243 C381 222 405 216 420 233 C434 214 457 227 457 246 C474 246 481 257 475 268 C453 276 433 273 416 269 C396 280 369 277 351 267 Z" fill="url(#cloudGlow)"/>
+      <path d="M361 253 C369 241 380 245 388 250 M398 237 C411 229 422 237 428 247 M442 247 C453 240 463 250 463 257" fill="none" stroke="#fff7e6" stroke-width="2.6" opacity=".67"/>
+    </g>
+    <path d="M337 267 Q375 281 416 284 Q456 281 493 267 Q477 302 416 319 Q355 302 337 267 Z" fill="url(#umbrella)" stroke="#7e4d55" stroke-width="2"/>
+    <path d="M337 267 Q375 281 416 284 Q456 281 493 267" fill="none" stroke="#f2baa9" stroke-width="3"/>
+    <path d="M416 284 L416 230 Q416 216 429 216" fill="none" stroke="#56433f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M416 284 L416 230 Q416 216 429 216" fill="none" stroke="#d7b4a0" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>
+    <path d="M365 278 Q380 301 416 310 M467 278 Q451 301 416 310" fill="none" stroke="#f5c9b8" stroke-width="1.8" opacity=".66"/>
+    <ellipse cx="414" cy="269" rx="58" ry="5.5" fill="#7b718c" opacity=".19"/>
+  </g>
+  <rect x="80" y="120" width="1440" height="810" fill="none" stroke="#c4b9ab" stroke-width="1"/>
+  <text x="80" y="980" fill="#1b2034" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="1.6">THE ONE IMPOSSIBLE RELATIONSHIP</text>
+  <text x="80" y="1008" fill="#514a48" font-family="Arial, Helvetica, sans-serif" font-size="19">An upside-down umbrella acts as a vessel for one soft cloud.</text>
+  <text x="80" y="1040" fill="#70635a" font-family="Arial, Helvetica, sans-serif" font-size="14">A modest building corner grounds the door. The sky is deep but welcoming; colour gathers near the horizon.</text>
+  <line x1="80" y1="1067" x2="1520" y2="1067" stroke="#c7bbab" stroke-width="1"/>
+  <text x="80" y="1094" fill="#70635a" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="1.1">TEST ONLY · REAL KNOB HARDWARE MUST BE SOURCE-VERIFIED · NOT APPROVED ARTWORK · NO PAID GENERATION</text>
+  <text x="1520" y="1094" fill="#70635a" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="end">1600 × 1120 · hand-authored SVG</text>
+</svg>
