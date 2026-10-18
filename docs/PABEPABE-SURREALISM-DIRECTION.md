@@ -1,32 +1,52 @@
-# PabePabe — Surrealism and Entrance/Campaign Direction
+# PabePabe — Object-Led Surrealism × Contemporary Art Deco
 
-**Status:** Active creative direction as of 18 October 2026.  
-**Canonical:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) and [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md).
+**Status:** Current working visual framework; not a final entrance or campaign-art lock.
+**Canonical:** [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) · [Master Creative Direction](./MASTER-CREATIVE-DIRECTION.md) · [Evergreen KNOB Campaign Review](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md).
 
-Surrealism is not a generic wall, a random collection of unusual props or an ordinary luxury doorway with a strange filter. The entrance must be surreal at first glance and built with the theatrical ambition of a constructed set. Tim Walker is the primary photography/world-building reference; Shona Heath informs physical set construction and peculiar material craft. These are creative principles, not templates to imitate.
+## Central thesis
 
-## Entrance logic
+**Surrealist object logic, held within a disciplined contemporary Art Deco framework.**
 
-- Keep one recognizable, upright door centred in the viewport.
-- Use the actual silver KNOB-style bag hardware as the physical door knob, at normal handle height on the right latch edge—middle-right of the door, not its centre.
-- Build impossible space around the door: physical scale contradictions, folded architectural forms, incompatible perspective or carefully composed shadow logic.
-- The door remains the grounded, traversable object. The world around it makes no ordinary physical sense.
-- Scrolling opens the door and carries the visitor into the first campaign scene. Do not insert the flying Mini guide or a hard-cut-to-shop mechanism.
+Art Deco provides compositional order, geometry, rhythm, edge and material precision. Surrealism introduces one clear impossible relationship. The actual PabePabe object makes that relationship specific to the brand.
 
-## Campaign logic
+The Inside-Out Threshold, manuscript/page-fin wall and prior night-sky/floating-product entrance are not current leads. No entrance premise is selected.
 
-Five stories give different PabePabe bag families a deliberate role: fruit rain / black non-Long KNOB Script Large; paper-filled office / olive KNOB Tote; giant sunflower picnic / Script Bag Long and KNOB Script Long Mini in a verified non-black colourway, sourced from older official-site imagery (not PB14); fixed-frame world change / pure-black On-Off; floating collection / KNOB Mini, Small and Large.
+## Creative rules
 
-Each scene must make the bag’s form or function matter to the surreal event. Keep products source-faithful; fashion styling and environment never excuse fabricated hardware or altered bag construction.
+1. Start from a real KNOB / bag detail, material, function or association; do not start from a mood word or wall shape.
+2. Keep the real product, silhouette, material, colourway and hardware source-faithful.
+3. Build one central contradiction per hero image. It must read before explanatory copy and without relying on motion.
+4. Let Deco geometry organise composition and transitions; never use gold trim, period arches, fan motifs or retro typography as shorthand.
+5. Make the impossible feel materially convincing. If the set's depth, edge, hinges, light and shadows cannot be explained, simplify the premise.
+6. The brand's visual language must travel from campaign stills to typography and motion to the shop, while making the commercial interface easier—not harder—to use.
 
-## Photography and social
+## Entrance invariants
 
-The whole series should look like one editorial shoot. Use consistent camera perspective, material rendering, skin/light treatment and compositional discipline. Wardrobe uses Phoebe Philo-inspired wearable restraint with selective Comme des Garçons-inspired silhouette disruption.
+- One full, upright, functional door remains centred in the desktop opening composition.
+- The silver KNOB-style fitting must be derived from a sharp real-product source and sit at normal handle height on the door's right-hand latch edge, toward the middle-right of the panel. Its exact geometry is not to be invented.
+- Preserve a believable hinge axis, visible door thickness, jamb and stable camera/light through approach, opening and threshold crossing.
+- Door / wall premise is open. Test object-led concepts against [the eight entrance gates](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) before choosing set material or palette.
+- Scroll drives the camera and door; scrolling back reverses coherently. Include Skip to Shop, reduced motion and a separately composed mobile journey.
 
-The entrance and every scene must deliver independently composed website landscape, Instagram-feed portrait and 9:16 vertical assets, plus supporting stills and a carousel. No one wide master is blindly cropped into every format.
+## Four-scene campaign — current product allocation
+
+1. **Fruit Weather:** KNOB Script Bag Small + KNOB Script Large. Fruit/weather remains inside the room; the bags have different, necessary roles. Test originality rather than assuming falling fruit is sufficient.
+2. **The Unfinished Post:** Olive Canvas KNOB Tote + all-leather KNOB Tote. Correspondence/delivery and material distinction must drive the action, not generic post-office props.
+3. **Script Garden:** KNOB Script Bag Long + actual PB14 KNOB Script Long Mini. The script/page landscape must cause the botanical contradiction; a decorative flower is insufficient. Never show the unsold PB14 croc-blue sample.
+4. **The KNOB Collection:** regular KNOB Mini + KNOB bag SMALL + KNOB bag LARGE. The finale resolves into exact real ecommerce imagery and shopping controls. On-Off is not part of this campaign sequence.
+
+Exact source rules and variant caveats remain in the [product source board](./KNOB-PRODUCT-SOURCE-BOARD.md).
+
+## Visual and motion grammar
+
+- **Object → body → world:** alternate clean product truth, worn/used human scale and authored editorial worlds.
+- Use controlled typography: functional sans/mono for navigation, prices, filters and product facts; selective editorial serif for scene/collection titles.
+- #00072D is a brand anchor, not a requirement for an entirely navy stage. Silver is relevant because it comes from actual KNOB hardware. Supporting hues are selected from verified products and physical set sources. Gold is not mandatory.
+- The scroll journey is motivated by approach, hinge rotation, camera crossing, then scene reveal. No random floating motion, fake product morphs or hard cuts that break physical continuity.
+- Composition should have Deco discipline but contemporary pacing. Never repeat the same ornamental trick in all four scenes.
 
 ## Avoid
 
-Generic luxury corridors or mansions, nature as the entrance background, sterile geometric planes without a peculiar physical premise, random prop collage, space nebulae, neon/cyberpunk, excessive glow/particles, over-polished AI-looking CGI, product morphs, and any generation that changes the actual bag or hardware.
+Generic hotel/mansion entrances, asymmetry treated as a concept, random surreal props, generic arches or gold-line borders, a page-fin/manuscript-stage default, floating clouds/moons/stars without a product-linked reason, cyberpunk/neon/glow/particles, polished but ungrounded CGI, and any change to actual bag geometry or hardware.
 
-The concept and asset plan are established; final entrance composition, palette, wardrobe, product variants, campaign masters and responsive outputs still need visual approval.
+Use the research document for source benchmarks, the concept gates, and the next task order. No campaign generation, paid production, production-code change, merge or deployment is authorised by this creative framework.
