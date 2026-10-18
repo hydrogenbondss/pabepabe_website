@@ -1,11 +1,12 @@
 # Phase 01 — Entrance and Campaign Concept Review
 
-**Status:** Current direction set for development; no final artwork or campaign assets approved.  
-**Creative authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md)
+**Status:** Four-scene product allocation set; entrance premise not selected. No final artwork or campaign assets approved.  
+**Visual authority:** [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md)  
+**Product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md)
 
 ## Concept
 
-The first-visit experience is one continuous handoff: a centered door inside a deliberately theatrical surreal set; scrolling opens and passes through the door; the campaign begins directly beyond the threshold; four stop-motion-inspired scenes showcase evergreen KNOB product families; the final floating-bag tableau settles into ecommerce.
+The intended first-visit experience remains one continuous handoff: a centered functional door, a product-specific surreal world (premise not selected), a scroll-controlled opening and threshold crossing, four evergreen KNOB campaign scenes, and a resolution into real ecommerce imagery.
 
 The flying Script Long Mini guide and separate hallway flight interstitial are no longer part of the current brief. The two-frame hard-cut-only version is also not the selected experience.
 
