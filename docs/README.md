@@ -4,9 +4,10 @@
 
 ## Creative review — current priority
 
-1. [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) — current four-scene product allocation, corrected PB14 sourcing, Route A entrance blocking, Route B challenger and approval gates.
-2. [ENTRANCE-CONCEPT-REVIEW-2026-10-18.md](./ENTRANCE-CONCEPT-REVIEW-2026-10-18.md) — three entrance routes; Route A is recommended for storyboarding only, not approved artwork.
-3. [ENTRANCE-ROUTE-A-STORYBOARD-2026-10-18.md](./ENTRANCE-ROUTE-A-STORYBOARD-2026-10-18.md) — revised two-frame blocking study; both Script sizes are shown as placeholders, not approved product images.
+1. [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md) — **next task**: develop the actual door/wall/set and the continuous scroll approach → opening → crossing motion. No entrance artwork or motion prototype is approved yet.
+2. [ENTRANCE-CONCEPT-REVIEW-2026-10-18.md](./ENTRANCE-CONCEPT-REVIEW-2026-10-18.md) — entrance premise comparison. Route A leads for testing; Route B is the serious challenger. Neither is final wall design.
+3. [ENTRANCE-ROUTE-A-STORYBOARD-2026-10-18.md](./ENTRANCE-ROUTE-A-STORYBOARD-2026-10-18.md) and [ENTRANCE-ROUTE-A-STORYBOARD.svg](./ENTRANCE-ROUTE-A-STORYBOARD.svg) — blocking sketches only. The page-like wall fins and bag silhouettes are placeholders, not approved set design or source-accurate products.
+4. [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) — current four-scene product allocation and source rules; campaign art must follow the entrance/scroll work.
 4. [OBJECT-LED-CREATIVE-RESET-2026-10-18.md](./OBJECT-LED-CREATIVE-RESET-2026-10-18.md) — useful creative method; its original scene audit is historical.
 5. [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) — entrance journey and working direction; follow the evergreen review wherever assignments conflict.
 6. [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) — door/hardware and composition constraints. The “Folded Stage” premise is not approved.
