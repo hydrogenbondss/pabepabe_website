@@ -63,7 +63,7 @@ The order and product assignment are:
 
 1. **Fruit rain:** black KNOB Script Large—the non-Long Script KNOB family. The bag functions as an umbrella, then in a separate beat collects falling fruit.
 2. **The postman:** olive KNOB Tote in a correspondence-filled office, with the postman merging into the wall. The tote is the only hero bag.
-3. **The sunflower picnic:** black/ink-canvas KNOB Script Bag Long plus the PB14 KNOB Script baguette mini in the proposed Cream colourway (unreleased in the current catalogue). The Long sits in the foreground; the Mini is worn on the camera-facing shoulder of a friend. No third bag.
+3. **The sunflower picnic:** black/ink-canvas KNOB Script Bag Long plus the KNOB Script Long Mini in a verified non-black colourway, sourced from older official-site imagery (not PB14). The Long sits in the foreground; the Mini is worn on the camera-facing shoulder of a friend. No third bag.
 4. **On-Off:** pure-black On-Off. The person operates the switch and the environment changes from a dark room to a surreal twilight whale/rainbow world. Camera, crop and subject pose remain fixed.
 5. **Floating KNOB collection:** KNOB Mini, Small and Large in verified size/colour variants, carried by distinct people floating among clouds. This is the collection reveal.
 
