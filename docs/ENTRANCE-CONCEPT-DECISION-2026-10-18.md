@@ -1,107 +1,102 @@
-# PabePabe — Entrance Concept Decision + Still Direction
+# PabePabe — Entrance Concept Decision + Revised Wall Premise
 
 **Date:** 18 October 2026  
-**Status:** Refined creative direction for review. No image or video has been generated. No Higgsfield generation is authorised until the creator approves the exact Stage 1 brief.  
-**Current authority:** [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) · [Entrance and Scroll Experience](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md) · [KNOB Product Source Board](./KNOB-PRODUCT-SOURCE-BOARD.md)
+**Status:** Stage 1 test completed. The centered door is accepted by the creator; the wall concept is rejected because it reads as peeling plaster, not functional surrealism. A revised still brief is prepared below but has **not** been submitted.  
+**Current creative authority:** This document supersedes the previous “A Soft Fold in a Hard Wall” premise.  
+**Generation record:** [Stage 1 output](https://d8j0ntlcm91z4.cloudfront.net/user_3D9n01XOnau0mp9G8sIiSIuAWCf/hf_20261018_100017_8380e5e4-f64d-457a-8f42-76aa84c23b19.png) · job `8380e5e4-f64d-457a-8f42-76aa84c23b19`. Two credits were spent on this one still. The job receipt reported model ID `nano_banana_flash` rather than the requested `nano_banana_2`; do not treat that model mapping as verified.  
+**Current product/story reference:** [KNOB Product Source Board](./KNOB-PRODUCT-SOURCE-BOARD.md) · [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md).
 
-## Honest reassessment
+## 1. Honest result review
 
-The previous concept, **The Wall Refuses to Turn**, was not strong enough. Its impossible-corner premise risked becoming a generic Escher-like architecture trick. The shadow-room challenger was weaker still: it could read as a projection applied to a wall. The fixed “wall occupies 80% of the frame” instruction was also wrong as an art-direction rule; it made the wall's area more important than the relationship between the door, hardware and surrounding world.
+The first still got the door brief sufficiently right, but failed the wall brief. The wall's lifted surface reads as a strange peel or damaged finish. That is not a Surrealist idea in itself; it is an incidental surface effect, and it could belong to almost any generic AI-generated interior.
 
-The creative problem should be solved from PabePabe's brand logic, not from an architecture effect.
+**Do not improve the peeling wall. Replace its premise.** The failed concept asked the wall to look physically unusual. The next concept needs to make the wall do something that architecture is not supposed to do.
 
-## Research synthesis — what Surrealism means for PabePabe
+The camera composition and door are retained as the stable starting point: one complete, plain natural-wood door centred horizontally, with the real silver KNOB Mini fitting on its right side at believable hand height. The next test should preserve that successful read while rebuilding the wall idea from the ground up.
 
-PabePabe's own homepage calls the brand **“Functional surrealism”** and describes its aim as harmonising sculptural art with everyday objects: [PabePabe official site](https://pabepabeofficial.com/). In an October 2026 interview, founder/designer Logan Chan describes giving overlooked everyday objects new jobs, including a playable wind instrument in a bag and an actual light switch on the On-Off bag; humour and a willingness to be “chic and fun” are central to the proposition: [Harper's BAZAAR Singapore, “Can Fashion Still Shock And Inspire Us? Surrealism Says Yes” (8 October 2026)](https://www.harpersbazaar.com.sg/fashion/news-trends/surrealism-fashion-fall-winter-2026).
+## 2. Brand-specific Surrealist logic
 
-The useful Surrealist principles are therefore:
+PabePabe defines itself as **“Functional surrealism”** and describes the brand as harmonising sculptural art with everyday objects ([official PabePabe site](https://pabepabeofficial.com/)). This is not just a mood or styling label. Its products give recognisable objects real new roles: the On-Off bag has a working light switch that can actually be pressed, and the Flute SOFT bag incorporates a playable flute ([On-Off product page](https://pabepabeofficial.com/products/on-off) · [Flute SOFT product page](https://pabepabeofficial.com/products/flute-soft-bag)). The KNOB bag reverses another familiar relationship by using a real door-knob lock detail as bag hardware; the brand calls attention to its distinctive flap shape ([KNOB bag LARGE product page](https://pabepabeofficial.com/products/knob-bag-large)).
 
-1. **Displacement:** keep the object recognisable, but move its use or meaning into a context where it does not quite belong.
-2. **Material/category contradiction:** let something recognisably solid, soft, domestic, architectural or wearable obey another object's logic.
-3. **The double take:** the viewer should understand what they are looking at, then notice one rule has changed. Do not make the frame inexplicable at first glance.
-4. **Physical conviction and wit:** the image should appear staged and tactile, not like random AI morphing or an abstract puzzle. The surprise should be slightly absurd, not solemn luxury theatre.
+The useful Surrealist mechanism for this entrance is therefore:
 
-MoMA's writing on Surrealist objects describes everyday items combined or recontextualised in ways that challenge expected meaning; Magritte's familiar objects likewise become uncanny through their relation to other objects and surroundings ([MoMA on Surrealist objects and assemblage](https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/themes/surrealism/surrealist-objects-and-assemblage/) · [MoMA on Meret Oppenheim's *Object*](https://www.moma.org/collection/works/80997?classifications=&date_begin=Pre-1850&date_end=2015&locale=en&q=surrealism&utf8=%E2%9C%93&with_images=1)). Gentle Monster's 2026 Veggie Collection is another useful strategic comparison: it draws a surreal visual world from a real property of the folding eyewear and then resolves the campaign into shop-able products; the lesson is the method, not its vegetable imagery or styling ([official 2026 Veggie campaign](https://www.gentlemonster.com/int/en/stories/veggie-collection)).
+- **Displacement of function:** let architecture perform a function borrowed from a familiar accessory.
+- **Material/category collision:** combine an uncompromising mineral wall with the unmistakable construction logic of a tailored pocket—lining, bound edge, gusset and flap.
+- **A double take:** the viewer first recognises an ordinary door and wall, then realises the wall has a usable bag-like pocket that cannot physically fit inside the thickness of the building.
+- **Physical conviction and humour:** make it feel like a fabricated object with real thickness and material behaviour, not a torn wall, a projection, or abstract AI weirdness.
 
-**PabePabe translation:** one familiar function or material changes category; the object itself remains recognisable; the set carries one authored contradiction; visual wit matters as much as polish. This is more specific to the brand than generic impossible geometry.
+MoMA's writing on Surrealist objects explains how recognisable things gain new meanings through unexpected combinations and recontextualisation; Meret Oppenheim's *Object* is a canonical example of an everyday form made uncanny through a material contradiction ([MoMA on Surrealist objects and assemblage](https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/themes/surrealism/surrealist-objects-and-assemblage/) · [MoMA collection record for *Object*](https://www.moma.org/collection/works/80997)). The entrance should use that *logic*, not imitate any specific Surrealist artwork.
 
-## Revised concept — “A Soft Fold in a Hard Wall”
+## 3. Revised concept — “The Wall Has a Pocket”
 
-**Working idea:** A normal, centered wooden door sits in an orderly architectural wall. The PabePabe KNOB Mini fitting is mounted on the door. Around it, the wall's otherwise rigid mineral surface makes one large, sculptural flap-like fold—the spatial behaviour of the KNOB bag's distinctively shaped flap translated into architecture, not a literal oversized bag. The fold turns through a deep, physically legible edge and returns to a flat wall plane. It is neither a giant bag nor a wall melting; it is one deliberate contradiction between architectural rigidity and the flap logic of the accessory.
+**Working idea:** Keep the centered door ordinary and source-faithful. The surrounding wall stays architecturally flat—until one side reveals a large, precisely tailored pocket built into the mineral surface. It has a purposeful flap edge inspired by the KNOB bag's distinctive flap, a bound opening, a glimpse of dark canvas lining, and a gusset that gives it the recognisable construction of a functional pocket. The cavity recedes impossibly far behind a wall that otherwise remains thin, flat and structurally ordinary.
+
+This is **not** a wall being peeled back. It is a pocket that the wall could not possibly contain.
 
 ### The one impossible rule
 
-**One architectural wall panel behaves like a bag flap, but remains visibly a built panel—not a wall liquefying into fabric.**
+**A rigid architectural wall has a functional tailored pocket, and the pocket is deeper than the building can physically accommodate.**
 
-Put the panel on one side of the door only. Give it one asymmetrical, angular leading edge inspired by the KNOB bag's flap construction, one clearly legible hinge/crease, substantial return-edge thickness and a shadow that proves it has lifted away from the wall. The surface remains matte mineral plaster. It returns to a flat plane; it does not melt, billow, ripple or spread over the door. This makes the surrealism an object-level transformation with plausible construction, rather than a generic VFX effect.
+Its opening is deliberately manufactured and finished. The plaster around it stays intact, flat and crisp. The fabric lining and pocket gusset are visible *inside the opening*, not as a sheet of wall curling away. The impossible depth is suggested by a narrow, controlled interior perspective and a deep shadow—not by nested doors, a fantasy landscape or an Escher corridor.
 
-### Why this is more PabePabe-specific
+### Why this is a better fit for PabePabe
 
-- The KNOB bag gives door-lock/knob hardware a new job as an accessory closure. The entrance returns the source-faithful fitting to a centered door while the surrounding wall adopts the bag flap's sculptural behaviour. The two moves form one reciprocal object relationship rather than two random surreal effects.
-- The wall borrows the flap's contour/behaviour logic but does **not** copy the entire bag silhouette, add straps, or become a giant handbag. It extends PabePabe's everyday-object transformation into the architecture of the site.
-- A viewer first reads a door and wall, then notices that part of the supposedly rigid wall folds like soft material. That is the double take.
-- Contemporary Art Deco contributes order: a central door axis, precise proportions, measured reveals and disciplined material edges. It does not supply decorative arches, gold trim or period pastiche.
+- The KNOB fitting returns to its familiar job on the centered door, while the wall takes on the real function and construction logic of a bag pocket. These are related transfers of function, not two unrelated surreal decorations.
+- The flap can echo the KNOB's asymmetrical contour without copying the whole bag silhouette. No handles, straps, dangling key charms or giant handbag outline are required.
+- The tailored edge and canvas lining are evidence of how the pocket is built. The viewer should see that it is meant to *hold things*, not simply look like a hole in a wall.
+- The visual joke is legible and slightly absurd: the room's wall has somewhere to keep things, like a bag, yet the architecture remains otherwise normal.
 
-**Construction and brand-specificity check:** This set should follow PabePabe's own design method: recognisable everyday hardware or components retain their real identity while taking on a new role. The On-Off bag uses a working light switch, and the Flute bag incorporates a playable instrument; the brand's humour is supported by actual construction, not merely dreamlike imagery ([official On-Off product page](https://pabepabeofficial.com/products/on-off), [official Flute SOFT product page](https://pabepabeofficial.com/products/flute-soft-bag), [Harper's BAZAAR Singapore, 8 October 2026](https://www.harpersbazaar.com.sg/fashion/news-trends/surrealism-fashion-fall-winter-2026)). Translate that into a panel with credible thickness and a single hinge-like return. Do not ask the model to dissolve the material, and do not let the fold become a decorative trick disconnected from the KNOB product logic.
+**Rejection condition:** if the result reads as a built-in shelf, a cabinet, a conventional niche, damaged plaster or a generic portal, reject it. The functional-pocket read and the impossible depth must be legible at thumbnail size.
 
-**Rejection condition:** if it looks like a soft upholstered wall, a random plaster defect, a curtain or a generic AI-melt effect, reject it. The contradiction must be specifically a sculptural fold in an otherwise rigid architectural plane.
+## 4. Composition and set rules
 
-## Composition direction — centered door, no arbitrary 80% wall rule
+- **Format:** landscape 16:9 editorial entrance still.
+- **Door:** preserve the existing centered, complete, plain natural-wood door and its believable scale. Keep the door visually ordinary; it is not to become a bag or a surreal shape.
+- **Hardware:** use the actual silver fitting from the official KNOB Mini source image: [KNOB Mini hardware reference](https://pabepabeofficial.com/cdn/shop/files/IMG_4595_2048x2048.jpg?v=1755095874). Keep the fitting on the right side of the door at plausible hand height. Do not substitute a generic spherical handle or copy the bag's strap and hanging key charm onto the door.
+- **Wall:** most of the wall remains flat, matte chalk/mineral plaster with precise verticals and measured reveals. The wall is not required to occupy any fixed percentage of the frame.
+- **Pocket position:** place one pocket on the **left side** of the door only. Size it large enough to read clearly but keep the centered door as the main anchor. It should feel architectural in scale, not like a full-size bag attached to a wall.
+- **Pocket construction:** one clean, finished aperture; one asymmetrical flap lip; one visible bound edge; one restrained view of black/dark canvas lining and gusset; one deep interior recession. The cavity's depth should be impossible, but the mouth of the pocket must look crafted and usable.
+- **Palette:** chalk/mineral plaster, natural walnut, cool silver, and a restrained dark canvas interior. Use deep ink-blue `#00072D` only if it meaningfully supports the pocket depth. No requirement for gold or decorative Art Deco motifs.
+- **Style:** authored editorial set, tactile materials, measured geometry and a small dose of wit. Contemporary Art Deco contributes discipline and proportion, not a period pastiche.
 
-- **Format:** landscape 16:9 hero still. Mobile will need a separate composition later.
-- **Door placement:** the complete plain wooden door is centred horizontally in the frame, upright and at believable human scale. The door is the clear anchor, not a tiny insert on one side.
-- **Door appearance:** simple warm natural wood, flat face, ordinary thickness and modest frame. No ornamental panels or extra hardware inventions.
-- **KNOB hardware:** use the actual silver fitting shown on the official KNOB Mini reference—round backplate with the projecting metal knob/lock face and visible key detail. Do not substitute a generic spherical doorknob, redesign its silhouette or copy the entire bag onto the door. The fitting sits on the door's right side at plausible handle height, consistent with the creator's middle-right placement direction.
-- **Important source nuance:** use the KNOB Mini photograph as the reliable source for this hardware. The current KNOB bag SMALL page warns that its newer version has magnetic closure rather than the lock shown in the page imagery, so do not treat the SMALL listing alone as proof of the current hardware: [official KNOB Mini page](https://pabepabeofficial.com/products/knob-mini) · [official KNOB bag SMALL page](https://pabepabeofficial.com/products/knob-bag-small).
-- **Wall composition:** show generous wall on both sides of the centered door, enough to read the material contradiction, but do not dictate a percentage. The fold should frame and interact with the door without engulfing it or forcing the wall to become the only subject.
-- **Wall construction:** matte chalk/mineral plaster with one asymmetrical, angular flap-like architectural panel on the left side of the door. Make the panel look deliberately fabricated, with a crisp leading edge, one substantial hinge/crease, a visible return edge and a controlled shadow beneath it. Keep the mineral surface rigid-looking; the contradiction is that the panel behaves like a flap, not that plaster turns into cloth. The feature should occupy a limited part of the set and must not touch, cross or obscure the centered door.
-- **Art Deco discipline:** measured central axis, crisp verticals, controlled stepped depth and purposeful spacing. No generic 1920s arches, sunbursts or default gold lines.
-- **Palette:** warm chalk/stone, restrained ink-blue `#00072D` in a deep recess if it earns its place, natural wood and cool silver hardware. Do not make the whole frame navy; colour must support the spatial read.
-- **Exclude:** giant handbag architecture, visible straps or key charms copied from the bag, random product props, floating objects, star fields, page-fin walls, neon, glow, wall melting, text, extra doors and multiple surreal events.
+### Exclude
 
-## Current source asset for the KNOB
+Peeling or curling plaster, torn or broken edges, cracks, rubble, melting, drapery, random waves, a whole wall made of leather, literal giant bag silhouette, bag handles, straps, key charms, extra knobs, additional doors, shelves, cabinets, books, random objects in the pocket, a landscape/sky inside the wall, floating items, Escher mazes, generic luxury-hotel décor, neon, glow, gold trim, typography, people and multiple surreal events.
 
-Use the actual high-resolution KNOB Mini product image as the reference for the silver fitting:
-[Official KNOB Mini source photograph](https://pabepabeofficial.com/cdn/shop/files/IMG_4595_2048x2048.jpg?v=1755095874).
+## 5. Revised still acceptance gate
 
-This is source reference, not permission to let an image model redraw the hardware as accurate final product art. If a still concept is developed using the image as reference, the fitting must be checked against the real source; if it is wrong, composite the actual product detail or reject the still before video.
+1. The centered wooden door and its real KNOB fitting remain the successful anchor.
+2. The wall reads as a functional tailored pocket—not as peeling plaster or a conventional built-in cabinet.
+3. The pocket opening has clear construction cues: a deliberate flap edge, bound finish, lining and gusset.
+4. The depth is impossible but visually coherent; it feels like the wall contains more space than it can physically hold.
+5. At thumbnail size, the idea reads without text: **a wall with a bag pocket**.
+6. The visual feels specific to PabePabe's object/function transformations, not interchangeable with generic surreal interiors.
+7. No video is used to rescue a weak still.
 
-## Still acceptance gate
+## 6. Proposed revised still prompt — not submitted
 
-1. The door is centred, complete, ordinary and believable.
-2. The actual KNOB fitting is recognisable from its source image and sits in the requested position.
-3. The fold reads as a single deliberate contradiction between a rigid wall and supple material—not as decoration, bad construction or melting.
-4. The image feels witty and materially convincing, rather than generic luxury-hotel theatre or generic AI surrealism.
-5. The frame communicates the idea at thumbnail size without text.
-6. There is enough stable wall/door geometry to support subtle image-to-video motion later.
-7. The idea would not work unchanged if the KNOB hardware were replaced with any generic door handle; PabePabe's object logic must remain essential.
-
-Do not attempt to fix a weak still by animating it.
-
-## Higgsfield gate — prepared for approval, not submitted
-
-**Nothing has been submitted or generated.** The next possible action is one Stage 1 still test, using the prompt below and the real KNOB Mini hardware photograph as a reference. The creator must approve the exact still-generation plan before it is submitted. Video is a separate later approval after the still itself has been reviewed.
-
-### Stage 1: proposed still prompt
-
-> A single landscape 16:9 photoreal editorial set photograph for PabePabe's “Functional surrealism” website entrance. Show one complete, plain natural walnut wooden door centred horizontally in the frame, upright, clearly visible and at believable human scale. Keep its flat wood face simple and its modest frame physically plausible. The door is the composition's anchor, not a tiny insert in an architectural panorama. Use the supplied official PabePabe KNOB Mini close-up strictly as the hardware reference: mount the same small round silver backplate and projecting knob/lock face on the RIGHT side of the door at plausible handle height. Preserve its distinctive proportions and metal finish. Use only the KNOB fitting as the door handle—do not copy the bag, leather belt, straps or dangling key charm onto the door. Do not replace it with a generic spherical doorknob.
+> Create one landscape 16:9 photoreal editorial set image for PabePabe's “Functional surrealism” website entrance. Use the previously generated doorway image as a guide to preserve its successful composition: one complete, plain natural walnut wooden door centred horizontally, at believable human scale, with the same calm flat wood face and modest realistic frame. Keep the door ordinary and clearly visible. Use the official KNOB Mini product close-up as the exact hardware reference: the distinctive small round silver backplate and projecting knob/lock face mounted on the RIGHT side of the centered door at plausible handle height. Do not invent or simplify the fitting. No bag, strap or dangling key charm is copied onto the door.
 >
-> The surrounding set uses contemporary geometric discipline: mostly flat, matte chalk/mineral plaster, crisp verticals and measured reveals. Add exactly one surreal event, on the LEFT side of the door only: a single asymmetrical, angular architectural panel behaves like a bag flap. Its mineral surface stays rigid-looking, but the panel appears to have been hinged/folded away from the wall and returned, with one distinct leading edge, one substantial crease, visible return-edge thickness and a grounded shadow beneath it. The asymmetrical edge should recall the KNOB bag's flap construction without copying the bag silhouette. Keep this feature limited to one side of the set; do not let it touch, cross or obscure the door. The frame must read as a physically fabricated set, not digital liquefaction or an upholstered wall. Leave generous wall visible around the centered door without assigning the wall an arbitrary percentage. Warm chalk stone, natural wood, cool silver hardware, one controlled directional light. Use deep ink-blue #00072D only in a small recess if it clearly improves depth. Art Deco is expressed through proportion and order only, not period decoration.
+> Replace the previous wall fold entirely. Most of the wall is a flat, crisp, matte chalk/mineral plaster plane with precise verticals and restrained contemporary geometric discipline. On the LEFT side of the door, build one functional-looking, tailored pocket directly into this otherwise rigid architectural wall. Its opening has a single asymmetrical flap lip inspired by the contour logic of the KNOB bag flap, but it must not copy the whole bag silhouette. The pocket is finished like real soft-goods construction: a clean bound edge, a visible dark canvas lining and a small, believable gusset at the mouth. The wall plaster remains flat and intact right up to the finished pocket edge. The flap is a distinct, intentionally fabricated component; the surrounding wall does NOT curl, peel, tear or melt.
 >
-> One impossible material/function relationship only. No giant handbag, no door made to look like a bag, no page-fin forms, no curtain, no draped straps, no copied bag parts, no generic spherical knob, no random waves, no melting/liquefaction, no Escher maze, no extra doors, no floating objects, no stars, no neon, no glow, no gold trim, no lettering, no people, no campaign bags and no additional surreal effects. The result should feel tactile, authored and a little wry: PabePabe's recognisable KNOB hardware returns to its familiar job on a real door, while the wall adopts the flap-like behaviour of the accessory.
+> Make the pocket's interior recess impossibly deep for the thickness of the wall, readable as a deep space through perspective and one controlled shadow. The opening still needs to read as a pocket designed to hold something, not a shelf, cabinet, doorway, conventional niche or random hole. Keep the mouth, flap and lining visually clear at thumbnail size. The pocket belongs on one side only and must not touch or obscure the centered door. The wall must remain predominantly flat; do not use arbitrary wall-area percentages.
+>
+> Materials: chalk mineral plaster, natural walnut door, cool silver KNOB hardware, matte dark canvas lining. One controlled directional light. The overall effect should feel physically fabricated, precise and quietly funny: PabePabe's recognizable door hardware is returned to a door, while the architecture acquires the function and tailored construction of a bag pocket.
+>
+> One surreal object/function contradiction only. Absolutely no peeling plaster, curled wall sheets, broken plaster, cracks, rubble, wall melting, curtains, random waves, giant handbag, whole-wall leather, straps, bag handles, dangling key charms, extra hardware, shelves, cabinets, books, random objects, landscape or sky inside the pocket, nested rooms, Escher mazes, extra doors, floating objects, stars, neon, glow, gold trim, text, people or additional surreal effects.
 
-**Candidate image model:** Nano Banana 2 (Higgsfield model catalogue supports 16:9 and image references). Stage 1 output target: one 2K still, one result only. Use the KNOB Mini photo as an image reference to guide the hardware. This model choice is a candidate, not a guarantee of source-faithful hardware.
+### Reference and model plan
 
-**Public price reference:** Higgsfield's published guide lists Nano Banana 2 at 2 credits (about US$0.10) for a 1K/2K image outside an active unlimited window. Plan limits and current account pricing may differ ([Higgsfield pricing guide, 21 September 2026](https://higgsfield.ai/blog/unlimited-nano-banana-2-plans)). This is not a live in-account quote; check the actual price/allowance before submission.
+- **Reference 1:** the first Stage 1 still, strictly to hold the centered door/composition while replacing the wall idea. This reference cannot guarantee the door stays identical; verify the result before accepting it.
+- **Reference 2:** the official KNOB Mini product photograph, strictly to preserve the real hardware.
+- **Model routing issue:** the first submission requested `nano_banana_2`, but the returned job reported `nano_banana_flash`. Clarify the real selectable model and quote the second run before submission; do not silently accept a different model as equivalent.
+- **Output:** one still only, landscape 16:9, 2K if the verified model supports it. No batch, no parallel variants.
+- **Cost:** the first still cost 2 credits. No quote has been taken for the revised run and no second run has been submitted. Obtain a fresh in-account quote after the model route is clarified.
 
-### Stage 2: separate future five-second video brief
+## 7. Video remains on hold
 
-Only if the still is approved: test one 5-second, 720p, 16:9 Seedance 2.5 image-to-video clip, silent, with the door staying closed. Use a slow 2–3% camera push-in and minimal parallax from the physical depth. Do not animate the fold, open the door, add props or change the KNOB in the first test. Reject any movement that mutates the architecture, creeps the wood grain or changes the fitting.
+No video-generation work is approved. Only after the revised still passes the acceptance gate should a separate motion brief be prepared. The first video experiment must be approved independently; do not animate an unapproved or weak wall concept.
 
-**Public price reference:** Higgsfield's Seedance 2.5 image-to-video playground currently lists roughly US$0.4622 per second for a 16:9, 720p clip before discounts, or about US$2.31 for five seconds; 480p is listed at roughly US$0.2056 per second, or about US$1.03 for five seconds. Actual account pricing, plan allowances and billing route may differ. Obtain a fresh in-account quote before submission ([official Seedance 2.5 pricing](https://open.higgsfield.ai/models/bytedance/seedance-2.5/image-to-video/playground)).
+## 8. Approval boundary
 
-Public price references are not an account quote. At the actual Higgsfield stage, check the creator's in-account price and allowance; show the exact model, reference image, prompt, output settings, live quote and risks. Do not combine the still and video into one paid run.
-
-### Explicit approval boundary
-
-**Stop here before submitting Stage 1.** Present this refined premise and the exact Higgsfield still-generation setup to the creator. Wait for explicit approval before any generation. Once a still is returned, review it with the creator; Stage 2 needs its own approval. No image/video generation, paid credits, production-code change, merge or deployment has been authorised by this document.
+The creator's approval covered **one** Stage 1 still, and that generation has been used. The revised “The Wall Has a Pocket” prompt is a new iteration and has **not** been submitted. Present the revised concept, verified generation model, exact inputs and live quote, and wait for explicit approval before spending more credits. No production-code changes, merge or deployment are part of this action.
