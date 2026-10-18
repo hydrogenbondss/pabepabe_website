@@ -1,6 +1,6 @@
 # Phase 00 — Creative Lock Checklist (18 October 2026)
 
-**Creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md)  
+**Creative authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md)  
 **Audit:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md)  
 **Roadmap:** [PHASE-ROADMAP.md](./PHASE-ROADMAP.md)
 
