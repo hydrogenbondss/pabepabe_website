@@ -1,11 +1,11 @@
 # PabePabe — Fruit Weather Storyboard: Threshold Blocking Study
 
 **Date:** 18 October 2026  
-**Status:** Story and product blocking only. The SVG is not approved door/wall art, a motion prototype or an accurate product drawing. Its page-like fins / manuscript-stage are superseded as the wall direction. The current lead proposal is **The Inside-Out Threshold**, defined in [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md). The fruit-weather event remains the Scene 01 story proposal. No image-generation submission or paid credits are authorised.
+**Status:** Story and product-role blocking only. The SVG is not approved door/wall art, a motion prototype or an accurate product drawing. Its page-like fins / manuscript-stage are superseded. No entrance premise is selected; use [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) to develop one from the real KNOB/object relationship. The fruit-weather event remains the Scene 01 story test. No image-generation submission or paid credits are authorised.
 
 ## Creative decision
 
-Keep this storyboard only as a rough test of the fruit-weather event and the two products' distinct roles. Do not use its manuscript-stage/page-fin environment as current art direction. First test the Inside-Out Threshold wall rule in front and three-quarter views; then apply the same door, camera axis and wall to these two story frames.
+Keep this storyboard only as a rough test of the fruit-weather event and the two products' distinct roles. Do not use its manuscript-stage/page-fin environment or the withdrawn Inside-Out Threshold as current art direction. First select a PabePabe-specific surreal premise using the visual-grammar tests; only then apply the selected set to these two story frames.
 
 The real **KNOB Script Large stays an intact, source-faithful bag**. One subject holds it overhead as an absurd shelter gesture in the impossible fruit weather; a second subject visibly carries/uses the **KNOB Script Bag Small** to catch the first falling fruit. This is staging, not a waterproof product claim. Neither product is redesigned, reshaped or replaced.
 
@@ -35,7 +35,7 @@ The opening frame must work as a still at thumbnail size. It cannot depend on th
 
 ## Physical set proposal
 
-Use the **Inside-Out Threshold** as the current wall proposal: the wall's inner and outer surfaces reverse around a real, functional door, with the turned edge and hidden construction visible through the doorway. Keep the room shallow enough to show depth, and stage fruit at foreground, middle and back depths inside only. The exterior stays quiet and dry. The wall's reversal should work even before the fruit appears; the fruit/weather boundary is the next narrative beat, not the only source of surrealism.
+The entrance wall/set is intentionally unresolved. Whatever premise is eventually selected must work in a closed-door still before the fruit appears. Keep the room shallow enough to show depth, and stage fruit at foreground, middle and back depths inside only. The exterior stays quiet and dry. The fruit/weather boundary remains one narrative beat, not a substitute for a distinctive entrance concept.
 
 The illusion should come from the event's spatial containment and photographed fruit depth, not from warping the architecture. If it requires visible VFX, a busy particle layer, a glowing threshold or impossible product geometry to explain itself, simplify or reject it.
 
