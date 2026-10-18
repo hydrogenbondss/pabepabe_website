@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f6f5f1"/>
+  <text x="54" y="54" fill="#00072d" font-family="Arial,sans-serif" font-size="17" letter-spacing="3">ROUTE B / THE WORKING ARCHIVE</text>
+  <text x="54" y="86" fill="#555b68" font-family="Arial,sans-serif" font-size="13">COMPOSITION SCHEMATIC — NOT A PALETTE OR FINAL ARTWORK</text>
+  <rect x="68" y="124" width="1064" height="448" fill="#d5d4ce" stroke="#00072d" stroke-width="5"/>
+  <!-- archival bays across wall -->
+  <rect x="92" y="148" width="248" height="184" fill="#ecebe6" stroke="#777d86" stroke-width="3"/>
+  <rect x="356" y="148" width="488" height="184" fill="#ecebe6" stroke="#777d86" stroke-width="3"/>
+  <rect x="860" y="148" width="248" height="184" fill="#ecebe6" stroke="#777d86" stroke-width="3"/>
+  <rect x="92" y="345" width="248" height="204" fill="#ecebe6" stroke="#777d86" stroke-width="3"/>
+  <rect x="356" y="345" width="488" height="204" fill="#ecebe6" stroke="#777d86" stroke-width="3"/>
+  <rect x="860" y="345" width="248" height="204" fill="#ecebe6" stroke="#777d86" stroke-width="3"/>
+  <!-- abstract object-source silhouettes -->
+  <path d="M155 182 L155 271 Q160 286 183 286 L247 286 Q270 283 270 265 L270 182" fill="none" stroke="#555b68" stroke-width="8"/>
+  <path d="M180 183 L180 238 M245 183 L245 238" stroke="#555b68" stroke-width="5"/>
+  <rect x="412" y="178" width="72" height="116" rx="4" fill="none" stroke="#555b68" stroke-width="6"/>
+  <circle cx="448" cy="219" r="11" fill="#555b68"/>
+  <circle cx="448" cy="251" r="11" fill="#555b68"/>
+  <path d="M514 272 L514 203 Q514 185 534 185 L572 185 Q590 185 590 203 L590 272" fill="none" stroke="#555b68" stroke-width="7"/>
+  <path d="M635 277 Q635 246 662 234 Q690 223 710 246 L710 287 L635 287 Z" fill="none" stroke="#555b68" stroke-width="7"/>
+  <path d="M910 182 L910 277 L1054 277 L1054 182" fill="none" stroke="#555b68" stroke-width="7"/>
+  <path d="M928 182 L928 220 L1036 220 L1036 182" fill="none" stroke="#555b68" stroke-width="4"/>
+  <!-- center door / only portal -->
+  <rect x="455" y="356" width="286" height="193" fill="#b7b8b5" stroke="#00072d" stroke-width="6"/>
+  <rect x="470" y="369" width="256" height="180" fill="#d0cec8" stroke="#686e78" stroke-width="2"/>
+  <polygon points="470,369 586,405 586,549 470,549" fill="#b9b7b0" stroke="#00072d" stroke-width="3"/>
+  <circle cx="570" cy="465" r="8" fill="#a3a5a6" stroke="#555b68" stroke-width="3"/>
+  <!-- one drawer extends from its own impossible depth -->
+  <path d="M756 392 L814 360 L814 507 L756 535" fill="#c2c0b9" stroke="#00072d" stroke-width="3"/>
+  <path d="M756 392 L814 360 L838 376 L780 409 Z" fill="#f6f5f1" stroke="#00072d" stroke-width="3"/>
+  <text x="112" y="309" fill="#555b68" font-family="Arial,sans-serif" font-size="12">OBJECT STUDY</text>
+  <text x="887" y="309" fill="#555b68" font-family="Arial,sans-serif" font-size="12">SOURCE / USE</text>
+  <text x="370" y="610" fill="#00072d" font-family="Arial,sans-serif" font-size="16">STORY: A shallow archive contains full-scale, working worlds behind its display bays.</text>
+  <text x="370" y="638" fill="#555b68" font-family="Arial,sans-serif" font-size="13">The campaign scenes become exhibits—but the archive could become a generic gallery if not object-specific.</text>
+</svg>
