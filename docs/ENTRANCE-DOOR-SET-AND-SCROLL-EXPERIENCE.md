@@ -1,7 +1,7 @@
 # Entrance First — Door/Wall Art Direction + Scroll Journey
 
 **Priority:** This is the next design task, ahead of final campaign-scene art.  
-**Status:** Art-direction brief and interaction specification only. The entrance door/set is not yet approved artwork; the current Route A SVG is a blocking study, not a finished door/wall design. No campaign image generation, paid credits, runtime change or deployment is authorised by this document.  
+**Status:** Art-direction brief and interaction specification only. The entrance door/set is not yet approved artwork. The earlier page-fin / layered-proscenium treatment is superseded as an art-direction lead; the existing Route A SVG remains blocking-only. No campaign image generation, paid credits, runtime change or deployment is authorised by this document.  
 **Current product/story reference:** [Evergreen KNOB Campaign Review](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md)
 
 ## 1. Correct experience
@@ -20,49 +20,46 @@ The door and its surrounding wall/set must be designed first as a compelling sti
 - The silver KNOB-style fitting derived from an actual PabePabe bag is the actual door knob. It belongs on the door's right-hand latch edge at normal human handle height, toward the middle-right of the physical panel—not the centre of the panel.
 - Verify its exact form and finish from a sharp real-product photograph before final artwork. A generated fitting or the existing small crop is not proof of exact hardware.
 - Door geometry, hinge axis, thickness, jamb, handle height, camera and light must remain consistent across all movement frames.
-- The set must read as a physically fabricated, theatrical impossible world from the first still. It must not look like an expensive house, hotel hallway, blank plaster wall, generic portal, sterile 3D planes or a random surreal-prop collage.
+- The set must express one clear surreal contradiction from the first still. Asymmetry, a dark palette, texture or expensive-looking fabrication are not the surreal idea; the physical relationship itself must be impossible, legible and specific to PabePabe.
 - `#00072D` is a brand anchor, not a mandatory flat background. Supporting hues and material response are chosen after one set direction survives review.
 - Desktop and phone compositions must be designed separately. The phone experience cannot be a centre crop of the desktop master.
 - The doorway is an entrance, not a product-tour guide. There is no flying Script Long Mini interstitial and no separate hallway flight.
 
-## 3. Wall/set directions to test before selecting one
+## 3. Wall/set direction — The Inside-Out Threshold (lead proposal, not approved)
 
-These are three distinct construction hypotheses for sketches and material reference; none is approved. Make the door the same approximate size and position in all three, so we compare the wall/set idea rather than a different camera composition.
+The previous description of an asymmetrical, ink-dark, layered scenic wall was a construction treatment, not a surreal concept. The page-like fins in the existing SVG are retired as an art-direction lead. Keep that SVG only for rough door/story blocking.
 
-### A — Weather at the Threshold (lead to test first)
+### The single impossible rule
 
-**Story:** The door is ordinary; the room beyond obeys a different physical law. Fruit falls inside as weather but stops exactly at the threshold.
+**The wall's inside and outside have somehow exchanged places at the doorway.**
 
-**Wall/set:** A shallow, practical theatrical proscenium with an asymmetrical, layered scenic skin. Use an ink-dark, tactile primary surface with one side built outward in several physical depths; exposed cut edges, joins, support shadows and an unexpected shadow direction make it clearly fabricated. The reveal should be composed to frame the still/dry outside against the fruit weather within. Avoid decorative folded-wall motifs and avoid letting the wall's construction overwhelm the door.
+A normal, functional door sits within an architectural skin whose reverse side is visibly turned out around the door reveal. On the exterior, the viewer sees the wall's inner face / lining and the construction normally hidden. Through the open door, the outer skin seems to continue into the room. The wall's inner and outer surfaces occupy the wrong sides of the threshold, yet the door remains an ordinary working door.
 
-**Why test it:** It unites the entrance and first campaign event. Its main challenge is that fruit rain is familiar: the sharp weather boundary and the clear role of both Script sizes must make the idea unmistakable at thumbnail scale.
+This is not a painted optical illusion and not a randomly folded wall. The turn has one deliberate path, with a clear beginning, depth and return. The impossible condition should read from a front view and become more convincing from a three-quarter view.
 
-### B — The Working Archive (serious challenger)
+### How to make that contradiction physical
 
-**Story:** The door sits within one monumental constructed wall of oversized correspondence bays; one bay opens into a full-scale impossible room rather than a display niche.
+- Build a proper scenic structure with a thick, continuous return around the door opening. Use a fabricated hard shell and taut, crafted surface / lining so the reverse side, edge and hidden construction can be shown at full scale.
+- Make the turned edge or seam one continuous architectural event that visibly travels through the jamb and points into the room. Its line must explain the reversal; don't add unrelated seams, decorative stitching, arbitrary wrinkles, manuscript fins or folded-paper ornaments.
+- The wall's exposed inner face should feel materially credible and intentionally finished, not like exposed plywood on a stage. Give it thickness, an underside, joins and shadows that hold up in perspective.
+- Keep the door panel itself geometrically stable: believable hinges, visible door thickness, real jamb, normal handle height and consistent camera axis. The surrealism belongs to the wall's reversed logic, not a distorted door.
+- Draw from the idea of crafted layers, lining and turned edges without building a literal giant handbag, garment, zipper or oversized product detail. If the result reads as a giant bag, reject it.
+- Decide the actual material and supporting colour only after the reversal works in silhouette and perspective. `#00072D` is available as a brand anchor, not a substitute for the concept.
 
-**Wall/set:** Shallow built bays, genuine paper thickness, deep shadows, deliberately uneven proportions and one door integrated as a functional interruption in the construction. Avoid a symmetrical museum grid, retail shelf, library cliché or floating-card interface.
+### Connection to the first scene
 
-**Why test it:** It ties the Gallery+Store sensibility and the later letter scene to an authored physical installation. Its risk is delaying the feeling of entering an actual room or making the entrance look like a display fixture.
+The exterior remains still. When the door opens, the room beyond reveals fruit falling like weather; the falling fruit stops at the threshold. The inside-out wall makes the threshold itself uncanny, while the fruit supplies the first scene's separate impossible event. Do not confuse the two: the wall inversion should already work in the closed-door still, and the fruit must remain inside.
 
-### C — The Material Misbehaves (material challenger)
+### Review test
 
-**Story:** The door is a stable, ordinary object, while the large surface around it appears to violate its own material rules.
+Before developing the campaign stills, the concept must pass all four tests:
 
-**Wall/set:** One monumental, deep ink-coloured skin with a clearly engineered edge and thickness. Only a single local area behaves impossibly—its weight, rigidity or shadow contradicts what its material should do. Keep the door panel straight and recognisable; don't fold the whole architecture or create a literal giant bag.
+1. **Front view:** the door is immediately readable, while the wall's inside/outside reversal is unmistakable.
+2. **Three-quarter view:** the turn has real volume, thickness, a return and believable shadows; it is not just a graphic treatment.
+3. **One-sentence rule:** a reviewer can explain what's impossible without saying only "it's surreal" or "the wall is asymmetrical."
+4. **PabePabe fit:** the image feels like a familiar functional object made uncanny through construction and material logic—not generic surreal architecture.
 
-**Why test it:** It connects physical craft and material tension to PabePabe's functional-surreal identity. Its risk is becoming generic “surreal architecture”; if the contradiction cannot be named in one sentence and built physically, reject it.
-
-### How to compare them
-
-For each route produce a simple orthographic-ish front composition plus one 3/4 perspective view and a small material/edge reference strip. Use the same centered door proportions and provisional real-hardware placement. Answer:
-1. What exact material is it?
-2. What can a set builder physically construct?
-3. What is the single impossible rule?
-4. Why does that rule belong in PabePabe's world?
-5. Does the closed-door still already work without motion?
-
-Do not proceed to final campaign artwork until one route wins. The current SVG's paper-like fins are exploratory blocking only; they are not a locked wall design.
+If the reversal is visually muddy, too literal as a bag, or dependent on motion to make sense, reject it rather than polishing it.
 
 ## 4. Scroll choreography — one continuous journey
 
@@ -110,4 +107,4 @@ On-Off is not part of this campaign sequence. Each scene can use a short pinned/
 
 ## Current decision
 
-**Next task: design the actual door and wall/set, then storyboard the scroll crossing.** Do not make more polished campaign scenes or advance product imagery until those two assets exist and the visitor's path through the doorway reads physically. Route A is the first test, Route B is the challenger; no route is approved yet.
+**Next task: test The Inside-Out Threshold as a front composition and a three-quarter physical-set view, then storyboard the same door/camera crossing.** It is a lead proposal, not an approval. Do not return to page-like fins or polish campaign scenes until the wall's surreal rule reads clearly and the visitor's path through the doorway reads physically.
