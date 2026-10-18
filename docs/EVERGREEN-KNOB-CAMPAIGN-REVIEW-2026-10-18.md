@@ -2,7 +2,7 @@
 
 **Date:** 18 October 2026  
 **Status:** Creative-review draft. The four-scene product allocation below reflects the creator's latest direction. The actual door/wall/set design and scroll-crossing experience are still unresolved and are the immediate priority; the existing SVG is only a blocking schematic. Campaign scenes, story refinements, variant colours and final photography remain unapproved.  
-**Current visual direction:** [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) and [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md). The centered-door concept **A Soft Fold in a Hard Wall** is selected for development; its still is not approved. **Scope:** Creative and asset planning only. No campaign images generated, paid credits spent, production code changed, merged or deployed.
+**Current visual direction:** [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) and [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md). The first Stage 1 still was generated: the centered door was accepted, but the wall read as peeling plaster and was rejected. The revised concept, **The Wall Has a Pocket**, has not been generated. Two credits were spent on the first still; no video was generated, and no production code was changed, merged or deployed.
 
 ## 1. Current creative authority
 
@@ -27,7 +27,7 @@ Entrance design and motion authority: [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.m
 
 ### Current Scene 01 story test — Weather at the Threshold
 
-**Current direction:** Develop **A Soft Fold in a Hard Wall** per [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md). Center the plain wooden door and reproduce the actual KNOB Mini silver hardware from source. The surrounding wall's one fold behaves like supple accessory material while remaining an architectural plane; do not prescribe the wall as 80% of the image. The earlier impossible-corner and shadow-room concepts are demoted, and the blocking SVG is only a rough geometry diagram. The still must pass the visual gate before any AI video test. The fruit-weather event remains the current Scene 01 story test and does not by itself solve the entrance wall.
+**Current direction:** Preserve the centered plain wooden door and actual KNOB Mini hardware. The first wall-fold attempt read as peeling plaster and failed. The replacement, **The Wall Has a Pocket**, is a clean, tailored, canvas-lined pocket embedded in an otherwise flat architectural wall, with an impossible recess depth and no torn/curling plaster. The wall should not dominate by area; the pocket must read at thumbnail size as a function/material contradiction. The revised still has not been approved for a second generation. The fruit-weather event remains the current Scene 01 story test and does not by itself solve the entrance wall.
 
 The existing SVG is a hand-authored blocking schematic with placeholders for the two Script-size roles. Its page-like manuscript-stage wall is superseded and must not be polished into the final set. The door, figures and bags remain placeholders—not approved casting or accurate product drawings. The current decision is wall-first: use [Wall-First Entrance Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) to test the wall's spatial contradiction before selecting materials or making wall artwork.
 
@@ -49,7 +49,7 @@ The existing SVG is a hand-authored blocking schematic with placeholders for the
 
 The archive-wall idea is an earlier alternative, not a current lead direction. Do not commit to any previous wall idea before the object-led visual-grammar tests identify a stronger, PabePabe-specific premise.
 
-**Decision gate:** develop **A Soft Fold in a Hard Wall** with a centered wooden door and source-faithful KNOB Mini fitting. The wall's single fold should visibly borrow the flap logic of the KNOB bag while remaining an architectural surface. No image or video generation until the creator approves the exact Higgsfield brief. Keep #00072D as a brand anchor, not an automatic flat background; choose supporting colours only after the idea is legible.
+**Decision gate:** develop **The Wall Has a Pocket** with the approved centered-door composition and source-faithful KNOB Mini fitting. The wall-pocket must show a bound aperture, canvas lining, gusset and impossible depth while all surrounding plaster remains intact. No second generation until the creator approves the revised brief after the model-mapping issue is clarified and an in-account quote is obtained. No video generation is approved. Keep #00072D as a supporting brand anchor, not an automatic flat background.
 
 Product-specific reference paths and first colourway candidates are mapped in [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md). Treat its colourways as recommendations pending sellable-variant confirmation.
 
