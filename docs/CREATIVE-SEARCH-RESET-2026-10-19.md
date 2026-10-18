@@ -93,10 +93,10 @@ The scores are directional editorial judgement, not research data, customer test
 
 ## Immediate next action — and stopping rule
 
-1. Test only Candidate A in the [four-beat blocking board](./SHADOW-OPENS-FIRST-BLOCKING-2026-10-19.svg): arrival still, closer view of the shadow, the actual door beginning to open, and the threshold revealing Fruit Weather.
-2. Apply the kill conditions above. If the shadow does not read clearly and feel inviting, stop and move to Candidate B; do not spend time decorating or making incremental variants of A.
-3. If A survives, prepare the production preflight: exact door/hardware references, Scene 01 product masters, physical set and lighting method, separate desktop/mobile composition, fidelity risks, and a fresh current cost quote.
-4. Do not generate an image/video or spend paid credits without a separate explicit approval. This concept reset is documentation and hand-authored SVG blocking only; it changes no production code, merges nothing and deploys nothing.
+1. The first blocking SVG did **not** prove the shadow reads as an open door; its dark polygon can be mistaken for a generic floor shadow. Do not call it passed.
+2. Run one narrower test in the [three-quarter / side-return board](./SHADOW-OPENS-FIRST-THREE-QUARTER-TEST-2026-10-19.svg), and judge it using the [critical stress test](./SHADOW-OPENS-FIRST-STRESS-TEST-2026-10-19.md). The viewer must recognise the open-door leaf in the first still; then the shadow moves first and the real door follows on the same axis into Fruit Weather.
+3. Apply the hard kill conditions. If it needs explanatory labels, feels like a generic surrealist shadow exercise, or cannot make a natural continuous entrance, stop. Do not decorate it, prompt around it or burn credits to discover whether the premise works.
+4. If it survives, prepare production preflight only: verified door/hardware reference, Scene 01 product masters, practical-light / shadow construction plan, separate desktop/mobile composition, fidelity risks and a fresh live quote. No image/video generation or paid credits without separate explicit approval.
 
 ## Canon status
 
