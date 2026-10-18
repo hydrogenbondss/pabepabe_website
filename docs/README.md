@@ -4,8 +4,9 @@
 
 ## Creative review — current priority
 
-1. [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) — **current creative authority**: contemporary brand benchmarks, surrealism and Art Deco principles, PabePabe's proposed visual grammar, scene-specific concept gates. No entrance premise is selected.
-2. [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) — text-led comparison of three distinct product-related premises. **The Shadow Opens First** is the first thumbnail test; **The Room Has Script Capacity** is the challenger. Neither is approved.
+1. [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) — **current creative authority**: contemporary brand benchmarks, surrealism and Art Deco principles, proposed visual grammar and concept gates. No entrance premise is selected.
+2. [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) — text-led comparison of three product-related premises. **The Shadow Opens First** is the first thumbnail test; **The Room Has Script Capacity** is the challenger. Neither is approved.
+3. [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md) — door/hardware invariants and continuous scroll approach → opening → crossing. Select the surreal premise before designing the wall.
 4. [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) — current four-scene product allocation and source rules; campaign art follows premise selection.
 5. [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md) — official-site product references, PB14 sources and variant caveats.
 6. [ENTRANCE-ROUTE-A-STORYBOARD-2026-10-18.md](./ENTRANCE-ROUTE-A-STORYBOARD-2026-10-18.md) and [ENTRANCE-ROUTE-A-STORYBOARD.svg](./ENTRANCE-ROUTE-A-STORYBOARD.svg) — **blocking-only** fruit-weather and two-product-role sketch. The page-like wall, door and bag silhouettes are not approved art or accurate product drawings.
