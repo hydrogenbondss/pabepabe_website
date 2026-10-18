@@ -23,17 +23,17 @@ Entrance design and motion authority: [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.m
 - Never redraw, recolour, stretch, warp or regenerate a product bag or its hardware. Keep product masters separate from set/campaign references. Current 800 px PB14 exports may guide blocking only; obtain the full-resolution masters for final production.
 - A catalogue snapshot is not live inventory confirmation. Verify the intended sellable variant and launch timing before publish.
 
-## 2. Entrance concept review — Route A first, Route B challenger
+## 2. Entrance concept review — Inside-Out Threshold lead proposal
 
-### Route A — Weather at the Threshold
+### Scene 01 threshold story — Weather at the Threshold
 
-**Premise:** The ordinary, functional door opens onto the first scene: fruit falls inside the room as if it were weather, but the event stops sharply at the threshold. The product's job and the spatial impossibility must read in one glance.
+**Premise:** The current lead entrance-wall proposal is **The Inside-Out Threshold**: the wall's inner and outer surfaces have exchanged places around an ordinary, functional door. Opening that door reveals Scene 01, where fruit falls inside the room as if it were weather and stops sharply at the threshold. The wall inversion and the fruit/weather event are two distinct, connected impossibilities.
 
-The revised Route A SVG is a hand-authored blocking schematic; it now includes both Script size roles and a physically layered manuscript-stage environment. Its bag shapes and figures are deliberate placeholders—not accurate product drawings or approved casting—and the set/story remain unapproved. Review composition and legibility first, then use verified product sources rather than treating the placeholders as final assets.
+The existing SVG is a hand-authored blocking schematic with placeholders for the two Script-size roles; its page-like manuscript-stage wall is superseded and must not be polished into the final set. The door, figures and bags remain placeholders—not approved casting or accurate product drawings. Use the current lead wall premise in [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md), then review composition with verified product sources.
 
 **Frame 01 — the first glimpse**
 - The whole upright door is centered in the browser frame and is the clear focal object.
-- The environment already feels theatrical, tactile and deliberately built before the door moves. Do not use a generic plaster wall, mansion entrance, natural landscape, sterile geometric portal, neon/CGI glow, or the rejected “Folded Stage.”
+- Before the door moves, the wall's inside/outside reversal must already be legible. Do not rely on asymmetry, palette or texture as a stand-in for the surreal premise. Avoid the rejected “Folded Stage,” neon/CGI glow, and unrelated decorative props.
 - Leave the outside side of the threshold calm and dry. Through the slightly ajar door, show a recognisable slice of the impossible fruit weather and one clear hint of the Script Large; keep enough spatial depth to tell there is a room beyond.
 - Use the real silver KNOB-style fitting at actual handle height on the right latch edge. A generated fitting is never source proof.
 
@@ -43,13 +43,13 @@ The revised Route A SVG is a hand-authored blocking schematic; it now includes b
 - Make the weather boundary physical and visible without drawing a graphic line. Fruit must not obscure either product, face or hands.
 - Use the same spatial axis to hand off into the campaign. Do not make an AI morph carry the transition.
 
-**Route A passes only if** the door, two correct products and threshold-boundary idea are understandable at thumbnail size, the first frame works as a still without motion, and the set feels authored specifically for PabePabe rather than interchangeable luxury surrealism.
+**This entrance passes only if** the inside/outside reversal reads at thumbnail size, the first frame works without motion, and the two product roles plus the fruit/weather boundary remain clear without disguising or redesigning either bag.
 
-### Route B — The Working Archive (challenger)
+### Previously considered alternative — The Working Archive
 
-A physical archive wall contains impossible full-scale rooms behind shallow apertures; the central door leads into the first room. Treat it as a built scenic installation, not a museum grid, catalogue shelf or floating-card UI. Keep one bay legible and one view into the next room. This is the comparison concept, not an approved replacement.
+The archive-wall idea was an earlier alternative, not the current lead direction. Do not build a second concept board before testing whether the Inside-Out Threshold inversion reads from front and three-quarter views.
 
-**Decision gate:** compare two rough thumbnails, Route A and Route B. No palette board, polished moodboard, Higgsfield generation or implementation change before the composition test has been reviewed. Keep `#00072D` as a deliberate brand-material anchor, not an automatic flat background. Derive supporting colours only after the concept and exact source products are chosen.
+**Decision gate:** test the Inside-Out Threshold as a front composition and a three-quarter physical-set view. No palette board, polished moodboard, image generation or implementation change before this premise has been reviewed. Keep `#00072D` as a brand anchor, not an automatic flat background; choose supporting colours only after the physical idea is legible.
 
 Product-specific reference paths and first colourway candidates are mapped in [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md). Treat its colourways as recommendations pending sellable-variant confirmation.\n\n## 3. Four-scene evergreen KNOB campaign
 
@@ -109,7 +109,7 @@ A concept advances only if it passes every criterion:
 
 ## 6. Immediate next actions
 
-1. Revise the Route A two-frame blocking sketch so it shows the correct entrance environment and plans for **both** Script sizes; place one Route B thumbnail beside it.
+1. Resolve the Inside-Out Threshold as front and three-quarter views, with the actual door, jamb, turned wall edge and depth clearly related; retain the existing fruit-weather storyboard only as event blocking.
 2. Review [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md): official-site references for Script Small, Script Large, KNOB Tote (olive canvas and leather) and Script Long; genuine PB14 Long Mini contact sheets with public/internal naming separated.
 3. Make a separate three-size KNOB collection source board for Mini / regular Small / regular Large; verify variants and remove every croc-blue sample image.
 4. Review the rough compositions against the seven acceptance criteria. Revise the premise before touching palette or using image tools.
