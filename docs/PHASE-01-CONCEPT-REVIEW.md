@@ -22,8 +22,8 @@ The flying Script Long Mini guide and separate hallway flight interstitial are n
 
 1. Fruit rain — black non-Long KNOB Script Large.
 2. Postman merging into letter-filled office — olive KNOB Tote.
-3. Giant sunflower picnic — black/ink-canvas Script Bag Long + non-black KNOB Script Long Mini, sourced from older official-site imagery rather than PB14.
-4. Fixed-camera switch transformation — pure-black On-Off.
+3. Script Garden — KNOB Script Bag Long + new/unreleased KNOB Script Long Mini sourced from PB14. Public name is KNOB Script Long Mini; exclude croc-blue sample.
+On-Off is excluded from this campaign.
 5. Floating cloud tableau — KNOB Mini, Small and Large in verified colourways.
 
 The photography must look like one editorial shoot; product placement must remain primary; each scene must work as a standalone Instagram image and as part of the website film. Wardrobe is inspired by Phoebe Philo’s restraint with selective Comme des Garçons silhouette disruption, not direct copying.
