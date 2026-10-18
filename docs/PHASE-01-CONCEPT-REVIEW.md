@@ -1,28 +1,38 @@
-# Phase 01 — Spatial Journey Concept Review
+# Phase 01 — Entrance and Campaign Concept Review
 
-**Status (18 October 2026):** Working direction restored from the creator's repeated brief. Final artwork, source masters and the campaign film remain pending.  
-**Creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md)  
-**Commerce proposal:** [COMMERCE-EXPERIENCES-2026-10-18.md](./COMMERCE-EXPERIENCES-2026-10-18.md)
+**Status:** Current direction set for development; no final artwork or campaign assets approved.  
+**Creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md)
 
 ## Concept
 
-The whole first-visit experience is one scroll-led story: a door centered in a surreal wall; a threshold the visitor passes through; the unreleased PB14 Script Long Mini leading the camera down a hallway with its two long handles as wings; a corridor that becomes increasingly PabePabe-esque; and a seamless entry into the real campaign film before the shop appears.
+The first-visit experience is one continuous handoff: a centered door inside a deliberately theatrical surreal set; scrolling opens and passes through the door; the campaign begins directly beyond the threshold; five stop-motion-inspired scenes showcase five defined KNOB product families; the final floating-bag tableau settles into ecommerce.
 
-The 11–17 October hard-cut-only version is not the selected experience. The current PR #11 code remains unmerged and should not be treated as creative approval.
+The flying Script Long Mini guide and separate hallway flight interstitial are no longer part of the current brief. The two-frame hard-cut-only version is also not the selected experience.
 
-## What makes it Surrealist
+## Entrance acceptance
 
-The contradiction must mean something. The hardware does an ordinary job as a door handle and is then recognized on the bag. The bag's two real handles become wings. The hallway gradually develops dream logic using actual PabePabe product forms and materials. The viewer should experience a familiar object made strange, not a set of random floating props or a generic portal effect.
+- Door is centred horizontally in the frame and remains upright and recognizable.
+- Actual silver KNOB-style bag hardware is used as the door knob at normal handle height on the right latch edge, middle-right of the physical door.
+- The background is unmistakably surreal from the first frame and reads as an art-directed physical set, not an ordinary wall, mansion, natural landscape or sterile abstract backdrop.
+- Tim Walker leads photography/world-building; Shona Heath informs physical set-design principles.
+- Wide and portrait compositions are independently art-directed.
+- The door-opening motion flows into the fruit-rain scene without a disconnected cut or fake product morph.
 
-## Acceptance gates
+## Campaign acceptance
 
-- The door is physically believable, centered within the composition; the handle itself remains near the latch edge at normal handle height.
-- The wall supplies the first surreal contradiction, and the corridor's surrealism increases progressively through object/material relationships.
-- The actual Script Long Mini source is used; its silhouette, twin handles, hardware and material remain faithful.
-- Camera path, door operation and corridor remain spatially continuous and scroll-controlled.
-- The campaign seam is designed from the actual film's first frame; the end frame is designed for the shop handoff.
-- Desktop and portrait compositions are authored separately.
-- Reduced motion, keyboard/touch, skip-to-shop and direct-commerce routes remain usable.
-- No final product image, placeholder film or generated storyboard is treated as approved production material.
+1. Fruit rain — black non-Long KNOB Script Large.
+2. Postman merging into letter-filled office — olive KNOB Tote.
+3. Giant sunflower picnic — black/ink-canvas Script Bag Long + non-black Script Long Mini.
+4. Fixed-camera switch transformation — pure-black On-Off.
+5. Floating cloud tableau — KNOB Mini, Small and Large in verified colourways.
 
-The next visual review should refine the storyboard and art-direct the wall/hall against source images. Do not commission another unrelated concept family or add motion libraries before the story is proven.
+The photography must look like one editorial shoot; product placement must remain primary; each scene must work as a standalone Instagram image and as part of the website film. Wardrobe is inspired by Phoebe Philo’s restraint with selective Comme des Garçons silhouette disruption, not direct copying.
+
+## Required review outputs
+
+- Entrance: wide hero, independent feed portrait, contextual hardware detail, door-opening frame and threshold view.
+- Each scene: wide film frame, independent feed portrait, separate 9:16 version, product/detail stills and carousel sequence.
+- Product-source manifest: exact bag variant, hardware, image source, dimensions and rights.
+- A transition board showing how the door opens into scene 01 and how scene 05 becomes the ecommerce product collection.
+
+Do not begin final production rendering or enable the current old flight-led code until the storyboard and product sources pass review.
