@@ -224,31 +224,33 @@ The visual system should remain recognisable and controlled.
 
 ## 11. COLOUR SYSTEM
 
-Core palette:
+### Brand Ink — primary identity anchor
 
-### Night Navy
+`#00072D`
+
+Confirmed by the creator as one of PabePabe's main colours. It must be a deliberate, meaningful anchor across the visual experience. It is not a command to use a flat navy background on every scene or to repeat generic navy-and-cream colour blocking.
+
+### Legacy interface token
 
 `#0E1B3D`
 
-### Warm Cream
+An older interface token. Do not treat it as the confirmed campaign anchor or reuse it as a default background. Reconcile the live UI token separately during an explicitly scoped design-system implementation pass.
 
-`#F5EFDD`
+### Material neutrals and hardware
 
-### Near Black
+Use colour sampled from actual PabePabe canvas, leather, paper and source imagery rather than assuming a generic Warm Cream. Preserve the actual silver finish of the KNOB hardware; do not add gold or decorative chrome.
 
-Used for the commercial interface/product layer.
+### Product and scene colour
 
-### Product colour
+Olive canvas, black/ink canvas, coffee/nubuck leather, Smog Blue and other verified colourways should come from their exact product imagery. Each story may introduce a distinct accent intrinsic to its subject—fruit, correspondence, sunflower, the On-Off transformation and the real collection. These accents should not be forced into one global rainbow.
 
-Brown, olive, yellow, pink, canvas, leather, metallic etc.
+The [Entrance Palette Review](./ENTRANCE-PALETTE-REVIEW-2026-10-18.md) proposes three source-led relationships for comparison. The navy/cream v01 still was rejected as generic. The next entrance palette is not approved until compared beside real products and the five-scene sequence.
 
-Important rule:
+Rule:
 
-> The product should provide most of the colour. The interface frames it.
+> The objects and the constructed world provide the colour; the interface frames them. Brand Ink creates continuity without making every scene look identical.
 
-Do not introduce arbitrary UI colours.
-
-Do not build a rainbow interface.
+Do not introduce arbitrary UI colours. Do not build a rainbow interface.
 
 ---
 
