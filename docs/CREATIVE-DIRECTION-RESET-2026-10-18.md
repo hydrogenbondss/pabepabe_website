@@ -1,74 +1,149 @@
-# PabePabe Creative Direction Reset — Spatial Journey
+# PabePabe Creative Direction — The Impossible Threshold + Campaign
 
 **Date:** 18 October 2026  
-**Status:** Reinstated working direction based on the creator's repeated, explicit brief. Final artwork and campaign footage still require approval.  
-**This document supersedes the 11–17 October hard-cut-only narrowing.** Do not use the two-frame hard cut as the complete homepage entrance or campaign transition.
+**Status:** Current working direction. The concept and product-story assignments below are the source of truth for further art direction; no final entrance artwork, campaign stills or campaign footage are approved.  
+**Supersedes:** the 11–17 October hard-cut-only entrance and the subsequent Script Long Mini flight-guide journey. The creator explicitly removed the flying Mini as a guide and chose a direct door-to-campaign transition.
 
-## Creative idea — unchanged
+## The whole experience
 
-A door stands in the middle of the page. Its handle is the same recognizable KNOB hardware design used on the KNOB Script Long Mini. The wall around the door is surreal—not a generic portal, star field or decorative collection of random props. The visitor scrolls toward and through the door. Inside, the new Script Long Mini enters a surreal flight sequence, using its two long handles as wings. The flying bag, the visitor's movement, the hallway and the surrounding architecture transform together as one continuous composition. The hall evolves from an almost-believable space into a world made unmistakably of PabePabe's functional-surrealist objects, materials and visual language. The bag is not a tour guide and the hallway is not a corridor it simply leads the product through. The vanishing point leads into the real campaign film, with a planned seamless transition rather than a placeholder or an unrelated video embed. The journey then resolves into a clear, usable shop.
+**SURREAL ENTRANCE DOOR → SCROLL THROUGH THE THRESHOLD → FIVE-SCENE STOP-MOTION-INSPIRED FASHION CAMPAIGN → SEAMLESS ECOMMERCE**
 
-This is the intended creative proposition described by the creator on 18 October and repeatedly before then. Previous assistant-authored notes narrowed it into a 1.5-second hard cut and marked the flight, scroll passage and film transition as rejected. That narrowing was an error, not a change requested by the creator. Treat those restrictions as superseded.
+The door is the entrance, not the product-tour guide. It opens directly into the fruit-rain campaign scene. There is no flying Script Long Mini interstitial and no unrelated hard cut from a door macro straight to a shop. The five campaign scenes have the product-family assignments below. The last scene becomes the product collection and the visitor can continue shopping without an awkward reset into a different-looking site.
 
-## The sequence
+## 1. Non-negotiable entrance composition
 
-| Beat | Visitor experience | Art direction | Functional purpose |
+- One upright, closed door is the dominant focal object, horizontally centred in the browser frame.
+- The silver KNOB-style hardware from the real bags serves as the actual door knob. It sits on the door’s right-hand latch side at a normal human handle height, toward the middle-right of the physical door. It must never be moved to the centre of the door panel to suit the camera.
+- The door itself remains legible and relatively simple. Its surrounding environment—not a distorted door or oversized hardware—creates the surrealism.
+- The opening background must already read as surreal and deliberately constructed in the first still. It must not start as a generic wall and rely on later motion to become interesting.
+- The door opens through scroll-controlled movement. Camera axis, door edge, light and space must remain coherent as the visitor enters the first campaign scene.
+- Desktop and portrait compositions must be authored separately. Do not treat a phone image as a centre crop of the desktop master.
+- The exact production hardware model and finish must be source-verified before a final product photograph is approved. A generated knob can only be a concept approximation, never proof of the actual fitting.
+
+## 2. The entrance set: a physically constructed impossible world
+
+### Lead direction
+
+A theatrical, tactile, meticulously art-directed surrealist set, led by the world-building of **Tim Walker** and the physical set-design thinking associated with **Shona Heath**. The aim is not to imitate a particular photograph, but to give PabePabe the ambition, craft, scale and peculiar physical logic of a constructed dream world.
+
+Reference sources:
+- Tim Walker Studio: https://www.timwalkerphotography.com/
+- V&A, Working with Tim Walker: set design: https://www.vam.ac.uk/articles/working-with-tim-walker-set-design
+- Shona Heath Studio: https://shonaheath.com/
+
+Secondary references, used selectively:
+- **Carlijn Jacobs** for contemporary fashion-editorial wit and unexpected juxtapositions.
+- **Viviane Sassen** for colour, shadow, abstraction and the relationship between body and shape.
+
+These references are a hierarchy, not a collage of styles. Tim Walker is the primary photographic/world-building reference; Shona Heath is a key set-design reference.
+
+### What the set should feel like
+
+The door stands inside a deliberately fabricated environment that could not physically exist. Consider oversized architectural frames that fold through one another, a large surface behaving as if a rigid painted structure has become soft, perspective lines that lead to incompatible destinations, or a sculptural form that casts a shadow inconsistent with its apparent position. Choose one dominant spatial contradiction and compose the rest of the set around it.
+
+The environment should feel handmade, material and physical: painted forms, visible texture, sculptural construction, considered edges and shadows. The set is theatrical rather than naturalistic. It must have more authored detail than a plain geometric backdrop, but less clutter than a random collection of surreal props.
+
+### Explicitly not the direction
+
+- Generic plaster or concrete wall with a normal door added.
+- Luxury mansion, hotel, residential hallway or expensive-house entrance.
+- Natural landscape, garden, ordinary city background or generic portal.
+- Sterile abstract planes with no peculiarity or narrative relationship.
+- Random planets, floating stars, unrelated props, neon, cyberpunk, excessive glow, particles or glossy AI-looking CGI.
+- An environment whose visual novelty obscures the door or makes the knob hard to locate.
+
+### Colour and materials
+
+Start from the documented PabePabe visual system—Night Navy, Warm Cream, near-black commerce framing, real silver hardware, and the colours/materials of the actual bags. Test the entrance palette against genuine PabePabe product imagery. Do not assume a night sky, a full rainbow palette, or arbitrary oxblood/cobalt/olive colour fields are approved. One deliberate accent may be explored if the set needs it, but the final palette is not locked until it has been compared against the actual brand and products.
+
+## 3. Photographic language and wardrobe
+
+The campaign should look as though one photographer made it during one ambitious editorial shoot. Keep consistent the underlying lens perspective, camera height, skin treatment, fabric and leather rendering, tonal contrast, grain, highlight behaviour and compositional confidence. Each scene may have its own dominant colour and lighting, but not a new photographic identity.
+
+The intended effect is **the impossible photographed as if it were happening for real**. The bags remain product-faithful; the event and environment violate ordinary reality.
+
+Wardrobe references: Phoebe Philo’s wearable restraint and considered proportions, disrupted in selected places by the silhouette, asymmetry and sculptural volume associated with Comme des Garçons. These are broad styling principles, not instructions to copy a particular designer’s garments. Working balance: mostly wearable and understated with a smaller amount of silhouette disruption. Final garments, casting and looks are not yet locked.
+
+The clothes should support the bag and the situation. Avoid matching outfits, excessive prints, visible logos, costume-like surrealism or styling so extreme that the bag becomes secondary. Models should have distinct character, believable hands and posture, and natural or deadpan reactions.
+
+## 4. Five-scene campaign order and product assignments
+
+The order is deliberately **hook → uncanny → intimacy → transformation → collection reveal**. Keep the following product families distinct. Confirm exact catalogue variant/colour naming from product source files before shooting; never invent details.
+
+| Scene | Surreal event | Hero products | Art direction and placement |
 |---|---|---|---|
-| 01 — The door | A centered, full door is the first thing encountered. The hardware is recognizable and materially real. | A still, ordinary door; its surroundings obey physical rules at first glance. Surreal tension lives in the wall, scale, perspective, shadow or spatial relationships—not in a fake door or fabricated handle. | Establish a clear focal point and a compelling reason to scroll. |
-| 02 — The wall responds | Scrolling causes the wall and threshold to begin behaving strangely. | Small, deliberate violations of reality: a shadow that belongs to another object, a wall plane that folds impossibly, an architectural proportion that is subtly wrong, or a familiar PabePabe-object cue appearing where it should not. Use one strong anomaly at a time. | Turn scroll into the act of entering, not a disconnected parallax demo. |
-| 03 — Cross the threshold | The viewer travels through the door rather than cutting away from it. | Preserve spatial continuity: door edge, light direction, camera path and vanishing point carry the visitor into the hall. No hard cut to an unrelated scene. | Make the visitor feel that they entered the world. |
-| 04 — The flight becomes surreal | The KNOB Script Long Mini's two long handles become wings and the bag enters the impossible spatial movement of the scene. | Use the actual PB14 bag silhouette, twin handles, closure and real hardware as the source. Let the handles flex and beat asymmetrically; let the bag's motion, the camera path and the surrounding space affect one another. The movement should feel uncanny and elegant, not like a cartoon mascot. | Make the flight itself the signature surreal event, not a guided product tour. |
-| 05 — Space transforms around the flight | The bag, camera and hall participate in one continuous spatial transformation. The bag is not simply leading the visitor to a destination. | Move from believable architecture into curated object-surrealism: the architecture and objects transform in relation to the bag's flight; reflections, door fittings, wall recesses, light fixtures and sculptural forms may echo products from the actual catalogue (for example, KNOB hardware, sockets, instrument forms, rainboot silhouettes or the brand's material surfaces). These relationships must feel intentional and dreamlike, not like products pasted onto walls. Let the visual vocabulary accumulate progressively. | Make the environment, product movement and visitor's scroll feel like a single dream sequence. |
-| 06 — The campaign at the end | The hall's vanishing point becomes the entry frame of the actual campaign film. | Shoot/design the film's opening frame with the journey in mind: matching axis, scale, light and motion direction. The campaign begins where the flight takes us. The real film must replace the development slate; a website walkthrough is not campaign footage. | Deliver the promised seamless transition into the campaign. |
-| 07 — Return to commerce | The campaign resolves into the product/shop layer without feeling like a different website. | Match the film's last frame to the shop reveal or product grid. Then reduce the visual intensity and make prices, variants, availability, try-on and checkout straightforward. | Preserve the experience while never obstructing shopping. |
+| 01 — Fruit rain | In a city, different fruits fall from the sky. People react naturally and understatedly. The bag first shelters its holder like an umbrella; a subsequent stop-motion beat shows it collecting fruit. | **Black KNOB Script Large** — the non-Long Script KNOB family. Do not substitute Script Bag Long. | One hero bag, clear silhouette, script detail and silver hardware. Do not try to show umbrella and bucket functions in one cluttered frame. Keep the street credible enough that the event is uncanny. |
+| 02 — The postman | A postman gradually melts or merges into an office wall filled with letters and envelopes. The effect is uncanny, quiet and photographed matter-of-factly. | **Olive KNOB Tote** | The tote is the only hero bag. It is full of correspondence but retains its shape, handles and construction. Place it in the foreground or on-body where it reads clearly. Do not add a black leather bag just to use another product. |
+| 03 — Sunflower picnic | Three friends picnic on an impossibly giant sunflower. The main woman reclines on the blanket looking up; the others interact naturally. A wine bottle and a few glasses are supporting details. | **KNOB Script Bag Long, black/ink canvas** and **KNOB Script Long Mini in a non-black colourway** | The Long is the foreground hero on the blanket, turned to reveal its silhouette and two long handles. The Long Mini is worn on the second friend’s camera-facing shoulder, unobstructed by hair or arms. Keep only these two bags in this scene. Do not reintroduce the white mini croc as a third focal product. |
+| 04 — On-Off | A person operates the switch on the black On-Off bag in a dark room. The environment transforms into a fantastical twilight world with a breaching whale and rainbow. | **Pure-black On-Off bag** | Camera angle, framing, sitter’s pose and position remain unchanged before and after the switch; the environment changes. The bag and switch stay visible and recognisable. The atmosphere may take a broad tonal cue from vivid midnight-pop imagery, but the scene must be original and not copy a specific music video. |
+| 05 — Floating KNOB collection | A group of people are already above the clouds, each holding one KNOB bag by its strap and floating as though gravity has quietly stopped working. | **KNOB Mini, KNOB Small and KNOB Large**, in verified colourways and sizes | Build a final wide tableau with varied people, ages, ethnicities and silhouettes. Each person carries one bag. Make size and colour differences legible. Keep straps structurally credible; avoid a chaotic crowd that turns the products into tiny accessories. This scene is the collection reveal and ecommerce bridge. |
 
-## Surrealism: the rule, not the decoration
+## 5. Stop-motion and transition direction
 
-Surrealism is not simply a weird-looking room. Historically it sought to access dream, subconscious association and thought beyond strict rational control; Surrealist artists also used familiar objects in unexpected contexts to create an uncanny recognition. MoMA describes the movement's use of dreams and the subconscious, automatic processes, hyper-real scenes and uncanny combinations of materials and objects ([MoMA: Surrealism](https://www.moma.org/collection/terms/surrealism); [MoMA: Surrealist Objects and Assemblage](https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/themes/surrealism/surrealist-objects-and-assemblage/)). Tate's account of poetic objects emphasizes the disorientation caused when the familiar is made strange through an unexpected joining of elements ([Tate: Surrealism Beyond Borders](https://www.tate.org.uk/whats-on/tate-modern/surrealism-beyond-borders)).
+Use a hybrid, not stop-motion everywhere for its own sake.
 
-**For PabePabe:** the surreal event must grow from the product's function or form. The metal KNOB fitting works as a real door handle, then becomes recognizable in the bag context. The bag's two handles become wings. Architecture starts to behave like the brand's objects. The viewer should think, “That is impossible—but it makes strange sense,” not “There are random 3D props floating around.”
+- **Entrance:** controlled scroll-based camera movement and door opening. The set may respond in depth, but the camera path must feel physical and intentional.
+- **Campaign:** photographic stop-motion cadence, discrete changes in pose or object position, and carefully planned match cuts. Smooth motion is allowed where it improves legibility. Do not ask a single AI generation to invent the entire multi-scene film.
+- **Between scenes:** carry one visual element across a cut—fruit to envelope, paper to picnic cloth, a glass reflection to the On-Off switch, twilight sky to cloudscape. These are proposals to test, not requirements to force if a better edit appears.
+- **On-Off:** fixed-camera environment replacement is the signature transformation. The subject does not shift between states.
+- **Campaign exit:** the final floating-bag composition settles into deliberate positions that can resolve into real product images. Use compositional continuity, not a product morph that changes bag shape or hardware.
 
-Use this working artist/reference lens, without imitating any one artist's finished style:
+Target campaign length: approximately 18–24 seconds, adjusted after the edit. Keep it skippable; the experience must never force a visitor to watch the whole film before shopping.
 
-- **René Magritte:** ordinary objects and spaces arranged to make the viewer question a familiar assumption. Apply the precision of the visual contradiction, not a copy of a specific painting.
-- **Meret Oppenheim:** everyday objects materially recontextualized until function becomes uncanny. Apply the object/context shift to KNOB and the flying handles.
-- **Max Ernst and Leonora Carrington:** dream logic and spaces that become psychologically or narratively stranger as one looks. Apply this to the hallway's progression.
-- **Surrealist photography/film:** convincing light, believable materials and deliberate staging make the impossible feel present, rather than glossy computer-generated spectacle.
+## 6. Design an image system, not a single hero
 
-The selected references are prompts for thinking, not a style collage to reproduce.
+The entrance and every scene need multiple independently composed assets for website and Instagram. Never produce one wide image and crop it blindly into every format.
 
-## Visual rules
+### Entrance image family
 
-**Palette and material:** anchor the work in PabePabe's existing Night Navy (#0E1B3D), Warm Cream (#F5EFDD), near-black commerce layer, silver hardware, leather/croc texture, canvas, lacquer, plaster and stone. Product/material colors can introduce restrained variation; the interface itself should not become a rainbow.
+1. Wide website hero: the full centred door and unmistakably surreal set.
+2. Portrait feed hero: a separate composition retaining the centred door and correct physical knob placement.
+3. Hardware detail: close enough to read the silver fitting, with door edge/position context; final production use requires source-accurate photography.
+4. Door-opening frame: the threshold opens onto the fruit-rain scene.
+5. Inside-the-threshold frame: the campaign begins beyond the open door.
 
-**Spatial progression:** start restrained; make each scroll phase reveal one additional violation. Increase PabePabe-specific object cues and material logic as the viewer moves deeper. The later hall should feel like PabePabe's universe, not generic luxury architecture.
+### Each of the five campaign scenes
 
-**Graphic language:** use the existing sparse star/orbit motif only where it adds meaning. Stars are a scarce merchandising and environmental signal, not wallpaper. Use quiet utilitarian typography for controls and product facts, with editorial type for selective narrative moments.
+Plan, at minimum:
+- one wide film composition for the homepage;
+- one independently composed portrait hero for Instagram feed;
+- one separately framed 9:16 vertical Reel/Story treatment;
+- two supporting stills: one meaningful scene/detail frame and one clear product frame;
+- a carousel sequence with a strong first slide and enough narrative progression that it works without the website;
+- source-faithful object/detail references and a crop-safe composition for any ecommerce handoff.
 
-**Avoid:** neon/cyberpunk, excessive glow or particles, generic portals, random floating objects, a static empty corridor, over-polished generic luxury imagery, AI-altered bag details, a cute cartoon-bird transformation, fake hardware, hard cuts that discard the scroll journey, or campaign placeholder footage presented as real.
+Every social image must work as an image on its own, not as a screenshot of a website or a slide copied out of a deck. Keep text out of the photographed scene; any typography is designed as a separate editorial layer. Confirm platform crop specifications before export.
 
-## Correct product/asset mapping
+## 7. Campaign-to-ecommerce handoff
 
-- **Hero flight object:** the unreleased KNOB Script Long Mini shown in the PB14 assets under references/pb14-products/knob-script-baguette-mini/croc-black/. The repo contact sheet and IMG_3608.JPG show the two long handles and round silver KNOB hardware. This is the product the creator explicitly named for the flight sequence; it is not the currently shoppable KNOB Script Bag Long, Black + Canvas.
-- **Current asset:** PB14 images are 800 px web exports; IMG_3608.png is a cutout reference. It is adequate for blocking and scale tests only. Do not treat it as the final high-resolution flying master on a large desktop.
-- **Needed master:** use the brand's full-resolution master for the actual Script Long Mini. Keep the bag body, two handles, lock, leather texture, proportions and colorway faithful. Any wing motion should be built around those two real handles.
-- **Door hardware:** must match the Script Long Mini's actual production hardware model/finish. The existing door asset's 98×98 hardware crop is provisional and cannot establish this. A source-quality close-up is still required.
-- **Campaign film:** repo state marks the actual 18–24 second campaign film as pending. Design/capture the real film's opening and ending to meet the hallway entrance and shop handoff; never substitute the generated storyboard or development slate.
+The final floating-bag scene should be art-directed with the collection page visible in mind. Bag positions, scale and negative space should make a calm handoff to real product photography possible. The ending should not introduce a new background or unrelated product grid without a visual bridge.
 
-## Interaction, access and commerce
+The immersive story is an invitation, never an obstacle:
+- direct Shop / product / series / cart routes remain available;
+- include a clear Skip to shop action;
+- no autoplay audio;
+- provide a purposeful reduced-motion/static route;
+- mobile has its own composition and lighter motion treatment;
+- if the real film or required assets are missing, do not present placeholders as finished campaign material.
 
-The scroll journey is the main experience on first visit. Use the existing single progress/camera system where technically sound, rather than rebuilding unrelated scroll effects. Native scroll progress drives the journey; do not trap the visitor in a scroll hijack. Keep an obvious, keyboard-accessible **Skip to shop** path and make product, cart and direct URLs reachable without running the cinematic journey. Returning visitors may be offered a quick route to shop. On reduced motion, present a composed static narrative (door → hall/flight key visual → campaign entry or direct shop links) rather than a blank stage or forced motion.
+## 8. Product and production integrity
 
-The campaign film and shop are part of the same visual journey, but commerce must become calm and reliable when the film resolves. Product cards, variant selection, try-on, price/availability, cart and checkout must not depend on the animation completing.
+PB14 reference product images identify actual objects; they are not campaign photography. Use low-resolution references only for blocking and art-direction discussion. Before final campaign use, obtain source-resolution images of the exact bags and variants, verify product names/colourways, and confirm permission to use any model/photography. Do not redraw, recolour, warp, regenerate or silently substitute product details.
 
-## Approval gate
+For the entrance knob, verify the exact production hardware model/finish from a high-resolution source. The door may be a constructed set piece, but the bag-style knob must match the real product hardware. A generated approximation is not the final product image.
 
-This is the restored working direction. The generated storyboard supplied alongside this document is **exploratory only**: its product silhouette, hardware, materials and campaign frames are not source-accurate assets. Do not publish it or treat it as the final storyboard. The next review should select a specific wall-surrealism treatment and scroll pacing against the actual repo's PB14 bag asset, then build a source-accurate frame plan. Keep public flight assets and final campaign footage pending until the master bag reference and film are available and approved.
+No final entrance image, campaign still, campaign film or responsive export is approved by this document. It is the working brief against which we will review them.
 
-## References reviewed on 18 October
+## 9. Approval gates
 
-- [Index Studio](https://index.studio/) — disciplined visual identity across art direction, interactive design, UX, film and motion.
-- [Shovel Studio](https://www.shovel.studio/) — e-commerce as an integrated design system; its public principles emphasize designs that are both useful and memorable, and doing fewer things well.
-- [Uthinh Pham](https://uthinhpham.com/) — personal, art-directed identity and a small interactive “Drawing Pad” detail; use the lesson of a distinctive gesture, not its visual styling.
-- [Play Studio](https://play.studio/work) — consistent conceptual systems across brand, motion, digital and physical touchpoints. Its Adobe MAX project uses a repeatable visual lens/portal and motion grammar; its LangChain work translates a “take flight” metaphor across identity and motion.
-- **“Index Open Source” ambiguity:** searching the exact phrase surfaced both Index Studio and a separate INDEX / Open-Source Print Publishing System project in Andrew Chee's portfolio. This brief does not claim that these are the same reference. Keep the exact intended URL open for confirmation rather than silently substituting a third-party site.
+1. Approve the written entrance-set thesis and primary photographic reference hierarchy.
+2. Approve the entrance compositions: full door, surreal surroundings, physical knob position, desktop and portrait.
+3. Lock the five campaign compositions and wardrobe/casting direction, with the product-family assignments above.
+4. Obtain the real product masters and source-accurate hardware reference needed to protect product fidelity.
+5. Approve the first scene still and test its continuity with the doorway before generating the rest of the campaign.
+6. Approve the campaign-to-shop end frame and the mobile/social asset plan.
+7. Only then implement the final scroll choreography and enable production assets.
+
+## Current status
+
+The concept structure, scene order, product-family assignments and reference hierarchy are established for development. The entrance’s exact set design, final palette, garments, source-accurate hardware and all campaign imagery remain pending visual review. The current website code and campaign data still reflect earlier flight/hard-cut experiments and must not be treated as an implementation of this brief yet.
