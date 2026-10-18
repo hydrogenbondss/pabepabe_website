@@ -2,7 +2,7 @@
 
 **Status:** Canonical creative + product direction · current iteration  
 **Source:** Client / creative director master brief (sections 01–24)  
-**Current scene/product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) supersedes conflicting four-scene/On-Off assignments in this older master.
+**Current scene/product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) supersedes conflicting five-scene/On-Off assignments in this older master.
 **Specific entrance concept review:** [ENTRANCE-CONCEPT-REVIEW-2026-10-18.md](./ENTRANCE-CONCEPT-REVIEW-2026-10-18.md) compares three original routes. Route A — Weather at the Threshold — is recommended for a two-frame storyboard first, not approved artwork. Route B remains the challenger; Route C — the former Machine Behind the Knob — is not the lead.
 **Journey/product-assignment reference:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) documents the existing centered door → four-scene evergreen KNOB campaign → ecommerce journey. The former hard-cut-only route and flying-Mini guide are superseded.
 **Legacy art-direction reference:** [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) retains door/hardware and composition constraints only. Its “Folded Stage” premise is not an approved set direction.
@@ -37,7 +37,7 @@ The central principle:
 
 The homepage is one continuous, scroll-led spatial narrative:
 
-**CENTRED DOOR IN AN IMPOSSIBLE SET → SCROLL THROUGH THE OPENING → four-scene CAMPAIGN → FLOATING KNOB COLLECTION → ECOMMERCE**
+**CENTRED DOOR IN AN IMPOSSIBLE SET → SCROLL THROUGH THE OPENING → four-scene campaign → FLOATING KNOB COLLECTION → ECOMMERCE**
 
 The door opens directly into the campaign. The flying Script Long Mini guide and separate flight/hallway interstitial have been removed from the current concept. The campaign is a four-scene stop-motion-inspired fashion editorial; its final collection tableau resolves into actual ecommerce product imagery.
 
@@ -57,7 +57,7 @@ Scroll controls the approach, door opening and passage through the threshold. Ke
 
 The entrance's first still must work independently and have separate desktop and portrait compositions. Motion extends the image; it must not rescue a weak composition.
 
-## ACT III — THE four-scene CAMPAIGN
+## ACT III — THE FOUR-SCENE CAMPAIGN
 
 The campaign's shared thesis is **the impossible photographed as if it were real**. It should feel like one photographer's editorial, with one consistent camera language, material rendering, skin/light treatment, grain and compositional discipline.
 
@@ -71,7 +71,7 @@ The current order and product assignment are defined by the [Evergreen KNOB Camp
 On-Off is not part of this four-scene campaign. The earlier five-scene list in this master is superseded.
 
 
-## 03. CAMPAIGN FILM — four-scene EDITORIAL
+## 03. CAMPAIGN FILM — FOUR-SCENE EDITORIAL
 
 **Target duration:** approximately 18–24 seconds, subject to edit.
 
@@ -528,7 +528,7 @@ Deliver:
 
 Acceptance: door is centred; physical knob remains at normal handle height on the right latch edge; surrounding set is unmistakably surreal and not generic; the static image reads before motion; the concept feels specific to PabePabe.
 
-## PHASE 02 — four-scene STORYBOARD AND SOCIAL IMAGE SYSTEM
+## PHASE 02 — FOUR-SCENE STORYBOARD AND SOCIAL IMAGE SYSTEM
 
 Deliver:
 - exact compositions, bag placements, wardrobe principles and transitions for all five campaign scenes;
