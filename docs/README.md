@@ -1,11 +1,11 @@
 # PabePabe Website — Current Working Order
 
-## Canonical direction
+## Creative review — current priority
 
-1. [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) — current entrance art direction, photographer/set-design hierarchy, five-scene campaign and multi-format social system.
-2. [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) — proposed “The Folded Stage” entrance set, physical knob placement and website/Instagram frames.
-3. [ENTRANCE-STORYBOARD-2026-10-18.md](./ENTRANCE-STORYBOARD-2026-10-18.md) — exact door proportions, set-fold logic, scroll/opening beats and first-scene handoff.
-4. [HIGGSFIELD-PRODUCTION-BRIEF-2026-10-18.md](./HIGGSFIELD-PRODUCTION-BRIEF-2026-10-18.md) · [ENTRANCE-PALETTE-REVIEW-2026-10-18.md](./ENTRANCE-PALETTE-REVIEW-2026-10-18.md) — curated reference roles, official-site source map, proposed casting/wardrobe, five draft prompts and generation gates.
+1. [OBJECT-LED-CREATIVE-RESET-2026-10-18.md](./OBJECT-LED-CREATIVE-RESET-2026-10-18.md) — research-informed creative reset. Start here: the current entrance/campaign concept is not approved after the generic first still; object-led narrative must precede palette and image generation.
+2. [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) — existing journey and product assignments to refine, not a guarantee that all five current surreal vignettes remain final.
+3. [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) — useful composition and hardware constraints. “The Folded Stage” premise itself is unapproved and should not be reused by default.
+4. [HIGGSFIELD-PRODUCTION-BRIEF-2026-10-18.md](./HIGGSFIELD-PRODUCTION-BRIEF-2026-10-18.md) · [ENTRANCE-PALETTE-REVIEW-2026-10-18.md](./ENTRANCE-PALETTE-REVIEW-2026-10-18.md) — generation log, exact references, source notes, casting proposals and production gates. No new image until the concept is selected.
 4. [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md) — brand, product, campaign, commerce and implementation standards.
 5. [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) — door-to-campaign-to-ecommerce sequence and access rules.
 6. [FILM-TREATMENT.md](./FILM-TREATMENT.md) and [PB14-CAMPAIGN-SHOOT-MANIFEST.md](./PB14-CAMPAIGN-SHOOT-MANIFEST.md) — five-scene story, product placements and asset family.
