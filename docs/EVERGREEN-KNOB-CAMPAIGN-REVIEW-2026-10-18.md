@@ -1,18 +1,18 @@
 # PabePabe — Evergreen KNOB Campaign + Entrance Review
 
 **Date:** 18 October 2026  
-**Status:** Creative-review draft. The four-scene product allocation below reflects the creator's latest direction. Entrance concept, story refinements, variant colours and final photography remain unapproved.  
+**Status:** Creative-review draft. The four-scene product allocation below reflects the creator's latest direction. The actual door/wall/set design and scroll-crossing experience are still unresolved and are the immediate priority; the existing SVG is only a blocking schematic. Campaign scenes, story refinements, variant colours and final photography remain unapproved.  
 **Scope:** Creative and asset planning only. No campaign images generated, paid credits spent, production code changed, merged or deployed.
 
 ## 1. Current creative authority
 
 This document supersedes conflicting earlier five-scene campaign assignments for the homepage campaign. The campaign is now **four scenes, all built around evergreen KNOB products**. **On-Off is not part of this campaign sequence**; this does not remove or de-list the On-Off product from the normal catalogue.
 
-The current journey remains:
+The required journey remains:
 
 **Theatrical, unmistakably surreal entrance with a centered functional door → scroll opens the same door → four-scene editorial campaign → collection finale resolves into real KNOB ecommerce imagery.**
 
-The actual silver KNOB-style fitting sits on the door's right-hand latch edge at normal handle height, toward the middle-right of the physical door. Never centre it on the door panel. Exact hardware shape/finish must be verified from a sharp real-product reference.
+Entrance design and motion authority: [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md). The actual silver KNOB-style fitting sits on the door's right-hand latch edge at normal handle height, toward the middle-right of the physical door. Never centre it on the door panel. Exact hardware shape/finish must be verified from a sharp real-product reference.
 
 ### Non-negotiable source rules
 
