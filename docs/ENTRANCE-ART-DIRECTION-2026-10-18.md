@@ -126,4 +126,4 @@ Approve the entrance only if all are true:
 - Whether the folded surface is fabricated as a practical scenic wall, rendered as an approved environment plate, or combined; decide on cost and source accuracy, not convenience.
 - Final entrance still, opening frame, portrait framing and motion timing.
 
-**Current decision:** develop “The Folded Stage” as the single lead entrance proposal. Do not commission or implement final artwork until the composition and source hardware are reviewed.
+**Historical decision — superseded:** “The Folded Stage” is not the current lead. The tested wall fold read as peeling plaster; the pocket-wall idea was also withdrawn. The accepted centered door remains, while the surrounding world is reopened for dark-sky and dream-logic exploration. See [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md).
