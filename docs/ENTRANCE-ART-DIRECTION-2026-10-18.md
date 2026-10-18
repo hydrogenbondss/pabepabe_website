@@ -30,7 +30,7 @@ The set should look authored and tactile: a crafted scenic installation photogra
 ### Actual bag-style knob
 
 - The door knob is the real silver KNOB-style hardware design from the bags, not a generic household lever or oversized decorative sphere.
-- It sits near the door's right-hand latch edge at normal human handle height, slightly below the door leaf's vertical midpoint. Establish the position by measuring from the finished floor against the actual door dimensions; do not set it by a guessed crop percentage. The horizontal inset must follow the real hardware's mounting/backset and the door construction.
+- Place the actual KNOB Mini fitting on the door's right-hand side at plausible handle height, in the creator's intended middle-right position on the centered door. Match the source photograph rather than inferring the bag hardware's mechanical mounting/backset. This older art-direction file is a historical reference; the current layout and material premise are governed by [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md).
 - “Middle-right” means its physical location on the door, not the centre of the image. Never move the knob to the door panel's centre for symmetry.
 - It should be readable in the full-door image while retaining believable physical scale.
 - Verify the exact production model, finish, orientation and mounting from a sharp source photograph of the actual bag before final photography. A concept rendering is not proof of hardware fidelity.
