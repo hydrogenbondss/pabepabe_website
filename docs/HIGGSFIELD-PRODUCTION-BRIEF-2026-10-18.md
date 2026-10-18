@@ -13,14 +13,14 @@ Do not begin with video and do not batch-generate the campaign. Begin with one l
 
 ### Palette reset — required before v02
 
-The creator confirmed `#00072D` as one of PabePabe's main colours. Treat it as the **Brand Ink** anchor across the campaign, not as an instruction to fill the entire entrance with navy. The previous image used an older interface token (`#0E1B3D`) plus generic cream. That choice was not checked against the real collection and was rejected. Do not reuse that palette by default.
+The creator confirmed `#00072D` as one of PabePabe's main colours. Treat it as the **Brand Ink** anchor across the campaign, not as an instruction to fill the entire entrance with navy. The previous image used an older interface token (`#0E1B3D`) plus generic cream. That choice was not checked against the real collection and was rejected. The replacement swatch routes were also judged generic: the next deliverable is a more specific entrance premise, not another palette board.
 
 The canonical [Visual System](./VISUAL-SYSTEM.md) now separates Brand Ink from the legacy interface token. See the [Entrance Palette Review](./ENTRANCE-PALETTE-REVIEW-2026-10-18.md) for three source-led palette relationships:
 1. Brand Ink + official Olive Canvas + sampled raw material neutral + silver hardware (recommended first to test).
 2. Brand Ink + one exact fruit-skin accent selected for Scene 01 + sampled material neutral + silver.
 3. Brand Ink + official Coffee/Nubuck Brown + verified Smog Blue product accent + silver.
 
-Before v02, sample supporting colours from the exact official product/campaign images. Show these as flat swatches beside the products and the full five-scene sequence. Avoid generic navy/cream, gold, arbitrary fashionable accent colours, neon, gradients, glow or rainbow treatment. Do not submit another generation until one relationship is deliberately selected, the new prompt corrects the failed symmetry/panel/floor details, and a fresh exact cost quote is shown.
+Do not move directly from palette swatches to v02. The three colour recipes considered in the palette review were also too generic and are not approved concepts. First write and compare three distinct, PabePabe-specific entrance premises based on the brand's functional-surrealism/product logic and actual materials. The strongest initial hypothesis is a physical material/function contradiction using `#00072D` as ink-like material, actual canvas/leather texture and silver product hardware—not a flat navy wall or cream door formula. This is a hypothesis, not yet the selected direction. Only after premise and composition are approved should supporting colours be sampled from exact product/campaign images. Do not submit another generation until the concept is chosen, the failed symmetry/panel/floor issues are corrected, the model-backend discrepancy is resolved as far as the tools allow, and a fresh exact cost quote is shown.
 
 ## 2. Product naming and collection-source correction
 
