@@ -1,4 +1,4 @@
-# PabePabe — Object-Led Surrealism × Contemporary Art Deco
+# PabePabe — Surreal Dream Worlds × Contemporary Art Direction
 
 **Status:** Current working visual framework; not a final entrance or campaign-art lock. Entrance art direction has been reopened to explore a dark-sky world and freer Surrealist dream logic.
 **Canonical:** [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) · [Master Creative Direction](./MASTER-CREATIVE-DIRECTION.md) · [Evergreen KNOB Campaign Review](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md).
@@ -15,7 +15,7 @@ The previous wall-fold concept and the proposed pocket-wall replacement are with
 
 1. Begin with an image, association, atmospheric condition or narrative—not automatically with a bag feature or wall shape.
 2. Keep the actual product and KNOB fitting source-faithful when they appear. The surrounding set is not required to imitate a bag, flap, strap, closure or pocket.
-3. Let the image be illogical. Give it one dominant poetic rupture or dream association, rather than forcing every detail to obey a literal product story.
+3. Let the image be illogical. Several strange things may coexist when they share an emotional or visual dream logic; do not reduce the picture to a checklist or force every detail to obey a literal product story.
 4. Use Art Deco only where it strengthens proportion, rhythm or material contrast; never apply gold trim, period arches, fan motifs or retro typography as shorthand.
 5. Build the scene with physical conviction, but do not rationalise away the surrealism. Weather may have weight, objects may appear in the wrong place, and time or scale may contradict itself.
 6. Let the broader PabePabe identity come through wit, strange object relationships, craftsmanship, styling and the actual product—not literal set imitation.
