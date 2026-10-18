@@ -30,13 +30,11 @@ The door and its surrounding wall/set must be designed first as a compelling sti
 
 The earlier concepts **The KNOB's Shadow Opens First** and **The Doorway Doesn't Measure the Room** are superseded. They gave too much conceptual weight to the door or treated the wall primarily as a surface for a shadow. The manuscript/page-fin wall and layered proscenium are also not current art-direction leads.
 
-Use [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) as the creative framework, [Wall-First Entrance Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) as the current comparison set, and [Wall-First Entrance Blocking Study](./WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg) as a rough geometry schematic only.
+Use [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) as the creative framework and [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) as the current direction authority. The blocking SVG remains schematic only; the former equal comparison between the corner and shadow hypotheses is superseded.
 
-Current order:
-1. **A — The Wall Has an Impossible Corner:** test first. The wall's own architecture presents one visible spatial contradiction. The wooden door and real KNOB hardware are ordinary anchors.
-2. **B — The Wall Casts a Room That Isn't There:** challenger. The wall produces the coherent shadow of an interior that is not physically present.
+Current direction: **The Wall Refuses to Turn.** A single substantial architectural reveal appears to pass behind its near corner and re-emerge through its own solid front plane, reversing depth order without a visible join. The wall carries the contradiction; the door is plain wood in the right third, with the real KNOB fitting around the middle-right of its panel. The shadow-room idea is demoted, and the existing SVG is only a rough sketch—not evidence that the concept already works.
 
-Neither is approved. Reject both if the wall's impossible relationship is not clear in the first still or cannot be followed during the threshold crossing.
+See [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) for material, lighting, camera, still acceptance and later video criteria. The still remains unapproved.
 
 The creative premise must be stated as one sentence without material or colour adjectives. Before selection, test:
 1. **Wall-first read:** does the wall lead the frame, rather than work as a backdrop?
