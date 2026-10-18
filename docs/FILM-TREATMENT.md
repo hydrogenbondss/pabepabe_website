@@ -7,7 +7,7 @@
 
 **Everyday KNOB objects remain real; the world behaves impossibly around them.** Photograph the impossible as if it happened for real: tactile constructed sets, deadpan human behaviour, consistent editorial camera language and source-accurate products. The set does not mutate or deform the bags.
 
-The entrance is not a separate video module. The centered door opens through scroll into Scene 01. The final scene resolves into real KNOB product imagery. Keep shopping accessible throughout.
+The entrance is a wall-led still first: one impossible architectural reveal and a plain wooden door with source-faithful KNOB hardware on the right third. The short Higgsfield microfilm, if approved after the still is reviewed, is a separate five-second motion test—not the entire doorway journey. A later scroll-controlled entrance can open and cross the same door into Scene 01. The final scene resolves into real KNOB product imagery. Keep shopping accessible throughout.
 
 ## Four-scene sequence
 
