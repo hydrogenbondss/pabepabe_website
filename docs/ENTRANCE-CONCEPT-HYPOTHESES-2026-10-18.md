@@ -57,7 +57,7 @@ The wall gives the entrance a strong, authored silhouette and a real spatial puz
 - If it needs many nested corners or multiple doorways to read, simplify or reject it.
 - If the entrance cannot transition through the real wooden door into Scene 01, reject it.
 
-**Current judgement:** This broad territory is retained only in refined form. The original shifted-groove blocking does not yet communicate impossible space. See [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) for the selected development direction, “The Wall Refuses to Turn.”
+**Historical judgement — superseded:** the shifted-groove blocking did not yet communicate impossible space. No wall concept is selected; use [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) for the current sky-led exploration.
 
 ## Hypothesis B — The Wall Casts a Room That Isn't There
 
@@ -111,7 +111,7 @@ A rough SVG is now available at [Wall-First Entrance Blocking Study](./WALL-FIRS
 
 ## Creative-director gate
 
-A and B are the only current entrance hypotheses. The former “The KNOB's Shadow Opens First” and “The Doorway Doesn't Measure the Room” are superseded; neither should continue to dominate the brief.
+These A/B options are historical. The former “The KNOB's Shadow Opens First” and “The Doorway Doesn't Measure the Room” are superseded; the current entrance task is dark-sky concept exploration, as recorded in [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md).
 
 ### Gate 1 — Does the wall lead?
 
