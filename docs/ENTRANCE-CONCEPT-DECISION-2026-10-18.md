@@ -87,11 +87,12 @@ Peeling or curling plaster, torn or broken edges, cracks, rubble, melting, drape
 
 ### Reference and model plan
 
-- **Reference 1:** the first Stage 1 still, strictly to hold the centered door/composition while replacing the wall idea. This reference cannot guarantee the door stays identical; verify the result before accepting it.
+- **Reference 1:** the first Stage 1 still, strictly as a guide to preserve the centered door/composition while replacing the wall. This reference cannot guarantee the door stays identical; verify the result before accepting it.
 - **Reference 2:** the official KNOB Mini product photograph, strictly to preserve the real hardware.
-- **Model routing issue:** the first submission requested `nano_banana_2`, but the returned job reported `nano_banana_flash`. Clarify the real selectable model and quote the second run before submission; do not silently accept a different model as equivalent.
-- **Output:** one still only, landscape 16:9, 2K if the verified model supports it. No batch, no parallel variants.
-- **Cost:** the first still cost 2 credits. No quote has been taken for the revised run and no second run has been submitted. Obtain a fresh in-account quote after the model route is clarified.
+- **Candidate model for the next edit:** **Seedream 5.0 Pro**, a selectable model in the Higgsfield image catalogue that supports 16:9, 2K and image-reference editing. This is a deliberate switch from the first request because the first submission asked for `nano_banana_2` but its returned job record reported `nano_banana_flash`; the previous model mapping remains unexplained.
+- **Output:** one edited still only, landscape 16:9, 2K, using the first still and official product photo as references. No batch, no parallel variants.
+- **Live cost preflight:** 2.5 credits for one Seedream 5.0 Pro edit with these two reference URLs and the revised prompt. This was a quote only; no generation was submitted and no credits were spent on this quote. The first still cost 2 credits.
+- **Submission state:** the revised run has not been approved or submitted. Before submission, present the exact model (Seedream 5.0 Pro), both inputs, prompt, 2.5-credit quote and risk that the model may still alter the accepted door or hardware.
 
 ## 7. Video remains on hold
 
@@ -99,4 +100,4 @@ No video-generation work is approved. Only after the revised still passes the ac
 
 ## 8. Approval boundary
 
-The creator's approval covered **one** Stage 1 still, and that generation has been used. The revised “The Wall Has a Pocket” prompt is a new iteration and has **not** been submitted. Present the revised concept, verified generation model, exact inputs and live quote, and wait for explicit approval before spending more credits. No production-code changes, merge or deployment are part of this action.
+The creator's approval covered **one** Stage 1 still, and that generation has been used. The revised “The Wall Has a Pocket” prompt is a new iteration and has **not** been submitted. The candidate model and live quote are now documented: Seedream 5.0 Pro, one 16:9 2K edit, 2.5 credits. Wait for explicit approval before spending more credits. No video, production-code changes, merge or deployment is part of this action.
