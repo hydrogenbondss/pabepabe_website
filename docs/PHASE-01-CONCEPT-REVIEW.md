@@ -22,7 +22,7 @@ The flying Script Long Mini guide and separate hallway flight interstitial are n
 
 1. Fruit rain — black non-Long KNOB Script Large.
 2. Postman merging into letter-filled office — olive KNOB Tote.
-3. Giant sunflower picnic — black/ink-canvas Script Bag Long + non-black Script Long Mini.
+3. Giant sunflower picnic — black/ink-canvas Script Bag Long + non-black KNOB Script Long Mini, sourced from older official-site imagery rather than PB14.
 4. Fixed-camera switch transformation — pure-black On-Off.
 5. Floating cloud tableau — KNOB Mini, Small and Large in verified colourways.
 
