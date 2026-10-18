@@ -62,7 +62,7 @@ If this still fails, do not try to save it by moving to Higgsfield. Refine or re
 
 The still does not exist yet. The first required output is one landscape **16:9, 2K concept still** of “The Wall Refuses to Turn.” The wall's spatial contradiction must be legible in the still; the plain wooden door occupies the right third; the authentic KNOB assembly is around the middle-right of that door panel.
 
-**Model candidate:** Nano Banana 2, because the current Higgsfield model catalogue lists 16:9 output and image-reference inputs. A source photograph of the real silver fitting would be supplied strictly as a hardware reference. Do not use Marketing Studio product-ad modes; this is a conceptual editorial set, not a product ad.
+**Model candidate:** Nano Banana 2, because the current Higgsfield model catalogue lists 16:9 output and image-reference inputs. A source photograph of the real silver fitting would be supplied strictly as a hardware reference. Do not use Marketing Studio product-ad modes; this is a conceptual editorial set, not a product ad. Higgsfield's public pricing guide reports about 2 credits (roughly US$0.10) for a 1K/2K Nano Banana 2 image outside an unlimited window; plan-specific allowances and current account pricing may differ ([Higgsfield pricing guide, 21 September 2026](https://higgsfield.ai/blog/unlimited-nano-banana-2-plans)). This is a public reference, not a live quote for the creator's account.
 
 **Proposed still prompt:**
 
@@ -84,22 +84,6 @@ The still does not exist yet. The first required output is one landscape **16:9,
 
 **The next action is to ask for approval to use Higgsfield for Stage 1 only—the entrance still.** Do not submit it until the creator explicitly approves the exact plan. After the still is reviewed, prepare a fresh video-generation approval with the actual start frame, model, settings, exact in-account cost and final prompt. Do not combine image and video into one unreviewed paid run.
 
-## Future Higgsfield test — prepare now, do not run yet
+## Current production boundary
 
-**Purpose:** determine whether the approved still can gain a subtle sense of physical camera movement without changing the authored architecture or the real KNOB detail.
-
-**First test brief:**
-- Model candidate: Seedance 2.5 image-to-video, subject to a fresh model/price check.
-- Duration: 5 seconds.
-- Sound: off.
-- Motion: one slow, very restrained camera push-in (about 2–3% across the shot at most), with only the minimal parallax that follows the visible wall depth.
-- Door: remains closed for the first test. Do not ask for the door to open at the same time as the model learns the impossible wall geometry.
-- Preserve: exact first-frame design, composition, vertical lines, reveal topology, material texture, door shape, KNOB size/position and light direction.
-- Prohibit: reinterpreting or redrawing the wall, wall breathing/melting, lines sliding, changing timber grain, knob deformation, added props, people, cuts, zoom jumps, fake camera shake, text and audio.
-- Review: reject any noticeable topology drift or knob mutation. If the geometry is not stable, use a still with a restrained post-produced push or a more controlled compositing method rather than repeated blind generations.
-
-Only after this video test passes should we consider a separate door-opening test. The first short clip is a motion proof / potential homepage microfilm, not the entire scroll journey through the doorway.
-
-### Approval stop
-
-At the Higgsfield stage, present the chosen start frame, exact model candidate, duration, resolution, prompt, estimated credits and fidelity risks. **Stop and wait for the creator's explicit approval before submitting any Higgsfield generation.** No paid credits, generation, production-code changes, merge or deployment are approved by this document.
+No still or video has been generated. No Higgsfield credits have been spent. The next action is approval for **Stage 1 only**, as detailed above. Stage 2 video remains separate and requires its own approval after the still has been reviewed.
