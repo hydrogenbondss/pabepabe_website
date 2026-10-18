@@ -1,6 +1,6 @@
 # Homepage Sequence — The Impossible Threshold + Evergreen KNOB Campaign
 
-**Current creative/product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md). This supersedes earlier five-scene / On-Off campaign assignments.  
+**Current visual authority:** [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md); no entrance premise is currently selected. **Current creative/product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md), which supersedes earlier five-scene / On-Off campaign assignments.  
 **Master:** [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md)  
 **Film treatment:** [FILM-TREATMENT.md](./FILM-TREATMENT.md)  
 **Status:** Direction is under visual review; no entrance art, campaign footage or implementation is approved.
@@ -42,7 +42,7 @@ The current homepage code and campaign data do not yet match this sequence. Earl
 
 ## Approval gates
 
-1. Review the entrance composition and compare Route A with Route B.
+1. Develop and reject product-specific entrance hypotheses using the eight concept gates in PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md; only then draw the surviving concept.
 2. Verify exact hardware references and all product/variant images.
 3. Approve the four scene compositions and intended sellable colourways.
 4. Plan entrance-to-Scene-01 and Scene-04-to-commerce transitions from real approved frames.
