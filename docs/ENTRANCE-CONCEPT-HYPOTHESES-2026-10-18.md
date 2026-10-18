@@ -13,7 +13,7 @@ The baseline is now fixed:
 - A plain wooden door, with no ornamental door design.
 - The actual PabePabe KNOB-style hardware reproduced faithfully from a sharp product source, mounted around the middle-right of the door at plausible hand height.
 - The wall occupies most of the composition and carries the visual contradiction.
-- No invented latch, spindle, or mechanical claim about the bag hardware. No special door mechanism is required by either concept.
+- No claim about how the bag closure operates is needed. Neither concept requires a special door mechanism.
 
 PabePabe's [official About page](https://pabepabeofficial.com/pages/about-us) frames the brand around daily objects, ready-made forms and a distinctive “ridiculous aesthetic”; its [KNOB Mini page](https://pabepabeofficial.com/products/knob-mini) identifies door-knob and key hardware as part of the product's design. The hardware connection is real. The architecture around it must now do more of the creative work.
 
