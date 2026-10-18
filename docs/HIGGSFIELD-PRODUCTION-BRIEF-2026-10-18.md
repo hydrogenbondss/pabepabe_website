@@ -11,14 +11,18 @@ Do not begin with video and do not batch-generate the campaign. Begin with one l
 
 **Candidate still model:** Nano Banana Pro inside Higgsfield, using image references. This is a candidate, not a final paid-model selection. Check current settings and exact cost before submission. Start at 2K if the quote is acceptable. Do not use a one-click marketing-ad preset for this art-directed fashion work.
 
-## 2. Product naming correction
+## 2. Product naming and collection-source correction
 
-The early scene brief used the working label “Script Long Mini.” The PB14 source README identifies the reference family as **KNOB Script baguette mini**, under **references/pb14-products/knob-script-baguette-mini/**. PB14 includes cream, black, black/white linen and several croc colourways. The README explicitly says these PB14 mini variants are unreleased and not in the current store catalogue.
+The scene product's official name is **KNOB Script Long Mini**. Keep that exact name throughout the brief and campaign. “Baguette” came from a literal translation of a Chinese folder name and is not the correct English product name for this scene.
 
-For visual development, use the exact PB14 mini photos—not the catalogue's KNOB Script Bag Small as a substitute. Treat “Script Long Mini” as an informal creative label until the brand confirms its commercial name. Its eventual ecommerce URL, variant, stock status and release permissions are unresolved. That is a later commerce decision, not a reason to invent or replace the pictured product.
+The repository's **references/pb14-products/** directory contains product photography for the **new PB14 collection**. It must not be treated as the photo source for older products such as KNOB Script Long Mini, even if a PB14 folder name appears superficially similar. Do not use **references/pb14-products/knob-script-baguette-mini/** as a substitute source for the older Long Mini.
 
-The PB14 README says these are 800 px web-size exports, not full-resolution masters. They are suitable for fidelity references in concept-generation tests, not final full-screen campaign masters. Preserve the source product photos unaltered.
+For older collection products, use the relevant image gallery on PabePabe's official website, then choose the exact product image and colourway visually. The live site's current [KNOB collection](https://pabepabeofficial.com/collections/ss25-is-here) lists the Script Bag Long, Script Bag Small and Script Large, but does not currently surface a separate KNOB Script Long Mini product listing. That does not change the product name confirmed for this campaign; it means we must locate and verify the older Long Mini image in PabePabe's official-site imagery before feeding it to Higgsfield. **Do not substitute KNOB Script Bag Small.**
 
+PB14 files are for new-collection products only. Use official-site imagery for the older KNOB Script Long Mini and for other older products unless a specific asset has been explicitly identified as belonging to the new PB14 collection. Current website images and collection data can be useful reference material, but inspect the exact product silhouette, colourway and hardware before selecting an image.
+
+The PB14 README says that directory contains 800 px web-size exports rather than full-resolution masters. Those files may be used as fidelity references for the new collection, not as final full-screen campaign masters. Preserve every source product photo unaltered.
+ 
 ## 3. Reference pack
 
 Keep inputs role-specific. Product photos teach the model what must remain exact; set and photography references teach visual language. Do not upload a collage of unrelated references and ask Higgsfield to reconcile it.
@@ -41,7 +45,7 @@ Use one clear image of the exact assigned product/colourway as the primary produ
 | 01 — Fruit rain | **public/assets/products/knob-script-large/2-1200.webp** | KNOB Script Large, Black + Ink Canvas. This is the non-Long Script product. Do not substitute KNOB Bag Large or KNOB Script Bag Long. |
 | 02 — Postman | **public/assets/products/knob-tote/1-1200.webp** | KNOB Tote, Olive Canvas. Only bag in this scene. |
 | 03 — Picnic foreground | **public/assets/products/knob-script-bag-long/8-1200.webp** | KNOB Script Bag Long, Black + Ink Canvas. |
-| 03 — Mini on shoulder | Select an individual source photo from **references/pb14-products/knob-script-baguette-mini/cream/**. Use that folder's **contact-sheet.jpg** to choose the strongest full silhouette and front/three-quarter view before upload. | PB14 KNOB Script baguette mini, Cream, as the first contrast proposal. This variant is unreleased. Do not replace it with Script Bag Small. Exact image filename still needs visual selection. |
+| 03 — Mini on shoulder | PabePabe official-site product imagery for **KNOB Script Long Mini**. Find and visually verify the exact older product image and non-black colourway from the official website before upload. | Use the actual KNOB Script Long Mini in a verified non-black colourway. Do not use any PB14 folder as its source, and do not substitute KNOB Script Bag Small. The exact official image URL still needs to be selected and verified. |
 | 04 — On-Off | Black product photo from **public/assets/products/on-off/** | Pure-black On-Off only. The current catalogue snapshot lists Black as unavailable and White as available. Do not recolour White or imply the Black variant is shoppable. Include a side/detail view if the real switch is not clearly visible. |
 | 05 — Collection | **public/assets/products/knob-mini/2-1200.webp**; **public/assets/products/knob-bag-small/9-1200.webp**; **public/assets/products/knob-bag-large/9-1200.webp** | Proposed trio: KNOB Mini in Smog Blue, KNOB Bag Small in Olive Green, KNOB Bag Large in Black + Canvas. Recheck availability at production/export time. One bag per person. |
 
@@ -114,7 +118,7 @@ These are prompt-ready art-direction briefs, not generation submissions. Add the
 
 **Composition:** three friends on the broad centre disk/petals of one impossibly giant sunflower, photographed as a real elevated set. Model C reclines on a pale picnic cloth looking upwards. Black/ink Script Bag Long is large in the foreground, rotated to show the full east-west silhouette and both handles. Model D wears the cream PB14 Script baguette mini on the camera-facing shoulder, unobstructed by hair or arms. The third friend supports the scene but carries no bag. Exactly two bags.
 
-**Prompt:** An ambitious but believable fashion-editorial photograph of three adult friends having a quiet picnic on the broad centre of one enormous sunflower suspended high above a muted green landscape. Its yellow petals create a real sculptural platform, not a cartoon flower. Model C, a Black woman in her early thirties with sculptural natural hair, reclines on a warm-cream picnic cloth in an ink-black sleeveless sculptural top, cream asymmetric midi skirt and flat black sandals, looking upward. Model D, an East Asian woman in her late twenties with dark hair tied low, wears an espresso-brown boxy jacket, pale cream knit and ink tailored trousers; the supplied cream PB14 KNOB Script baguette mini sits visibly on her camera-facing shoulder. The supplied Black + Ink Canvas KNOB Script Bag Long lies in the foreground with its real silhouette, two long handles, material and hardware clearly legible. A third friend in restrained sage and charcoal clothing sits nearby without a bag. A wine bottle and two simple glasses are small supporting details only. Warm natural light, detailed fabric, skin and flower texture, deadpan intimacy, refined composition. Exactly two bags; no third mini croc bag, duplicated handles, product morphing, extra fingers, fantasy costume, illustration or text.
+**Prompt:** An ambitious but believable fashion-editorial photograph of three adult friends having a quiet picnic on the broad centre of one enormous sunflower suspended high above a muted green landscape. Its yellow petals create a real sculptural platform, not a cartoon flower. Model C, a Black woman in her early thirties with sculptural natural hair, reclines on a warm-cream picnic cloth in an ink-black sleeveless sculptural top, cream asymmetric midi skirt and flat black sandals, looking upward. Model D, an East Asian woman in her late twenties with dark hair tied low, wears an espresso-brown boxy jacket, pale cream knit and ink tailored trousers; the supplied official-site reference for the KNOB Script Long Mini in a verified non-black colourway sits visibly on her camera-facing shoulder. The supplied Black + Ink Canvas KNOB Script Bag Long lies in the foreground with its real silhouette, two long handles, material and hardware clearly legible. A third friend in restrained sage and charcoal clothing sits nearby without a bag. A wine bottle and two simple glasses are small supporting details only. Warm natural light, detailed fabric, skin and flower texture, deadpan intimacy, refined composition. Exactly two bags; no third mini croc bag, duplicated handles, product morphing, extra fingers, fantasy costume, illustration or text.
 
 ### Scene 04 — On-Off / fixed-frame world change
 
@@ -136,14 +140,14 @@ These are prompt-ready art-direction briefs, not generation submissions. Add the
 4. Review door centring, knob placement, fold geometry, tactile realism, palette, photographic quality and thumbnail legibility. Reject weak frames rather than animating them.
 5. Once approved, build a separate portrait composition, then develop the door-opening/fruit-rain pair.
 6. Generate casting reference portraits before campaign scene production if consistent faces are required.
-7. Generate each scene still with only its matching product and scene references. Visually select the exact PB14 cream mini photo from the folder contact sheet. Do not treat 800 px PB14 files as final masters.
+7. Generate each scene still with only its matching product and scene references. Locate the older KNOB Script Long Mini image on PabePabe's official website and select the exact product/colourway by visually checking the silhouette. Do not use PB14 as its source. Do not treat 800 px PB14 files as final masters for new-collection products.
 8. Once all stills are approved, create short image-to-video tests for individual controlled actions. Do not generate the entire film in one prompt.
 9. Check the end frame against real ecommerce product data, approved variants, stock/preorder status and actual shop design before connecting the immersive story to purchase.
 
 ## 8. Blockers we must not disguise
 
-- The PB14 family name is KNOB Script baguette mini; “Script Long Mini” is an early working scene label. Its PB14 variants are noted as unreleased/not on the store.
-- The exact cream mini photo filename must be selected visually; this brief does not pretend that selection is complete.
+- KNOB Script Long Mini is the correct official name for Scene 03. Its exact official-site image and non-black colourway still need visual verification; the PB14 directory is not its source.
+- The exact official-site image URL and non-black variant for KNOB Script Long Mini must be selected visually; this brief does not pretend that selection is complete.
 - The On-Off Black variant is currently listed unavailable in the repository catalogue snapshot. The campaign can portray it if approved, but the purchase handoff must not imply stock.
 - PB14 assets are 800 px exports. Obtain full-size masters for final campaign production.
 - Entrance palette and artwork remain unapproved.
