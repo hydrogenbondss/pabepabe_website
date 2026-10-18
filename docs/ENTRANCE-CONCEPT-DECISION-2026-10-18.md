@@ -1,103 +1,104 @@
-# PabePabe — Entrance Concept Decision + Revised Wall Premise
+# PabePabe — Entrance Concept Reset: Night Sky + Surreal Dream Logic
 
 **Date:** 18 October 2026  
-**Status:** Stage 1 test completed. The centered door is accepted by the creator; the wall concept is rejected because it reads as peeling plaster, not functional surrealism. A revised still brief is prepared below but has **not** been submitted.  
-**Current creative authority:** This document supersedes the previous “A Soft Fold in a Hard Wall” premise.  
-**Generation record:** [Stage 1 output](https://d8j0ntlcm91z4.cloudfront.net/user_3D9n01XOnau0mp9G8sIiSIuAWCf/hf_20261018_100017_8380e5e4-f64d-457a-8f42-76aa84c23b19.png) · job `8380e5e4-f64d-457a-8f42-76aa84c23b19`. Two credits were spent on this one still. The job receipt reported model ID `nano_banana_flash` rather than the requested `nano_banana_2`; do not treat that model mapping as verified.  
-**Current product/story reference:** [KNOB Product Source Board](./KNOB-PRODUCT-SOURCE-BOARD.md) · [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md).
+**Status:** Creative re-open. The centered wooden door remains the accepted anchor. The peeling-wall result is rejected. The proposed pocket-wall replacement is also withdrawn: it repeats the same mistake of over-structuring the set and forcing it to imitate bag construction. **No new visual premise is approved and no second generation is authorised.**  
+**Current creative authority:** this document reopens the entrance rather than selecting a final concept.  
+**Generation record:** [Stage 1 still](https://d8j0ntlcm91z4.cloudfront.net/user_3D9n01XOnau0mp9G8sIiAWCf/hf_20261018_100017_8380e5e4-f64d-457a-8f42-76aa84c23b19.png) · job `8380e5e4-f64d-457a-8f42-76aa84c23b19`. Two credits spent on one still. Its centered door was accepted; its wall was rejected as a peeling surface. The job receipt reported `nano_banana_flash`, although `nano_banana_2` was requested; this model-routing discrepancy remains unresolved.  
+**Related references:** [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) · [PabePabe Surrealism Direction](./PABEPABE-SURREALISM-DIRECTION.md) · [Master Creative Direction](./MASTER-CREATIVE-DIRECTION.md).
 
-## 1. Honest result review
+## 1. What was wrong with our approach
 
-The first still got the door brief sufficiently right, but failed the wall brief. The wall's lifted surface reads as a strange peel or damaged finish. That is not a Surrealist idea in itself; it is an incidental surface effect, and it could belong to almost any generic AI-generated interior.
+Two attempted routes have now failed for the same underlying reason:
 
-**Do not improve the peeling wall. Replace its premise.** The failed concept asked the wall to look physically unusual. The next concept needs to make the wall do something that architecture is not supposed to do.
+- **A Soft Fold in a Hard Wall** made the wall look like peeling plaster. It was a surface treatment, not a strong surreal idea.
+- **The Wall Has a Pocket** is withdrawn before generation. It replaced one forced wall feature with another and treated the bag's flap/pocket construction as if the entrance scenery had to resemble the bag. That was an invented constraint, not a creator requirement.
 
-The camera composition and door are retained as the stable starting point: one complete, plain natural-wood door centred horizontally, with the real silver KNOB Mini fitting on its right side at believable hand height. The next test should preserve that successful read while rebuilding the wall idea from the ground up.
+The problem was not that these shapes needed more precision. The problem was that I kept trying to make the wall itself carry the concept through product-derived geometry.
 
-## 2. Brand-specific Surrealist logic
+**Do not imitate the bag in the architecture.** The actual KNOB fitting remains source-faithful on the accepted centered door, but the surrounding world is free to use sky, clouds, objects, scale, atmosphere, lighting and dream associations without directly representing a bag component. PabePabe's identity can come through the image's authored weirdness, material conviction, wit, styling and product truth—not a literal translation of a flap, pocket or strap.
 
-PabePabe defines itself as **“Functional surrealism”** and describes the brand as harmonising sculptural art with everyday objects ([official PabePabe site](https://pabepabeofficial.com/)). This is not just a mood or styling label. Its products give recognisable objects real new roles: the On-Off bag has a working light switch that can actually be pressed, and the Flute SOFT bag incorporates a playable flute ([On-Off product page](https://pabepabeofficial.com/products/on-off) · [Flute SOFT product page](https://pabepabeofficial.com/products/flute-soft-bag)). The KNOB bag reverses another familiar relationship by using a real door-knob lock detail as bag hardware; the brand calls attention to its distinctive flap shape ([KNOB bag LARGE product page](https://pabepabeofficial.com/products/knob-bag-large)).
+## 2. The direction from the creator
 
-The useful Surrealist mechanism for this entrance is therefore:
+Explore a **dark-sky world**. Let `#00072D` appear because the scene genuinely needs a deep nocturnal atmosphere, not because the palette token must be forced onto a wall. The sky may contain cloud formations at different scales, unfamiliar weather, ordinary objects in unexpected relationships, or clashing states of light and time. They are options to compose from—not a checklist, not a random floating-prop collage, and not a locked prompt.
 
-- **Displacement of function:** let architecture perform a function borrowed from a familiar accessory.
-- **Material/category collision:** combine an uncompromising mineral wall with the unmistakable construction logic of a tailored pocket—lining, bound edge, gusset and flap.
-- **A double take:** the viewer first recognises an ordinary door and wall, then realises the wall has a usable bag-like pocket that cannot physically fit inside the thickness of the building.
-- **Physical conviction and humour:** make it feel like a fabricated object with real thickness and material behaviour, not a torn wall, a projection, or abstract AI weirdness.
+The door should remain visibly grounded and functional. Do not solve the composition by placing a door inexplicably floating in the middle of the sky. Establish where its threshold meets the world, then make the world around that threshold obey an impossible rule.
 
-MoMA's writing on Surrealist objects explains how recognisable things gain new meanings through unexpected combinations and recontextualisation; Meret Oppenheim's *Object* is a canonical example of an everyday form made uncanny through a material contradiction ([MoMA on Surrealist objects and assemblage](https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/themes/surrealism/surrealist-objects-and-assemblage/) · [MoMA collection record for *Object*](https://www.moma.org/collection/works/80997)). The entrance should use that *logic*, not imitate any specific Surrealist artwork.
+## 3. A better understanding of Surrealism for this brief
 
-## 3. Revised concept — “The Wall Has a Pocket”
+Surrealism does not need to explain itself through ordinary realism. It can contradict rational space, time, scale, material and causality. But **illogical is not the same as arbitrary**: the strongest image has a relationship that feels uncanny, poetic or funny before anyone describes it.
 
-**Working idea:** Keep the centered door ordinary and source-faithful. The surrounding wall stays architecturally flat—until one side reveals a large, precisely tailored pocket built into the mineral surface. It has a purposeful flap edge inspired by the KNOB bag's distinctive flap, a bound opening, a glimpse of dark canvas lining, and a gusset that gives it the recognisable construction of a functional pocket. The cavity recedes impossibly far behind a wall that otherwise remains thin, flat and structurally ordinary.
+René Magritte's *The Empire of Light* is a useful art-historical principle, not a composition to copy: a convincing nocturnal setting shares one image with a bright daytime sky. The surprise comes from the coexistence of two incompatible conditions, not from a pile of strange props ([Peggy Guggenheim Collection](https://www.guggenheim-venice.it/en/art/works/empire-of-light/) · [MoMA on the series](https://production-gcp.moma.org/visit/accessibility/meetme/modules/module_seven.html)). Do not reuse its house/street layout, day-sky/night-street composition or recognizable staging. We are looking at the *method of contradiction*, not borrowing the picture.
 
-This is **not** a wall being peeled back. It is a pocket that the wall could not possibly contain.
+The V&A's account of Tim Walker's set-design collaboration with Shona Heath gives another useful criterion: strange craftsmanship and peculiarities matter, but the surprising image must have a meaningful connection rather than being odd for its own sake ([V&A: Working with Tim Walker — set design](https://www.vam.ac.uk/articles/working-with-tim-walker-set-design)).
 
-### The one impossible rule
+### Rules for this exploration
 
-**A rigid architectural wall has a functional tailored pocket, and the pocket is deeper than the building can physically accommodate.**
+1. **Let dream logic lead.** A cloud can have weight; weather can occupy an impossible place; an everyday object may behave like a celestial body. We do not have to rationalise the entire world.
+2. **One dominant contradiction, not a diagram.** The viewer should notice the impossible relationship intuitively; we do not have to explain a mechanism, hinge, seam or architectural construction.
+3. **The door stays anchored.** It is a functional threshold in the scene, not a door sticker floating on a background sky.
+4. **Do not derive the wall/sky's shape from the bag.** No forced flap, pocket, strap, closure, giant bag or other product silhouette in the environment.
+5. **Avoid generic “AI surrealism.”** A dark sky plus random floating objects, a moon, stars and fog is not an art direction. Choose forms because their scale, placement, lighting or relationship makes the image memorable.
+6. **Use the brand colour naturally.** The night atmosphere may carry the ink-blue. The scene should be allowed to include black, warm light, moonlit grey, natural wood, cloud white or other colours that have a real reason to be there.
+7. **Let the incoming campaign world matter without turning the entrance into a product-feature diagram.** Scene 01's fruit-weather idea is a possible narrative echo, but it should only be used if it makes this image more distinctive. Do not place product bags in the sky just to advertise them.
 
-Its opening is deliberately manufactured and finished. The plaster around it stays intact, flat and crisp. The fabric lining and pocket gusset are visible *inside the opening*, not as a sheet of wall curling away. The impossible depth is suggested by a narrow, controlled interior perspective and a deep shadow—not by nested doors, a fantasy landscape or an Escher corridor.
+## 4. Concept territories to explore — not final art
 
-### Why this is a better fit for PabePabe
+These are starting points for art direction, not prompts ready for generation.
 
-- The KNOB fitting returns to its familiar job on the centered door, while the wall takes on the real function and construction logic of a bag pocket. These are related transfers of function, not two unrelated surreal decorations.
-- The flap can echo the KNOB's asymmetrical contour without copying the whole bag silhouette. No handles, straps, dangling key charms or giant handbag outline are required.
-- The tailored edge and canvas lining are evidence of how the pocket is built. The viewer should see that it is meant to *hold things*, not simply look like a hole in a wall.
-- The visual joke is legible and slightly absurd: the room's wall has somewhere to keep things, like a bag, yet the architecture remains otherwise normal.
+### A. Lead territory — “The Sky Has Come Down”
 
-**Rejection condition:** if the result reads as a built-in shelf, a cabinet, a conventional niche, damaged plaster or a generic portal, reject it. The functional-pocket read and the impossible depth must be legible at thumbnail size.
+**Image premise:** A normal wooden door stands upright and grounded on a small, believable threshold or strip of pavement. There is no conventional feature wall. The dark sky drops all the way to ground level: clouds occupy both the distant sky and the immediate foreground, so the expected separation between atmosphere and ground stops working. A few cloud masses pass at different scales and distances, with enough ordinary environmental detail to establish that the door is planted in a real place. No one explains why the sky is so low.
 
-## 4. Composition and set rules
+**The contradiction:** the sky is simultaneously atmosphere and place—a world you stand in, not just a backdrop above you.
 
-- **Format:** landscape 16:9 editorial entrance still.
-- **Door:** preserve the existing centered, complete, plain natural-wood door and its believable scale. Keep the door visually ordinary; it is not to become a bag or a surreal shape.
-- **Hardware:** use the actual silver fitting from the official KNOB Mini source image: [KNOB Mini hardware reference](https://pabepabeofficial.com/cdn/shop/files/IMG_4595_2048x2048.jpg?v=1755095874). Keep the fitting on the right side of the door at plausible hand height. Do not substitute a generic spherical handle or copy the bag's strap and hanging key charm onto the door.
-- **Wall:** most of the wall remains flat, matte chalk/mineral plaster with precise verticals and measured reveals. The wall is not required to occupy any fixed percentage of the frame.
-- **Pocket position:** place one pocket on the **left side** of the door only. Size it large enough to read clearly but keep the centered door as the main anchor. It should feel architectural in scale, not like a full-size bag attached to a wall.
-- **Pocket construction:** one clean, finished aperture; one asymmetrical flap lip; one visible bound edge; one restrained view of black/dark canvas lining and gusset; one deep interior recession. The cavity's depth should be impossible, but the mouth of the pocket must look crafted and usable.
-- **Palette:** chalk/mineral plaster, natural walnut, cool silver, and a restrained dark canvas interior. Use deep ink-blue `#00072D` only if it meaningfully supports the pocket depth. No requirement for gold or decorative Art Deco motifs.
-- **Style:** authored editorial set, tactile materials, measured geometry and a small dose of wit. Contemporary Art Deco contributes discipline and proportion, not a period pastiche.
+**Why this is worth developing:** It makes the dark sky a necessary part of the world, gives the door a real threshold, leaves room for unusual cloud forms and object associations, and stops the wall from being a sculptural product metaphor.
 
-### Exclude
+**Risk:** Low clouds can become generic fog or an ordinary cloud-landscape. It must feel like a deliberately staged impossibility, not simply mist around a door. The object/lighting relationship that makes it specific still needs to be found.
 
-Peeling or curling plaster, torn or broken edges, cracks, rubble, melting, drapery, random waves, a whole wall made of leather, literal giant bag silhouette, bag handles, straps, key charms, extra knobs, additional doors, shelves, cabinets, books, random objects in the pocket, a landscape/sky inside the wall, floating items, Escher mazes, generic luxury-hotel décor, neon, glow, gold trim, typography, people and multiple surreal events.
+### B. Challenger — “The Wrong Things Are in the Weather”
 
-## 5. Revised still acceptance gate
+**Image premise:** Keep the door grounded in a dark nocturnal setting. The sky's cloud formations are not the only things occupying the atmosphere: one or a small family of familiar objects appears where weather should be, at unexpected scale or in an impossible state of motion. They are part of the atmosphere rather than product displays; they do not form a tidy constellation, grid or collage.
 
-1. The centered wooden door and its real KNOB fitting remain the successful anchor.
-2. The wall reads as a functional tailored pocket—not as peeling plaster or a conventional built-in cabinet.
-3. The pocket opening has clear construction cues: a deliberate flap edge, bound finish, lining and gusset.
-4. The depth is impossible but visually coherent; it feels like the wall contains more space than it can physically hold.
-5. At thumbnail size, the idea reads without text: **a wall with a bag pocket**.
-6. The visual feels specific to PabePabe's object/function transformations, not interchangeable with generic surreal interiors.
-7. No video is used to rescue a weak still.
+**The contradiction:** ordinary things behave as weather.
 
-## 6. Proposed revised still prompt — not submitted
+**Why this is worth developing:** It provides room for strange object associations and deadpan humour without asking the scenery to imitate a bag. A very restrained relationship to the upcoming fruit-weather scene could connect the entrance to the campaign.
 
-> Create one landscape 16:9 photoreal editorial set image for PabePabe's “Functional surrealism” website entrance. Use the previously generated doorway image as a guide to preserve its successful composition: one complete, plain natural walnut wooden door centred horizontally, at believable human scale, with the same calm flat wood face and modest realistic frame. Keep the door ordinary and clearly visible. Use the official KNOB Mini product close-up as the exact hardware reference: the distinctive small round silver backplate and projecting knob/lock face mounted on the RIGHT side of the centered door at plausible handle height. Do not invent or simplify the fitting. No bag, strap or dangling key charm is copied onto the door.
->
-> Replace the previous wall fold entirely. Most of the wall is a flat, crisp, matte chalk/mineral plaster plane with precise verticals and restrained contemporary geometric discipline. On the LEFT side of the door, build one functional-looking, tailored pocket directly into this otherwise rigid architectural wall. Its opening has a single asymmetrical flap lip inspired by the contour logic of the KNOB bag flap, but it must not copy the whole bag silhouette. The pocket is finished like real soft-goods construction: a clean bound edge, a visible dark canvas lining and a small, believable gusset at the mouth. The wall plaster remains flat and intact right up to the finished pocket edge. The flap is a distinct, intentionally fabricated component; the surrounding wall does NOT curl, peel, tear or melt.
->
-> Make the pocket's interior recess impossibly deep for the thickness of the wall, readable as a deep space through perspective and one controlled shadow. The opening still needs to read as a pocket designed to hold something, not a shelf, cabinet, doorway, conventional niche or random hole. Keep the mouth, flap and lining visually clear at thumbnail size. The pocket belongs on one side only and must not touch or obscure the centered door. The wall must remain predominantly flat; do not use arbitrary wall-area percentages.
->
-> Materials: chalk mineral plaster, natural walnut door, cool silver KNOB hardware, matte dark canvas lining. One controlled directional light. The overall effect should feel physically fabricated, precise and quietly funny: PabePabe's recognizable door hardware is returned to a door, while the architecture acquires the function and tailored construction of a bag pocket.
->
-> One surreal object/function contradiction only. Absolutely no peeling plaster, curled wall sheets, broken plaster, cracks, rubble, wall melting, curtains, random waves, giant handbag, whole-wall leather, straps, bag handles, dangling key charms, extra hardware, shelves, cabinets, books, random objects, landscape or sky inside the pocket, nested rooms, Escher mazes, extra doors, floating objects, stars, neon, glow, gold trim, text, people or additional surreal effects.
+**Risk:** It can become generic floating-object surrealism. It needs one distinctive object relationship, not a shopping list of things in the sky.
 
-### Reference and model plan
+### C. Reference principle, not a direct route — “Two Times at Once”
 
-- **Reference 1:** the first Stage 1 still, strictly as a guide to preserve the centered door/composition while replacing the wall. This reference cannot guarantee the door stays identical; verify the result before accepting it.
-- **Reference 2:** the official KNOB Mini product photograph, strictly to preserve the real hardware.
-- **Candidate model for the next edit:** **Seedream 5.0 Pro**, a selectable model in the Higgsfield image catalogue that supports 16:9, 2K and image-reference editing. This is a deliberate switch from the first request because the first submission asked for `nano_banana_2` but its returned job record reported `nano_banana_flash`; the previous model mapping remains unexplained.
-- **Output:** one edited still only, landscape 16:9, 2K, using the first still and official product photo as references. No batch, no parallel variants.
-- **Live cost preflight:** 2.5 credits for one Seedream 5.0 Pro edit with these two reference URLs and the revised prompt. This was a quote only; no generation was submitted and no credits were spent on this quote. The first still cost 2 credits.
-- **Submission state:** the revised run has not been approved or submitted. Before submission, present the exact model (Seedream 5.0 Pro), both inputs, prompt, 2.5-credit quote and risk that the model may still alter the accepted door or hardware.
+**Image premise:** A dark ground-level world and a different weather/light condition coexist in the same continuous environment.
 
-## 7. Video remains on hold
+**The contradiction:** two conditions that should not occupy the same moment are simultaneously true.
 
-No video-generation work is approved. Only after the revised still passes the acceptance gate should a separate motion brief be prepared. The first video experiment must be approved independently; do not animate an unapproved or weak wall concept.
+**Why retain the principle:** Contradictory light and time can create a strong, legible surreal image without unusual architecture.
 
-## 8. Approval boundary
+**Risk:** This can become too close to Magritte's *Empire of Light*. Do not simply put a bright blue daytime sky over a night street. If used, it needs a different visual mechanism, palette, narrative and composition to avoid looking like a copy.
 
-The creator's approval covered **one** Stage 1 still, and that generation has been used. The revised “The Wall Has a Pocket” prompt is a new iteration and has **not** been submitted. The candidate model and live quote are now documented: Seedream 5.0 Pro, one 16:9 2K edit, 2.5 credits. Wait for explicit approval before spending more credits. No video, production-code changes, merge or deployment is part of this action.
+## 5. Current recommendation
+
+**Develop Territory A first, but do not generate it yet.** It is the best starting point because it makes the sky the world rather than a coloured panel, and it gives the centered door a physical place to stand. Then test whether one unexpected object relationship would make it more PabePabe-specific; do not add objects merely to fill empty sky.
+
+Before writing a generation prompt, resolve four art-direction questions:
+
+- **Ground:** what single piece of ordinary ground proves the door is planted in a place?
+- **Sky:** what impossible relationship makes the sky more than a dark backdrop or a low cloudscape?
+- **Object:** is there one ordinary object or weather event that creates a more memorable double-take, or does the image become stronger without it?
+- **Light:** what is illuminated, what remains dark, and which object casts the wrong shadow?
+
+Answer these in a one-page composition rationale first. Use rough written blocking or a simple thumbnail if needed; no polished architectural design, no bag-derived motif and no paid generation while the central relationship is unresolved.
+
+## 6. The door and product source remain stable
+
+- Keep the accepted centered, upright wooden door as the composition anchor, with its actual silver KNOB Mini fitting on the right side at plausible human handle height.
+- The official KNOB Mini photograph remains the reference for the real hardware: [source photograph](https://pabepabeofficial.com/cdn/shop/files/IMG_4595_2048x2048.jpg?v=1755095874).
+- This source reference does not require the surrounding scene to resemble the bag, repeat its outline, or explain the product's closure.
+- The door must remain recognisably functional and grounded. The set around it is open to new direction.
+
+## 7. Generation and implementation gate
+
+**No second still has been submitted. No video has been generated.** The previous two-credit run is the only generated result so far. The earlier 2.5-credit Seedream 5.0 Pro edit quote referred to the withdrawn pocket-wall prompt; it is no longer a valid quote for the new sky-led direction.
+
+After the concept rationale and composition pass review, choose a model suited to the actual task, inspect its reference-image support, obtain a fresh in-account quote and present the exact prompt/inputs/settings. Wait for explicit approval before submitting one image. The first run's model-ID mismatch must be kept visible, not silently treated as resolved.
+
+Video, implementation, merge and deployment remain unapproved.
