@@ -4,18 +4,18 @@
 **Master:** [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md)  
 **Film treatment:** [FILM-TREATMENT.md](./FILM-TREATMENT.md)
 
-**Status:** Current concept direction recorded; final entrance art, campaign footage and implementation are not approved. This supersedes the hard-cut-only entry and the Script Long Mini flight-guide route.
+**Current product allocation:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md). This supersedes prior five-scene / On-Off assignments.\n**Status:** Current concept direction recorded; final entrance art, campaign footage and implementation are not approved. This supersedes the hard-cut-only entry and the Script Long Mini flight-guide route.
 
 ## The journey
 
 1. **The gate and door.** One closed, upright door is centred horizontally in the viewport. A silver KNOB-style fitting from the actual bags is mounted as its real door knob at normal height on the right-hand latch side, never in the centre of the physical panel.
 2. **The impossible set.** The entrance background is surreal from the first frame: a tactile, theatrical environment with physically constructed forms, impossible scale or perspective, and one dominant contradiction. No generic wall, luxury-house entrance, natural landscape, plain portal or sterile abstract backdrop.
 3. **Scroll through the threshold.** Scroll controls the approach and opening. The camera and the environment retain a coherent axis and sense of space as the door opens and the viewer enters the first campaign scene. There is no flying Mini guide and no brief door-to-hardware hard cut that ends at shop.
-4. **The five-scene campaign.** The campaign uses stop-motion-inspired editorial photography and controlled motion:
+4. **The four-scene evergreen KNOB campaign.** The campaign uses stop-motion-inspired editorial photography and controlled motion:
    - Fruit rain — black non-Long KNOB Script Large.
    - Postman merging into letter-filled office — olive KNOB Tote.
-   - Giant sunflower picnic — black/ink-canvas Script Bag Long and the KNOB Script Long Mini in a verified non-black colourway, sourced from older official-site imagery (not PB14).
-   - On-Off switch transforms the fixed-frame environment — pure-black On-Off.
+   - Script Garden — KNOB Script Bag Long + the new/unreleased KNOB Script Long Mini sourced from PB14 (public name is not 'Baguette'); the sunflower must be reauthored as a script-page landscape.
+   - This On-Off campaign beat is superseded and excluded from the current four-scene KNOB campaign.
    - People floating with KNOB Mini, Small and Large — the collection reveal.
 5. **Seamless commerce handoff.** The floating-bag finale settles into an arrangement that resolves into genuine product images and the collection page, with direct product details and purchase controls.
 
@@ -45,7 +45,7 @@ The current homepage code and campaign data do not yet match this story. PR #11'
 
 1. Approve the entrance art direction and full-door composition.
 2. Verify the actual hardware source and product-specific detail images.
-3. Approve all five scene compositions and their variants.
+3. Approve all four scene compositions and their variants.
 4. Build the door-to-first-scene and final-scene-to-commerce transitions from actual approved frames.
 5. Implement responsive, reduced-motion, skip and direct-shopping routes.
 6. Run CI plus rendered desktop/phone review; real-device and accessibility checks must be performed separately before launch.
