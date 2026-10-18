@@ -2,7 +2,7 @@
 
 **Date:** 18 October 2026  
 **Status:** Creative-review draft. The four-scene product allocation below reflects the creator's latest direction. The actual door/wall/set design and scroll-crossing experience are still unresolved and are the immediate priority; the existing SVG is only a blocking schematic. Campaign scenes, story refinements, variant colours and final photography remain unapproved.  
-**Current visual direction:** [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md). **Scope:** Creative and asset planning only. No campaign images generated, paid credits spent, production code changed, merged or deployed.
+**Current visual direction:** [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) and [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md). The wall-first concept is selected for development; its still is not approved. **Scope:** Creative and asset planning only. No campaign images generated, paid credits spent, production code changed, merged or deployed.
 
 ## 1. Current creative authority
 
