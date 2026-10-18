@@ -49,7 +49,7 @@ The existing SVG is a hand-authored blocking schematic with placeholders for the
 
 The archive-wall idea is an earlier alternative, not a current lead direction. Do not commit to any previous wall idea before the object-led visual-grammar tests identify a stronger, PabePabe-specific premise.
 
-**Decision gate:** test **The Wall Has an Impossible Corner** first and **The Wall Casts a Room That Isn't There** as challenger, using front and three-quarter views. No palette board, polished moodboard, image generation or implementation change before the wall-first premise passes the concept test. Keep #00072D as a brand anchor, not an automatic flat background; choose supporting colours only after the idea is legible.
+**Decision gate:** develop **A Soft Fold in a Hard Wall** with a centered wooden door and source-faithful KNOB Mini fitting. The wall's single fold should visibly borrow the flap logic of the KNOB bag while remaining an architectural surface. No image or video generation until the creator approves the exact Higgsfield brief. Keep #00072D as a brand anchor, not an automatic flat background; choose supporting colours only after the idea is legible.
 
 Product-specific reference paths and first colourway candidates are mapped in [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md). Treat its colourways as recommendations pending sellable-variant confirmation.
 
