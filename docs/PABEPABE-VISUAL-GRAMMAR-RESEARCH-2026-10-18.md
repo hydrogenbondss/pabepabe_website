@@ -161,12 +161,11 @@ No generic luxury-hotel entrance; no period-set pastiche; no mandatory gold trim
 
 ## 7. Immediate next work
 
-1. Use [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) and the [Umbrella–Cloud Composition Study](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-V02-2026-10-18.md) as current authority. The centred door remains accepted; previous wall treatments and the night-storm / reverse-fruit premise are withdrawn. The umbrella-cloud relationship is only a composition study, not approved artwork or permission to generate.
-2. Use the actual [KNOB Mini product photograph](https://pabepabeofficial.com/cdn/shop/files/IMG_4595_2048x2048.jpg?v=1755095874) as the hardware source. Do not substitute a generic doorknob. Note that the current KNOB bag SMALL version is listed as using magnetic closure.
-3. Refine the working reverse-weather composition: the entrance context, the irregular cloud layers, and the number/scale/placement of fruit. Keep the reflection-based alternative as a check against cliché. Let #00072D emerge naturally; do not force a color wash, bag-derived motif or random prop collage.
-4. The next technical stage is one proposed Higgsfield still test using the exact current brief and source hardware image. Present the model, input, output settings, live price/credit quote and fidelity risks; wait for explicit approval before submission.
-5. Only after the still is reviewed and approved should the separate five-second Higgsfield video test be quoted and brought back for approval. Preserve the four-scene product assignments and direct commerce access.
-6. No image/video generation, paid credits, production implementation, merge or deployment without separate explicit approval.
+1. Use the [19 October Entrance Concept Gate](./ENTRANCE-CONCEPT-GATE-2026-10-19.md) and its [three-route blocking board](./ENTRANCE-CONCEPT-COMPARISON-2026-10-19.svg) as the current review step. The umbrella-cloud idea remains a provisional lead, not a final decision; a threshold-cloud concept is its challenger.
+2. Retain the accepted centered wooden door and verify the actual silver KNOB Mini fitting from the [official product photograph](https://pabepabeofficial.com/cdn/shop/files/IMG_4595_2048x2048.jpg?v=1755095874). Do not infer an unverified mechanism from the bag hardware.
+3. Compare the concepts at the same door scale and camera axis. Reject any route that reads as generic fantasy, arbitrary weather, a children's-book illustration or an atmospheric image with no distinctive visual relationship.
+4. Once a concept passes still-image, physical-set, ownability, threshold-continuity and commerce gates, prepare separate entrance / door-opening / threshold-crossing blocking frames. Do not use motion to rescue an unclear premise.
+5. Only after review should a fresh image-generation preflight be prepared with exact reference images, model/settings, fidelity risks and live cost quote. Wait for separate explicit approval before generation. No video, paid credits, production implementation, merge or deployment is authorised at this gate.
 
 ## Research sources
 
