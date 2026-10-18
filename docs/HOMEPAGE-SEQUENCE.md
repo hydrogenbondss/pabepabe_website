@@ -1,14 +1,14 @@
 # Homepage Sequence — The Impossible Threshold + Evergreen KNOB Campaign
 
-**Current visual authority:** [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) defines the current centered-door direction, **A Soft Fold in a Hard Wall**; its still remains unapproved. **Current creative/product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md), which supersedes earlier five-scene / On-Off campaign assignments.  
+**Current visual authority:** [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) records that Stage 1's centered door was accepted but the peeling-wall effect was rejected; **The Wall Has a Pocket** is the revised, not-yet-generated premise. **Current creative/product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md), which supersedes earlier five-scene / On-Off campaign assignments.  
 **Master:** [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md)  
 **Film treatment:** [FILM-TREATMENT.md](./FILM-TREATMENT.md)  
 **Status:** Direction is under visual review; no entrance art, campaign footage or implementation is approved.
 
 ## The journey
 
-1. **The centered door and folded wall.** One plain wooden door is centered horizontally and fully visible. The wall around it makes a single sculptural fold that behaves like supple accessory material while still reading as architecture. Use the exact KNOB Mini hardware from the official source photograph: round backplate, projecting silver knob/lock face and visible key detail, mounted on the right-hand side of the door at plausible handle height. No generic round doorknob; no arbitrary 80% wall ratio.
-2. **The impossible set.** The background is surreal from the first frame: tactile, theatrical, physically constructed and driven by one dominant contradiction. No generic wall, luxury-house entrance, natural landscape, plain portal or sterile abstract backdrop.
+1. **The centered door and pocket wall.** One plain wooden door is centered horizontally and fully visible. Keep the accepted door and exact KNOB Mini fitting from the official source photograph. The otherwise flat chalk/mineral wall contains one clean, tailored pocket opening on the left: bound edge, dark canvas lining, visible gusset, and a recess deeper than the wall can physically contain. No peeling plaster, conventional cabinet/niche, or literal giant bag.
+2. **The impossible set.** The background's surrealism comes from one clear function/category contradiction: architecture has acquired a usable tailored pocket with impossible depth. The reveal must read immediately, be physically constructed and feel specific to PabePabe—not a generic niche, peeling wall, luxury-house entrance, plain portal or sterile abstract backdrop.
 3. **Scroll through the threshold.** Scroll controls the approach and opening. Camera axis, door geometry and light remain coherent as the visitor crosses into the first campaign scene. There is no flying Mini guide, hallway interstitial or brief door-to-hardware hard cut ending at the shop.
 4. **The four-scene evergreen KNOB campaign.** Use one consistent stop-motion-inspired editorial language across four distinct scenes:
    - **Fruit Weather:** KNOB Script Bag Small + KNOB Script Large; no Minis or Longs.
