@@ -12,7 +12,7 @@ The required journey remains:
 
 **Monumental wall-led surreal entrance with a plain wooden door and actual PabePabe KNOB hardware → scroll opens the same door → four-scene editorial campaign → collection finale resolves into real KNOB ecommerce imagery.**
 
-Entrance design and motion authority: [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md). The actual silver KNOB-style fitting sits around the middle-right of the plain wooden door panel at plausible hand height. Exact hardware shape/finish must be verified from a sharp real-product reference. Do not invent a latch or assume unverified bag-hardware mechanics.
+Entrance design and motion authority: [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md). The actual silver KNOB-style fitting sits around the middle-right of the plain wooden door panel at plausible hand height. Exact hardware shape/finish must be verified from a sharp real-product reference. Do not infer any unverified mechanism from the bag hardware.
 
 ### Non-negotiable source rules
 
@@ -35,7 +35,7 @@ The existing SVG is a hand-authored blocking schematic with placeholders for the
 - The whole upright door is centered in the browser frame and is the clear focal object.
 - Before the door moves, the entrance's single impossible relationship must already be legible. Do not rely on asymmetry, palette or texture as a stand-in for the surreal premise. Avoid the rejected “Folded Stage,” neon/CGI glow, and unrelated decorative props.
 - Leave the outside side of the threshold calm and dry. Through the slightly ajar door, show a recognisable slice of the impossible fruit weather and one clear hint of the Script Large; keep enough spatial depth to tell there is a room beyond.
-- Use the real silver KNOB-style fitting around the middle-right of the plain wooden door panel at plausible hand height. A generated fitting is never source proof; do not invent latch mechanics.
+- Use the real silver KNOB-style fitting around the middle-right of the plain wooden door panel at plausible hand height. A generated fitting is never source proof; do not infer unverified hardware mechanics.
 
 **Frame 02 — the reveal**
 - Keep the same door, hinges, axis and light direction; scroll opens the door rather than cutting to an unrelated world.
