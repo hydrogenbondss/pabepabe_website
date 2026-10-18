@@ -45,15 +45,28 @@ The V&A's account of Tim Walker's set-design collaboration with Shona Heath give
 
 These are starting points for art direction, not prompts ready for generation.
 
-### A. Lead territory — “The Night Before Fruit Weather”
+### A. Lead territory — “The Storm Has Its Direction Wrong”
 
-**Image premise:** Keep the accepted ordinary wooden door centered and firmly planted on a short strip of real, slightly wet pavement or stone. There is no need for a complete feature wall behind it. The scene is deep night: a real dark sky with several naturally irregular cloud masses at different depths, some high and distant, some so low that their volume nearly meets the pavement. The sky has become an environment with depth and presence, not a flat navy backdrop. One or two pieces of fruit—the quietest possible hint of the upcoming Fruit Weather scene—hang suspended at different heights as though the weather has paused before deciding which way gravity works. Do not create fruit wallpaper or a tidy constellation; one well-placed fruit may be stronger than several. A small amount of warm threshold light and wet-ground reflection establishes where the door stands.
+**One-sentence image logic:** A small, completely ordinary entrance stands on wet ground under an immense night sky; instead of rain falling, a few pieces of fruit are being drawn upward from the pavement into a low storm cloud.
 
-**The surreal feeling:** the storm is already here, but it has not started. The weather seems to be holding its breath. The viewer sees a normal doorway in a world in which the ordinary rules of weather and falling have become uncertain.
+This is the strongest working direction because it combines a grounded threshold, a genuine night environment, an impossible weather event and a subtle narrative bridge to Scene 01—without asking the set to resemble a product.
 
-**Why this is worth developing:** It gives the dark sky a narrative role, lets the blue emerge naturally from the night, grounds the door in a real threshold, and makes a subtle bridge to the existing first campaign scene without turning the set into a bag metaphor or product display.
+**Composition — landscape 16:9 blocking**
 
-**Risk:** Floating fruit can still look like familiar fashion-surrealism if staged as a decorative trick. The cloud forms, fruit placement, light source and ground reflection need an authored composition, not a checklist of surreal objects. The fruit-weather reference is optional; remove it if the image becomes more generic rather than more specific.
+- **Door and place:** retain the accepted centered wooden door and actual silver KNOB Mini hardware. It belongs to a small, credible entrance façade: just enough ordinary masonry/render, modest lintel and side return to read as a building entrance, plus a short threshold and wet pavement. Do not leave a lone door floating on a sky background. The façade is practical context, not the visual idea, and must not swell into a monumental wall or occupy most of the image.
+- **Scale:** door stays horizontally centered, upright and recognisably human-sized. Keep generous environment above and around it. Do not enlarge it to fill the frame and do not shrink it to a tiny prop.
+- **Sky:** the sky is a real environment, not a blue backdrop. Build irregular cloud masses at several natural scales and depths: a dark, dense cloud high at one side; broken, lighter cloud edges much farther away; and one low bank approaching the building from off-centre. Do not frame the door symmetrically, form an arch, make the clouds into a face or recognizable product silhouette, or make every cloud equally dramatic.
+- **The surreal action:** only a few distinct pieces of fruit rise from the wet ground toward the low cloud, as if the storm is pulling them upward. Place them at different heights/depths and with irregular spacing—never in a line, constellation, fruit wallpaper or tidy diagonal graphic. They are ordinary fruit behaving like reverse rain, not floating campaign props. The idea should read as one strange weather event.
+- **Grounding and light:** the threshold has contact shadow and the wet pavement extends laterally across the bottom of frame, establishing a continuous ground plane. A faint, plausible light from within the building may graze the sill or pavement; it is not a glowing portal. Sky light is uneven and atmospheric, with believable falloff. Do not add an arbitrary moon, star field, neon, blue rim light or fantasy glow.
+- **Colour:** allow near-black, charcoal, cloud grey, natural wood and any practical warm spill to coexist. #00072D can emerge in the night sky where natural darkness makes it plausible; do not paint the whole image blue to prove brand compliance.
+
+**The surreal rule:** gravity/weather is temporarily reversed. Fruit travels upward as though it belongs to the storm. Everything else—the door, façade, threshold and ground—stays ordinary and still.
+
+**Why this is more than “a door in the sky”:** the door has a legible job and physical context, and the surrealism happens in the weather around it. The sky is not empty negative space and the door is not an arbitrary floating object; the rising fruit is the event that binds the world together.
+
+**Risks to guard against:** too many fruits create a stock-surreal collage; too much fog turns the scene into generic fantasy; too much façade recreates the rejected wall-led composition; an obvious diagonal of fruit makes the image feel designed like a diagram. If any of these occur, reduce elements rather than adding more.
+
+**Relationship to Scene 01:** this is the calm, uncanny moment before the existing Fruit Weather scene. It foreshadows the campaign's weather logic without showing the bags or explaining the visual joke.
 
 ### B. Challenger — “The Wrong Things Are in the Weather”
 
@@ -77,16 +90,11 @@ These are starting points for art direction, not prompts ready for generation.
 
 ## 5. Current recommendation
 
-**Develop Territory A first, but do not generate it yet.** It is the best starting point because it makes the sky the world rather than a coloured panel, and it gives the centered door a physical place to stand. Then test whether one unexpected object relationship would make it more PabePabe-specific; do not add objects merely to fill empty sky.
+**Develop Territory A as the composition lead.** The first blocking logic is now explicit: credible entrance façade + wet ground + irregular night clouds + a small upward movement of fruit as reverse weather. The surreal action—not a fancy wall, colour grade or object pile—is the hero. The study remains a proposal, not an approved final image or generation prompt.
 
-Before writing a generation prompt, resolve four art-direction questions:
+Composition studies should test three things only: (1) enough ordinary façade to ground the door without becoming a wall-led set; (2) whether upward-moving fruit reads as an uncanny weather event at thumbnail size; and (3) whether the cloud masses feel naturally placed rather than arranged around the door. Do not add additional objects until these relationships work.
 
-- **Ground:** what single piece of ordinary ground proves the door is planted in a place?
-- **Sky:** what impossible relationship makes the sky more than a dark backdrop or a low cloudscape?
-- **Object:** is there one ordinary object or weather event that creates a more memorable double-take, or does the image become stronger without it?
-- **Light:** what is illuminated, what remains dark, and which object casts the wrong shadow?
-
-Answer these in a one-page composition rationale first. Use rough written blocking or a simple thumbnail if needed; no polished architectural design, no bag-derived motif and no paid generation while the central relationship is unresolved.
+The next prompt draft may be prepared after the blocking is reviewed, but keep the generation gate separate: show the exact prompt, model, reference images, settings, fresh live quote and known fidelity risk, then wait for explicit approval.
 
 ## 6. The door and product source remain stable
 
