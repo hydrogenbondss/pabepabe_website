@@ -4,7 +4,7 @@
 **Status:** The original Folded Stage proposal failed first-generation review and is not approved as the final creative premise. Use this document only as a record of useful composition constraints (centred functional door, exact knob placement, real-light physical construction) while developing a more PabePabe-specific entrance idea. This is not approved final artwork, a build drawing or production photography.  
 **Current creative authority:** [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md). This file is an archived Folded Stage proposal; only its physical-door and product-source constraints remain useful. No entrance premise is selected.
 
-**Composition storyboard:** [ENTRANCE-STORYBOARD-2026-10-18.md](./ENTRANCE-STORYBOARD-2026-10-18.md) sets out proposed door proportions, wall-fold logic, opening sequence and multi-format frames. Hardware height is specified by physical measurement, not a guessed percentage.
+**Composition storyboard:** [ENTRANCE-STORYBOARD-2026-10-18.md](./ENTRANCE-STORYBOARD-2026-10-18.md) sets out proposed door proportions, pocket-wall logic, opening sequence and multi-format frames. Hardware height is specified by physical measurement, not a guessed percentage. The previous wall-fold concept is rejected after the Stage 1 image read as peeling plaster; the concept decision document is the current authority.
 
 ## Creative thesis
 
@@ -12,7 +12,7 @@
 
 The entrance should feel like a physically constructed, ambitious fashion set, led by Tim Walker's world-building and the peculiar material craft associated with Shona Heath. The door is the recognizable functional object. The surrounding world creates the dream contradiction.
 
-Do not make surrealism mean only abstract geometry. The lead premise is a monumental sheet-like wall skin—painted, textured and apparently rigid—that folds through itself around the doorway as if the architecture has unexpectedly become soft. The door remains square, upright and operational while the wall's continuous surface takes a turn that could not exist in normal construction. This is the one dominant contradiction. Additional forms, if any, support that fold rather than introducing unrelated surreal events.
+Do not make surrealism mean only abstract geometry. The former premise—a monumental wall skin folding through itself around the doorway—has been tested and rejected because it read as peeling plaster. The replacement is functional displacement: a centered ordinary wooden door with real KNOB Mini hardware, beside one clean, tailored pocket cut into an otherwise flat mineral wall. The pocket uses a bound opening, dark canvas lining and gusset; its depth exceeds what the wall could contain. This is the one dominant contradiction. Keep surrounding plaster intact; no curling sheet, tears or wall liquefaction.
 
 The set should look authored and tactile: a crafted scenic installation photographed in real light. It should not look like a normal door composited onto a generic wall, a digital portal or an arbitrary 3D environment.
 
@@ -37,9 +37,9 @@ The set should look authored and tactile: a crafted scenic installation photogra
 
 ## Lead set design
 
-### The folded wall
+### The wall pocket — replacement for the rejected fold
 
-Build a large scenic wall, not a domestic room. One continuous painted surface rises behind the door and makes a monumental fold or return around it. At one side, the fold seems to turn through a depth that should be physically impossible; its painted edge and cast shadow make the contradiction legible. Another part of the same sheet recedes in a way that cannot belong to the same flat plane.
+Build a large scenic wall, not a domestic room. Keep most of it flat, matte chalk/mineral plaster. On the left side of the centered door, construct one clean, tailored pocket opening with a flap lip inspired by the KNOB bag's asymmetrical flap contour, a finished bound edge, a small visible gusset and dark canvas lining. It must read as a pocket built into the wall, not a cabinet, shelf or conventional niche. The interior recedes impossibly far behind a wall that otherwise remains flat and intact. No torn edge, curling plaster, loose wall skin or fold that resembles peeling paint.
 
 The result should feel simultaneously handmade and impossible—like a large physical set constructed by an imaginative theatre artist for a fashion photographer. The door itself is not folded into the impossible shape; it remains a normal rectangular object embedded in the scene.
 
@@ -86,12 +86,12 @@ Do not make one wide image carry every crop. Build the same set as a small seque
 | D — Door opening | Same set, door ajar, light/action from the fruit-rain world first visible beyond the threshold. | Website transition and standalone social still. |
 | E — Crossing the threshold | A view that retains enough of the door edge/set to connect spatially while introducing the actual first scene. | First campaign frame and vertical motion entry. |
 
-For animation, create a separate 9:16 framing with clear safe space for UI overlays. The folded wall should recompose for portrait; it is not merely the landscape fold enlarged and centre-cropped. Keep typography outside the photo, as a separate interface/editorial layer.
+For animation, create a separate 9:16 framing with clear safe space for UI overlays. Recompose the pocket opening so its bound edge, gusset and impossible depth remain visible in portrait; do not merely crop the landscape wall. Keep typography outside the photo, as a separate interface/editorial layer.
 
 ## Scroll and first transition
 
-1. The visitor first sees the complete closed door and the impossible folded wall as one clear still.
-2. Native scroll advances the scene. The wall's continuous fold shifts in depth with restrained parallax, enough to imply a physical set rather than decorate the page.
+1. The visitor first sees the complete closed door and the tailored pocket in the otherwise flat wall as one clear still.
+2. Native scroll advances the scene. The pocket mouth and impossible recess gain restrained parallax; the wall planes and pocket construction remain stable rather than morphing.
 3. The door opens. Do not move the knob away from its actual mounting point, stretch the door or morph the hardware.
 4. Colour and movement from the fruit-rain scene appear through the opening. The camera crosses the threshold with a continuous axis and light relationship.
 5. Scene 01 expands to full campaign framing. The fruit-rain stop-motion beat begins directly; no flying Mini guide, hardware-only hard cut or unrelated video-player cutaway.
@@ -109,7 +109,7 @@ Approve the entrance only if all are true:
 - The door is unmistakably centred in the viewport/frame.
 - The knob is physically near the right latch edge, at normal handle height—not centred on the door leaf.
 - The setting looks surreal before any animation begins.
-- The surrealism comes from one legible impossible wall-fold relationship, not random props.
+- The surrealism comes from one legible function/category contradiction: a tailored, usable-looking pocket with impossible depth embedded in a rigid architectural wall, not random props or peeling plaster.
 - The set feels tactile and theatrical, not like a mansion, a generic portal, a plain wall or generic glossy CGI.
 - The door itself remains normal, upright and traversable.
 - The image reads as PabePabe-specific beside actual product references.
