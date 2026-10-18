@@ -1,7 +1,7 @@
 # PabePabe — Entrance Palette Review
 
 **Date:** 18 October 2026  
-**Status:** Working palette study; no route selected or approved. No new image generation authorized by this document.  
+**Status:** Superseded as a palette-first proposal. No route selected or approved. The creator correctly judged that the three routes were still generic colour recipes rather than real art direction. No new image generation is authorized by this document.  
 **Authority:** The creator has confirmed **`#00072D`** as one of PabePabe's main colours. This is the campaign/brand anchor for further art direction.
 
 ## The governing idea
@@ -18,27 +18,27 @@ The previous navy/cream doorway was rejected. The failure was not only the speci
 - Product colours stay product-true. The scene, typography and transitions may borrow from them; never recolour the products to satisfy a palette.
 - Each campaign scene earns its own accent from its real subject (fruit, correspondence, sunflower, On-Off transformation, or the verified collection), while `#00072D` and the photographic/material treatment create continuity. Do not force one rainbow across the whole site.
 
-## Three palette relationships to compare
+## Why colour routes are not enough
 
-The hex values for supporting colours must be sampled from approved source photos rather than invented in a vacuum. These are palette relationships and source instructions, not final colour specifications.
+The earlier routes (ink + olive + neutral; ink + fruit accent; ink + brown + blue) are too generic on their own. They describe colour coordination, not an idea. Do not present these combinations as three fully formed creative options, and do not move directly from them into another generation.
 
-### Route A — Brand Ink / Olive Canvas / Raw Material / Silver
-**Recommended first direction to test.** Use `#00072D` as a strong architectural plane or deep shadow; draw the green from the official KNOB Tote Olive Canvas image; draw the light neutral from the actual canvas/leather and paper references; retain real silver hardware. The door may be a quiet material neutral, but it must not default to a flat Warm Cream rectangle. This links the entry to the actual product collection and creates a more specific material vocabulary than navy-and-cream.
+The more important failure was the premise: “a door in an impossible folded wall” can be executed as generic surreal architecture, as the first still demonstrated. Changing the paint does not make that premise distinctive.
 
-**Risk:** It may become too tasteful or earthy if composed as neat blocks. The set must carry the eccentricity through its physical contradiction, exact edges, depth and material, not extra decorative props.
+## Concept-first reset before palette selection
 
-### Route B — Brand Ink / One Fruit-Skin Accent / Raw Material / Silver
-Keep `#00072D` as the anchor and add one high-chroma colour sampled from the actual fruit chosen for Scene 01. Use it sparingly as a single scenic reverse plane or glimpse through the door-opening transition, then let the real fruit carry that colour into Scene 01. Do not mix unrelated accent colours in the entrance and do not turn the fruit hues into gradients, neon or a rainbow interface.
+Develop three **visually different premises** before choosing exact supporting hues. Each should start from PabePabe's product logic and the contradiction between everyday function and ridiculous form—not from fashionable colour combinations.
 
-**Risk:** This can look like generic navy-plus-orange colour blocking if the accent is arbitrary or overused. Choose the fruit and its exact colour from the scene's real art direction before sampling.
+1. **The Material That Misbehaves (strongest hypothesis, not approved):** treat `#00072D` as a deep, ink-like physical material, not a flat background. Use actual canvas/leather references from PabePabe's own bags to create a monumental constructed surface that appears to behave like a pliable object while its cut edges and shadows prove it has been engineered as architecture. A normal door and the real silver KNOB fitting remain the functional anchor. No literal giant bag, decorative seams, drapery or generic folded-portal silhouette.
+2. **The Function Is Wrong:** build the entrance around one deadpan functional impossibility rooted in the door/hardware itself, with the surrounding installation extremely restrained. The gag must be readable in one glance and must not depend on floating props, glows or an arbitrary surreal background.
+3. **The Exhibition of an Ordinary Thing:** stage the door as a real physical exhibit where one mundane object/material is given an absurdly inappropriate scale or role. It must connect to PabePabe's reuse of familiar objects and material tension, not become a random prop collage or an archive/library cliché.
 
-### Route C — Brand Ink / Coffee Leather / Smog Blue / Silver
-Use the brand ink with the actual coffee/nubuck-brown leather and Smog Blue product references, with neutral material tones sampled from the bags. This creates a quieter, product-led family of cool ink, worn brown and muted blue rather than a luxury palette assembled from stock colour names.
+These are starting hypotheses to sharpen, not final concepts. We should select one through a written one-sentence premise, composition sketch and material reference sheet before any prompt work.
 
-**Risk:** It may become too tonal and underpowered for the entrance. It must be tested against the campaign's sunflower and fruit scenes, not selected from a colour chip alone.
+## Palette after the concept
 
+Keep `#00072D` as the creator-confirmed brand anchor. Sample companion colours from approved product photography only after a premise has been selected. Do not rely on the current palette board's placeholder swatches. Silver hardware remains source-faithful; raw canvas, olive canvas, coffee/nubuck leather, paper and the subject's own colour are material evidence, not automatic palette names. The final palette must serve the selected premise and remain coherent across the five scenes.
 ## Recommendation
 
-Develop Route A and Route B as flat source-derived swatch strips first. Keep Route C as a control, not an equal default. Show the three against the actual product images and a simple silhouette of the entrance composition. Choose based on the complete five-scene journey and thumbnail legibility—not on which isolated swatch board looks most fashionable.
+Do not proceed with flat swatch strips as the next deliverable. Resolve the premise and composition first, then derive the palette from the actual product references and test it across the whole five-scene journey.
 
 No supporting hex value should be locked until sampled from the exact source image. No new Higgsfield generation should happen until the route is deliberately selected, the new prompt removes the failed symmetry/panel/floor details, the selected model backend is confirmed as far as the tool allows, and a fresh cost estimate is shown.
