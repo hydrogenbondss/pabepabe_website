@@ -18,6 +18,8 @@ The previous navy/cream doorway was rejected. The failure was not only the speci
 - Product colours stay product-true. The scene, typography and transitions may borrow from them; never recolour the products to satisfy a palette.
 - Each campaign scene earns its own accent from its real subject (fruit, correspondence, sunflower, On-Off transformation, or the verified collection), while `#00072D` and the photographic/material treatment create continuity. Do not force one rainbow across the whole site.
 
+Start with [Object-Led Creative Reset](./OBJECT-LED-CREATIVE-RESET-2026-10-18.md) for the recommended research method and the current campaign-story diagnosis. This palette review is secondary to that concept decision.
+
 ## Why colour routes are not enough
 
 The earlier routes (ink + olive + neutral; ink + fruit accent; ink + brown + blue) are too generic on their own. They describe colour coordination, not an idea. Do not present these combinations as three fully formed creative options, and do not move directly from them into another generation.
