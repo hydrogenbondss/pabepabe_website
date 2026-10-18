@@ -56,7 +56,7 @@ The environment should feel handmade, material and physical: painted forms, visi
 
 ### Colour and materials
 
-Start from the documented PabePabe visual system—Night Navy, Warm Cream, near-black commerce framing, real silver hardware, and the colours/materials of the actual bags. Test the entrance palette against genuine PabePabe product imagery. Do not assume a night sky, a full rainbow palette, or arbitrary oxblood/cobalt/olive colour fields are approved. One deliberate accent may be explored if the set needs it, but the final palette is not locked until it has been compared against the actual brand and products.
+Use `#00072D` as the creator-confirmed Brand Ink anchor; do not make it an automatic full-frame background. The older `#0E1B3D` interface token and generic Warm Cream pairing are not approved campaign palette. Draw companion hues from official product colours/materials—olive canvas, raw canvas/paper, coffee/nubuck leather, Smog Blue and actual silver hardware—and let each scene introduce only the accent belonging to its real subject. Compare the three source-led routes in [ENTRANCE-PALETTE-REVIEW-2026-10-18.md](./ENTRANCE-PALETTE-REVIEW-2026-10-18.md). The full palette remains open until it has been tested against the five-scene journey.
 
 ## 3. Photographic language and wardrobe
 
