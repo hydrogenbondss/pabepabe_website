@@ -29,7 +29,7 @@ The actual silver KNOB-style fitting sits on the door's right-hand latch edge at
 
 **Premise:** The ordinary, functional door opens onto the first scene: fruit falls inside the room as if it were weather, but the event stops sharply at the threshold. The product's job and the spatial impossibility must read in one glance.
 
-The existing Route A schematic is only a blocking study and is not final art direction. It currently under-represents the two required Scene 01 products and the entrance must not read as a normal door pasted onto a generic wall. The next sketch must solve both problems.
+The revised Route A SVG is a hand-authored blocking schematic; it now includes both Script size roles and a physically layered manuscript-stage environment. Its bag shapes and figures are deliberate placeholders—not accurate product drawings or approved casting—and the set/story remain unapproved. Review composition and legibility first, then use verified product sources rather than treating the placeholders as final assets.
 
 **Frame 01 — the first glimpse**
 - The whole upright door is centered in the browser frame and is the clear focal object.
