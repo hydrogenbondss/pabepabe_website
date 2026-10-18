@@ -10,7 +10,7 @@ This document supersedes conflicting earlier five-scene campaign assignments for
 
 The required journey remains:
 
-**Monumental wall-led surreal entrance with a plain wooden door and actual PabePabe KNOB hardware → scroll opens the same door → four-scene editorial campaign → collection finale resolves into real KNOB ecommerce imagery.**
+**A centred, grounded wooden door with the actual PabePabe KNOB fitting in a modest entrance, beneath an uncanny but welcoming sky → scroll opens the same door → four-scene editorial campaign → collection finale resolves into real KNOB ecommerce imagery.**
 
 Entrance design and motion authority: [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md). The actual silver KNOB-style fitting sits around the middle-right of the plain wooden door panel at plausible hand height. Exact hardware shape/finish must be verified from a sharp real-product reference. Do not infer any unverified mechanism from the bag hardware.
 
@@ -27,9 +27,9 @@ Entrance design and motion authority: [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.m
 
 ### Current Scene 01 story test — Weather at the Threshold
 
-**Current direction:** Preserve the centered plain wooden door and actual KNOB Mini hardware. The first wall-fold attempt read as peeling plaster and failed; the pocket-wall concept is withdrawn because it forced bag-derived construction into the set. The working entrance composition is **The Storm Has Its Direction Wrong**: a credible small entrance under irregular night clouds, with a few pieces of fruit rising from wet ground into a low storm cloud. This offers a subtle bridge to Scene 01 without putting bags in the sky. Review the [rough composition study](./ENTRANCE-SKY-COMPOSITION-STUDY-2026-10-18.svg). This concept still needs approval before any generation.
+**Current conditional composition study — An Umbrella Catches a Cloud:** Preserve the centred wooden door and actual KNOB Mini hardware. The night-storm / reverse-fruit proposal was rejected because it felt ominous and contrived. The new hand-authored study places one upside-down umbrella holding a soft cloud in a deep but welcoming evening sky. This lightly foreshadows Fruit Weather without adding fruit, bags or product-shaped scenery to the entrance. See the [composition SVG](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.svg) and [rationale / rejection tests](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.md). It is not approved art and is not permission to generate.
 
-The existing SVG is a hand-authored blocking schematic with placeholders for the two Script-size roles. Its page-like manuscript-stage wall is superseded and must not be polished into the final set. The door, figures and bags remain placeholders—not approved casting or accurate product drawings. The current decision is wall-first: use [Wall-First Entrance Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) to test the wall's spatial contradiction before selecting materials or making wall artwork.
+The earlier campaign/storyboard SVGs and reverse-weather entrance study are historical blocking references only; do not polish them into final art. The current decision is not wall-first. Test the umbrella-cloud relationship and domestic grounding in the new study before selecting photographic materials or preparing a final prompt.
 
 **Frame 01 — the first glimpse**
 - The whole upright door is centered in the browser frame and is the clear focal object.
