@@ -114,7 +114,7 @@ The current scene allocation remains authoritative in [EVERGREEN-KNOB-CAMPAIGN-R
 
 | Scene | Product truth | Creative test | The cliché to reject |
 |---|---|---|---|
-| **Entrance → Scene 01** | Full functional door; verify exact silver KNOB hardware and its right-latch-edge placement. | The entrance needs a PabePabe-specific physical contradiction beyond “strange wall.” The open door must lead into the same space and the first scene. | Decorative Deco arch; asymmetrical wall as a substitute for surrealism; a generic portal; inside-out wall as a clever phrase without an immediate image. |
+| **Entrance → Scene 01** | Monumental wall is the hero. One plain wooden door sits in the right half; the actual KNOB hardware is faithfully placed around the middle-right of the door panel. | Make the wall itself contain one legible spatial contradiction. The ordinary door and KNOB anchor human scale and product identity. | Door-led shadow gimmick; decorative Deco arch; asymmetry as a substitute for an idea; generic impossible architecture; a wall treated as a blank backdrop. |
 | **01 — Fruit Weather** | KNOB Script Bag Small + KNOB Script Large. Bags stay intact. | Keep the weather inside the room and give the two real bag sizes different, necessary roles. Test whether the bag function and threshold rule form one memorable image. | Random floating fruit, fruit explosion, using the Large as a literal umbrella, or a familiar fruit-rain gag with no PabePabe-specific twist. |
 | **02 — The Unfinished Post** | Olive Canvas KNOB Tote + all-leather KNOB Tote. Verify both source images. | Make correspondence/delivery/material difference drive the action. Use repeated rhythm, alignment or interruption to bring Deco structure into the scene. | Decorative envelopes, museum display bays, post-office set dressing or a handbag catalogue with letters scattered around it. |
 | **03 — Script Garden** | KNOB Script Bag Long + actual PB14 KNOB Script Long Mini source. | Let script/pages and garden logic be causally related; oversized script pages need to behave as a constructed landscape. Preserve both silhouettes and approved colourways. | Generic sunflower fantasy, literal typography wallpaper or a flower with bags simply inserted. |
@@ -153,11 +153,12 @@ No generic luxury-hotel entrance; no period-set pastiche; no mandatory gold trim
 
 ## 7. Immediate next work
 
-1. Treat the research and grammar above as the new creative brief; do not choose the wall or entrance premise yet.
-2. Compare the text-led candidates in [Entrance Concept Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md): **The KNOB's Shadow Opens First** as the first test and **The Doorway Doesn't Measure the Room** as the challenger. Treat these as unapproved hypotheses, not final art. Judge them on the eight entrance gates; reject either if the visual contradiction is not immediately legible.
-3. Eliminate weak or generic hypotheses before any visual polishing. Only then sketch the surviving direction in front and three-quarter views.
-4. Once the set and first still pass review, storyboard the continuous scroll approach/open/cross movement and reconcile the existing runtime with the approved experience.
-5. Keep the four-scene product assignments and source-preservation rules. No generation, paid credits, code implementation, merge or deployment without separate explicit approval.
+1. Treat this research and grammar as the working creative brief. **The wall is the main event; the door is deliberately simple.**
+2. Compare [Wall-First Entrance Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md): **The Wall Has an Impossible Corner** first, and **The Wall Casts a Room That Isn't There** as challenger. Both are unapproved.
+3. Keep the baseline door plain wood, with the actual source-faithful KNOB hardware around the middle-right of the panel at plausible hand height. Do not introduce a latch or assume unverified bag-hardware mechanics.
+4. Advance only if the wall's impossible rule is legible in a still and holds up in a three-quarter perspective view. Do not style or animate a weak premise.
+5. Once the wall and door pass, storyboard the continuous scroll approach/open/cross movement. Preserve the four-scene product assignments and direct commerce access.
+6. No image generation, paid credits, production implementation, merge or deployment without separate explicit approval.
 
 ## Research sources
 
