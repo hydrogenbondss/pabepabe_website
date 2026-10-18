@@ -1,13 +1,13 @@
 # Homepage Sequence — The Impossible Threshold + Evergreen KNOB Campaign
 
-**Current visual authority:** [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md); no entrance premise is currently selected. **Current creative/product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md), which supersedes earlier five-scene / On-Off campaign assignments.  
+**Current visual authority:** [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) defines the current wall-first direction, **The Wall Refuses to Turn**; its still remains unapproved. **Current creative/product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md), which supersedes earlier five-scene / On-Off campaign assignments.  
 **Master:** [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md)  
 **Film treatment:** [FILM-TREATMENT.md](./FILM-TREATMENT.md)  
 **Status:** Direction is under visual review; no entrance art, campaign footage or implementation is approved.
 
 ## The journey
 
-1. **The gate and door.** One full upright door is centered horizontally in the viewport. The real silver KNOB-style fitting is mounted as the door's actual handle on the right-hand latch edge at normal human handle height, toward the middle-right of the physical door.
+1. **The wall and door.** The wall dominates the frame and carries the impossible reveal. One plain wooden door sits in the right third of the wall, fully visible. The real PabePabe KNOB fitting—the round backplate and short cylindrical lock with key-slot face—is placed around the middle-right of the door panel at plausible hand height. No invented hardware mechanism.
 2. **The impossible set.** The background is surreal from the first frame: tactile, theatrical, physically constructed and driven by one dominant contradiction. No generic wall, luxury-house entrance, natural landscape, plain portal or sterile abstract backdrop.
 3. **Scroll through the threshold.** Scroll controls the approach and opening. Camera axis, door geometry and light remain coherent as the visitor crosses into the first campaign scene. There is no flying Mini guide, hallway interstitial or brief door-to-hardware hard cut ending at the shop.
 4. **The four-scene evergreen KNOB campaign.** Use one consistent stop-motion-inspired editorial language across four distinct scenes:
