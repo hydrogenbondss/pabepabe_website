@@ -23,13 +23,13 @@ Entrance design and motion authority: [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.m
 - Never redraw, recolour, stretch, warp or regenerate a product bag or its hardware. Keep product masters separate from set/campaign references. Current 800 px PB14 exports may guide blocking only; obtain the full-resolution masters for final production.
 - A catalogue snapshot is not live inventory confirmation. Verify the intended sellable variant and launch timing before publish.
 
-## 2. Entrance visual authority — current direction selected for development, still unapproved
+## 2. Entrance visual authority — current concept reset, still unapproved
 
 ### Current Scene 01 story test — Weather at the Threshold
 
-**Current conditional composition study — An Umbrella Catches a Cloud:** Preserve the centred wooden door and actual KNOB Mini hardware. The night-storm / reverse-fruit proposal was rejected because it felt ominous and contrived. The new hand-authored study places one upside-down umbrella holding a soft cloud in a deep but welcoming evening sky. This lightly foreshadows Fruit Weather without adding fruit, bags or product-shaped scenery to the entrance. See the [composition SVG](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-V02-2026-10-18.svg) and [rationale / rejection tests](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-V02-2026-10-18.md). It is not approved art and is not permission to generate.
+**Current concept test — Shadow Opens First:** Preserve the centred wooden door and actual KNOB hardware. The umbrella-cloud idea has been demoted because its core premise is too familiar; do not keep polishing it. The current lead places a crisp, physically constructed shadow of an open door across the ground while the real door remains closed. See the [Creative Search Reset](./CREATIVE-SEARCH-RESET-2026-10-19.md), [three-mechanism comparison board](./CREATIVE-SEARCH-RESET-2026-10-19.svg) and [four-beat continuity/blocking test](./SHADOW-OPENS-FIRST-BLOCKING-2026-10-19.svg). This is an unapproved concept test only, not final art or permission to generate.
 
-The earlier campaign/storyboard SVGs and reverse-weather entrance study are historical blocking references only; do not polish them into final art. The current decision is not wall-first. Test the umbrella-cloud relationship and domestic grounding in the new study before selecting photographic materials or preparing a final prompt.
+The earlier umbrella/cloud comparison, reverse-weather entrance study and previous wall-first studies are historical blocking references only; do not polish them into final art. The next and only active test is whether Shadow Opens First reads instantly, feels inviting and maintains continuity into Fruit Weather. If it fails its kill conditions, advance the perspective challenger from the Creative Search Reset—not a new umbrella variation.
 
 **Frame 01 — the first glimpse**
 - The whole upright door is centered in the browser frame and is the clear focal object.
