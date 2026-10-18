@@ -1,7 +1,7 @@
 # PabePabe — Object-Led Creative Reset
 
 **Date:** 18 October 2026  
-**Status:** Creative recommendation for discussion. Not a locked campaign change and not permission to generate new images.  
+**Status:** Historical object-led audit. Its object-first method remains useful, but its former Route A recommendation and route scoring are superseded by [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md). Not permission to generate new images.  
 **Brand anchor:** `#00072D`, confirmed by the creator as one of PabePabe's main colours.
 
 ## Why this reset is necessary
@@ -47,11 +47,11 @@ The former **“The Machine Behind the Knob”** is no longer the lead hypothesi
 
 The full comparison, with original composition schematics, lives in [ENTRANCE-CONCEPT-REVIEW-2026-10-18.md](./ENTRANCE-CONCEPT-REVIEW-2026-10-18.md).
 
-- **Route A — Weather at the Threshold:** the door opens directly onto the first campaign event; the KNOB Script Large acts as an umbrella, and fruit weather stops at the threshold. **Recommended for a two-frame storyboard first**, because it best integrates the entrance with the campaign and keeps the product's role legible.
+- **Former Route A — Weather at the Threshold:** the fruit-weather event remains a Scene 01 story test, with the Script Large and Script Small given different roles. The former route ranking is historical; fruit weather must still prove its own originality and does not solve the entrance-wall premise.
 - **Route B — The Working Archive:** a shallow archive wall contains full-scale, working worlds; the campaign becomes a sequence of exhibits. Keep as the strongest alternative because it connects to PabePabe's object-study and Gallery+Store identity, but guard against generic museum design or delaying the direct campaign entry.
 - **Route C — One Turn, Whole Building:** a real, normally scaled KNOB fitting appears to operate one monumental latch/strike form across the architecture. Retain only as a challenger; the current written idea is more convincing than its visual proof.
 
-These scores and judgements are creative prioritisation, not objective measurements. Route A is **recommended for storyboarding, not approved as the final concept**. If a two-frame thumbnail cannot make the bag, impossible weather boundary and door legible immediately, reject it and test Route B before generating anything.
+These scores and judgements were creative prioritisation, not objective measurements. The previous Route A / Route B ordering is superseded. Use the current research's eight acceptance gates to test any new premise before drawing or generating anything.
 
 No palette lock, final set drawing, image-generation request or website implementation follows from selecting a storyboard route. The previous paid still remains rejected as the final hero; do not refine or animate it into production.
 
@@ -73,7 +73,7 @@ Keep the functional door and actual silver KNOB fitting. Discard “folded wall�
 
 Before another still:
 1. Review [ENTRANCE-CONCEPT-REVIEW-2026-10-18.md](./ENTRANCE-CONCEPT-REVIEW-2026-10-18.md) and the three SVG composition schematics.
-2. Storyboard Route A in two frames: the door ajar with the first glimpse, then the open threshold revealing the complete fruit-weather scene. Keep one Route B thumbnail beside it as a reality check.
+2. After selecting a product-specific entrance premise, storyboard its closed/ajar state, opening and threshold crossing. Keep the existing fruit-weather SVG only as Scene 01 blocking.
 3. Reject any composition that could be used unchanged by an unrelated luxury brand, or whose central contradiction requires explanation.
 4. Verify the exact source product image and hardware reference. Do not substitute sibling SKUs or stylise the actual silver fitting.
 5. Only after the storyboard passes the review, derive the palette from `#00072D`, actual product materials/colours and the set's specific needs.
