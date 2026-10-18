@@ -9,7 +9,7 @@
 
 Contemporary Art Deco may contribute compositional discipline, proportion, rhythm and material precision, but it is not a template that every scene must obey. Surrealism can break rational space, time, scale, material and causality. It does not need a diagrammatic explanation; the image needs an authored, uncanny relationship rather than a random pile of effects.
 
-The previous wall-fold concept and the proposed pocket-wall replacement are withdrawn. A dark-sky environment is now being explored, but no entrance premise is selected.
+The previous wall-fold and pocket-wall concepts are withdrawn. The working composition lead is **The Storm Has Its Direction Wrong**: a grounded entrance under irregular night clouds, with a few pieces of fruit rising into the storm as reverse weather. The [blocking study](./ENTRANCE-SKY-COMPOSITION-STUDY-2026-10-18.svg) is exploratory, not final art or generation approval.
 
 ## Creative rules
 
