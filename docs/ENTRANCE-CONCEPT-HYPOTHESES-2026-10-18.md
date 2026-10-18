@@ -1,7 +1,7 @@
 # PabePabe — Wall-First Entrance Hypotheses
 
 **Date:** 18 October 2026  
-**Status:** Historical comparison only, superseded as active direction by [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md). The impossible-corner and shadow-room candidates have been demoted; the current development direction is **A Soft Fold in a Hard Wall** with a centered wooden door. The SVG tests rough spatial logic only. No AI images or videos have been generated and no production code has changed.  
+**Status:** Historical comparison only, superseded as active direction by [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md). The impossible-corner, shadow-room and “A Soft Fold in a Hard Wall” concepts have all been demoted; Stage 1 confirmed the centered door but rejected the wall as peeling plaster. The current proposed premise is **The Wall Has a Pocket**. The SVG tests rough spatial logic only. One still has been generated; no video or production-code change has occurred.  
 **Visual authority:** [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md).  
 **Experience authority:** [Entrance First — Wall-First Art Direction + Scroll Journey](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md).
 
@@ -131,6 +131,6 @@ Prepare one front view and one three-quarter view for each candidate, then at le
 
 ### Decision
 
-**Historical decision, superseded:** neither previous option was strong enough. The shifted-groove idea read as generic impossible architecture, and the shadow-room idea risked reading as a projection. The current direction is **A Soft Fold in a Hard Wall**—a centered wooden door with actual KNOB Mini hardware and one deliberate accessory-like fold in the rigid wall. See [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md).
+**Historical decision, superseded:** the shifted-groove and shadow-room options were too generic, and the subsequent wall-fold test read as peeling plaster. The current proposed direction is **The Wall Has a Pocket**—a centered wooden door with actual KNOB Mini hardware and one tailored, canvas-lined pocket with impossible depth integrated into the otherwise flat wall. The revised prompt has not been generated. See [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md).
 
 No wall material, palette, typography, motion polish, image generation, production code change, merge or deployment is approved by this document.
