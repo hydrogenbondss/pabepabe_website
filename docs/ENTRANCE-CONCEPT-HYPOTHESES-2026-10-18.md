@@ -86,6 +86,12 @@ As the camera approaches, the wall's apparent shadow-depth changes with perspect
 
 **Current judgement:** Keep as a fair challenger. It may be easier to compose than A, but is more at risk of becoming a wall graphic instead of architecture.
 
+## Motion viability for a later Higgsfield test
+
+After one wall concept passes the static-read and three-quarter-perspective gates, test it as a **single 5-second image-to-video shot**. Keep the motion narrow: slow camera push-in, minimal parallax tied to the actual wall depth, and only a small start of the plain wooden door opening if the movement stays credible. The clip is a teaser, not the full approach/open/cross sequence.
+
+The model must preserve wall geometry, door silhouette and the exact source-faithful KNOB fitting/position. If the wall lines fold, the timber or knob changes shape, or the product drifts, reject the render. Do not treat AI animation as product-accurate evidence. Check the model options and credit cost once the still is approved. This test plan is not approval to generate.
+
 ## Comparison
 
 | Test | A — The Wall Has an Impossible Corner | B — The Wall Casts a Room That Isn't There |
@@ -119,6 +125,6 @@ Prepare one front view and one three-quarter view for each candidate, then at le
 
 ### Decision
 
-**Test A first and B second. Neither is approved.** This is a wall-first correction, not permission to make polished artwork. If both fail at thumbnail scale or cannot maintain spatial continuity, develop another wall-centred premise rather than reverting automatically to the old door-shadow concept.
+**Test A first and B second. Neither is approved.** This is a wall-first correction, not permission to make polished artwork. If both fail at thumbnail scale or cannot maintain spatial continuity, develop another wall-centred premise rather than reverting automatically to the old door-shadow concept. After a still passes, test one five-second Higgsfield microfilm with restricted movement; the animation must preserve the still and the exact KNOB hardware.
 
 No wall material, palette, typography, motion polish, image generation, production code change, merge or deployment is approved by this document.
