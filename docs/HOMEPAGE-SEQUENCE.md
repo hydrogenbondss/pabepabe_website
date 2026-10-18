@@ -14,7 +14,7 @@
 4. **The five-scene campaign.** The campaign uses stop-motion-inspired editorial photography and controlled motion:
    - Fruit rain — black non-Long KNOB Script Large.
    - Postman merging into letter-filled office — olive KNOB Tote.
-   - Giant sunflower picnic — black/ink-canvas Script Bag Long and non-black Script Long Mini.
+   - Giant sunflower picnic — black/ink-canvas Script Bag Long and the PB14 KNOB Script baguette mini in the proposed Cream colourway (unreleased in current catalogue).
    - On-Off switch transforms the fixed-frame environment — pure-black On-Off.
    - People floating with KNOB Mini, Small and Large — the collection reveal.
 5. **Seamless commerce handoff.** The floating-bag finale settles into an arrangement that resolves into genuine product images and the collection page, with direct product details and purchase controls.
