@@ -2,8 +2,9 @@
 
 **Status:** Canonical creative + product direction · current iteration  
 **Source:** Client / creative director master brief (sections 01–24)  
-**Specific entrance/campaign authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) defines the current centered surreal door → five-scene campaign → ecommerce journey. The former hard-cut-only route and the later flying-Mini guide are superseded.
-**Entrance set-design treatment:** [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) defines the lead proposed set and its composition/asset acceptance criteria.
+**Specific entrance concept review:** [ENTRANCE-CONCEPT-REVIEW-2026-10-18.md](./ENTRANCE-CONCEPT-REVIEW-2026-10-18.md) compares three original routes. Route A — Weather at the Threshold — is recommended for a two-frame storyboard first, not approved artwork. Route B remains the challenger; Route C — the former Machine Behind the Knob — is not the lead.
+**Journey/product-assignment reference:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) documents the existing centered door → five-scene campaign → ecommerce journey and product assignments. The former hard-cut-only route and flying-Mini guide are superseded.
+**Legacy art-direction reference:** [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) retains door/hardware and composition constraints only. Its “Folded Stage” premise is not an approved set direction.
 **Campaign product assignments:** the five-scene roles and working colourways are defined in the canonical reset and shoot manifest. Confirm canonical SKU/variant names before production.
 **Companions:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) · [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) · [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) · [FILM-TREATMENT.md](./FILM-TREATMENT.md) · [STAR-SYSTEM.md](./STAR-SYSTEM.md) · [VISUAL-SYSTEM.md](./VISUAL-SYSTEM.md) · [PHASE-ROADMAP.md](./PHASE-ROADMAP.md)
 
@@ -43,7 +44,7 @@ The door opens directly into the campaign. The flying Script Long Mini guide and
 
 The opening image shows one full, upright door centred horizontally in the viewport. A silver KNOB-style fitting from the actual bags serves as the door knob. It sits at normal handle height near the door's right-hand latch edge, toward the middle-right of the physical door—not in the middle of the door panel.
 
-The door is the grounded, legible object. The surrounding world is already surreal in the first still. Art-direct the space as a tactile theatrical set with impossible scale, folded architectural forms, contradictory perspective or carefully composed shadows. It must not read as a generic plaster wall, luxury mansion entrance, natural landscape, ordinary hallway, empty portal or sterile geometric backdrop.
+The door is the grounded, legible object. The surrounding world must be unmistakably authored, but its set form is not locked. Use [the three-route entrance review](./ENTRANCE-CONCEPT-REVIEW-2026-10-18.md) as the current decision point. Route A is recommended for storyboarding only: an ordinary doorway opens directly onto the fruit-weather campaign scene, with the impossible weather boundary at the threshold. Do not revive folded architecture or the monumental latch mechanism by default. Whichever route survives sketch review must read at thumbnail size and have a physical-build explanation; if it cannot, reject it rather than rescue it with animation.
 
 **Reference hierarchy:** Tim Walker leads the photography/world-building; Shona Heath informs physical set design and peculiar material craft. Carlijn Jacobs and Viviane Sassen are selective secondary references for editorial wit and colour/shadow. These are principles to translate into PabePabe's own language, not styles to imitate directly.
 
