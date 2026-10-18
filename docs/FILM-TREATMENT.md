@@ -36,10 +36,10 @@ Use verified official catalogue sources for the regular KNOB Mini, Small and Lar
 ## Transition map
 
 - Entrance → Scene 01: the real door opens; fruit weather is already visible beyond the threshold. No unrelated cutaway.
-- Scene 01 → Scene 02: one piece of fruit rolls past the frame edge and resolves into the round form of an envelope seal or postal mark only if the edit reads naturally; do not force a literal morph.
-- Scene 02 → Scene 03: correspondence paper becomes the large script-page petals / picnic surface. Keep the effect physical and restrained.
+- Scene 01 → Scene 02: a piece of fruit rolls past the frame edge and resolves into an envelope seal/postal mark only if the edit reads naturally; do not force a literal morph.
+- Scene 02 → Scene 03: correspondence paper becomes the oversized script-page petals / picnic surface. Keep the effect physical and restrained.
 - Scene 03 → Scene 04: the paper landscape gives way to the final impossible room. The room's vertical planes become the collection's spatial arrangement.
-- Scene 04 → ecommerce: bags retain exact shape/material/hardware while the models and set recede or settle; real product imagery resolves in their place.
+- Scene 04 → ecommerce: bags retain exact shape/material/hardware while models and set recede or settle; genuine product imagery resolves in their place.
 
 The transition ideas are proposals, not a requirement to use morphing. Prefer matched camera, cuts, simple motion and genuine approved frames over one generated continuous transformation.
 
