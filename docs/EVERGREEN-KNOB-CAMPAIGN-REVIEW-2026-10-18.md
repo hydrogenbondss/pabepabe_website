@@ -2,7 +2,7 @@
 
 **Date:** 18 October 2026  
 **Status:** Creative-review draft. The four-scene product allocation below reflects the creator's latest direction. The actual door/wall/set design and scroll-crossing experience are still unresolved and are the immediate priority; the existing SVG is only a blocking schematic. Campaign scenes, story refinements, variant colours and final photography remain unapproved.  
-**Current visual direction:** [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) and [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md). The wall-first concept is selected for development; its still is not approved. **Scope:** Creative and asset planning only. No campaign images generated, paid credits spent, production code changed, merged or deployed.
+**Current visual direction:** [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) and [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md). The centered-door concept **A Soft Fold in a Hard Wall** is selected for development; its still is not approved. **Scope:** Creative and asset planning only. No campaign images generated, paid credits spent, production code changed, merged or deployed.
 
 ## 1. Current creative authority
 
@@ -27,7 +27,7 @@ Entrance design and motion authority: [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.m
 
 ### Current Scene 01 story test — Weather at the Threshold
 
-**Current direction:** Develop **The Wall Refuses to Turn** per [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md). The monumental wall is the hero, with one recessed reveal whose depth order becomes impossible at the corner and then continues towards the KNOB-height on the plain wooden door in the right third. The door/KNOB is a product anchor, not the main event. The shadow-room concept is demoted. The current SVG is only a geometry blocking study; it is not approved art. The still must pass the visual gate before any AI video test. The fruit-weather event remains the current Scene 01 story test and does not by itself solve the entrance wall.
+**Current direction:** Develop **A Soft Fold in a Hard Wall** per [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md). Center the plain wooden door and reproduce the actual KNOB Mini silver hardware from source. The surrounding wall's one fold behaves like supple accessory material while remaining an architectural plane; do not prescribe the wall as 80% of the image. The earlier impossible-corner and shadow-room concepts are demoted, and the blocking SVG is only a rough geometry diagram. The still must pass the visual gate before any AI video test. The fruit-weather event remains the current Scene 01 story test and does not by itself solve the entrance wall.
 
 The existing SVG is a hand-authored blocking schematic with placeholders for the two Script-size roles. Its page-like manuscript-stage wall is superseded and must not be polished into the final set. The door, figures and bags remain placeholders—not approved casting or accurate product drawings. The current decision is wall-first: use [Wall-First Entrance Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) to test the wall's spatial contradiction before selecting materials or making wall artwork.
 
