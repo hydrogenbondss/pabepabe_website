@@ -4,7 +4,7 @@
 
 ## Creative review — current priority
 
-1. [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) — **current entrance direction**: “A Soft Fold in a Hard Wall”; centered plain wooden door, source-faithful KNOB Mini fitting, brand-specific surrealism rationale, still prompt and two-stage Higgsfield approval gate. No still or video has been generated.
+1. [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) — **current entrance authority**: the centered door passed initial review, while the wall fold failed as peeling plaster. “The Wall Has a Pocket” is the proposed replacement; revised prompt, model-mapping issue and second-generation approval gate are documented. One still has been generated; no video has been generated.
 2. [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) — research authority for functional surrealism, constructed-set principles and disciplined contemporary Art Deco.
 3. [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) — earlier research/history; the shadow-room candidate is demoted and the shifted-groove SVG is not final art.
    - [WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg](./WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg) — schematic only, superseded by the refined direction brief.
@@ -21,9 +21,9 @@
 
 ## Current creative sequence
 
-**Centered wooden door with actual KNOB Mini hardware → an architectural wall makes one sculptural fold like supple accessory material → scroll opens and passes through the same door → four-scene evergreen KNOB editorial campaign → collection resolves into real ecommerce imagery.**
+**Centered wooden door with actual KNOB Mini hardware → a tailored, canvas-lined pocket with impossible depth is integrated into the otherwise flat wall → scroll opens and passes through the same door only after the still passes review → four-scene evergreen KNOB editorial campaign → collection resolves into real ecommerce imagery.**
 
-The Script Long Mini flight-guide interstitial is dropped from the current creative brief. The former hard-cut-only PR #11 route is not the selected experience. PR #12 contains earlier flight-led code; verify and reconcile runtime behaviour against the current brief before production. On-Off is not part of this campaign. No current entrance or campaign artwork is approved.
+The Script Long Mini flight-guide interstitial is dropped from the current creative brief. The former hard-cut-only PR #11 route is not the selected experience. PR #12 contains earlier flight-led code; verify and reconcile runtime behaviour against the current brief before production. On-Off is not part of this campaign. The door is accepted as a direction; the revised wall premise and any resulting artwork are not yet approved.
 
 ## Product/asset truth
 
