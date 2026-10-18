@@ -12,7 +12,7 @@ The approved working order is:
 - Scroll-controlled approach and opening; the threshold reveals fruit rain directly.
 - Fruit rain — black non-Long KNOB Script Large.
 - Postman melting into a letter-filled office — olive KNOB Tote.
-- Giant sunflower picnic — black/ink-canvas Script Bag Long and non-black Script Long Mini.
+- Giant sunflower picnic — black/ink-canvas Script Bag Long and the PB14 KNOB Script baguette mini in the proposed Cream colourway (unreleased in current catalogue).
 - On-Off switch — fixed-camera before/after transformation with pure-black On-Off.
 - Floating cloud tableau — KNOB Mini, Small and Large, then a designed ecommerce handoff.
 
