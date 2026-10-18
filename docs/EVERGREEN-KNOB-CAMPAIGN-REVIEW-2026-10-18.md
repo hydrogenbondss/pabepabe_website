@@ -23,11 +23,11 @@ Entrance design and motion authority: [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.m
 - Never redraw, recolour, stretch, warp or regenerate a product bag or its hardware. Keep product masters separate from set/campaign references. Current 800 px PB14 exports may guide blocking only; obtain the full-resolution masters for final production.
 - A catalogue snapshot is not live inventory confirmation. Verify the intended sellable variant and launch timing before publish.
 
-## 2. Entrance visual authority — premise not selected
+## 2. Entrance visual authority — current direction selected for development, still unapproved
 
 ### Current Scene 01 story test — Weather at the Threshold
 
-**Premise:** The entrance surreal rule is **not selected**. The Inside-Out Threshold was explored then withdrawn because it was not visually proven or specific enough to PabePabe. The fruit-weather event remains the current Scene 01 story test: an ordinary, functional door opens onto a room where fruit falls as weather and stops at the threshold. That does not, by itself, resolve the entrance wall.
+**Current direction:** Develop **The Wall Refuses to Turn** per [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md). The monumental wall is the hero, with one recessed reveal whose depth order becomes impossible at the corner and then continues towards the KNOB-height on the plain wooden door in the right third. The door/KNOB is a product anchor, not the main event. The shadow-room concept is demoted. The current SVG is only a geometry blocking study; it is not approved art. The still must pass the visual gate before any AI video test. The fruit-weather event remains the current Scene 01 story test and does not by itself solve the entrance wall.
 
 The existing SVG is a hand-authored blocking schematic with placeholders for the two Script-size roles. Its page-like manuscript-stage wall is superseded and must not be polished into the final set. The door, figures and bags remain placeholders—not approved casting or accurate product drawings. The current decision is wall-first: use [Wall-First Entrance Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) to test the wall's spatial contradiction before selecting materials or making wall artwork.
 
@@ -111,10 +111,10 @@ A concept advances only if it passes every criterion:
 
 ## 6. Immediate next actions
 
-1. Use [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) to develop and reject entrance premises before designing a particular wall. Keep the fruit-weather SVG only as event/product-role blocking.
-2. Review [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md): official-site references for Script Small, Script Large, KNOB Tote (olive canvas and leather) and Script Long; genuine PB14 Long Mini contact sheets with public/internal naming separated.
-3. Make a separate three-size KNOB collection source board for Mini / regular Small / regular Large; verify variants and remove every croc-blue sample image.
-4. Review the rough compositions against the seven acceptance criteria. Revise the premise before touching palette or using image tools.
-5. Only after explicit visual approval, prepare the full Higgsfield/production brief and obtain a fresh visible cost quote and separate approval before any paid or AI generation.
+1. Use [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) as the current still and motion specification. The previous SVG is not sufficient to be treated as final art.
+2. Use the [official KNOB Mini page](https://pabepabeofficial.com/products/knob-mini) or [official KNOB bag SMALL close-up](https://pabepabeofficial.com/cdn/shop/files/IMG_0904_ab7c7187-33f7-4903-94d6-588c3cc50135_2048x2048.jpg?v=1741711160) as the hardware source: round backplate, projecting cylindrical lock and key-slot face, not a generic ball knob.
+3. Review [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md) for the four campaign scenes and all variant/source caveats.
+4. The next production step is a first-stage still, not video: one Higgsfield still generation using the exact concept brief and hardware reference. Review the output and product fidelity before deciding whether it can be used as a video start frame.
+5. At the Higgsfield gate, show the exact model, source images, prompt, resolution, price/credit quote and risks; wait for explicit creator approval before submitting Stage 1. Only after the still is approved should Stage 2 (5-second video) receive its own cost quote and approval.
 
 **Not authorised by this document:** generating campaign images, spending credits, purchasing/licensing assets, contacting suppliers/models, changing the live site, merging code or deploying.
