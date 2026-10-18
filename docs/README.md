@@ -4,11 +4,11 @@
 
 ## Creative review — current priority
 
-1. [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) — **current entrance authority**: the centered door passed initial review; the peeling-wall and pocket-wall concepts are withdrawn. The working composition lead is **The Storm Has Its Direction Wrong**, a grounded entrance under irregular night clouds with fruit rising as reverse weather. One still has been generated; no second still or video is approved.
+1. [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) — **current entrance authority**: the centred door passed initial review; the peeling-wall, pocket-wall and night-storm / reverse-fruit premises are withdrawn. The conditional study is **An Umbrella Catches a Cloud**. One still was generated earlier; no further still or video is approved. See the [study](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.svg) and [rejection tests](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.md).
 2. [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) — research authority for functional surrealism, constructed-set principles and disciplined contemporary Art Deco.
 3. [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) — earlier research/history; the shadow-room candidate is demoted and the shifted-groove SVG is not final art.
    - [WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg](./WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg) — schematic only, superseded by the refined direction brief.
-4. [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md) — wall-first set and continuous scroll approach → opening → crossing.
+4. [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md) — grounded entry, the current cloud-vessel composition test, and continuous scroll approach → opening → crossing.
 5. [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) — current four-scene product allocation and source rules.
 6. [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md) — official-site product references, PB14 sources and variant caveats.
 7. [ENTRANCE-ROUTE-A-STORYBOARD-2026-10-18.md](./ENTRANCE-ROUTE-A-STORYBOARD-2026-10-18.md) and [ENTRANCE-ROUTE-A-STORYBOARD.svg](./ENTRANCE-ROUTE-A-STORYBOARD.svg) — historical blocking-only fruit-weather sketch; the page-like wall is not approved.
@@ -21,9 +21,9 @@
 
 ## Current creative sequence
 
-**Centered wooden door with actual KNOB Mini hardware → a tailored, canvas-lined pocket with impossible depth is integrated into the otherwise flat wall → scroll opens and passes through the same door only after the still passes review → four-scene evergreen KNOB editorial campaign → collection resolves into real ecommerce imagery.**
+**Centred wooden door with actual KNOB Mini hardware → a small, grounded domestic entrance beneath a welcoming evening sky, currently testing an upside-down umbrella holding a cloud → scroll opens and passes through the same door only after the still passes review → four-scene evergreen KNOB editorial campaign → collection resolves into real ecommerce imagery.**
 
-The Script Long Mini flight-guide interstitial is dropped from the current creative brief. The former hard-cut-only PR #11 route is not the selected experience. PR #12 contains earlier flight-led code; verify and reconcile runtime behaviour against the current brief before production. On-Off is not part of this campaign. The door is accepted as a direction; the revised wall premise and any resulting artwork are not yet approved.
+The Script Long Mini flight-guide interstitial is dropped from the current creative brief. The former hard-cut-only PR #11 route is not the selected experience. PR #12 contains earlier flight-led code; verify and reconcile runtime behaviour against the current brief before production. On-Off is not part of this campaign. The door is accepted as a direction; the umbrella-cloud composition and resulting artwork are not yet approved.
 
 ## Product/asset truth
 
