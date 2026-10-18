@@ -2,7 +2,7 @@
 
 **Date:** 18 October 2026  
 **Status:** Creative-review draft. The four-scene product allocation below reflects the creator's latest direction. The actual door/wall/set design and scroll-crossing experience are still unresolved and are the immediate priority; the existing SVG is only a blocking schematic. Campaign scenes, story refinements, variant colours and final photography remain unapproved.  
-**Scope:** Creative and asset planning only. No campaign images generated, paid credits spent, production code changed, merged or deployed.
+**Current visual direction:** [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md). **Scope:** Creative and asset planning only. No campaign images generated, paid credits spent, production code changed, merged or deployed.
 
 ## 1. Current creative authority
 
@@ -23,17 +23,17 @@ Entrance design and motion authority: [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.m
 - Never redraw, recolour, stretch, warp or regenerate a product bag or its hardware. Keep product masters separate from set/campaign references. Current 800 px PB14 exports may guide blocking only; obtain the full-resolution masters for final production.
 - A catalogue snapshot is not live inventory confirmation. Verify the intended sellable variant and launch timing before publish.
 
-## 2. Entrance concept review — Inside-Out Threshold lead proposal
+## 2. Entrance visual authority — premise not selected
 
-### Scene 01 threshold story — Weather at the Threshold
+### Current Scene 01 story test — Weather at the Threshold
 
-**Premise:** The current lead entrance-wall proposal is **The Inside-Out Threshold**: the wall's inner and outer surfaces have exchanged places around an ordinary, functional door. Opening that door reveals Scene 01, where fruit falls inside the room as if it were weather and stops sharply at the threshold. The wall inversion and the fruit/weather event are two distinct, connected impossibilities.
+**Premise:** The entrance surreal rule is **not selected**. The Inside-Out Threshold was explored then withdrawn because it was not visually proven or specific enough to PabePabe. The fruit-weather event remains the current Scene 01 story test: an ordinary, functional door opens onto a room where fruit falls as weather and stops at the threshold. That does not, by itself, resolve the entrance wall.
 
-The existing SVG is a hand-authored blocking schematic with placeholders for the two Script-size roles; its page-like manuscript-stage wall is superseded and must not be polished into the final set. The door, figures and bags remain placeholders—not approved casting or accurate product drawings. Use the current lead wall premise in [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md), then review composition with verified product sources.
+The existing SVG is a hand-authored blocking schematic with placeholders for the two Script-size roles. Its page-like manuscript-stage wall is superseded and must not be polished into the final set. The door, figures and bags remain placeholders—not approved casting or accurate product drawings. Use the research-led [PabePabe Visual Grammar](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) to develop product-specific entrance hypotheses before making wall artwork.
 
 **Frame 01 — the first glimpse**
 - The whole upright door is centered in the browser frame and is the clear focal object.
-- Before the door moves, the wall's inside/outside reversal must already be legible. Do not rely on asymmetry, palette or texture as a stand-in for the surreal premise. Avoid the rejected “Folded Stage,” neon/CGI glow, and unrelated decorative props.
+- Before the door moves, the entrance's single impossible relationship must already be legible. Do not rely on asymmetry, palette or texture as a stand-in for the surreal premise. Avoid the rejected “Folded Stage,” neon/CGI glow, and unrelated decorative props.
 - Leave the outside side of the threshold calm and dry. Through the slightly ajar door, show a recognisable slice of the impossible fruit weather and one clear hint of the Script Large; keep enough spatial depth to tell there is a room beyond.
 - Use the real silver KNOB-style fitting at actual handle height on the right latch edge. A generated fitting is never source proof.
 
@@ -43,13 +43,13 @@ The existing SVG is a hand-authored blocking schematic with placeholders for the
 - Make the weather boundary physical and visible without drawing a graphic line. Fruit must not obscure either product, face or hands.
 - Use the same spatial axis to hand off into the campaign. Do not make an AI morph carry the transition.
 
-**This entrance passes only if** the inside/outside reversal reads at thumbnail size, the first frame works without motion, and the two product roles plus the fruit/weather boundary remain clear without disguising or redesigning either bag.
+**This entrance passes only if** the chosen premise reads at thumbnail size, the first frame works without motion, its product connection is PabePabe-specific, and the two Script sizes plus the fruit/weather boundary remain clear without disguising or redesigning either bag.
 
 ### Previously considered alternative — The Working Archive
 
-The archive-wall idea was an earlier alternative, not the current lead direction. Do not build a second concept board before testing whether the Inside-Out Threshold inversion reads from front and three-quarter views.
+The archive-wall idea is an earlier alternative, not a current lead direction. Do not commit to any previous wall idea before the object-led visual-grammar tests identify a stronger, PabePabe-specific premise.
 
-**Decision gate:** test the Inside-Out Threshold as a front composition and a three-quarter physical-set view. No palette board, polished moodboard, image generation or implementation change before this premise has been reviewed. Keep `#00072D` as a brand anchor, not an automatic flat background; choose supporting colours only after the physical idea is legible.
+**Decision gate:** develop product-specific surreal hypotheses, then test surviving candidates as front compositions and three-quarter physical-set views. No palette board, polished moodboard, image generation or implementation change before a premise passes the concept test. Keep #00072D as a brand anchor, not an automatic flat background; choose supporting colours only after the idea is legible.
 
 Product-specific reference paths and first colourway candidates are mapped in [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md). Treat its colourways as recommendations pending sellable-variant confirmation.\n\n## 3. Four-scene evergreen KNOB campaign
 
@@ -109,7 +109,7 @@ A concept advances only if it passes every criterion:
 
 ## 6. Immediate next actions
 
-1. Resolve the Inside-Out Threshold as front and three-quarter views, with the actual door, jamb, turned wall edge and depth clearly related; retain the existing fruit-weather storyboard only as event blocking.
+1. Use [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) to develop and reject entrance premises before designing a particular wall. Keep the fruit-weather SVG only as event/product-role blocking.
 2. Review [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md): official-site references for Script Small, Script Large, KNOB Tote (olive canvas and leather) and Script Long; genuine PB14 Long Mini contact sheets with public/internal naming separated.
 3. Make a separate three-size KNOB collection source board for Mini / regular Small / regular Large; verify variants and remove every croc-blue sample image.
 4. Review the rough compositions against the seven acceptance criteria. Revise the premise before touching palette or using image tools.
