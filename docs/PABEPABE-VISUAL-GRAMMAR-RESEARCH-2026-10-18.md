@@ -154,7 +154,7 @@ No generic luxury-hotel entrance; no period-set pastiche; no mandatory gold trim
 ## 7. Immediate next work
 
 1. Treat the research and grammar above as the new creative brief; do not choose the wall or entrance premise yet.
-2. Compare the text-led candidates in [Entrance Concept Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md): **The Shadow Opens First** as the first test and **The Room Has Script Capacity** as the challenger. Treat these as unapproved hypotheses, not final art. Judge them on the eight entrance gates; reject either if the visual contradiction is not immediately legible.
+2. Compare the text-led candidates in [Entrance Concept Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md): **The KNOB Turns the Shadow, Not the Door** as the first test and **The Doorway Doesn't Measure the Room** as the challenger. Treat these as unapproved hypotheses, not final art. Judge them on the eight entrance gates; reject either if the visual contradiction is not immediately legible.
 3. Eliminate weak or generic hypotheses before any visual polishing. Only then sketch the surviving direction in front and three-quarter views.
 4. Once the set and first still pass review, storyboard the continuous scroll approach/open/cross movement and reconcile the existing runtime with the approved experience.
 5. Keep the four-scene product assignments and source-preservation rules. No generation, paid credits, code implementation, merge or deployment without separate explicit approval.
