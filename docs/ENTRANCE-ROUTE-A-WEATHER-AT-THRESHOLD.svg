@@ -33,8 +33,9 @@
   <path d="M638 410 L663 410 L673 476 L631 476 Z" fill="#555b68"/>
   <path d="M645 475 L641 521 M661 475 L665 521" stroke="#555b68" stroke-width="8" stroke-linecap="round"/>
   <path d="M633 412 L606 445 M662 412 L690 444" stroke="#555b68" stroke-width="7" stroke-linecap="round"/>
-  <path d="M601 305 Q638 270 674 305 Q638 317 601 305 Z" fill="#00072d" stroke="#00072d" stroke-width="2"/>
-  <line x1="638" y1="305" x2="638" y2="378" stroke="#00072d" stroke-width="3"/>
+  <rect x="611" y="292" width="56" height="32" rx="2" fill="#00072d" stroke="#00072d" stroke-width="2"/>
+  <path d="M620 292 L620 284 Q620 275 630 275 L648 275 Q658 275 658 284 L658 292" fill="none" stroke="#00072d" stroke-width="3"/>
+  <path d="M638 324 L638 378" stroke="#00072d" stroke-width="3" stroke-dasharray="5 5"/>
   <text x="784" y="250" fill="#00072d" font-family="Arial,sans-serif" font-size="15">ONE IMPOSSIBILITY:</text>
   <text x="784" y="274" fill="#555b68" font-family="Arial,sans-serif" font-size="14">fruit weather stops</text>
   <text x="784" y="296" fill="#555b68" font-family="Arial,sans-serif" font-size="14">at the door plane.</text>
