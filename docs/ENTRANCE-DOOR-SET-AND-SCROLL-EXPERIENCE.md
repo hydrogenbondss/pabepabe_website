@@ -2,7 +2,7 @@
 
 **Priority:** This is the next design task, ahead of final campaign-scene art.  
 **Status:** Art-direction brief and interaction specification only. The entrance door/set is not yet approved artwork. The earlier page-fin / layered-proscenium treatment is superseded as an art-direction lead; the existing Route A SVG remains blocking-only. No campaign image generation, paid credits, runtime change or deployment is authorised by this document.  
-**Current visual authority:** [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md). **Current product/story reference:** [Evergreen KNOB Campaign Review](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md)
+**Current visual authority:** [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md). **Current product/story reference:** [Evergreen KNOB Campaign Review](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md). **Rough geometry comparison:** [Wall-First Entrance Blocking Study](./WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg)
 
 ## 1. Correct experience
 
@@ -30,7 +30,7 @@ The door and its surrounding wall/set must be designed first as a compelling sti
 
 The earlier concepts **The KNOB's Shadow Opens First** and **The Doorway Doesn't Measure the Room** are superseded. They gave too much conceptual weight to the door or treated the wall primarily as a surface for a shadow. The manuscript/page-fin wall and layered proscenium are also not current art-direction leads.
 
-Use [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) as the creative framework and [Wall-First Entrance Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) as the current comparison set.
+Use [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) as the creative framework, [Wall-First Entrance Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) as the current comparison set, and [Wall-First Entrance Blocking Study](./WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg) as a rough geometry schematic only.
 
 Current order:
 1. **A — The Wall Has an Impossible Corner:** test first. The wall's own architecture presents one visible spatial contradiction. The wooden door and real KNOB hardware are ordinary anchors.
