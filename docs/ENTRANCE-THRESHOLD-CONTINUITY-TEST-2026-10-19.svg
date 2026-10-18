@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1270" viewBox="0 0 1600 1270" role="img" aria-labelledby="title desc">
+<title id="title">PabePabe entrance-to-Fruit Weather continuity test</title>
+<desc id="desc">Two five-frame storyboard rows compare the umbrella-cloud entrance and the cloud-at-threshold alternative as the visitor approaches a centered door, opens it, crosses into Fruit Weather, and reaches the two Script bag scene. This is hand-authored blocking and uses symbolic product placeholders.</desc>
+<defs>
+  <linearGradient id="paperBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F1EB"/><stop offset="1" stop-color="#EAE5DE"/></linearGradient>
+  <linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00072D"/><stop offset=".7" stop-color="#252F53"/><stop offset="1" stop-color="#6B667D"/></linearGradient>
+  <linearGradient id="warmRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D5B8AC"/><stop offset="1" stop-color="#F0D6BA"/></linearGradient>
+  <linearGradient id="doorWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#745B49"/><stop offset=".5" stop-color="#B18B69"/><stop offset="1" stop-color="#755747"/></linearGradient>
+  <linearGradient id="cloudFill" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#F7F3EC"/><stop offset="1" stop-color="#BFC5D6"/></linearGradient>
+  <g id="frontDoor">
+    <rect x="0" y="0" width="70" height="139" fill="#171B32" stroke="#D7C6B2" stroke-width="2"/>
+    <rect x="6" y="6" width="58" height="127" fill="url(#doorWood)"/>
+    <path d="M22 7 V132 M43 7 V132" stroke="#5B4438" stroke-width="1.5" opacity=".5"/>
+    <path d="M11 14 H59 M11 125 H59" stroke="#D8B596" stroke-width="1" opacity=".55"/>
+    <rect x="54" y="66" width="5" height="8" rx="1" fill="#C8CCD0"/>
+    <circle cx="56.5" cy="70" r="3" fill="#D7D8DA" stroke="#596175" stroke-width=".8"/>
+  </g>
+  <g id="oneCloud">
+    <path d="M0 31 Q-10 16 8 10 Q16 -2 31 7 Q43 -7 56 6 Q73 2 80 18 Q95 18 98 31 Q84 43 65 35 Q45 48 28 36 Q10 44 0 31Z" fill="url(#cloudFill)" stroke="#F5F0E9" stroke-width="1.5"/>
+  </g>
+  <g id="umbrella">
+    <path d="M0 0 Q-30 7 -41 26 Q-22 19 0 26 Q22 19 41 26 Q30 7 0 0Z" fill="#D2B1A5" stroke="#F1DCCF" stroke-width="1.5"/>
+    <path d="M0 1 V29 Q0 37 6 33" fill="none" stroke="#F3E8DF" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g id="fallingFruit">
+    <circle cx="0" cy="0" r="6" fill="#B66C52" stroke="#F5D9C3" stroke-width=".8"/>
+    <path d="M0 -6 Q2 -10 4 -8" fill="none" stroke="#7A8A58" stroke-width="1.5"/>
+  </g>
+  <g id="bagPlaceholder">
+    <path d="M0 12 Q0 7 5 7 H28 Q33 7 33 12 V34 H0Z" fill="#22283F" stroke="#F3EADD" stroke-width="1.2"/>
+    <path d="M8 8 Q8 -1 16 -1 Q24 -1 24 8" fill="none" stroke="#D2C7B7" stroke-width="2"/>
+    <circle cx="26" cy="18" r="3" fill="#C7C9CA"/>
+  </g>
+  <g id="figure">
+    <circle cx="0" cy="0" r="7" fill="#D8B6A7"/>
+    <path d="M-8 10 Q0 4 8 10 L12 43 H-12Z" fill="#D8D7D2" stroke="#F5F0E9" stroke-width="1"/>
+    <path d="M-5 43 L-7 61 M5 43 L7 61" stroke="#30344C" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</defs>
+<rect width="1600" height="1270" fill="url(#paperBg)"/>
+<text x="54" y="53" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" letter-spacing="3.5">PABEPABE / MOTION LOGIC REVIEW / 19 OCTOBER 2026</text>
+<text x="54" y="97" fill="#00072D" font-family="Georgia,serif" font-size="38">The entrance must survive the journey.</text>
+<text x="54" y="130" fill="#555B6D" font-family="Arial,Helvetica,sans-serif" font-size="16">Five beats, one camera axis, one physical door. Schematic only — not photographic artwork or verified product imagery.</text>
+
+<text x="54" y="179" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" letter-spacing="1.5">A / AN UMBRELLA CATCHES A CLOUD — CLEARER READ, LESS OWNABLE</text>
+<g id="routeA" transform="translate(54 198)">
+  <g transform="translate(0 0)">
+    <rect width="282" height="278" fill="#F9F7F2" stroke="#A8A4A0" stroke-width="1"/>
+    <text x="12" y="23" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing=".8">01 ARRIVAL</text>
+    <rect x="10" y="34" width="262" height="192" fill="url(#night)"/>
+    <path d="M10 175 Q65 160 125 176 T272 170 V226 H10Z" fill="#4B516A" opacity=".7"/>
+    <rect x="72" y="65" width="138" height="141" fill="#1B213B" stroke="#C9BBAA" stroke-width="2"/>
+           
+           <use href="#frontDoor" xlink:href="#frontDoor" transform="translate(107 66)"/>
+           
+           <g transform="translate(43 56)"><use href="#oneCloud" xlink:href="#oneCloud" transform="scale(.72)"/><use href="#umbrella" xlink:href="#umbrella" transform="translate(36 28) rotate(180)"/></g>
+           
+           
+    
+    
+    
+    <text x="12" y="248" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700">Cloud is a clear hook.</text>
+    <text x="12" y="265" fill="#666A78" font-family="Arial,Helvetica,sans-serif" font-size="10">No bags or fruit in hero still.</text>
+  </g><g transform="translate(300 0)">
+    <rect width="282" height="278" fill="#F9F7F2" stroke="#A8A4A0" stroke-width="1"/>
+    <text x="12" y="23" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing=".8">02 APPROACH</text>
+    <rect x="10" y="34" width="262" height="192" fill="url(#night)"/>
+    <path d="M10 175 Q65 160 125 176 T272 170 V226 H10Z" fill="#4B516A" opacity=".7"/>
+    <rect x="72" y="65" width="138" height="141" fill="#1B213B" stroke="#C9BBAA" stroke-width="2"/>
+           
+           <use href="#frontDoor" xlink:href="#frontDoor" transform="translate(107 66)"/>
+           
+           
+           <g transform="translate(37 50)"><use href="#oneCloud" xlink:href="#oneCloud" transform="scale(.72)"/><use href="#umbrella" xlink:href="#umbrella" transform="translate(36 28) rotate(180)"/></g>
+           
+    
+    
+    
+    <text x="12" y="248" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700">The hook remains outside.</text>
+    <text x="12" y="265" fill="#666A78" font-family="Arial,Helvetica,sans-serif" font-size="10">Slow push; do not animate props.</text>
+  </g><g transform="translate(600 0)">
+    <rect width="282" height="278" fill="#F9F7F2" stroke="#A8A4A0" stroke-width="1"/>
+    <text x="12" y="23" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing=".8">03 OPEN</text>
+    <rect x="10" y="34" width="262" height="192" fill="url(#night)"/>
+    <path d="M10 175 Q65 160 125 176 T272 170 V226 H10Z" fill="#4B516A" opacity=".7"/>
+    <rect x="72" y="65" width="138" height="141" fill="#1B213B" stroke="#C9BBAA" stroke-width="2"/>
+           <path d="M142 66 L195 79 L195 202 L142 206Z" fill="url(#doorWood)" stroke="#E0CBB4" stroke-width="1.5"/> <rect x="77" y="70" width="65" height="132" fill="#F0DCC2"/> <path d="M77 70 Q90 96 90 125 T77 202" fill="#D6B8A4"/>
+           
+           <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(91 112)"/> <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(112 148)"/> <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(126 92)"/>
+           
+           
+           <g transform="translate(39 46)"><use href="#oneCloud" xlink:href="#oneCloud" transform="scale(.64)"/><use href="#umbrella" xlink:href="#umbrella" transform="translate(31 24) rotate(180) scale(.8)"/></g>
+    
+    
+    
+    <text x="12" y="248" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700">Weather appears inside.</text>
+    <text x="12" y="265" fill="#666A78" font-family="Arial,Helvetica,sans-serif" font-size="10">Keep door axis and hinge true.</text>
+  </g><g transform="translate(900 0)">
+    <rect width="282" height="278" fill="#F9F7F2" stroke="#A8A4A0" stroke-width="1"/>
+    <text x="12" y="23" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing=".8">04 CROSS</text>
+    <rect x="10" y="34" width="262" height="192" fill="url(#warmRoom)"/>
+    
+    
+    <rect x="10" y="34" width="48" height="192" fill="#252B48"/><rect x="224" y="34" width="48" height="192" fill="#252B48"/> <path d="M58 34 H224 V226 H58Z" fill="url(#warmRoom)"/> <path d="M58 34 L224 34 L210 48 L74 48Z" fill="#B8A49A"/> <path d="M58 34 V226 M224 34 V226" stroke="#7A5B4B" stroke-width="4"/>
+    <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(94 72)"/> <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(177 100)"/> <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(139 133)"/> <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(196 155)"/>
+    
+    <text x="12" y="248" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700">The entrance motif leaves frame.</text>
+    <text x="12" y="265" fill="#666A78" font-family="Arial,Helvetica,sans-serif" font-size="10">Cross without a hard-cut portal.</text>
+  </g><g transform="translate(1200 0)">
+    <rect width="282" height="278" fill="#F9F7F2" stroke="#A8A4A0" stroke-width="1"/>
+    <text x="12" y="23" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing=".8">05 SCENE 01</text>
+    <rect x="10" y="34" width="262" height="192" fill="url(#warmRoom)"/>
+    
+    
+    <rect x="10" y="34" width="48" height="192" fill="#252B48"/><rect x="224" y="34" width="48" height="192" fill="#252B48"/> <path d="M58 34 H224 V226 H58Z" fill="url(#warmRoom)"/> <path d="M58 34 L224 34 L210 48 L74 48Z" fill="#B8A49A"/> <path d="M58 34 V226 M224 34 V226" stroke="#7A5B4B" stroke-width="4"/>
+    
+    <use href="#figure" xlink:href="#figure" transform="translate(100 91) scale(.78)"/> <use href="#figure" xlink:href="#figure" transform="translate(185 93) scale(.78)"/> <use href="#bagPlaceholder" xlink:href="#bagPlaceholder" transform="translate(73 139) scale(.88)"/> <use href="#bagPlaceholder" xlink:href="#bagPlaceholder" transform="translate(173 142) scale(.88)"/> <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(77 88)"/> <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(208 68)"/> <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(139 62)"/>
+    <text x="12" y="248" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700">Fruit Weather becomes the hero.</text>
+    <text x="12" y="265" fill="#666A78" font-family="Arial,Helvetica,sans-serif" font-size="10">Bag marks are schematic only.</text>
+  </g>
+</g>
+
+<text x="54" y="533" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" letter-spacing="1.5">B / THE CLOUD HAS ARRIVED — MORE THRESHOLD-LED, RISK OF READING AS FOG</text>
+<g id="routeB" transform="translate(54 552)">
+  <g transform="translate(0 0)">
+    <rect width="282" height="278" fill="#F9F7F2" stroke="#A8A4A0" stroke-width="1"/>
+    <text x="12" y="23" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing=".8">01 ARRIVAL</text>
+    <rect x="10" y="34" width="262" height="192" fill="url(#night)"/>
+    <path d="M10 175 Q65 160 125 176 T272 170 V226 H10Z" fill="#4B516A" opacity=".7"/>
+    <rect x="72" y="65" width="138" height="141" fill="#1B213B" stroke="#C9BBAA" stroke-width="2"/>
+           
+           <use href="#frontDoor" xlink:href="#frontDoor" transform="translate(107 66)"/>
+           <use href="#oneCloud" xlink:href="#oneCloud" transform="translate(32 144) scale(.83)"/>
+           
+           
+    
+    
+    
+    <text x="12" y="248" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700">Cloud sits by the sill.</text>
+    <text x="12" y="265" fill="#666A78" font-family="Arial,Helvetica,sans-serif" font-size="10">Keep its silhouette sculptural.</text>
+  </g><g transform="translate(300 0)">
+    <rect width="282" height="278" fill="#F9F7F2" stroke="#A8A4A0" stroke-width="1"/>
+    <text x="12" y="23" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing=".8">02 APPROACH</text>
+    <rect x="10" y="34" width="262" height="192" fill="url(#night)"/>
+    <path d="M10 175 Q65 160 125 176 T272 170 V226 H10Z" fill="#4B516A" opacity=".7"/>
+    <rect x="72" y="65" width="138" height="141" fill="#1B213B" stroke="#C9BBAA" stroke-width="2"/>
+           
+           <use href="#frontDoor" xlink:href="#frontDoor" transform="translate(107 66)"/>
+           
+           <use href="#oneCloud" xlink:href="#oneCloud" transform="translate(23 143) scale(.86)"/>
+           
+    
+    
+    
+    <text x="12" y="248" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700">It is part of the threshold.</text>
+    <text x="12" y="265" fill="#666A78" font-family="Arial,Helvetica,sans-serif" font-size="10">Must not block door or feel foggy.</text>
+  </g><g transform="translate(600 0)">
+    <rect width="282" height="278" fill="#F9F7F2" stroke="#A8A4A0" stroke-width="1"/>
+    <text x="12" y="23" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing=".8">03 OPEN</text>
+    <rect x="10" y="34" width="262" height="192" fill="url(#night)"/>
+    <path d="M10 175 Q65 160 125 176 T272 170 V226 H10Z" fill="#4B516A" opacity=".7"/>
+    <rect x="72" y="65" width="138" height="141" fill="#1B213B" stroke="#C9BBAA" stroke-width="2"/>
+           <path d="M142 66 L195 79 L195 202 L142 206Z" fill="url(#doorWood)" stroke="#E0CBB4" stroke-width="1.5"/> <rect x="77" y="70" width="65" height="132" fill="#F0DCC2"/> <path d="M77 70 Q90 96 90 125 T77 202" fill="#D6B8A4"/>
+           
+           
+           
+           <use href="#oneCloud" xlink:href="#oneCloud" transform="translate(19 146) scale(.75)"/> <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(91 112)"/> <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(112 148)"/> <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(126 92)"/>
+    
+    
+    
+    <text x="12" y="248" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700">The door reveals the same event.</text>
+    <text x="12" y="265" fill="#666A78" font-family="Arial,Helvetica,sans-serif" font-size="10">Do not make a portal effect.</text>
+  </g><g transform="translate(900 0)">
+    <rect width="282" height="278" fill="#F9F7F2" stroke="#A8A4A0" stroke-width="1"/>
+    <text x="12" y="23" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing=".8">04 CROSS</text>
+    <rect x="10" y="34" width="262" height="192" fill="url(#warmRoom)"/>
+    
+    
+    <rect x="10" y="34" width="48" height="192" fill="#252B48"/><rect x="224" y="34" width="48" height="192" fill="#252B48"/> <path d="M58 34 H224 V226 H58Z" fill="url(#warmRoom)"/> <path d="M58 34 L224 34 L210 48 L74 48Z" fill="#B8A49A"/> <path d="M58 34 V226 M224 34 V226" stroke="#7A5B4B" stroke-width="4"/>
+    <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(94 72)"/> <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(177 100)"/> <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(139 133)"/> <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(196 155)"/>
+    
+    <text x="12" y="248" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700">The cloud stays outside frame.</text>
+    <text x="12" y="265" fill="#666A78" font-family="Arial,Helvetica,sans-serif" font-size="10">Cross without a hard-cut portal.</text>
+  </g><g transform="translate(1200 0)">
+    <rect width="282" height="278" fill="#F9F7F2" stroke="#A8A4A0" stroke-width="1"/>
+    <text x="12" y="23" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing=".8">05 SCENE 01</text>
+    <rect x="10" y="34" width="262" height="192" fill="url(#warmRoom)"/>
+    
+    
+    <rect x="10" y="34" width="48" height="192" fill="#252B48"/><rect x="224" y="34" width="48" height="192" fill="#252B48"/> <path d="M58 34 H224 V226 H58Z" fill="url(#warmRoom)"/> <path d="M58 34 L224 34 L210 48 L74 48Z" fill="#B8A49A"/> <path d="M58 34 V226 M224 34 V226" stroke="#7A5B4B" stroke-width="4"/>
+    
+    <use href="#figure" xlink:href="#figure" transform="translate(100 91) scale(.78)"/> <use href="#figure" xlink:href="#figure" transform="translate(185 93) scale(.78)"/> <use href="#bagPlaceholder" xlink:href="#bagPlaceholder" transform="translate(73 139) scale(.88)"/> <use href="#bagPlaceholder" xlink:href="#bagPlaceholder" transform="translate(173 142) scale(.88)"/> <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(77 88)"/> <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(208 68)"/> <use href="#fallingFruit" xlink:href="#fallingFruit" transform="translate(139 62)"/>
+    <text x="12" y="248" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700">Fruit Weather becomes the hero.</text>
+    <text x="12" y="265" fill="#666A78" font-family="Arial,Helvetica,sans-serif" font-size="10">Bag marks are schematic only.</text>
+  </g>
+</g>
+<text x="54" y="884" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700">CREATIVE READ</text>
+<text x="54" y="915" fill="#33384F" font-family="Arial,Helvetica,sans-serif" font-size="15">A has a clearer first-frame action; B ties the anomaly more tightly to the doorway. Both motifs leave the frame during the crossing, so the bridge to Scene 01 must come from</text>
+<text x="54" y="939" fill="#33384F" font-family="Arial,Helvetica,sans-serif" font-size="15">the threshold and weather continuity—not from a literal transformation of cloud into fruit or from changing the product.</text>
+<rect x="54" y="973" width="1492" height="1" fill="#B6B2AD"/>
+<text x="54" y="1007" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700">SOURCE / IMPLEMENTATION GATES</text>
+<text x="54" y="1037" fill="#555B6D" font-family="Arial,Helvetica,sans-serif" font-size="14">• Door-fitting marker is symbolic; use the verified official KNOB Mini photograph for production blocking.</text>
+<text x="54" y="1061" fill="#555B6D" font-family="Arial,Helvetica,sans-serif" font-size="14">• Bag marks are placeholders only. Scene 01 needs KNOB Script Bag Small + KNOB Script Large, verified against exact official product images.</text>
+<text x="54" y="1085" fill="#555B6D" font-family="Arial,Helvetica,sans-serif" font-size="14">• Landscape and portrait compositions must be authored separately. Do not use a generated morph to conceal continuity problems.</text>
+<text x="54" y="1109" fill="#555B6D" font-family="Arial,Helvetica,sans-serif" font-size="14">• This is a hand-authored storyboard test, not photo/video generation, not product art, and not permission to spend credits.</text>
+<text x="54" y="1208" fill="#777988" font-family="Arial,Helvetica,sans-serif" font-size="13" letter-spacing="1.2">PABEPABE / CREATIVE REVIEW / INTERNAL BLOCKING ONLY</text>
+</svg>
