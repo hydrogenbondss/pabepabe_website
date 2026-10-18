@@ -4,15 +4,15 @@
 
 ## Creative decisions and production gates
 
-1. **Homepage experience — current direction.** Centered door in an unmistakably surreal, theatrical set → scroll-controlled opening and passage through the threshold → four-scene evergreen KNOB stop-motion-inspired editorial campaign → floating KNOB collection settles into real ecommerce imagery. The flying Script Long Mini guide/hallway interstitial is removed. PR #11's hard-cut-only route and PR #12's old flight-led implementation are not approved production experiences.
+1. **Homepage experience — current direction.** Centered door in an unmistakably surreal, theatrical set → scroll-controlled opening and passage through the threshold → four-scene evergreen KNOB stop-motion-inspired editorial campaign → KNOB collection resolves into real ecommerce imagery. The flying Script Long Mini guide/hallway interstitial is removed. PR #11's hard-cut-only route and PR #12's old flight-led implementation are not approved production experiences.
 2. **Entrance composition.** Door is centered in the viewport. Its silver KNOB-style hardware is on the right-hand latch side at normal handle height—middle-right of the physical door, never centred on the door panel. The surrounding environment must be surreal from the first frame; not a generic wall, mansion, natural landscape, empty portal or sterile geometric backdrop. Exact set design, materials, light and palette remain for visual review.
 3. **Reference hierarchy.** Tim Walker is the primary photography/world-building reference; Shona Heath is a key reference for physical set design. Carlijn Jacobs informs contemporary editorial wit and Viviane Sassen informs colour/shadow selectively. References should guide principles, not produce imitation.
-4. **Campaign film — five scene order/product families.**
-   - Fruit rain in a city — black KNOB Script Large, the non-Long Script KNOB family. Verify canonical SKU/variant naming.
-   - Postman merging into a letter-filled office — olive KNOB Tote.
-   - Giant sunflower picnic — black/ink-canvas KNOB Script Bag Long and a non-black KNOB Script Long Mini. Exactly two bag products in the scene.
-   - Fixed-frame dark-room-to-whale/rainbow transformation — pure-black On-Off.
-   - Floating collection tableau — KNOB Mini, Small and Large in verified colours/sizes.
+4. **Campaign film — four-scene evergreen KNOB allocation (current).**
+   - Fruit Weather — **KNOB Script Bag Small + KNOB Script Large**. No Mini, Long or Long Mini in this scene.
+   - The Unfinished Post — **Olive Canvas KNOB Tote + all-leather KNOB Tote**.
+   - Script Garden — **KNOB Script Bag Long + KNOB Script Long Mini**. Source the new/unreleased Long Mini from PB14; its public name is KNOB Script Long Mini, not “Baguette”. Exclude the unsold croc-blue sample.
+   - The KNOB Collection — **KNOB Mini + KNOB bag SMALL + KNOB bag LARGE**.
+   - **On-Off is excluded from this campaign**, though it remains an ordinary catalogue product.
 5. **Wardrobe.** Phoebe Philo-inspired restraint with selective Comme des Garçons-inspired silhouette disruption. This is a styling principle, not copied looks. Final garments, casting and scene-by-scene outfits remain open.
 6. **Social image system.** The entrance and each campaign scene need independently composed website landscape, Instagram-feed portrait and 9:16 vertical assets, plus supporting stills/carousel sequences. No single image should be blindly cropped to every placement. Exact export crops to be confirmed at publish time.
 7. **Source-quality bag/hardware assets.** Verify the actual silver hardware model and finish from a sharp source. Existing 98×98 KNOB crop is provisional. PB14 product photos are object references, not campaign photography; 800 px exports are for blocking only. Do not regenerate, transplant or distort the hardware or bag.
