@@ -2,7 +2,8 @@
 
 **Status:** Canonical creative + product direction · current iteration  
 **Source:** Client / creative director master brief (sections 01–24)  
-**Current scene/product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) supersedes conflicting four-scene/On-Off assignments in this older master.\n**Specific entrance concept review:** [ENTRANCE-CONCEPT-REVIEW-2026-10-18.md](./ENTRANCE-CONCEPT-REVIEW-2026-10-18.md) compares three original routes. Route A — Weather at the Threshold — is recommended for a two-frame storyboard first, not approved artwork. Route B remains the challenger; Route C — the former Machine Behind the Knob — is not the lead.
+**Current scene/product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) supersedes conflicting four-scene/On-Off assignments in this older master.
+**Specific entrance concept review:** [ENTRANCE-CONCEPT-REVIEW-2026-10-18.md](./ENTRANCE-CONCEPT-REVIEW-2026-10-18.md) compares three original routes. Route A — Weather at the Threshold — is recommended for a two-frame storyboard first, not approved artwork. Route B remains the challenger; Route C — the former Machine Behind the Knob — is not the lead.
 **Journey/product-assignment reference:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) documents the existing centered door → four-scene evergreen KNOB campaign → ecommerce journey. The former hard-cut-only route and flying-Mini guide are superseded.
 **Legacy art-direction reference:** [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) retains door/hardware and composition constraints only. Its “Folded Stage” premise is not an approved set direction.
 **Campaign product assignments:** the current four-scene roles are defined in the evergreen KNOB campaign review. Confirm canonical SKU/variant names before production.
