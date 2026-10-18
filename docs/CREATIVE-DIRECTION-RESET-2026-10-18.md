@@ -1,10 +1,10 @@
 # PabePabe Creative Direction — The Impossible Threshold + Campaign
 
 **Date:** 18 October 2026  
-**Status:** Supporting working brief; current product assignments are governed by [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md). The entrance and scene premises remain under visual review. No final entrance artwork, campaign stills or campaign footage are approved. Use the object-led creative method in [OBJECT-LED-CREATIVE-RESET-2026-10-18.md](./OBJECT-LED-CREATIVE-RESET-2026-10-18.md), but follow the evergreen review for the current four-scene allocation.  
+**Status:** Supporting historical working brief; use [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) as current visual authority and [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) for current four-scene product assignments. No entrance premise, final artwork, campaign stills or campaign footage are approved. Earlier route rankings in this brief are historical.  
 **Supersedes:** the 11–17 October hard-cut-only entrance and the subsequent Script Long Mini flight-guide journey. The creator explicitly removed the flying Mini as a guide and chose a direct door-to-campaign transition.
 **Entrance set-design treatment:** [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) preserves the door/knob and multi-format constraints; its “Folded Stage” premise is unapproved and must not be reused by default.
-**Entrance storyboard:** [ENTRANCE-STORYBOARD-2026-10-18.md](./ENTRANCE-STORYBOARD-2026-10-18.md) specifies the first four frames, responsive compositions and corrected normal handle-height estimate.
+**Historical entrance storyboard:** [ENTRANCE-STORYBOARD-2026-10-18.md](./ENTRANCE-STORYBOARD-2026-10-18.md) records door/motion constraints only; its Folded Stage wall and route are not approved art direction.
 
 ## The whole experience
 
