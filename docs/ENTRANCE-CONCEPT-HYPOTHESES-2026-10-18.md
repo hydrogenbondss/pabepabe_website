@@ -42,7 +42,7 @@ Use measured composition, hard-edged shadow, carefully controlled plane breaks a
 
 ### Why it may work
 
-It gives the entrance an image-first contradiction that can be built around the actual KNOB hardware and driven by the existing scroll journey. The wall matters because it receives and shapes the impossible shadow—not because it is asymmetrical.
+It offers an image-first contradiction that can be tested through the existing scroll journey. However, the KNOB-specific link is not yet proved: the fitting cannot merely be attached to an otherwise generic door while an unrelated shadow performs the trick. The actual silver KNOB detail must materially shape or trigger the visual contradiction; otherwise A fails the ownability test and must be rejected. The wall matters because it receives and shapes the impossible shadow—not because it is asymmetrical.
 
 ### Risks / rejection criteria
 
@@ -51,7 +51,7 @@ It gives the entrance an image-first contradiction that can be built around the 
 - A shadow that needs explanatory copy, VFX glow or a graphic outline has failed.
 - The exact silver hardware must be verified from the chosen real product source; do not invent its shape.
 
-**Current judgement:** Best first thumbnail test because the contradiction is immediate in principle and naturally connects to approach/open/cross motion. The test must prove it is visibly impossible and ownable, not just cinematic.
+**Current judgement:** First test only, not the presumptive winner. The impossible shadow can support approach/open/cross motion, but A should be rejected unless the exact KNOB fitting has a meaningful causal role and the result cannot be mistaken for a generic door campaign.
 
 ## Hypothesis B — The Room Has Script Capacity
 
