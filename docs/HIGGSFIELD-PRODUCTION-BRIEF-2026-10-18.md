@@ -3,11 +3,11 @@
 **Date:** 18 October 2026  
 **Status:** Pre-production brief. One entrance still was generated as a paid proof-of-direction and rejected as the hero; no final artwork is approved. This document records the first prompt and its QA, plus the remaining production gates. The entrance palette is explicitly **not locked**.
 
-**Creative authority:** [Creative Direction Reset](./CREATIVE-DIRECTION-RESET-2026-10-18.md) · [Entrance Art Direction](./ENTRANCE-ART-DIRECTION-2026-10-18.md) · [Entrance Storyboard](./ENTRANCE-STORYBOARD-2026-10-18.md)
+**Creative authority:** [Object-Led Creative Reset](./OBJECT-LED-CREATIVE-RESET-2026-10-18.md) · [Creative Direction Reset](./CREATIVE-DIRECTION-RESET-2026-10-18.md) · [Entrance Art Direction](./ENTRANCE-ART-DIRECTION-2026-10-18.md) · [Entrance Storyboard](./ENTRANCE-STORYBOARD-2026-10-18.md)
 
 ## 1. Decision and workflow
 
-Do not begin with video and do not batch-generate the campaign. Begin with one landscape entrance still. Its job is to prove the set-design idea, composition, photographic finish and hardware placement. Review it before preparing independently composed portrait and vertical versions. Generate motion only from approved stills, with one controllable action per shot.
+Do not begin with video and do not batch-generate the campaign. The first entrance still has already been generated and rejected as the hero. Do not generate v02 yet: the entry premise and the campaign-wide object-led story are pending approval. Follow the [Object-Led Creative Reset](./OBJECT-LED-CREATIVE-RESET-2026-10-18.md) before creating another prompt. Review it before preparing independently composed portrait and vertical versions. Generate motion only from approved stills, with one controllable action per shot.
 
 **Candidate still model:** Nano Banana Pro inside Higgsfield, using image references. This is a candidate, not a final paid-model selection. Check current settings and exact cost before submission. Start at 2K if the quote is acceptable. Do not use a one-click marketing-ad preset for this art-directed fashion work.
 
@@ -101,7 +101,7 @@ Use Models A, C and E rather than an anonymous crowd. A holds KNOB Bag Large in 
 
 These are prompt-ready art-direction briefs, not generation submissions. Add the exact product reference from Section 3 to the matching request. Use one coherent product input per scene.
 
-### Entrance — The Folded Stage (v01 submitted; next test blocked on palette)
+### Entrance — The Folded Stage (v01 rejected; concept now under review)
 
 **v01 status:** the prompt below is recorded as-run for traceability, not an approved art direction. Its navy/cream palette is historical only and must not be automatically reused for v02.
 
@@ -167,7 +167,7 @@ Keep the successful parts of the first test: centred closed warm-cream door, rea
 - Remove the wood-plank floor. Use a seamless matte set floor or cropped threshold with no domestic interior cue.
 - Retain real-light photography, matte surfaces and believable contact shadows; avoid the shiny rubber/fabric look and over-smoothed CGI finish.
 
-The existing hero prompt is the baseline test, not a final approved recipe. Do not submit this next iteration until its credit cost is quoted and the user approves the additional generation.
+The existing hero prompt is a record of the rejected v01 test, not the baseline creative concept. Do not simply refine it or change its colours. Develop a new product/object-led premise and composition first; any subsequent test requires concept approval, a fresh cost quote and explicit generation approval.
 
 ## 9. Blockers we must not disguise
 
