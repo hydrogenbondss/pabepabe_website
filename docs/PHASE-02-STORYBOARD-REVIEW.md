@@ -1,10 +1,13 @@
 # Phase 02 — Storyboard and Source-Accuracy Review
 
 **Status:** Required before final image production or runtime replacement.  
-**Creative authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md)  
+**Visual authority:** [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md)  
+**Product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md)  
 **Shoot manifest:** [PB14-CAMPAIGN-SHOOT-MANIFEST.md](./PB14-CAMPAIGN-SHOOT-MANIFEST.md)
 
 ## Storyboard to review
+
+The entrance premise remains **unselected**. Use [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) only for hypothesis comparison; neither option is approved. The list below defines the required journey/product order, not approved entrance artwork.
 
 The current order is:
 
@@ -27,7 +30,7 @@ On-Off is excluded from this campaign. No flying Mini guide or separate hallway-
 
 ## Review gates
 
-- Entrance set reads unmistakably surreal at thumbnail size and remains a clear centred door.
+- The selected entrance premise (not yet chosen) reads unmistakably at thumbnail size, is rooted in a real PabePabe object/function and has a defensible physical construction; symmetry/asymmetry, palette and texture alone do not pass.
 - Knob is physically at normal handle height on the right latch edge; no modelled or AI-invented hardware is presented as verified.
 - Each scene has a clear hero product and does not mix unnecessary bag families.
 - The same photographic identity runs through all four scenes.
