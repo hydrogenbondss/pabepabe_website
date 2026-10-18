@@ -3,8 +3,8 @@
 **Status:** Canonical creative + product direction · current iteration  
 **Source:** Client / creative director master brief (sections 01–24)  
 **Current scene/product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) supersedes conflicting five-scene/On-Off assignments in this older master.
-**Current visual grammar / research authority:** [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) — PabePabe-specific object displacement and material contradiction within disciplined contemporary Art Deco. **Current entrance authority:** [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) — “A Soft Fold in a Hard Wall” is selected for development; the centered-door still remains unapproved. **Historical entrance options:** [ENTRANCE-CONCEPT-REVIEW-2026-10-18.md](./ENTRANCE-CONCEPT-REVIEW-2026-10-18.md) is archived comparison only; Route A, the page-fin wall and the later Inside-Out Threshold are not current leads.
-**Journey/product-assignment reference:** [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) is the current entrance authority: centered plain wooden door with the actual KNOB Mini fitting and the wall's single supple-material fold, followed by a separate Higgsfield approval gate.
+**Current visual grammar / research authority:** [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) — PabePabe-specific object/function displacement and material contradiction. **Current entrance authority:** [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) — Stage 1's centered door passed, but the wall fold read as peeling plaster and was rejected; “The Wall Has a Pocket” is the revised concept, not yet generated. **Historical entrance options:** [ENTRANCE-CONCEPT-REVIEW-2026-10-18.md](./ENTRANCE-CONCEPT-REVIEW-2026-10-18.md) remains archived comparison only.
+**Journey/product-assignment reference:** [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) is the current entrance authority: preserve the centered plain wooden door with the actual KNOB Mini fitting; replace the failed wall fold with one tailored, canvas-lined pocket of impossible depth built into the otherwise flat wall. A second still requires separate approval and a verified model/price.
 **Legacy art-direction reference:** [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) retains door/hardware and composition constraints only. Its “Folded Stage” premise is not an approved set direction.
 **Campaign product assignments:** the current four-scene roles are defined in the evergreen KNOB campaign review. Confirm canonical SKU/variant names before production.
 **Companions:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) · [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) · [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) · [FILM-TREATMENT.md](./FILM-TREATMENT.md) · [STAR-SYSTEM.md](./STAR-SYSTEM.md) · [VISUAL-SYSTEM.md](./VISUAL-SYSTEM.md) · [PHASE-ROADMAP.md](./PHASE-ROADMAP.md)
@@ -43,7 +43,7 @@ The door opens directly into the campaign. The flying Script Long Mini guide and
 
 ## ACT I — THE IMPOSSIBLE THRESHOLD
 
-The opening image is organized around one centered, full-height plain wooden door. The surrounding wall carries a single sculptural fold with the impossible behavior of supple accessory material in a rigid architectural surface. Use the exact KNOB Mini fitting from the real product source on the door's handle side at plausible hand height.
+The opening image is organized around one centered, full-height plain wooden door. Keep the actual KNOB Mini fitting from the source on the door's handle side at plausible hand height. The first wall fold failed because it looked like peeling plaster. The revised wall event is a deliberately tailored, canvas-lined pocket of impossible depth; surrounding plaster stays flat and intact.
 
 The wall is the main visual event; the door remains plain wood with source-faithful PabePabe KNOB hardware. Use [Wall-First Entrance Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) as the current decision point. The first test is **The Wall Has an Impossible Corner**; **The Wall Casts a Room That Isn't There** is the challenger. Neither is approved. The wall premise must read at thumbnail size and hold up in a three-quarter perspective view; reject it rather than rescue it with animation.
 
@@ -313,7 +313,7 @@ Purpose:
 
 ## WORLD
 
-Editorial and art-directed photography. The entrance is a centered door within an art-directed constructed set. The exact silver KNOB Mini fitting anchors the product logic; a single supple fold in the surrounding rigid wall supplies the Surrealist contradiction. Tim Walker informs authored world-building; Shona Heath informs physical-set thinking. Four source-faithful evergreen KNOB scenes continue directly beyond the threshold, each composed for website and Instagram.
+Editorial and art-directed photography. The entrance is a centered door within an art-directed constructed set. The exact silver KNOB Mini fitting anchors the product logic; the revised pocket-wall premise supplies the Surrealist contradiction through function and material category, not peeling plaster. Tim Walker informs authored world-building; Shona Heath informs physical-set thinking. Four source-faithful evergreen KNOB scenes continue directly beyond the threshold, each composed for website and Instagram.
 
 Purpose:
 
@@ -526,7 +526,7 @@ Deliver:
 - full-door composition, knob placement, palette/material studies, light/camera rules;
 - separate wide and portrait compositions and image-family plan for hero/detail/opening/threshold frames.
 
-Acceptance: the wall, not the door, leads the static composition; the wall's impossible rule reads before motion; the plain wooden door and real KNOB hardware remain accurate; the concept feels specific to PabePabe.
+Acceptance: the centered door and real KNOB hardware remain accurate; the wall's tailored pocket reads as a functional bag pocket with impossible depth at thumbnail size; the concept feels specific to PabePabe. Reject any version that reads as peeling plaster, a conventional niche or a generic portal.
 
 ## PHASE 02 — FOUR-SCENE STORYBOARD AND SOCIAL IMAGE SYSTEM
 
