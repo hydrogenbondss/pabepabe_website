@@ -29,7 +29,7 @@ The door and its surrounding wall/set must be designed first as a compelling sti
 
 The Inside-Out Threshold was explored and is now **withdrawn as the lead concept**. It had a clever verbal description but was not shown to be immediately legible in an image or specific enough to PabePabe. The earlier manuscript/page-fin wall and layered proscenium are also superseded as art-direction leads. Keep the old SVG only for door and product-role blocking.
 
-Use [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) as the current creative brief. The working territory is **surrealist object logic inside a disciplined contemporary Art Deco framework**: Deco supplies compositional order; one impossible relationship supplies the surreal event; the actual PabePabe object supplies the reason for it.
+Use [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) as the current creative brief and [Entrance Concept Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) as the current comparison set. The working territory is **surrealist object logic inside a disciplined contemporary Art Deco framework**: Deco supplies compositional order; one impossible relationship supplies the surreal event; the actual PabePabe object supplies the reason for it. Neither candidate is approved; reject both if the visual contradiction is not legible and specific enough.
 
 Before selecting the door's surrounding architecture, develop concept hypotheses from the real KNOB/bag relationship. Each must identify:
 
@@ -97,4 +97,4 @@ On-Off is not part of this campaign sequence. Each scene can use a short pinned/
 
 ## Current decision
 
-**Next task: develop and eliminate product-specific surreal premise hypotheses using the visual-grammar research, before designing the wall itself.** No entrance concept is currently selected. Once one premise passes the static-read, physical-construction and PabePabe-specificity tests, design its front/three-quarter views and storyboard the same door/camera crossing.
+**Next task: compare the current hypotheses in [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md), starting with The Shadow Opens First and keeping Room Has Script Capacity as the challenger.** These are text-led tests, not selected concepts. Reject both if neither passes the static-read, physical-construction and PabePabe-specificity tests; only then design a surviving premise in front/three-quarter views and storyboard the same door/camera crossing.
