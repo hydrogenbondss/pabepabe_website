@@ -1,6 +1,6 @@
 # PabePabe — Surreal Dream Worlds × Contemporary Art Direction
 
-**Status:** Current working visual framework; not a final entrance or campaign-art lock. Entrance art direction has been reopened to explore a dark-sky world and freer Surrealist dream logic.
+**Status:** Current working visual framework; not a final entrance or campaign-art lock. The current conditional composition study tests a dark but welcoming sky and a single authored object relationship.
 **Canonical:** [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) · [Master Creative Direction](./MASTER-CREATIVE-DIRECTION.md) · [Evergreen KNOB Campaign Review](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md).
 
 ## Central thesis
@@ -9,7 +9,7 @@
 
 Contemporary Art Deco may contribute compositional discipline, proportion, rhythm and material precision, but it is not a template that every scene must obey. Surrealism can break rational space, time, scale, material and causality. It does not need a diagrammatic explanation; the image needs an authored, uncanny relationship rather than a random pile of effects.
 
-The previous wall-fold and pocket-wall concepts are withdrawn. The working composition lead is **The Storm Has Its Direction Wrong**: a grounded entrance under irregular night clouds, with a few pieces of fruit rising into the storm as reverse weather. The [blocking study](./ENTRANCE-SKY-COMPOSITION-STUDY-2026-10-18.svg) is exploratory, not final art or generation approval.
+The wall-fold, pocket-wall and night-storm / reverse-fruit premises are withdrawn. The conditional study is **An Umbrella Catches a Cloud**: a modest, grounded entrance under a welcoming dusk sky, with an upside-down umbrella acting as a vessel for one soft cloud. See the [composition study](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.svg) and [rejection tests](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.md). This remains exploratory, not final art or generation approval.
 
 ## Creative rules
 
@@ -25,7 +25,7 @@ The previous wall-fold and pocket-wall concepts are withdrawn. The working compo
 - One full, upright, functional door remains centred in the desktop opening composition.
 - The silver KNOB-style fitting must be derived from a sharp real-product source and sit at normal handle height on the door's right-hand latch edge, toward the middle-right of the panel. Its exact geometry is not to be invented.
 - Preserve a believable hinge axis, visible door thickness, jamb and stable camera/light through approach, opening and threshold crossing.
-- Door / surrounding-world premise is open. The current exploration is a dark-sky world; test concepts before choosing a wall, ground treatment, object set or palette. Do not assume a product-derived wall motif.
+- Door / surrounding-world premise is open. The current test is the cloud-vessel relationship; do not assume a product-derived wall motif or lock the palette before comparing the study with real KNOB products and the Fruit Weather frame.
 - Scroll drives the camera and door; scrolling back reverses coherently. Include Skip to Shop, reduced motion and a separately composed mobile journey.
 
 ## Four-scene campaign — current product allocation
