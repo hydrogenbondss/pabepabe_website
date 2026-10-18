@@ -1,0 +1,151 @@
+# Higgsfield Production Brief — PabePabe Five-Scene Campaign
+
+**Date:** 18 October 2026  
+**Status:** Pre-production brief. No Higgsfield generation has been submitted. This document locks a proposed visual system and reference plan; it is not approval to spend credits or approval of final artwork.
+
+**Creative authority:** [Creative Direction Reset](./CREATIVE-DIRECTION-RESET-2026-10-18.md) · [Entrance Art Direction](./ENTRANCE-ART-DIRECTION-2026-10-18.md) · [Entrance Storyboard](./ENTRANCE-STORYBOARD-2026-10-18.md)
+
+## 1. Decision and workflow
+
+Do not begin with video and do not batch-generate the campaign. Begin with one landscape entrance still. Its job is to prove the set-design idea, composition, photographic finish and hardware placement. Review it before preparing independently composed portrait and vertical versions. Generate motion only from approved stills, with one controllable action per shot.
+
+**Candidate still model:** Nano Banana Pro inside Higgsfield, using image references. This is a candidate, not a final paid-model selection. Check current settings and exact cost before submission. Start at 2K if the quote is acceptable. Do not use a one-click marketing-ad preset for this art-directed fashion work.
+
+## 2. Product naming correction
+
+The early scene brief used the working label “Script Long Mini.” The PB14 source README identifies the reference family as **KNOB Script baguette mini**, under **references/pb14-products/knob-script-baguette-mini/**. PB14 includes cream, black, black/white linen and several croc colourways. The README explicitly says these PB14 mini variants are unreleased and not in the current store catalogue.
+
+For visual development, use the exact PB14 mini photos—not the catalogue's KNOB Script Bag Small as a substitute. Treat “Script Long Mini” as an informal creative label until the brand confirms its commercial name. Its eventual ecommerce URL, variant, stock status and release permissions are unresolved. That is a later commerce decision, not a reason to invent or replace the pictured product.
+
+The PB14 README says these are 800 px web-size exports, not full-resolution masters. They are suitable for fidelity references in concept-generation tests, not final full-screen campaign masters. Preserve the source product photos unaltered.
+
+## 3. Reference pack
+
+Keep inputs role-specific. Product photos teach the model what must remain exact; set and photography references teach visual language. Do not upload a collage of unrelated references and ask Higgsfield to reconcile it.
+
+### Entrance still — Frame 01
+
+1. **Actual hardware:** **assets-src/cutouts/knob-hardware.png**. Use only for the round silver KNOB fitting's shape and finish; do not copy adjacent bag details onto the door.
+2. **Primary photography/world-building reference:** one selected Tim Walker theatrical fashion photograph. The researched doorway example is *Sand-Filled Doorway*. Use it to guide scale, staging and the photographed-impossible effect, not to reproduce its composition.
+3. **Practical set-design reference:** one selected Shona Heath set-design image, only for tactile construction, edges, surface and eccentric physical craft.
+4. **Do not upload a bag as the entrance composition reference.** The entrance still has no bag or model; the hardware reference is its only product element.
+
+These should form a deliberate pair, not a reference dump. Carlijn Jacobs and Viviane Sassen remain secondary vocabulary for later scenes; do not add all four artists to the first entrance request.
+
+### Scene-specific product references
+
+Use one clear image of the exact assigned product/colourway as the primary product input. If shape or hardware remains ambiguous, add one additional angle of the same exact product. Never mix multiple colourways of the same product in a single generation request.
+
+| Scene | Exact source path | Variant / constraint |
+|---|---|---|
+| 01 — Fruit rain | **public/assets/products/knob-script-large/2-1200.webp** | KNOB Script Large, Black + Ink Canvas. This is the non-Long Script product. Do not substitute KNOB Bag Large or KNOB Script Bag Long. |
+| 02 — Postman | **public/assets/products/knob-tote/1-1200.webp** | KNOB Tote, Olive Canvas. Only bag in this scene. |
+| 03 — Picnic foreground | **public/assets/products/knob-script-bag-long/8-1200.webp** | KNOB Script Bag Long, Black + Ink Canvas. |
+| 03 — Mini on shoulder | Select an individual source photo from **references/pb14-products/knob-script-baguette-mini/cream/**. Use that folder's **contact-sheet.jpg** to choose the strongest full silhouette and front/three-quarter view before upload. | PB14 KNOB Script baguette mini, Cream, as the first contrast proposal. This variant is unreleased. Do not replace it with Script Bag Small. Exact image filename still needs visual selection. |
+| 04 — On-Off | Black product photo from **public/assets/products/on-off/** | Pure-black On-Off only. The current catalogue snapshot lists Black as unavailable and White as available. Do not recolour White or imply the Black variant is shoppable. Include a side/detail view if the real switch is not clearly visible. |
+| 05 — Collection | **public/assets/products/knob-mini/2-1200.webp**; **public/assets/products/knob-bag-small/9-1200.webp**; **public/assets/products/knob-bag-large/9-1200.webp** | Proposed trio: KNOB Mini in Smog Blue, KNOB Bag Small in Olive Green, KNOB Bag Large in Black + Canvas. Recheck availability at production/export time. One bag per person. |
+
+These are fidelity references only. Do not ask the model to “improve” a product. Environments, styling, cast, light and incidental props may be generated; bag silhouette, handles, seams, materials, colourway, hardware and proportions must not be redesigned.
+
+## 4. Shared photographic system
+
+The campaign must look like one considered editorial photographed by one team, not five unrelated AI aesthetics.
+
+- **Image character:** physically convincing fashion photography of an impossible event. Sets should look built, lit and photographed, never like generic 3D renders.
+- **Camera:** natural rectilinear perspective, approximately 50 mm full-frame equivalent for environmental scenes. Avoid ultra-wide distortion, exaggerated perspective and gratuitous shallow depth of field. Keep product and surreal event legible together.
+- **Detail:** believable skin, hands, fabric, leather/canvas grain, metal reflections and shadows. High detail without oversharpening, plastic skin or synthetic sheen.
+- **Composition:** one dominant visual idea per frame. Product silhouettes unobstructed and large enough to identify at thumbnail size.
+- **Colour:** Night Navy, Warm Cream, ink/black, actual product colours and controlled scene-specific accents. Do not invent UI gradients inside the photography.
+- **Performance:** restrained, serious, curious or deadpan. No exaggerated comedy faces, influencer smiles or runway posing for its own sake.
+- **Wardrobe principle:** wearable restraint inspired by Phoebe Philo, disrupted selectively by asymmetric proportions associated with Comme des Garçons. These are broad principles, not instructions to copy runway looks. No visible brand logos, matching uniforms or print overload.
+- **Motion later:** short, designed stop-motion-inspired changes and occasional restrained camera movement. No continuous AI morphing. Never ask one video prompt to invent the entire campaign.
+
+## 5. Casting and wardrobe bible — proposed first pass
+
+These are specific proposals so future prompts can be consistent. The current inventory says model photos do not yet exist for the campaign products. Generate or source approved casting references only after the entrance direction is accepted. Keep facial traits, hair and wardrobe stable when a cast member reappears.
+
+### Model A — fruit-rain protagonist
+Adult East Asian woman, around 28–34; narrow oval face, straight strong brows, chin-length blunt black bob tucked behind one ear, natural skin, minimal makeup and a calm, observant expression. Outfit: pale stone oversized coat with a sculptural funnel collar; ink-navy fine-gauge high-neck knit; charcoal wide-leg tailored trousers; black squared-toe loafers. No jewellery, scarf, logo or print. Scene 01; possible return in Scene 05. She holds the bag above her head and remains composed rather than frightened or comic.
+
+### Model B — postman
+Adult East Asian man, around 45–55; short salt-and-pepper hair, tired but composed face, ordinary believable build. Outfit: slate-blue work shirt with structured collar, charcoal straight-leg trousers, dark utilitarian shoes; no real postal-service logo, costume insignia or novelty cap. Scene 02 only. One shoulder and arm become continuous with the wall of envelopes in a subtle sculptural effect, never horror or liquid melting. Olive tote remains intact and visible.
+
+### Model C — reclining friend
+Adult Black woman, around 27–34; deep brown skin, sculptural natural hair or neat braided updo, relaxed physicality and understated makeup. Outfit: ink-black sleeveless sculptural top, warm-cream asymmetric midi skirt with a decisive folded hem, simple flat black sandals. Scene 03 and possible return in Scene 05. She reclines naturally on the picnic cloth, looking upward. The black/ink Script Bag Long is foreground hero with full silhouette and both long handles visible.
+
+### Model D — mini-bag wearer
+Adult East Asian woman, around 25–32; straight dark hair tied low, one side tucked behind her ear, clear profile and restrained expression. Outfit: espresso-brown boxy jacket over a pale cream fine-knit top, dark ink tailored trousers, black low-profile shoes. The jacket has subtle asymmetric construction, not costume-like volume. Scene 03. The cream PB14 Script baguette mini sits on her camera-facing shoulder, away from her hair and arms.
+
+### Model E — On-Off operator
+Adult androgynous East Asian model, around 28–36; close-cropped dark hair, angular face, natural skin, quiet inward gaze. Outfit: warm-cream shirt with a dropped shoulder and restrained sculptural volume, deep-charcoal pleated trousers, black leather shoes. Scene 04 and possible return in Scene 05. The pure-black On-Off is readable against the shirt, with the switch side facing camera and a hand naturally positioned to operate it.
+
+### Scene 05 — recurring collection trio
+Use Models A, C and E rather than an anonymous crowd. A holds KNOB Bag Large in Black + Canvas; C holds KNOB Bag Small in Olive Green; E holds KNOB Mini in Smog Blue. Float them at three different but balanced heights above a soft cloud horizon. Leave visible space between each body and bag. One bag per person; straps must have believable tension and every silhouette must read clearly.
+
+## 6. Scene-by-scene composition and prompt briefs
+
+These are prompt-ready art-direction briefs, not generation submissions. Add the exact product reference from Section 3 to the matching request. Use one coherent product input per scene.
+
+### Entrance — The Folded Stage (generate this first)
+
+**Composition:** 16:9 landscape, near-frontal camera. One plain, upright, warm-cream full-height door centred horizontally, occupying roughly 70–76% of frame height. Show latch edge, jamb and a little threshold depth.
+
+**Set:** a monumental matte Night Navy scenic wall-skin folds through itself asymmetrically behind the door, with a thick visible edge and Warm Cream reverse face. One side sweeps out of frame, passes behind itself and appears at an impossible depth above/right of the door. This is the entire surreal idea: no symmetric arch or decorative portal.
+
+**Lighting:** one deliberate large key from upper-left/front, gentle fill to keep navy detail. Shadows reveal physical thickness. Silver hardware has natural highlights only.
+
+**Prompt:** Create one photorealistic 16:9 fashion-editorial photograph of a normal closed warm-cream door, centred and viewed almost straight-on, inside a tactile theatrical installation. Behind it, one monumental matte navy wall-skin folds through itself in an impossible asymmetric way; show a thick constructed edge, lighter cream reverse face and cast shadow that make the impossible continuity legible. The door stays perfectly rectangular, upright and functional. Use the supplied PabePabe hardware reference only for the small round silver KNOB fitting, placed on the door's right-hand latch edge at natural handle height and believable physical scale. Make the set feel meticulously fabricated and photographed in real light, with subtle scenic paint texture and clear spatial depth. Use theatrical fashion world-building and eccentric practical set craft as broad influence; do not imitate any exact reference photograph. No model, no bag, no key, no extra handle, no text, no mansion, no domestic corridor, no ordinary plaster wall, no symmetric arch, no generic portal, no floating objects, no stars, no haze, no glow, no neon, no lens flare, no glossy CGI, no fisheye, no warped door. The photograph must be memorable before animation begins.
+
+**Reject if:** the door is off-centre; the knob is centred on the door panel; the fold resembles a generic arch; its thickness/reverse face is unreadable; the door warps; or the image looks like a generic 3D architectural render.
+
+### Scene 01 — Fruit rain
+
+**Composition:** three-quarter figure in a credible contemporary Hong Kong street, overcast daylight and damp pavement. A few large readable pieces of fruit fall at different depths, not a chaotic explosion. Model A holds the exact Black + Ink Canvas Script Large above herself as an improvised shield. Fruit-catching is a separate shot.
+
+**Prompt:** A composed street-fashion photograph in a credible contemporary Hong Kong street, overcast daylight, damp pavement and restrained urban details. An East Asian woman in her early thirties with a blunt black bob wears a pale stone oversized funnel-collar coat, ink-navy high-neck knit, charcoal wide-leg trousers and black squared-toe loafers. She calmly holds the supplied Black + Ink Canvas KNOB Script Large above her head as several pears, apples and persimmons fall from a grey sky. One fruit passes in the foreground; others are naturally spaced through the street depth. The moment is strange but photographed matter-of-factly. Give the bag the clearest silhouette; preserve its source design exactly. Restrained editorial colour, tactile materials, realistic anatomy, natural skin and hands, crisp detail and coherent daylight. No umbrellas, extra bags, logos, comic expression, bag deformation, invented pockets or hardware, CGI gloss or text.
+
+### Scene 02 — The postman in the wall of letters
+
+**Composition:** medium-wide editorial portrait in an office built from rows of real envelopes and paper slots. Model B and the Olive Canvas KNOB Tote are clear in the foreground; one shoulder/arm gradually becomes continuous with the paper wall. Tote stays intact and fully readable.
+
+**Prompt:** A quiet, uncanny fashion-editorial photograph in a correspondence office whose walls are completely filled with carefully arranged cream, grey and pale-olive envelopes. An East Asian man in his late forties or early fifties, short salt-and-pepper hair and tired but composed face, wears a slate-blue structured work shirt, charcoal straight-leg trousers and dark utilitarian shoes. He stands almost still as the back of one shoulder and one arm become seamlessly continuous with the flat envelope wall, as if absorbed into the office. The effect is subtle and sculptural, never horror or liquid melting. The supplied Olive Canvas KNOB Tote is the only bag, worn or held in the foreground with shape, handles and closure unobstructed. Soft directional office light creates crisp paper shadows and tactile texture. No postal logos, costume cap, extra bag, torn-body imagery, floating letters, text as a focal point, product deformation or glossy CGI.
+
+### Scene 03 — Picnic on a giant sunflower
+
+**Composition:** three friends on the broad centre disk/petals of one impossibly giant sunflower, photographed as a real elevated set. Model C reclines on a pale picnic cloth looking upwards. Black/ink Script Bag Long is large in the foreground, rotated to show the full east-west silhouette and both handles. Model D wears the cream PB14 Script baguette mini on the camera-facing shoulder, unobstructed by hair or arms. The third friend supports the scene but carries no bag. Exactly two bags.
+
+**Prompt:** An ambitious but believable fashion-editorial photograph of three adult friends having a quiet picnic on the broad centre of one enormous sunflower suspended high above a muted green landscape. Its yellow petals create a real sculptural platform, not a cartoon flower. Model C, a Black woman in her early thirties with sculptural natural hair, reclines on a warm-cream picnic cloth in an ink-black sleeveless sculptural top, cream asymmetric midi skirt and flat black sandals, looking upward. Model D, an East Asian woman in her late twenties with dark hair tied low, wears an espresso-brown boxy jacket, pale cream knit and ink tailored trousers; the supplied cream PB14 KNOB Script baguette mini sits visibly on her camera-facing shoulder. The supplied Black + Ink Canvas KNOB Script Bag Long lies in the foreground with its real silhouette, two long handles, material and hardware clearly legible. A third friend in restrained sage and charcoal clothing sits nearby without a bag. A wine bottle and two simple glasses are small supporting details only. Warm natural light, detailed fabric, skin and flower texture, deadpan intimacy, refined composition. Exactly two bags; no third mini croc bag, duplicated handles, product morphing, extra fingers, fantasy costume, illustration or text.
+
+### Scene 04 — On-Off / fixed-frame world change
+
+**Composition:** tripod-locked camera and fixed subject pose. First create one base still: Model E seated in a dim, spare room, bag readable against a cream shirt, switch side facing camera. Make a second environment version later: twilight, a breaching whale and a single rainbow beyond the room. Subject pose, bag position, camera and subject lighting remain identical.
+
+**Prompt:** A precise still fashion-editorial photograph with a locked camera and one seated androgynous East Asian model in their early thirties. They wear a warm-cream shirt with an unusual dropped shoulder, deep-charcoal pleated trousers and black leather shoes. The supplied pure-black PabePabe On-Off bag is held naturally at the torso, with the real switch side facing camera and one hand positioned to press the actual switch. The scene is a dim minimal room with dark ink background; narrow controlled key light defines bag and hands without losing the black surface. Keep model, pose, bag and composition stable. The surreal environment change will be made as a separate matched version: twilight sky, a breaching whale and one restrained rainbow beyond the room. Do not place a whale on the bag or change product detail. No glowing switch, added electrical effects, extra bag, altered switch placement, warped hand, neon, text, space nebula or glossy CGI.
+
+### Scene 05 — Floating KNOB collection
+
+**Composition:** spacious wide cloud tableau with three models and three bags. Model A holds KNOB Bag Large in Black + Canvas; C holds KNOB Bag Small in Olive Green; E holds KNOB Mini in Smog Blue. Float the models at different heights above a soft, distant cloud horizon. The image reads as a considered editorial group portrait, not a crowd or fantasy poster.
+
+**Prompt:** A wide, refined fashion-editorial group photograph of three adults floating quietly above a high cloud horizon, as if gravity has paused. Use the established recurring cast: an East Asian woman with a blunt black bob, a Black woman with sculptural natural hair, and an androgynous East Asian model with close-cropped dark hair. Wardrobe stays within the same editorial: stone and ink tailoring, warm cream, subtle sculptural asymmetry, polished understated shoes; no visible logos or busy patterns. Each person holds exactly one source-faithful PabePabe bag by its own strap: KNOB Bag Large in Black + Canvas, KNOB Bag Small in Olive Green, and KNOB Mini in Smog Blue. Arrange them at three distinct heights with space between every bag and body, showing size differences, believable strap tension and clear silhouettes. Soft but directional cloud light, restrained tonal sky depth, tactile fabrics and leather/canvas, calm unsentimental expressions. No duplicate bags, merged straps, impossible anatomy, tiny products, extra fingers, wings, stars, glowing halos, fantasy costumes, text or product redesign.
+
+## 7. Generation sequence and approval checks
+
+1. Curate the entrance hardware reference and the two chosen editorial references. Do not upload all product families for the entrance.
+2. Quote the exact cost for one 16:9 entrance still from the selected image model. Submit only after the cost is visible and acceptable.
+3. Generate one entrance still only and inspect the actual result.
+4. Review door centring, knob placement, fold geometry, tactile realism, palette, photographic quality and thumbnail legibility. Reject weak frames rather than animating them.
+5. Once approved, build a separate portrait composition, then develop the door-opening/fruit-rain pair.
+6. Generate casting reference portraits before campaign scene production if consistent faces are required.
+7. Generate each scene still with only its matching product and scene references. Visually select the exact PB14 cream mini photo from the folder contact sheet. Do not treat 800 px PB14 files as final masters.
+8. Once all stills are approved, create short image-to-video tests for individual controlled actions. Do not generate the entire film in one prompt.
+9. Check the end frame against real ecommerce product data, approved variants, stock/preorder status and actual shop design before connecting the immersive story to purchase.
+
+## 8. Blockers we must not disguise
+
+- The PB14 family name is KNOB Script baguette mini; “Script Long Mini” is an early working scene label. Its PB14 variants are noted as unreleased/not on the store.
+- The exact cream mini photo filename must be selected visually; this brief does not pretend that selection is complete.
+- The On-Off Black variant is currently listed unavailable in the repository catalogue snapshot. The campaign can portray it if approved, but the purchase handoff must not imply stock.
+- PB14 assets are 800 px exports. Obtain full-size masters for final campaign production.
+- Entrance palette and artwork remain unapproved.
+- Campaign model reference photos do not yet exist; the casting bible is a proposal, not completed casting.
+- No Higgsfield jobs have been submitted and no credits have been spent by this brief.
