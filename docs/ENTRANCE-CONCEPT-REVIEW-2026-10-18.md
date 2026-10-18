@@ -1,12 +1,12 @@
-# PabePabe — Entrance Concept Review: Three Routes
+# PabePabe — Historical Entrance Concept Review (Superseded)
 
 **Date:** 18 October 2026  
-**Status:** Concept comparison for discussion only. None of these routes is approved art direction. No image has been generated for this review and no additional generation credits are authorised by it.  
+**Status:** Historical comparison only; do not use its former manuscript-stage / page-fin wall or Route A-first recommendation as current art direction. The current lead proposal is **The Inside-Out Threshold** in [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md). This archive remains useful only for recording why the earlier routes were explored. No image has been generated for this review and no additional generation credits are authorised by it.  
 **Branch:** `restore/pabepabe-spatial-journey-2026-10-18`
 
 ## Decision in one sentence
 
-**Storyboard Route A first, keep Route B as the serious challenger, and do not advance Route C unless a sketch proves the mechanism can stay subordinate to the door and story.** This is a recommendation for the next design step, not permission to generate or to alter the live site. The current scene allocation and two-size product placement are defined in [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md).
+**Historical recommendation only:** the former Route A / B / C comparison below is superseded for wall design. Use the current entrance brief for the next design step and the current scene allocation / two-size product placement in [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md).
 
 The door remains a functional threshold, centred in the opening composition, with the real silver KNOB fitting at believable handle height on the right-hand latch edge. `#00072D` remains a brand anchor, not an automatic flat background. The real products must stay source-faithful.
 
