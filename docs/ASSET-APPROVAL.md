@@ -1,32 +1,30 @@
-# Asset Approval — Spatial Journey
+# Asset Approval — Entrance + Five-Scene Campaign
 
 **Current creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md).  
-**Status:** No final assets for the restored spatial journey are approved. Existing files may support technical blocking but must not be mistaken for approved campaign art.
+**Status:** no final entrance artwork, scene stills or campaign footage are approved. Existing assets may support reference and technical blocking only.
 
 ## Current narrative assets
 
 | Asset | Current source/status | Approval gate |
 |---|---|---|
-| Centered door in surreal wall | Existing door-master.webp wall plate and door-leaf.webp isolated leaf are prototype materials. Wall is not yet art-directed to the restored concept. | Approve full-door composition, wall anomaly, material/light and real hardware position. |
-| KNOB hardware | public/assets/cutouts/knob-hardware-hires.png is a provisional 98×98 crop. | Verify exact production part/finish against a source-quality macro of the PB14 Script Long Mini. No invented/transplanted details. |
-| Flight bag | PB14 reference folder references/pb14-products/knob-script-baguette-mini/croc-black/ includes IMG_3608.JPG and IMG_3608.png, both 800 px references. | Obtain full-resolution master/cutout and approve handle-as-wing motion without altering real bag construction. |
-| Hallway / PabePabe world | Existing architecture prototype is not yet the requested progressive world. | Approve a story-driven sequence from plausible space to curated surreal object/material relationships. |
-| Campaign film | src/data/film.js marks real campaign as pending; the dev plate is a test fixture only. | Approve real campaign master plus first/last frames designed for hallway entry and shop exit. |
-| Mobile / reduced motion | Existing QA screens are browser simulations. | Approve separately composed portrait journey and purposeful reduced-motion/static experience; test real device later. |
-| Try-on 3D assets | No try-on pilot assets approved. | Source a current shoppable bag with dimensions and true-to-scale model/capture inputs. |
+| Entrance door + surreal set | Existing door/world prototypes are not art-directed to the current Tim Walker / Shona Heath–inspired physical-set brief. | Approve centred door, unmistakably surreal set, material/light, desktop and portrait compositions. |
+| Actual silver KNOB door knob | Existing 98×98 crop remains provisional. | Confirm exact production model/finish from a high-resolution real-bag source; physical position is normal handle height on the door’s right latch side. |
+| Scene 01 — KNOB Script Large, black | Catalogue naming/variant to verify; campaign still unshot. | Source-faithful full-resolution product master; separate umbrella and fruit-catching beats; bag remains visible. |
+| Scene 02 — olive KNOB Tote | PB14/product images are object references only. | Full-resolution source and composition showing mail without obscuring bag shape or handles. |
+| Scene 03 — Script Bag Long + Script Long Mini | Script Long Mini is in PB14 reference assets; colourway and exact product names must be verified. | Two source-faithful bags; only two products in scene; preserve handle/silhouette details. |
+| Scene 04 — pure-black On-Off | Existing product masters are low-resolution and not campaign footage. | Sharp source images of real switch and bag, plus matched fixed-camera before/after frames. |
+| Scene 05 — KNOB Mini/Small/Large | Exact colourways and variants to be selected from canonical catalogue. | Size and colour remain distinguishable; all bags source-accurate; final composition bridges to ecommerce. |
+| Campaign film | Real 18–24 second film not available as an approved asset. | Genuine approved campaign edit plus exact first/last frames, poster and responsive master. |
+| Social asset family | No approved multi-format scene package. | Per-scene feed portrait, 9:16 motion, supporting stills and carousel; entrance gets hero/detail/opening/threshold frames. |
 
 ## File discipline
 
-- Keep the large review candidates in the gitignored build/runway-image-review/ directory out of public/ and dist/.
-- Preserve the current PB14 references unaltered. Crops/resizes for blocking must be labelled as derivatives and must never be promoted to final masters.
-- Do not use generated imagery to invent the product, hardware or campaign. Generated storyboard frames are concept explorations only.
-- Maintain an asset manifest with exact source path, dimensions measured, source/owner, variant or product identity, consent/licensing, target use, and approved/rejected/pending state.
-- Production assets require explicit human approval. CI passing does not approve images.
+- Preserve reference product images unchanged; any crop/resize for blocking must be labelled as a derivative and not promoted to a final master.
+- Keep development plates and website walkthrough videos separate from the real campaign.
+- Do not use generated imagery to invent product, hardware, materials, colourways or campaign facts.
+- Maintain source path, dimensions, source owner, exact product/variant, rights/consent, target use and approval state in the asset manifest.
+- Production assets require explicit human review. CI passing does not approve images.
 
-## Current rejected / historical plates
+## Release gate
 
-The old impossible-perspective A–D studies and their variants remain closed as execution routes. The specific old hallway-02 nested/bright-left plates and old match/commerce plates with invented bags or people remain rejected. This does not mean surrealism, an uncanny wall, or the progressive hallway concept is rejected; the current brief explicitly requires those elements through a new, coherent execution.
-
-## Explicit gate before release
-
-The door/wall, PB14 Script Long Mini flight asset, hallway environment, real campaign film and all relevant desktop/mobile variants must be reviewed in context. The hardware model/finish and new product's public-use timing must be confirmed. No public asset activation, release merge or production deployment is approved by this checklist.
+The entrance set/door, source-accurate knob, five campaign scene masters, responsive social/site compositions and real campaign film must be reviewed in context. All required source masters and model/usage permissions must be verified. No asset promotion, merge or production deployment is authorized by this checklist.
