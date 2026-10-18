@@ -3,8 +3,8 @@
 **Status:** Canonical creative + product direction · current iteration  
 **Source:** Client / creative director master brief (sections 01–24)  
 **Current scene/product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) supersedes conflicting five-scene/On-Off assignments in this older master.
-**Current visual grammar / research authority:** [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) — object-led surrealism within a disciplined contemporary Art Deco framework. **Current entrance authority:** [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) — “The Wall Refuses to Turn” is selected for development, while the still itself remains unapproved. **Historical entrance options:** [ENTRANCE-CONCEPT-REVIEW-2026-10-18.md](./ENTRANCE-CONCEPT-REVIEW-2026-10-18.md) is archived comparison only; Route A, the page-fin wall and the later Inside-Out Threshold are not current leads.
-**Journey/product-assignment reference:** [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) is the current entrance authority: wall-first **The Wall Refuses to Turn**, plain wooden door with real KNOB hardware in the right third, and a separate Higgsfield approval gate. The former centered-door and flying-Mini guide directions are superseded.
+**Current visual grammar / research authority:** [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) — PabePabe-specific object displacement and material contradiction within disciplined contemporary Art Deco. **Current entrance authority:** [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) — “A Soft Fold in a Hard Wall” is selected for development; the centered-door still remains unapproved. **Historical entrance options:** [ENTRANCE-CONCEPT-REVIEW-2026-10-18.md](./ENTRANCE-CONCEPT-REVIEW-2026-10-18.md) is archived comparison only; Route A, the page-fin wall and the later Inside-Out Threshold are not current leads.
+**Journey/product-assignment reference:** [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) is the current entrance authority: centered plain wooden door with the actual KNOB Mini fitting and the wall's single supple-material fold, followed by a separate Higgsfield approval gate.
 **Legacy art-direction reference:** [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) retains door/hardware and composition constraints only. Its “Folded Stage” premise is not an approved set direction.
 **Campaign product assignments:** the current four-scene roles are defined in the evergreen KNOB campaign review. Confirm canonical SKU/variant names before production.
 **Companions:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) · [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) · [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) · [FILM-TREATMENT.md](./FILM-TREATMENT.md) · [STAR-SYSTEM.md](./STAR-SYSTEM.md) · [VISUAL-SYSTEM.md](./VISUAL-SYSTEM.md) · [PHASE-ROADMAP.md](./PHASE-ROADMAP.md)
@@ -43,7 +43,7 @@ The door opens directly into the campaign. The flying Script Long Mini guide and
 
 ## ACT I — THE IMPOSSIBLE THRESHOLD
 
-The opening image is led by a monumental wall whose own geometry carries the surreal idea. A plain wooden door sits in the wall's right half; the actual PabePabe KNOB-style fitting is placed around the middle-right of the door panel at plausible hand height. The door is an ordinary anchor, not the concept itself.
+The opening image is organized around one centered, full-height plain wooden door. The surrounding wall carries a single sculptural fold with the impossible behavior of supple accessory material in a rigid architectural surface. Use the exact KNOB Mini fitting from the real product source on the door's handle side at plausible hand height.
 
 The wall is the main visual event; the door remains plain wood with source-faithful PabePabe KNOB hardware. Use [Wall-First Entrance Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) as the current decision point. The first test is **The Wall Has an Impossible Corner**; **The Wall Casts a Room That Isn't There** is the challenger. Neither is approved. The wall premise must read at thumbnail size and hold up in a three-quarter perspective view; reject it rather than rescue it with animation.
 
@@ -313,7 +313,7 @@ Purpose:
 
 ## WORLD
 
-Editorial and art-directed photography. The entrance is a wall-led, unmistakably surreal constructed set. The plain wooden door and real silver KNOB-style hardware are simple product anchors. Tim Walker informs authored world-building; Shona Heath informs physical-set thinking. Four source-faithful evergreen KNOB scenes continue directly beyond the threshold, each composed for website and Instagram.
+Editorial and art-directed photography. The entrance is a centered door within an art-directed constructed set. The exact silver KNOB Mini fitting anchors the product logic; a single supple fold in the surrounding rigid wall supplies the Surrealist contradiction. Tim Walker informs authored world-building; Shona Heath informs physical-set thinking. Four source-faithful evergreen KNOB scenes continue directly beyond the threshold, each composed for website and Instagram.
 
 Purpose:
 
