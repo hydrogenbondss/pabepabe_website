@@ -1,7 +1,7 @@
 # PabePabe — Wall-First Entrance Hypotheses
 
 **Date:** 18 October 2026  
-**Status:** Revised after creative-direction review. These are unapproved text-led hypotheses, not artwork or a production brief. No images have been generated and no production code has changed.  
+**Status:** Revised after creative-direction review. These are unapproved wall-first hypotheses paired with a rough geometry-blocking SVG, not final artwork or a production brief. The SVG tests spatial logic only; the door and KNOB are schematic markers, not source-faithful product art. No AI images or videos have been generated and no production code has changed.  
 **Visual authority:** [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md).  
 **Experience authority:** [Entrance First — Wall-First Art Direction + Scroll Journey](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md).
 
@@ -91,6 +91,12 @@ As the camera approaches, the wall's apparent shadow-depth changes with perspect
 After one wall concept passes the static-read and three-quarter-perspective gates, test it as a **single 5-second image-to-video shot**. Keep the motion narrow: slow camera push-in, minimal parallax tied to the actual wall depth, and only a small start of the plain wooden door opening if the movement stays credible. The clip is a teaser, not the full approach/open/cross sequence.
 
 The model must preserve wall geometry, door silhouette and the exact source-faithful KNOB fitting/position. If the wall lines fold, the timber or knob changes shape, or the product drifts, reject the render. Do not treat AI animation as product-accurate evidence. Check the model options and credit cost once the still is approved. This test plan is not approval to generate.
+
+## Blocking-study interpretation
+
+A rough SVG is now available at [Wall-First Entrance Blocking Study](./WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg). It places the same plain wooden door on the right half of a large wall for both concepts and shows front plus three-quarter views. The silver circle is only a location marker for the KNOB hardware; it is not an attempt to redraw the product.
+
+**Important review note:** the current drawing is only enough to inspect hierarchy and rough spatial relationships. It does not yet prove that candidate A reads as an impossible corner or that candidate B reads as an impossible room-shaped shadow. Those readings are precisely what must be judged; neither candidate should be defended simply because it appears in a diagram.
 
 ## Comparison
 
