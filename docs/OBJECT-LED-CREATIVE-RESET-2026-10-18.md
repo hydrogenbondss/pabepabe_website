@@ -41,17 +41,19 @@ This gives the campaign a single story rule:
 
 The door remains the website's entry mechanism, and its round silver KNOB hardware remains real and correctly positioned. But the door is no longer enough of a concept by itself; it should serve as the literal threshold into this object-led world, not sit inside a generic impossible wall.
 
-## First entrance hypothesis to sketch — “The Machine Behind the Knob”
+## Entrance concepts to compare — updated recommendation
 
-**Status:** Strongest current sketch candidate, not approved art direction.
+The former **“The Machine Behind the Knob”** is no longer the lead hypothesis. It is Route C in the three-way review and should not be developed by default. Its motif connection is valid, but the mechanism risks overtaking the product and the story.
 
-Keep the door itself ordinary and operational. The single surreal event is that its working mechanism has become absurdly monumental: an exposed latch/strike assembly travels through the surrounding architecture along a physically impossible route, as if a normal door and its tiny round silver KNOB fitting must operate an entire building. The actual PabePabe fitting remains a real, correctly scaled product detail; the mechanism is a fabricated set, not a new bag or a product redesign.
+The full comparison, with original composition schematics, lives in [ENTRANCE-CONCEPT-REVIEW-2026-10-18.md](./ENTRANCE-CONCEPT-REVIEW-2026-10-18.md).
 
-The visual should be one clean, readable contradiction: **a perfectly ordinary handle appears to operate an impossibly elaborate piece of architecture.** Make the mechanism look fabricated and tactile, with real cut edges, contact shadows, painted surfaces and actual metallic highlights. Do not turn it into steampunk gears, a technical diagram, pipes, a sci-fi machine, random hardware collage or a generic folded wall.
+- **Route A — Weather at the Threshold:** the door opens directly onto the first campaign event; the KNOB Script Large acts as an umbrella, and fruit weather stops at the threshold. **Recommended for a two-frame storyboard first**, because it best integrates the entrance with the campaign and keeps the product's role legible.
+- **Route B — The Working Archive:** a shallow archive wall contains full-scale, working worlds; the campaign becomes a sequence of exhibits. Keep as the strongest alternative because it connects to PabePabe's object-study and Gallery+Store identity, but guard against generic museum design or delaying the direct campaign entry.
+- **Route C — One Turn, Whole Building:** a real, normally scaled KNOB fitting appears to operate one monumental latch/strike form across the architecture. Retain only as a challenger; the current written idea is more convincing than its visual proof.
 
-Use `#00072D` as an ink-dark interior/cavity or shadow plane where it supports the mechanism, not as a flat full-frame background. Any other tones should come from source material samples and the physical mechanism itself. This premise needs a rough frontal sketch and one perspective/mechanism sketch before prompting; compare it with two conceptually different alternatives before selecting.
+These scores and judgements are creative prioritisation, not objective measurements. Route A is **recommended for storyboarding, not approved as the final concept**. If a two-frame thumbnail cannot make the bag, impossible weather boundary and door legible immediately, reject it and test Route B before generating anything.
 
-Why this is more promising than v01: it grows directly from PabePabe's KNOB motif and the door's actual function. The set has a narrative reason to exist, rather than being surreal decoration around a door. It is still only a hypothesis: if the sketch reads like generic industrial design or does not create an immediate emotional response, reject it before generation.
+No palette lock, final set drawing, image-generation request or website implementation follows from selecting a storyboard route. The previous paid still remains rejected as the final hero; do not refine or animate it into production.
 
 ## Scene audit against the working thesis
 
@@ -70,12 +72,12 @@ This audit does not silently change SKU, collection or ecommerce decisions. It i
 Keep the functional door and actual silver KNOB fitting. Discard “folded wall” as the default hero idea. We should not search for a more fashionable colour to put around the same generic doorway.
 
 Before another still:
-1. Write three distinct one-sentence concepts, each rooted in a real PabePabe object/function and each with one obvious visual contradiction.
-2. For each, make a crude composition sketch and list the physical props/materials a set builder would make. No final colour-board exercise yet.
-3. Reject any idea that could be used unchanged by an unrelated luxury brand or generic surreal-fashion campaign.
-4. Select one concept; only then derive the palette from `#00072D`, actual product materials/colours and the concept's own needs.
-5. Prepare exact product references, separate from photography/set references.
-6. Quote one generation and confirm the chosen model/backend as far as Higgsfield's metadata allows. Generate only after approval.
+1. Review [ENTRANCE-CONCEPT-REVIEW-2026-10-18.md](./ENTRANCE-CONCEPT-REVIEW-2026-10-18.md) and the three SVG composition schematics.
+2. Storyboard Route A in two frames: the door ajar with the first glimpse, then the open threshold revealing the complete fruit-weather scene. Keep one Route B thumbnail beside it as a reality check.
+3. Reject any composition that could be used unchanged by an unrelated luxury brand, or whose central contradiction requires explanation.
+4. Verify the exact source product image and hardware reference. Do not substitute sibling SKUs or stylise the actual silver fitting.
+5. Only after the storyboard passes the review, derive the palette from `#00072D`, actual product materials/colours and the set's specific needs.
+6. Get a fresh cost quote and explicit user approval before any new image-generation submission.
 
 ## Palette discipline
 
