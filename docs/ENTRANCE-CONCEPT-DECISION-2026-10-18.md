@@ -3,7 +3,7 @@
 **Date:** 18 October 2026  
 **Status:** Creative re-open. The centered wooden door remains the accepted anchor. The peeling-wall result is rejected. The proposed pocket-wall replacement is also withdrawn: it repeats the same mistake of over-structuring the set and forcing it to imitate bag construction. **No new visual premise is approved and no second generation is authorised.**  
 **Current creative authority:** this document reopens the entrance rather than selecting a final concept.  
-**Generation record:** [Stage 1 still](https://d8j0ntlcm91z4.cloudfront.net/user_3D9n01XOnau0mp9G8sIiAWCf/hf_20261018_100017_8380e5e4-f64d-457a-8f42-76aa84c23b19.png) · job `8380e5e4-f64d-457a-8f42-76aa84c23b19`. Two credits spent on one still. Its centered door was accepted; its wall was rejected as a peeling surface. The job receipt reported `nano_banana_flash`, although `nano_banana_2` was requested; this model-routing discrepancy remains unresolved.  
+**Generation record:** [Stage 1 still](https://d8j0ntlcm91z4.cloudfront.net/user_3D9n01XOnau0mp9G8sIiSIuAWCf/hf_20261018_100017_8380e5e4-f64d-457a-8f42-76aa84c23b19.png) · job `8380e5e4-f64d-457a-8f42-76aa84c23b19`. Two credits spent on one still. Its centered door was accepted; its wall was rejected as a peeling surface. The job receipt reported `nano_banana_flash`, although `nano_banana_2` was requested; this model-routing discrepancy remains unresolved.  
 **Related references:** [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) · [PabePabe Surrealism Direction](./PABEPABE-SURREALISM-DIRECTION.md) · [Master Creative Direction](./MASTER-CREATIVE-DIRECTION.md).
 
 ## 1. What was wrong with our approach
