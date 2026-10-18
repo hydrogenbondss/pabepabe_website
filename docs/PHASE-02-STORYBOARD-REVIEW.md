@@ -1,33 +1,40 @@
-# Phase 02 — Spatial Journey Storyboard Review
+# Phase 02 — Storyboard and Source-Accuracy Review
 
-**Status (18 October 2026):** the creator's original scroll-led concept is the working direction again. The earlier hard-cut-only interpretation is superseded. The final storyboard and production assets remain pending approval.  
+**Status:** Required before final image production or runtime replacement.  
 **Creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md)  
-**Asset brief:** [knob-cut/PHOTO-AUDIT-AND-SHOOT-BRIEF-2026-10-15.md](./knob-cut/PHOTO-AUDIT-AND-SHOOT-BRIEF-2026-10-15.md)
+**Shoot manifest:** [PB14-CAMPAIGN-SHOOT-MANIFEST.md](./PB14-CAMPAIGN-SHOOT-MANIFEST.md)
 
-## Story beats to storyboard
+## Storyboard to review
 
-1. **The centered door:** full ordinary door in the middle of the page, surrounded by a wall that contains one authored surreal contradiction.
-2. **The wall responds:** scroll shifts perspective and reveals the dream logic in a controlled, purposeful way.
-3. **The threshold:** the door opens and the camera moves into the adjoining space in a continuous trajectory.
-4. **The flight:** the actual unreleased PB14 KNOB Script Long Mini emerges; the two long handles behave as wings and lead the viewer forward.
-5. **The hallway:** architecture evolves progressively into a PabePabe-specific material/object world; use selected motifs from the real catalogue, not generic surreal props.
-6. **The campaign:** the vanishing point and flight trajectory become the real campaign film's opening composition.
-7. **The shop:** the final campaign frame resolves into the ecommerce layer.
+The approved working order is:
 
-## Review criteria
+- Centered door, with the actual silver KNOB-style hardware correctly mounted on the right-hand latch side at normal handle height, inside a tactile impossible set.
+- Scroll-controlled approach and opening; the threshold reveals fruit rain directly.
+- Fruit rain — black non-Long KNOB Script Large.
+- Postman melting into a letter-filled office — olive KNOB Tote.
+- Giant sunflower picnic — black/ink-canvas Script Bag Long and non-black Script Long Mini.
+- On-Off switch — fixed-camera before/after transformation with pure-black On-Off.
+- Floating cloud tableau — KNOB Mini, Small and Large, then a designed ecommerce handoff.
 
-- Does the opening work as a distinctive still before motion starts?
-- Is the door centered in the page composition while its hardware remains physically near the door edge at normal handle height?
-- Does the wall anomaly have a coherent visual reason, rather than merely looking unusual?
-- Is the Script Long Mini recognisable from its true silhouette and two long handles?
-- Does the hall visibly become more PabePabe-specific over time?
-- Does motion use one continuous scroll/camera system and preserve spatial continuity?
-- Does the campaign entrance match a real approved frame, and does its exit prepare the shop?
-- Does the same concept read in a separately art-directed phone layout?
-- Are Skip to shop, direct commerce routes, reduced motion and keyboard/touch access preserved?
+No flying Mini guide or separate hallway-flight interstitial. The hallway is not an added beat; the entrance set and doorway opening provide the passage directly into the campaign.
 
-## Source and approval constraints
+## Source-accuracy requirements
 
-The PB14 folder contains 800 px web exports and an 800 px cutout reference. These are for analysis/blocking, not final full-screen product footage. A full-resolution master and exact hardware verification are still required. The actual campaign film is currently pending; a development slate or website walkthrough is not the campaign.
+- Verify catalogue names, SKUs/variants and colours before locking each product.
+- Obtain full-resolution real-bag product masters and sharp hardware references.
+- Maintain the exact silhouette, proportions, handles, closure, hardware, colour and material of each bag.
+- Distinguish product reference photography from campaign imagery.
+- Use separate landscape, feed portrait and 9:16 compositions; do not centre-crop a single master for all uses.
 
-The generated storyboard in the accompanying creative discussion is exploratory only. Do not treat it as approved artwork or use its bag/hardware as final product imagery. No supplier contact, commission, paid generation, merge or deployment is authorized by this review record.
+## Review gates
+
+- Entrance set reads unmistakably surreal at thumbnail size and remains a clear centred door.
+- Knob is physically at normal handle height on the right latch edge; no modelled or AI-invented hardware is presented as verified.
+- Each scene has a clear hero product and does not mix unnecessary bag families.
+- The same photographic identity runs through all five scenes.
+- Wardrobe remains wearable with selective sculptural disruption.
+- Entrance → first scene and final scene → ecommerce transitions work as stills before motion is added.
+- All supporting Instagram posts/carousels can stand alone outside the website.
+- Reduced-motion and direct-to-shop routes are designed from the outset.
+
+No campaign film or source-accurate product photography is considered complete until the actual files and intended uses are approved.
