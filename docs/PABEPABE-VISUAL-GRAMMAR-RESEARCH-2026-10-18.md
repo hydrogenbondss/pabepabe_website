@@ -1,4 +1,4 @@
-# PabePabe — Visual Grammar Research: Object-Led Surrealism × Contemporary Art Deco
+# PabePabe — Visual Grammar Research: Surreal Dream Worlds × Contemporary Art Direction
 
 **Date:** 18 October 2026  
 **Status:** Research synthesis and creative working direction, not final visual approval.  
@@ -8,9 +8,7 @@
 
 The Inside-Out Threshold, “A Soft Fold in a Hard Wall” and “The Wall Has a Pocket” are **withdrawn as active leads**. The wall-fold test read as peeling plaster; the pocket-wall idea repeated the mistake of forcing bag construction into the set. The centered door remains accepted. The art direction has reopened around a dark-sky world, clouds, unusual object relationships and freer dream logic. No new entrance concept has been selected.
 
-The recommended creative territory is:
-
-> **PabePabe-specific functional surrealism, composed with contemporary Art Deco discipline.**
+There is no selected entrance territory yet. The current exploration is a dark-sky world around the accepted centered door. The task is to find a striking image relationship before locking a set shape, color palette or generation prompt.
 
 This is not generic impossible architecture. Art Deco may supply proportion, rhythm and material discipline where useful, but it is not a template for every scene. Surrealism may interrupt time, scale, gravity, atmosphere, object identity or ordinary expectations. PabePabe identity does not require the scenery to imitate a product's shape or feature; the connection can come from the overall attitude, wit, physical world-building, and source-faithful product detail.
 
@@ -34,7 +32,7 @@ Official references: [2026 Veggie campaign](https://www.gentlemonster.com/int/en
 
 The current Veggie Collection pairs folding eyewear with vegetable forms and colours, and the brand presents both campaign storytelling and shoppable products. The product's compact, folding construction remains a product fact; the surreal treatment is an interpretation of that fact, not a replacement for it.
 
-**Take for PabePabe:** Find one genuine property, detail, use or association of the KNOB object and make that property generate the scene's absurdity. Use a distinct campaign image to attract, then resolve into source-faithful product photography and direct shop links.
+**Take for PabePabe:** A real product property can inspire a campaign scene, but it is not a mandatory recipe for the entrance setting. The world can be surreal in its own right; keep the actual products true when shown, then resolve into source-faithful product photography and direct shop links.
 
 **Do not take:** Gentle Monster's visual effects, colour treatment, creature imagery, scale of production or exact campaign formats.
 
@@ -136,13 +134,13 @@ Do not select a wall shape until a concept can be explained without relying on m
 
 For every entrance candidate, answer:
 
-1. **Object source:** What exact PabePabe object, detail or action generates the idea?
-2. **Impossible rule:** What single ordinary law or relationship has changed?
+1. **Image source:** What association, atmosphere, emotional reaction or narrative made this picture worth making? A direct product feature may inspire it, but is not mandatory.
+2. **Dream logic:** What relationship, juxtaposition, scale, time, weather or object behaviour makes the image uncanny? It does not need an ordinary-world explanation.
 3. **Still test:** Is the contradiction clear in the first frame before the visitor scrolls?
 4. **Physical test:** What would a set builder physically make, and where do depth, thickness, hinges and shadows appear?
 5. **Product test:** Does the KNOB fitting remain recognisable, in the correct real-world location, without imitating an unverified shape?
 6. **Scroll test:** Can the same door, jamb, lighting and camera axis be approached, opened and crossed without a teleport or unrelated hard cut?
-7. **Ownability test:** Could another accessories brand use this idea unchanged? If yes, return to the product insight.
+7. **Ownability test:** Could another accessories brand use this idea unchanged? If yes, sharpen its point of view, humour, image-making, or relationship to the wider campaign. Do not automatically solve ownability by copying a bag feature into the set.
 8. **Commerce test:** Can the visitor bypass the experience and reach shop/product/cart at any point?
 
 A concept must pass all eight before detailed production. An attractive still is insufficient if its spatial continuity or product truth fails.
