@@ -10,9 +10,9 @@ This document supersedes conflicting earlier five-scene campaign assignments for
 
 The required journey remains:
 
-**Theatrical, unmistakably surreal entrance with a centered functional door → scroll opens the same door → four-scene editorial campaign → collection finale resolves into real KNOB ecommerce imagery.**
+**Monumental wall-led surreal entrance with a plain wooden door and actual PabePabe KNOB hardware → scroll opens the same door → four-scene editorial campaign → collection finale resolves into real KNOB ecommerce imagery.**
 
-Entrance design and motion authority: [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md). The actual silver KNOB-style fitting sits on the door's right-hand latch edge at normal handle height, toward the middle-right of the physical door. Never centre it on the door panel. Exact hardware shape/finish must be verified from a sharp real-product reference.
+Entrance design and motion authority: [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md). The actual silver KNOB-style fitting sits around the middle-right of the plain wooden door panel at plausible hand height. Exact hardware shape/finish must be verified from a sharp real-product reference. Do not invent a latch or assume unverified bag-hardware mechanics.
 
 ### Non-negotiable source rules
 
@@ -29,13 +29,13 @@ Entrance design and motion authority: [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.m
 
 **Premise:** The entrance surreal rule is **not selected**. The Inside-Out Threshold was explored then withdrawn because it was not visually proven or specific enough to PabePabe. The fruit-weather event remains the current Scene 01 story test: an ordinary, functional door opens onto a room where fruit falls as weather and stops at the threshold. That does not, by itself, resolve the entrance wall.
 
-The existing SVG is a hand-authored blocking schematic with placeholders for the two Script-size roles. Its page-like manuscript-stage wall is superseded and must not be polished into the final set. The door, figures and bags remain placeholders—not approved casting or accurate product drawings. Use the research-led [PabePabe Visual Grammar](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) to develop product-specific entrance hypotheses before making wall artwork.
+The existing SVG is a hand-authored blocking schematic with placeholders for the two Script-size roles. Its page-like manuscript-stage wall is superseded and must not be polished into the final set. The door, figures and bags remain placeholders—not approved casting or accurate product drawings. The current decision is wall-first: use [Wall-First Entrance Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) to test the wall's spatial contradiction before selecting materials or making wall artwork.
 
 **Frame 01 — the first glimpse**
 - The whole upright door is centered in the browser frame and is the clear focal object.
 - Before the door moves, the entrance's single impossible relationship must already be legible. Do not rely on asymmetry, palette or texture as a stand-in for the surreal premise. Avoid the rejected “Folded Stage,” neon/CGI glow, and unrelated decorative props.
 - Leave the outside side of the threshold calm and dry. Through the slightly ajar door, show a recognisable slice of the impossible fruit weather and one clear hint of the Script Large; keep enough spatial depth to tell there is a room beyond.
-- Use the real silver KNOB-style fitting at actual handle height on the right latch edge. A generated fitting is never source proof.
+- Use the real silver KNOB-style fitting around the middle-right of the plain wooden door panel at plausible hand height. A generated fitting is never source proof; do not invent latch mechanics.
 
 **Frame 02 — the reveal**
 - Keep the same door, hinges, axis and light direction; scroll opens the door rather than cutting to an unrelated world.
@@ -49,7 +49,7 @@ The existing SVG is a hand-authored blocking schematic with placeholders for the
 
 The archive-wall idea is an earlier alternative, not a current lead direction. Do not commit to any previous wall idea before the object-led visual-grammar tests identify a stronger, PabePabe-specific premise.
 
-**Decision gate:** develop product-specific surreal hypotheses, then test surviving candidates as front compositions and three-quarter physical-set views. No palette board, polished moodboard, image generation or implementation change before a premise passes the concept test. Keep #00072D as a brand anchor, not an automatic flat background; choose supporting colours only after the idea is legible.
+**Decision gate:** test **The Wall Has an Impossible Corner** first and **The Wall Casts a Room That Isn't There** as challenger, using front and three-quarter views. No palette board, polished moodboard, image generation or implementation change before the wall-first premise passes the concept test. Keep #00072D as a brand anchor, not an automatic flat background; choose supporting colours only after the idea is legible.
 
 Product-specific reference paths and first colourway candidates are mapped in [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md). Treat its colourways as recommendations pending sellable-variant confirmation.
 
