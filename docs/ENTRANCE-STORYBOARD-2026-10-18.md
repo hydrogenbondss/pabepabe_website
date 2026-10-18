@@ -1,8 +1,8 @@
 # Entrance Composition Storyboard — The Folded Stage
 
 **Date:** 18 October 2026  
-**Status:** Art-direction proposal for visual review; not final artwork or production approval.  
-**Parent brief:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md)  
+**Status:** Historical Folded Stage storyboard. Do not use its wall-fold concept as current art direction. It preserves some door, motion and responsive-framing constraints only; no entrance premise is selected.  
+**Current visual authority:** [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md)  
 **Set-design direction:** [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md)
 
 This is a composition and motion specification. It deliberately does not fabricate a door, product photograph or campaign image.
