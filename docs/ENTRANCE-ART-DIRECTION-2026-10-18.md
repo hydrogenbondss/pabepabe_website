@@ -2,7 +2,7 @@
 
 **Date:** 18 October 2026  
 **Status:** The original Folded Stage proposal failed first-generation review and is not approved as the final creative premise. Use this document only as a record of useful composition constraints (centred functional door, exact knob placement, real-light physical construction) while developing a more PabePabe-specific entrance idea. This is not approved final artwork, a build drawing or production photography.  
-**Creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md)
+**Current creative authority:** [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md). This file is an archived Folded Stage proposal; only its physical-door and product-source constraints remain useful. No entrance premise is selected.
 
 **Composition storyboard:** [ENTRANCE-STORYBOARD-2026-10-18.md](./ENTRANCE-STORYBOARD-2026-10-18.md) sets out proposed door proportions, wall-fold logic, opening sequence and multi-format frames. Hardware height is specified by physical measurement, not a guessed percentage.
 
@@ -61,7 +61,7 @@ Do not apply literal bag seams, straps or hardware to the architecture. Material
 Use the [Entrance Palette Review](./ENTRANCE-PALETTE-REVIEW-2026-10-18.md) as the decision document. The first still's `#0E1B3D`/Warm Cream pairing was an exploratory UI-token shortcut and was rejected as generic, not an approved direction.
 
 Do not go straight into colourway comparison and do not re-run the Folded Stage with different paint. First compare three distinct entrance premises rooted in PabePabe's functional-surrealist product logic. The strongest initial hypothesis is a material/function contradiction built from actual bag materials, with `#00072D` as a physical ink-like anchor rather than a flat background. This is not approved yet. Only after the premise is selected should supporting colours be sampled from product imagery. The earlier route ideas below are concept prompts, not palette specifications:
-- **Route A (recommended first test): Brand Ink + actual Olive Canvas + raw material neutral + silver hardware.** Sample the olive and neutral directly from official product images. Keep the door neutral only if its material colour is distinctive beside the ink and olive; do not default to a pale cream block.
+- **Historical colourway note only:** sample olive, product neutral and silver hardware from real source imagery if those products are selected later. This is not a current route recommendation or an approved palette.
 - **Route B: Brand Ink + one fruit-skin accent + raw material neutral + silver.** Choose the fruit and sample the accent first; this creates a deliberate bridge to the fruit-rain scene rather than an arbitrary bright colour.
 - **Route C: Brand Ink + actual Coffee/Nubuck Brown + Smog Blue product accent + silver.** Use exact official/new-collection references as applicable and test the ensemble against the sunflower and cloud scenes.
 
