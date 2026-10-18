@@ -1,7 +1,9 @@
 # PabePabe Entrance Composition Study — An Umbrella Catches a Cloud
 
 **Date:** 18 October 2026  
-**Status:** Composition-blocking study only. Not final artwork, not founder-approved, and not permission to generate or purchase an asset.
+**Status:** Version 01, superseded as the active composition by [study v02](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-V02-2026-10-18.md). Retained for comparison history only. Not final artwork or permission to generate.
+
+**Current study:** [An Umbrella Catches a Cloud — v02 SVG](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-V02-2026-10-18.svg) · [v02 rationale and rejection tests](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-V02-2026-10-18.md).
 
 **Study asset:** [hand-authored SVG composition blocking](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.svg)
 
