@@ -16,49 +16,45 @@ PabePabe's own About page says the brand starts from daily life and objects, com
 
 These facts suggest two credible source territories: **the KNOB as a physical opening detail**, and **the Script bag's changing capacity**. They do not yet establish a winning entrance concept.
 
-## Hypothesis A — The KNOB Turns the Shadow, Not the Door
+## Hypothesis A — The KNOB's Shadow Opens First
 
-**First test, not approved. It earns priority only if the actual KNOB detail visibly causes the impossible event.**
+**First test, not approved. It earns priority only if the actual KNOB detail is visibly the source of the impossible shadow.**
 
 ### One impossible rule
 
-The door stays shut, but the shadow of its door leaf swings open. The change is not caused by a separate light cue or hidden second door: the real silver KNOB fitting turns first, and the door's shadow responds as though the knob has opened it. The real door catches up only later.
+The real door is shut, but the shadow cast from the silver KNOB fitting has already become the shadow of that door swung open. The shadow grows out from the fitting at the door's right latch edge and occupies the space an open door would normally cast across the wall/floor. The physical door remains closed.
 
-This distinction matters: **the KNOB operates the shadow before it operates the door.** If the hardware is only a prop attached to a generic shadow trick, reject the idea.
+**The KNOB's shadow predicts what the door has not done yet.** That is the single contradiction. It is not an ordinary door-leaf shadow that happens to be in the wrong position; its visual origin must be clearly tied to the KNOB itself. If the shadow could be moved to an unrelated part of the wall and the idea still worked, reject it.
 
 ### The front composition
 
-Show the complete, ordinary door, upright and clearly shut. Use the exact source-verified silver KNOB-style hardware at normal human handle height on the right-hand latch edge. It must be large/readable enough to register as the cause, not a tiny detail lost inside the composition.
+Show the complete, ordinary door, upright and clearly shut. The exact source-verified silver KNOB-style fitting is mounted at normal handle height on the right-hand latch edge. From the fitting, a sharp, theatrical shadow extends into the silhouette of an open door leaf at a believable 90-degree angle. The shadow keeps a coherent direction across the architectural surface; it should read as a physical shadow whose origin has become impossible, not as an outlined graphic or a second door.
 
-One hard, deliberate light throws a legible door shadow across a disciplined architectural surface. The shadow depicts the door leaf in an impossible open state while the actual leaf remains shut. The shadow's open edge reveals a narrow, spatially credible glimpse of the room beyond; it does not become a graphic portal or a second physical door. The room's fruit weather appears only through the actual threshold once the real door opens.
-
-### Art Deco contribution
-
-Use compositional precision: measured planes, a sharply controlled key light, a confident vertical axis, clear shadow edges and restrained geometric framing. These structures help viewers compare the real door, its handle and the impossible shadow. No gold outlines, fan motifs, repetitive arches or decorative pattern is required.
+Keep the surround composed with Art Deco discipline—measured planes, a strong vertical axis, exact angles, restraint and hard-edged light. Avoid gold outlines, fan motifs, repeated arches and ornament unrelated to the object. The closed-door still must make the discrepancy obvious before any motion begins.
 
 ### Scroll story
 
-1. **Arrival:** real door shut. Its shadow is already in the wrong state.
-2. **Approach:** camera advances on the same axis; the mismatch between the knob/door and shadow becomes unmistakable.
-3. **Cause:** the actual KNOB turns in response to scroll progress; the shadow responds first.
-4. **Catch-up:** the physical door then rotates on its true hinge and arrives at the state the shadow anticipated.
-5. **Crossing:** the camera passes the real jamb and enters Scene 01. No teleport, replacement door or hard cut.
+1. **Arrival:** the door is shut; its KNOB-originating shadow already represents the door open.
+2. **Approach:** camera advances on the same axis, making the physical/shadow disagreement unmistakable.
+3. **Opening:** scrolling advances the real door around one believable hinge axis; the shadow appears to be ahead of the actual door.
+4. **Catch-up:** the physical door arrives at the state the shadow anticipated, and the mismatch resolves into a real opening.
+5. **Crossing:** camera passes the same jamb into Scene 01. Fruit weather appears only beyond the real threshold; there is no teleport or replacement door.
 
-This is a motion hypothesis; it must first work as a still. The scroll animation cannot be used to explain an image that is unclear at rest.
+The exact method for a KNOB-originating shadow—optical set, controlled projection or another physical photographic method—must be proved in a rough lighting/blocking test. Do not assume the bag closure itself operates like a standard architectural latch, and do not use glow or arbitrary CGI to hide an unworkable mechanism.
 
 ### Why it may work
 
-It ties the impossible action to PabePabe's real product language: the official KNOB Mini page explicitly describes its door-knob and key hardware details. It also gives the entrance a meaningful progression—cause, impossible consequence, physical catch-up, crossing—instead of an ornamental wall reveal. ([Official KNOB Mini page](https://pabepabeofficial.com/products/knob-mini))
+It converts PabePabe's own door-knob detail into the cause of the entrance's impossible state. The Art Deco treatment serves as a precise framework for the light/shadow contradiction rather than a period decoration kit. The same discrepancy also gives the scroll journey a clear sequence: prediction, physical catch-up, crossing. PabePabe's official KNOB Mini page explicitly identifies door-knob and key hardware details in the bag's design: [official KNOB Mini page](https://pabepabeofficial.com/products/knob-mini).
 
 ### Risks / rejection criteria
 
-- **Primary risk:** this still reads as a generic door-shadow trick. It passes only if the actual KNOB is visually and causally essential.
-- If the knob's rotation is too small to read at normal viewport size, do not enlarge or invent the product's hardware. Change the composition or reject the premise.
-- If the shadow seems to be an unrelated projected image, requires a second hidden door, or needs explanatory copy, reject it.
-- The exact silver fitting and its installation need source/physical verification. Do not invent a lock mechanism or claim the current bag closure works exactly like a standard architectural door handle.
-- Do not use CGI glow, graphic outlines or a shadow that changes its geometry without a plausible lighting relationship.
+- **Primary risk:** the shadow origin is too physically implausible to read as a shadow and becomes a graphic symbol. If so, reject it.
+- If viewers see an ordinary open-door shadow, a hidden second door, or an arbitrary projection rather than a shadow originating at the KNOB, reject it.
+- If the true silver fitting is too small to make the cause legible, do not enlarge or redesign it. Rework composition or reject the premise.
+- Do not claim the bag closure has a standard door-knob spindle or latch mechanism without verification. The set must solve its installation and movement without misrepresenting product hardware.
+- If the still needs caption copy or an animated explanation to become legible, it fails.
 
-**Current judgement:** Strongest first test only because the KNOB can be the cause of the contradiction. This is not yet demonstrated. If the source-true fitting cannot be made legible and causal in the still, A fails and should not advance.
+**Current judgement:** The strongest first test only because the actual KNOB is the stated source of the contradiction. It remains unproven. If a rough front-view cannot communicate the closed door / KNOB-originating open-door shadow at thumbnail size, reject A and do not polish it.
 
 ## Hypothesis B — The Doorway Doesn't Measure the Room
 
@@ -119,7 +115,7 @@ The closed-door still hints at the written cue; the door opens and the cue's eve
 
 ## Comparison
 
-| Test | A — KNOB Turns the Shadow | B — Doorway Doesn't Measure the Room | C — Script Calls the Weather |
+| Test | A — KNOB's Shadow Opens First | B — Doorway Doesn't Measure the Room | C — Script Calls the Weather |
 |---|---|---|---|
 | Immediate contradiction | Strong if shadow/KNOB cause is legible | Medium–strong if exterior/interior size mismatch reads | Medium; risks requiring copy |
 | PabePabe specificity | KNOB hardware + opening state | Script expandability | Script bags + writing/performance |
