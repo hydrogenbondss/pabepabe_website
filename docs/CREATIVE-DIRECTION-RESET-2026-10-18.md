@@ -1,7 +1,7 @@
 # PabePabe Creative Direction — The Impossible Threshold + Campaign
 
 **Date:** 18 October 2026  
-**Status:** Existing working direction retained for reference. Following the rejected first entrance still, the overall story concept and scene sequence are pending an object-led creative review. No final entrance artwork, campaign stills or campaign footage are approved. See [OBJECT-LED-CREATIVE-RESET-2026-10-18.md](./OBJECT-LED-CREATIVE-RESET-2026-10-18.md) before generating or treating these scenes as creatively locked.  
+**Status:** Supporting working brief; current product assignments are governed by [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md). The entrance and scene premises remain under visual review. No final entrance artwork, campaign stills or campaign footage are approved. Use the object-led creative method in [OBJECT-LED-CREATIVE-RESET-2026-10-18.md](./OBJECT-LED-CREATIVE-RESET-2026-10-18.md), but follow the evergreen review for the current four-scene allocation.  
 **Supersedes:** the 11–17 October hard-cut-only entrance and the subsequent Script Long Mini flight-guide journey. The creator explicitly removed the flying Mini as a guide and chose a direct door-to-campaign transition.
 **Entrance set-design treatment:** [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) preserves the door/knob and multi-format constraints; its “Folded Stage” premise is unapproved and must not be reused by default.
 **Entrance storyboard:** [ENTRANCE-STORYBOARD-2026-10-18.md](./ENTRANCE-STORYBOARD-2026-10-18.md) specifies the first four frames, responsive compositions and corrected normal handle-height estimate.
