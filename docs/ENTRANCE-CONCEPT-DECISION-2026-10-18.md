@@ -103,9 +103,37 @@ The next prompt draft may be prepared after the blocking is reviewed, but keep t
 - This source reference does not require the surrounding scene to resemble the bag, repeat its outline, or explain the product's closure.
 - The door must remain recognisably functional and grounded. The set around it is open to new direction.
 
-## 7. Generation and implementation gate
+## 7. Proposed Stage 1 edit — exact prompt, not submitted
 
-**No second still has been submitted. No video has been generated.** The previous two-credit run is the only generated result so far. The earlier 2.5-credit Seedream 5.0 Pro edit quote referred to the withdrawn pocket-wall prompt; it is no longer a valid quote for the new sky-led direction.
+**Composition reference:** [the first Stage 1 still](https://d8j0ntlcm91z4.cloudfront.net/user_3D9n01XOnau0mp9G8sIiSIuAWCf/hf_20261018_100017_8380e5e4-f64d-457a-8f42-76aa84c23b19.png). Use it only to preserve the accepted centered door and fitting while replacing the failed background.
+
+**Hardware reference:** [official KNOB Mini source photograph](https://pabepabeofficial.com/cdn/shop/files/IMG_4595_2048x2048.jpg?v=1755095874).
+
+**Candidate settings:** Seedream 5.0 Pro · 1 result · 16:9 · 2K · reference-edit mode.
+
+**Fresh in-account preflight quote:** 2.5 credits. This estimate used the two references and the prompt below. The estimate did not submit a job or spend credits. The previous 2.5-credit quote was for the discarded pocket-wall concept; this is a new quote for this new prompt, even though the quoted cost happens to be the same.
+
+### Exact prompt
+
+> Create one photoreal, highly art-directed fashion-editorial entrance still for PabePabe, landscape 16:9. Use Reference 1 as the source for the existing wooden door only: preserve its accepted centered position, normal proportions, natural wood face, visible jamb, and believable door thickness. Preserve the actual silver KNOB Mini fitting from Reference 2 on the door's right side at the existing plausible handle height. Keep the door upright, closed, functional and grounded. Do not redesign the door or invent new hardware.
+>
+> Replace the previous peeling wall / feature-wall setting entirely. The door belongs in a small, ordinary exterior entrance: enough simple masonry/render, a modest lintel and side return to read as a real building entrance, a clear sill and a short strip of wet stone pavement. The facade is context, not the subject: no monumental wall, no grand architecture, no freestanding door floating in empty sky. Keep the whole door centered and visually readable, with generous environment visible above, around and below it.
+>
+> The world beyond this small entrance is a deep, unsettled night sky. Make the sky an environment with real atmospheric depth rather than a flat navy backdrop: irregular cloud masses at different distances, a heavier storm cloud off to one side and thinner, lighter cloud edges farther away. Cloud formations must be naturally irregular, asymmetrical and unlike recognizable objects. They must not frame the door, form an arch, become faces or mimic a bag, flap, pocket or any other product shape. Let the palette emerge from the scene: near-black, charcoal, weathered cloud grey, natural wood and any faint practical warm light from inside the building. PabePabe ink blue #00072D may appear where the night naturally becomes blue-black, but do not force a blue wash across the whole image. No arbitrary moon, decorative stars, neon or fantasy glow.
+>
+> The single surreal event: the weather is pulling fruit UPWARD. At most three individual pieces of ordinary fruit are caught at different depths and heights between the wet ground and a low storm cloud, as though they are rising from the pavement into the cloud instead of falling from the sky. Place them irregularly, never in a line, constellation, repeated pattern or decorative fruit cloud. They are small elements within a large atmospheric world, not the main product display. Everything else—door, entrance, pavement and building—behaves normally and remains still. The image should feel like a quiet, uncanny instant before the campaign's coming Fruit Weather, not a crowded fantasy scene.
+>
+> Photograph the scene with physical credibility: one controlled, natural-feeling key from the clouded sky, real contact shadows under the sill and at the pavement, believable wet-ground reflections, tactile wood and mineral surfaces, and restrained editorial contrast. The atmosphere should be strange and memorable, but deadpan and materially convincing, as if a real set and a real weather phenomenon were photographed rather than rendered as glossy CGI.
+>
+> Avoid: peeling or curling plaster, wall folds, pocket walls, bag-shaped scenery, giant bags, straps, product silhouettes in the clouds, a lone door floating in the sky, oversized architecture, cloud arches, orderly fruit arrangements, lots of floating objects, fog obscuring the door, generic luxury-hotel styling, gold trim, retro Art Deco ornaments, full-frame forced blue, moon-and-stars wallpaper, cyberpunk, neon, glow, particles, typography, people or multiple competing surreal effects.
+
+### Fidelity risk
+
+This is an edit with image references, not a masked, pixel-locked retouch. It may still redraw the door grain or change the exact KNOB fitting. If either changes materially, reject the output rather than accepting an inaccurate product detail. The first run's backend reported `nano_banana_flash` even though `nano_banana_2` was requested; this second candidate deliberately names Seedream 5.0 Pro, and its returned model ID must be checked after any approved submission.
+
+## 8. Generation and implementation gate
+
+**No second still has been submitted. No video has been generated.** The previous two-credit run is the only generated result so far. The new 2.5-credit quote above is preflight only. The earlier 2.5-credit Seedream 5.0 Pro edit quote referred to the withdrawn pocket-wall prompt; it is no longer a valid quote for the new sky-led direction.
 
 After the concept rationale and composition pass review, choose a model suited to the actual task, inspect its reference-image support, obtain a fresh in-account quote and present the exact prompt/inputs/settings. Wait for explicit approval before submitting one image. The first run's model-ID mismatch must be kept visible, not silently treated as resolved.
 
