@@ -63,7 +63,7 @@ Start with the existing PabePabe visual system and real product materials:
 
 Test a muted oxblood or olive accent only if the set needs one deliberate theatrical note. Do not combine every suggested colour in equal measure. Avoid arbitrary rainbow backgrounds, a full night-sky/nebula treatment, neon, glow, glossy chrome walls and luxury-home neutrals that make the set read like a hotel or mansion.
 
-The final palette remains open until tested beside authentic PabePabe product images and the rest of the homepage.
+The final palette remains open until tested beside authentic PabePabe product images and the rest of the homepage. **The 18 October v01 still's Night Navy/Warm Cream combination was only a test and was judged too generic; it is not a recommendation or default for v02.** The current website tokens are interface references, not automatic campaign palette choices. Build a small palette comparison from actual PabePabe product/campaign imagery before another generation; do not just replace navy with another fashionable colour.
 
 ## Light and camera
 
