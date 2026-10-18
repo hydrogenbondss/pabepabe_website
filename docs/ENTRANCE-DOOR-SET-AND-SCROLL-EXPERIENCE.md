@@ -1,7 +1,7 @@
 # Entrance First — Centered Door + Sky-Led Surrealism + Scroll Journey
 
 **Priority:** This is the next design task, ahead of final campaign-scene art.  
-**Status:** Art-direction brief and interaction specification only. The entrance door/set is not yet approved artwork. The earlier page-fin / layered-proscenium treatment is superseded as an art-direction lead; the existing Route A SVG remains blocking-only. No campaign image generation, paid credits, runtime change or deployment is authorised by this document.  
+**Status:** Art-direction brief and interaction specification only. The entrance door/set is not yet approved artwork. The earlier page-fin / layered-proscenium, wall-fold, pocket-wall and night-storm / reverse-fruit treatments are withdrawn as active leads. The current composition test is **An Umbrella Catches a Cloud**. No campaign image generation, paid credits, runtime change or deployment is authorised by this document.  
 **Current visual authority:** [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md). **Current product/story reference:** [Evergreen KNOB Campaign Review](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md). **Rough geometry comparison:** [Wall-First Entrance Blocking Study](./WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg)
 
 ## 1. Correct experience
@@ -19,7 +19,7 @@ The door and its surrounding wall/set must be designed first as a compelling sti
 - **The door is centered.** One complete plain wooden door sits at the visual centre of the landscape composition, upright and at believable human scale.
 - Use the actual silver fitting from the official PabePabe KNOB Mini product photograph—not a generic round doorknob. Preserve the real round backplate, protruding metal knob/lock face and visible key detail. Place it on the door's right-hand side at plausible handle height, matching the creator's specified middle-right position.
 - The centered door remains the anchor, but the surrounding set is reopened to a dark-sky world; there is no mandatory wall feature or fixed wall-area percentage. The door must be grounded in a believable threshold or plane.
-- The first wall test failed because the fold read as peeling plaster. The pocket-wall replacement is also withdrawn: it wrongly forces bag-derived construction into the scenery. The working lead is a grounded entrance with a modest, ordinary facade and wet pavement, under irregular night clouds. A few pieces of fruit rise from the ground into a low storm cloud as reverse weather. See the [rough composition study](./ENTRANCE-SKY-COMPOSITION-STUDY-2026-10-18.svg). The door stays grounded; the sky is not merely a navy backdrop.
+- The first wall test failed because the fold read as peeling plaster. The pocket-wall replacement was withdrawn because it forced bag-derived construction into the scenery. The night-storm / reverse-fruit proposal was then rejected because it felt ominous and contrived. The current [umbrella-cloud composition study](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.svg) uses a modest house entrance, dry path and welcoming evening sky. The upside-down umbrella's job is to hold a cloud; it is a single composition experiment, not approved art.
 - The door itself stays simple. No ornamental panels, extra hardware inventions or separate impossible door action.
 - The actual knob fitting is a visual/product cue. Do not infer an unverified mechanical function from the bag hardware.
 - Door proportions, thickness, jamb, camera and light must remain consistent across the scroll journey.
@@ -28,15 +28,15 @@ The door and its surrounding wall/set must be designed first as a compelling sti
 - Desktop and phone compositions must be designed separately; mobile is not a centre crop of desktop.
 - Maintain direct commerce routes, skip-to-shop, reduced motion and natural scroll access.
 
-## 3. Current working composition — The Storm Has Its Direction Wrong
+## 3. Current composition study — An Umbrella Catches a Cloud
 
-The earlier concepts **The KNOB's Shadow Opens First**, **The Doorway Doesn't Measure the Room**, **The Wall Has an Impossible Corner** and **The Wall Casts a Room That Isn't There** are superseded as active leads. They over-relied on generic doorway tricks, impossible geometry or shadow effects.
+The previous concepts **The KNOB's Shadow Opens First**, **The Doorway Doesn't Measure the Room**, **The Wall Has an Impossible Corner**, **The Wall Casts a Room That Isn't There** and the night-storm / reverse-fruit proposal are not active leads. The storm direction was rejected for its ominous tone and contrived weather gag.
 
-Use [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) and [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) as the active creative authority.
+Use [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md), [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) and the [umbrella-cloud concept note](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.md) as current creative authority.
 
-PabePabe's visual identity does not require the set to imitate a bag detail. Keep the actual KNOB Mini fitting source-faithful on the centered door; let the wider world develop through atmosphere, unexpected object relationships, scale, lighting and dream logic. The sky should earn its place as a setting, not a colour swatch. This is concept exploration, not a final wall/set specification.
+The composition test preserves the source-faithful KNOB Mini fitting on the centred wooden door. Above and off-axis, one upside-down umbrella acts as a vessel for a soft cloud. That is the sole impossible relationship; the modest house entrance, roof, threshold, side window and path remain ordinary. Let the dusk sky move from PabePabe ink-blue at the top toward a softer peach/lilac horizon, but do not force a flat brand-colour field. The world should feel curious and inviting, not lonely, frightening or storybook-cute.
 
-The previous blocking SVG is historical. It is not proof that the current concept works. The still remains unapproved until it passes the brief's acceptance gate.
+The SVG is hand-authored composition blocking—not photographic direction, not final artwork and not proof that the concept works. The still remains unapproved until the cloud/umbrella relationship reads at thumbnail size and passes the PabePabe-specificity and tone tests.
 
 ## 4. Scroll choreography — one continuous journey
 
@@ -58,7 +58,7 @@ The creator would like to test the approved entrance still as a very short, natu
 
 **First test: one 5-second, silent, continuous shot.** Five seconds is a practical starting point across current image-to-video workflows; extend to six only if the selected model supports it and the extra second helps. Higgsfield's DoP workflow currently documents 3- or 5-second clips ([official guide](https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-dop)); other Higgsfield video models have different duration ranges, so check the chosen model at test time.
 
-- Start on the approved wall-first still, with the same plain wooden door and source-faithful KNOB fitting.
+- Start on an entrance composition that has passed creative review, with the same plain wooden door and source-faithful KNOB fitting.
 - Use one restrained, slow camera push-in and only the parallax justified by real wall depth.
 - Permit a very small start of the door opening only if it remains physically credible. Do not require the clip to complete the entire opening and threshold crossing.
 - Preserve wall planes/reveal lines, wood grain, door dimensions, KNOB size and position, light direction and main shadow geometry.
