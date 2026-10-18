@@ -1,11 +1,15 @@
 # Visual System — Phase 0 Lock
 
 **Canonical:** [`MASTER-CREATIVE-DIRECTION.md`](./MASTER-CREATIVE-DIRECTION.md) §§08, 10–16, 21  
-**Status:** Existing brand tokens and type roles are documented. The entrance scene's colour/material treatment is not locked; inspect current approved PabePabe visual references before selection.
+**Status:** Existing brand tokens and type roles are documented. Current creative framework: [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md). Entrance concept, material palette and exact graphic motifs remain unselected.
 
 Older palette expansions in `ART-DIRECTION.md` (e.g. Night Blue `#12245A`, white commerce ground) remain useful engineering notes where they do not conflict. **Where they conflict, this master wins** — especially Night Navy as `#0E1B3D` and near-black for the commercial interface layer.
 
 ---
+
+## Art Deco × surrealist object grammar
+
+Art Deco is a compositional discipline here—geometry, proportion, rhythm, edge, reflection and purposeful framing—not a decorative kit. Do not default to gold lines, arches, fan motifs or retro display type. Surrealism must arise from one legible contradiction tied to a real PabePabe object. No motif or entrance construction is locked until it passes the [visual-grammar research gates](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md).
 
 ## Palette
 

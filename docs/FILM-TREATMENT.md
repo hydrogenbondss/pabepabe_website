@@ -1,67 +1,52 @@
-# Campaign Film Treatment — Five-Scene Editorial
+# Campaign Film Treatment — Four-Scene Evergreen KNOB Editorial
 
-**Status:** Working treatment; not final artwork or footage.  
-**Creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md)  
-**Sequence:** surreal door → campaign → ecommerce.
+**Current authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md). This treatment supersedes the older five-scene/On-Off campaign assignment.  
+**Status:** Working treatment only. No campaign frames or film are approved.
 
-## Role
+## Film thesis
 
-The campaign film begins directly beyond the entrance door and ends by revealing the product collection. It is not a separate, unrelated video module, and it is not preceded by a flying Script Long Mini guide. The entrance movement and the film’s first frame must be designed together; the final floating-bag composition and the ecommerce collection state must also be designed together.
+**Everyday KNOB objects remain real; the world behaves impossibly around them.** Photograph the impossible as if it happened for real: tactile constructed sets, deadpan human behaviour, consistent editorial camera language and source-accurate products. The set does not mutate or deform the bags.
 
-Target duration: approximately 18–24 seconds. Adjust to the strongest edit rather than forcing equal time per scene. The film should feel like one fashion editorial photographed by the same photographer inside a set of related but distinct constructed worlds.
+The entrance is a centered-door still first: the exact KNOB Mini fitting sits on a plain wooden door grounded in a believable threshold. Stage 1's door passed initial review; the wall fold read as peeling plaster, and the pocket-wall replacement is withdrawn. The new exploration is a dark-sky world with authored dream logic, not a forced bag-derived motif or generic navy background. No new still prompt has been approved. Any Higgsfield microfilm is a separate later test and remains unapproved; the door may eventually open into Scene 01 once the entrance still passes review.
 
-## Photographer and set-design hierarchy
+## Four-scene sequence
 
-- **Primary photographic/world-building reference:** Tim Walker — theatrical scale, constructed dream worlds, ambitious tableaux and narrative photography.
-- **Physical set-design reference:** Shona Heath — peculiar craftsmanship, tactile set construction and unexpected material relationships.
-- **Secondary visual references:** Carlijn Jacobs for contemporary surreal fashion-editorial wit; Viviane Sassen for colour, shadow and abstraction.
-- **Wardrobe direction:** wearable, understated fashion with selective Phoebe Philo-inspired restraint and Comme des Garçons-inspired silhouette disruption. Do not copy specific looks. The bag remains the hero.
+### 01 — Fruit Weather / KNOB Script Bag Small + KNOB Script Large
 
-## Five-scene sequence
+Fruit falls as an impossible weather event inside a theatrical city-room threshold. The scene must show **both** Script sizes distinctly. The Large provides the main shelter gesture; the Small is visibly carried/used to catch a piece of fruit. Do not include regular KNOB Mini, Script Long or Script Long Mini. Use official-site product references for the older Script Small and Script Large, verify the exact variant, and keep their silhouettes/hardware intact. Treat the actions as absurd editorial staging, never a waterproof-product claim.
 
-### 01 — Fruit rain / black KNOB Script Large
-In a city, fruit rains from the sky. People react naturally rather than performing broad comedy. The black non-Long KNOB Script bag first functions as an umbrella; a separate stop-motion beat shows it collecting fruit. Keep its silhouette, script detail and metal hardware visible. This establishes the campaign’s visual premise in the first few seconds.
+The entrance and Scene 01 share the same camera axis and light. The fruit-weather boundary at the door is the one visual impossibility; fruit cannot obscure either bag or the threshold.
 
-### 02 — Postman / olive KNOB Tote
-In an office overwhelmed by letters and envelopes, a postman gradually merges into a paper-covered wall. The olive KNOB Tote is full of correspondence but retains its shape and handles. It is the only hero bag in this scene. The tone is quiet, uncanny and matter-of-fact.
+### 02 — The Unfinished Post / Olive Canvas Tote + All-Leather Tote
 
-### 03 — Sunflower picnic / Script Bag Long + KNOB Script Long Mini
-Three friends picnic on a giant sunflower. The main woman reclines on the blanket, looking upward; two friends interact naturally. A wine bottle and a few glasses are supporting details. The black/ink-canvas Script Bag Long sits in the foreground with both long handles visible. The KNOB Script Long Mini is on the camera-facing shoulder of the second friend, in a verified non-black colourway. Use the older product imagery from PabePabe's official website, not the PB14 folder; do not substitute KNOB Script Bag Small. No third bag; product comparison is between the two Script silhouettes.
+The postman gradually merges into a wall of letters and envelopes. Both tote variants are essential: the Olive Canvas KNOB Tote is carried on-body; the all-leather KNOB Tote occupies a clearly lit sorting/foreground position. If fitting both bags into one frame makes either unclear, use two connected frames in the scene's carousel while keeping the same set and lighting. Show the canvas/leather difference honestly. Use official-site product references and confirm the exact leather-version asset before shoot.
 
-### 04 — On-Off / pure-black On-Off
-A person sits in a dark room holding the pure-black On-Off bag. They operate the switch, and the entire environment changes to an extraordinary twilight landscape with a breaching whale and a rainbow. Keep the camera, angle, crop, posture and subject position identical between before/after states. The bag and the actual switch stay legible. Use any music-video references only as broad mood cues; this must be an original PabePabe scene.
+### 03 — Script Garden / KNOB Script Bag Long + KNOB Script Long Mini
 
-### 05 — Floating KNOB collection / Mini, Small, Large
-A diverse group is already floating among clouds, each person holding one KNOB bag by its strap. Include verified Mini, Small and Large sizes and deliberate colourway variety. The pose and placement of every bag must be art-directed; no tangled straps, hidden silhouettes or crowding. This is the broad collection reveal and the visual bridge to ecommerce.
+Rework the giant-sunflower picnic so that the oversized petals are made from script pages and the script becomes a physical landscape. The Script Long is the foreground hero; the Long Mini is worn clearly by another person. If the image reads as a generic flower fantasy with two unrelated bags, reject the premise rather than adding more props.
 
-## Shared photographic rules
+Use the older Script Long's official-site reference. Source the new, unreleased **KNOB Script Long Mini** from `references/pb14-products/knob-script-baguette-mini/`; the folder's legacy internal name is not the public name. A black-white-linen Long Mini is the first contrast candidate against a black/ink-canvas Long, subject to confirmation that this is an intended sellable colourway. Never use the unsold croc-blue sample.
 
-- Treat the impossible events as real, photographed events.
-- Keep one camera language: perspective, tonal contrast, skin, materials, grain and highlight treatment remain related across all scenes.
-- Use physical-set logic and tactile surfaces rather than generic glossy CGI.
-- Let each scene own a colour accent while the photography and restrained wardrobe unify the campaign.
-- Avoid unrelated effects, random floating objects, excessive glow, neon/cyberpunk and overdone slow motion.
-- Keep actual bags and hardware source-faithful. Product-reference images are not campaign masters.
+### 04 — The KNOB Collection / KNOB Mini + KNOB bag SMALL + KNOB bag LARGE
 
-## Transitions
+The final collection tableau must feel like the same built world, not three people pasted onto generic clouds. Test a theatrical, physically built room whose floor continues into wall/ceiling planes, with models occupying the space as if gravity has quietly stopped. This gives the scene one readable impossibility and echoes the threshold idea. One person carries one correctly scaled bag; variants and size differences must be clear. The scene settles into genuine product images/links through compositional continuity, not a bag morph or fake UI cards.
 
-- Door → fruit rain: the open doorway reveals movement and colour; the first scene expands into the film frame. Maintain spatial continuity rather than cutting to an unrelated video player.
-- Fruit → post office: a foreground fruit or falling object gives way to an envelope or sheet of paper.
-- Post office → picnic: paper or an unfolded envelope becomes the blanket’s plane.
-- Picnic → On-Off: a controlled reflection or highlight leads to the switch detail.
-- On-Off → floating KNOB collection: the changed twilight sky expands into the cloud setting.
-- Floating collection → ecommerce: bags settle into purposeful positions, then resolve into actual product images and the product grid through compositional continuity, not object morphing.
+Use verified official catalogue sources for the regular KNOB Mini, Small and Large. Do not use the PB14 croc-blue sample.
 
-The proposed transitions are a starting edit map, not a requirement to force awkward visual tricks. The final film editor/art director may simplify a cut if it strengthens the rhythm.
+## Transition map
 
-## Required asset family
+- Entrance → Scene 01: the real door opens; fruit weather is already visible beyond the threshold. No unrelated cutaway.
+- Scene 01 → Scene 02: a piece of fruit rolls past the frame edge and resolves into an envelope seal/postal mark only if the edit reads naturally; do not force a literal morph.
+- Scene 02 → Scene 03: correspondence paper becomes the oversized script-page petals / picnic surface. Keep the effect physical and restrained.
+- Scene 03 → Scene 04: the paper landscape gives way to the final impossible room. The room's vertical planes become the collection's spatial arrangement.
+- Scene 04 → ecommerce: bags retain exact shape/material/hardware while models and set recede or settle; genuine product imagery resolves in their place.
 
-- Campaign master: 18–24 seconds; approved edit with verified product footage.
-- Website landscape master: 16:9, 1920×1080.
-- Phone-first film: 9:16, separately composed at 1080×1920.
-- Exact first frame matched to the opening threshold composition.
-- Exact last frame matched to the ecommerce handoff.
-- Poster/reduced-motion still plus a short standalone social edit.
-- For each scene: wide still, independent feed portrait, 9:16 framing, product-detail still and carousel sequence.
+The transition ideas are proposals, not a requirement to use morphing. Prefer matched camera, cuts, simple motion and genuine approved frames over one generated continuous transformation.
 
-All source stills and footage remain pending until approved. Do not use development plates, walkthrough footage or generated product substitutions as the campaign.
+## Delivery format
+
+Working duration: approximately 18–24 seconds, adjusted after edit. Produce a separate website landscape, Instagram-feed portrait and 9:16 vertical composition; add scene-detail/product stills and a carousel for each. Do not force one master crop into every format. No autoplay audio; provide reduced-motion/static route and Skip to shop.
+
+## Production gate
+
+This treatment is not authority to generate or buy assets. First review the two-frame entrance composition and source-accurate product/variant board. Then get a fresh visible tool/production cost quote and separate approval before any paid or AI campaign-image generation. No final frame, campaign film, merge or production deployment is approved.

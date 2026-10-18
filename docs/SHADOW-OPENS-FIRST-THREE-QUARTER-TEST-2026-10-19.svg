@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1030" viewBox="0 0 1680 1030">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00072D"/><stop offset="1" stop-color="#222E4C"/></linearGradient>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#141E42"/><stop offset="1" stop-color="#455065"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8B6E55"/><stop offset=".48" stop-color="#B69A7D"/><stop offset="1" stop-color="#84664E"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F5F5F0"/><stop offset=".4" stop-color="#7E8B99"/><stop offset=".72" stop-color="#EBECE8"/><stop offset="1" stop-color="#65717E"/></linearGradient>
+ <style>
+ .ey{font-family:Arial,sans-serif;font-size:15px;letter-spacing:2.5px;font-weight:700;fill:#CBD4E0}
+ .title{font-family:Arial,sans-serif;font-size:42px;font-weight:700;fill:#FAF5EA}
+ .h{font-family:Arial,sans-serif;font-size:23px;font-weight:700;fill:#FAF5EA}
+ .p{font-family:Arial,sans-serif;font-size:17px;fill:#DCE2E9}
+ .s{font-family:Arial,sans-serif;font-size:14px;fill:#C1CBD8}
+ .card{fill:#101936;stroke:#53617D;stroke-width:1.3}
+ </style>
+</defs>
+<rect width="1680" height="1030" fill="#080E23"/>
+<rect width="1680" height="190" fill="url(#bg)"/>
+<text x="54" y="48" class="ey">PABEPABE / SHADOW OPENS FIRST / BLOCKING TEST V2</text>
+<text x="54" y="102" class="title">Does the shadow actually read as a door?</text>
+<text x="56" y="145" class="p">Three-quarter camera, visible side return, ordinary closed leaf and one deliberately impossible shadow.</text>
+<text x="56" y="171" class="s">Manual schematic to test silhouette and sequence. Not production art, not a generated image, not approved for production.</text>
+
+<!-- card 1 -->
+<rect x="48" y="220" width="510" height="620" rx="8" class="card"/>
+<text x="72" y="258" class="ey">01 / ARRIVAL STILL</text>
+<rect x="72" y="280" width="462" height="340" fill="url(#sky)"/>
+<!-- horizon and ground -->
+<path d="M72 535 L534 535 L534 620 L72 620 Z" fill="#29334D"/>
+<path d="M72 535 H534" stroke="#98A2B5" stroke-width="1" opacity=".6"/>
+<!-- front wall, grounded -->
+<polygon points="130,322 398,322 398,539 130,539" fill="#29324D" stroke="#8993A6" stroke-width="1.2"/>
+<!-- left side return -->
+<polygon points="130,322 92,343 92,558 130,539" fill="#17203A" stroke="#75819A" stroke-width="1.2"/>
+<!-- right facade continuation -->
+<polygon points="398,322 463,348 463,564 398,539" fill="#333A51" stroke="#7B879A" stroke-width="1.2"/>
+<!-- closed door -->
+<rect x="210" y="346" width="144" height="193" fill="#4D4036"/>
+<rect x="217" y="353" width="130" height="179" fill="url(#wood)"/>
+<rect x="228" y="365" width="108" height="70" fill="none" stroke="#705841" stroke-width="2.5"/>
+<rect x="228" y="446" width="108" height="73" fill="none" stroke="#705841" stroke-width="2.5"/>
+<path d="M235 355 V531 M329 355 V531" stroke="#CEB79D" stroke-width="1" opacity=".35"/>
+<!-- fitting at right latch edge -->
+<circle cx="339" cy="447" r="8.5" fill="url(#silver)" stroke="#E5E6E3" stroke-width="1"/>
+<circle cx="339" cy="447" r="2.7" fill="#424D5D"/>
+<!-- shadow silhouette on side return, intentionally clear open-leaf parallelogram -->
+<polygon points="99,355 126,367 126,531 99,516" fill="#080D1E" opacity=".95" stroke="#6D7891" stroke-width="1.5"/>
+<polygon points="104,372 121,379 121,444 104,436" fill="none" stroke="#303951" stroke-width="1.8"/>
+<polygon points="104,449 121,456 121,510 104,501" fill="none" stroke="#303951" stroke-width="1.8"/>
+<!-- hinge relationship guide -->
+<path d="M210 346 L187 334 L128 334" fill="none" stroke="#DFD3BD" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="72" y="648" class="h">Closed leaf / open-leaf shadow.</text>
+<text x="72" y="680" class="p">The shadow must read as a door leaf, not a floor stain.</text>
+<text x="72" y="724" class="s">Left return and panel divisions are schematic. Actual cast-shadow</text>
+<text x="72" y="746" class="s">geometry needs to be designed and tested with practical light.</text>
+<text x="72" y="786" class="s">Gate: viewer reads it without labels in 1–2 seconds.</text>
+
+<!-- card 2 -->
+<rect x="585" y="220" width="510" height="620" rx="8" class="card"/>
+<text x="609" y="258" class="ey">02 / SCROLL APPROACH</text>
+<rect x="609" y="280" width="462" height="340" fill="url(#sky)"/>
+<path d="M609 535 L1071 535 L1071 620 L609 620 Z" fill="#29334D"/>
+<path d="M609 535 H1071" stroke="#98A2B5" stroke-width="1" opacity=".6"/>
+<polygon points="667,322 935,322 935,539 667,539" fill="#29324D" stroke="#8993A6" stroke-width="1.2"/>
+<polygon points="667,322 629,343 629,558 667,539" fill="#17203A" stroke="#75819A" stroke-width="1.2"/>
+<polygon points="935,322 1000,348 1000,564 935,539" fill="#333A51" stroke="#7B879A" stroke-width="1.2"/>
+<rect x="747" y="346" width="144" height="193" fill="#4D4036"/>
+<rect x="754" y="353" width="130" height="179" fill="url(#wood)"/>
+<rect x="765" y="365" width="108" height="70" fill="none" stroke="#705841" stroke-width="2.5"/>
+<rect x="765" y="446" width="108" height="73" fill="none" stroke="#705841" stroke-width="2.5"/>
+<circle cx="876" cy="447" r="8.5" fill="url(#silver)" stroke="#E5E6E3" stroke-width="1"/>
+<circle cx="876" cy="447" r="2.7" fill="#424D5D"/>
+<!-- shadow extends and moves first -->
+<polygon points="632,350 659,365 659,536 632,518" fill="#080D1E" opacity=".98" stroke="#9AA3B1" stroke-width="1.5"/>
+<polygon points="637,368 654,377 654,445 637,436" fill="none" stroke="#303951" stroke-width="1.8"/>
+<polygon points="637,453 654,462 654,512 637,503" fill="none" stroke="#303951" stroke-width="1.8"/>
+<path d="M688 578 C708 592 730 592 749 578" stroke="#E6D9C1" stroke-width="2" fill="none"/>
+<path d="M742 570 L750 578 L741 584" stroke="#E6D9C1" stroke-width="2" fill="none"/>
+<text x="609" y="648" class="h">The shadow moves first.</text>
+<text x="609" y="680" class="p">As the visitor scrolls, the shadow shifts while the real</text>
+<text x="609" y="703" class="p">door stays still. One impossible action, no camera cut.</text>
+<text x="609" y="746" class="s">It must feel deliberate and curious—not a jump scare, ghost</text>
+<text x="609" y="768" class="s">effect or generic transition effect.</text>
+<text x="609" y="802" class="s">Gate: movement makes the premise clearer, not less clear.</text>
+
+<!-- card 3 -->
+<rect x="1122" y="220" width="510" height="620" rx="8" class="card"/>
+<text x="1146" y="258" class="ey">03 / DOOR CATCHES UP</text>
+<rect x="1146" y="280" width="462" height="340" fill="url(#sky)"/>
+<path d="M1146 535 L1608 535 L1608 620 L1146 620 Z" fill="#29334D"/>
+<path d="M1146 535 H1608" stroke="#98A2B5" stroke-width="1" opacity=".6"/>
+<polygon points="1204,322 1472,322 1472,539 1204,539" fill="#29324D" stroke="#8993A6" stroke-width="1.2"/>
+<polygon points="1204,322 1166,343 1166,558 1204,539" fill="#17203A" stroke="#75819A" stroke-width="1.2"/>
+<polygon points="1472,322 1537,348 1537,564 1472,539" fill="#333A51" stroke="#7B879A" stroke-width="1.2"/>
+<!-- door beginning to open, hinged left -->
+<polygon points="1283,346 1350,364 1350,536 1283,539" fill="#4D4036" stroke="#C7AE90" stroke-width="1.2"/>
+<polygon points="1290,353 1343,368 1343,529 1290,532" fill="url(#wood)"/>
+<polygon points="1299,365 1334,375 1334,432 1299,424" fill="none" stroke="#705841" stroke-width="2"/>
+<polygon points="1299,440 1334,450 1334,514 1299,516" fill="none" stroke="#705841" stroke-width="2"/>
+<circle cx="1337" cy="449" r="7.5" fill="url(#silver)" stroke="#E5E6E3" stroke-width="1"/>
+<!-- warm inside and fruit-weather silhouettes -->
+<polygon points="1351,345 1590,345 1590,536 1351,536" fill="#9A714E" opacity=".85"/>
+<g fill="#CFA66B" stroke="#F0D5A5" stroke-width="1.1">
+<circle cx="1412" cy="383" r="8"/><circle cx="1482" cy="410" r="7"/><circle cx="1550" cy="375" r="8"/><circle cx="1451" cy="464" r="8"/><circle cx="1534" cy="488" r="7"/>
+</g>
+<text x="1146" y="648" class="h">The real door follows.</text>
+<text x="1146" y="680" class="p">The same hinge, facade, threshold and camera axis reveal</text>
+<text x="1146" y="703" class="p">Fruit Weather. Fruit marks are placeholders, not product art.</text>
+<text x="1146" y="746" class="s">The shadow leaves frame naturally. Use exact Script Bag Large</text>
+<text x="1146" y="768" class="s">and Small references only after creative approval.</text>
+<text x="1146" y="802" class="s">Gate: the crossing feels like one place, not a video cut.</text>
+
+<!-- score strip -->
+<rect x="48" y="865" width="1584" height="111" rx="8" fill="#121B37" stroke="#4F5D79"/>
+<text x="72" y="900" class="ey">CURRENT VERDICT</text>
+<text x="72" y="936" class="h">Not passed yet.</text>
+<line x1="394" y1="886" x2="394" y2="954" stroke="#52607A"/>
+<text x="420" y="907" class="p">Why this test is better:</text>
+<text x="420" y="936" class="s">Three-quarter geometry + side return should make the shadow's door-leaf shape clearer than the previous front-on polygon.</text>
+<line x1="1080" y1="886" x2="1080" y2="954" stroke="#52607A"/>
+<text x="1106" y="907" class="p">Kill rule:</text>
+<text x="1106" y="936" class="s">If it needs captions or still feels generic, stop; do not generate.</text>
+<text x="50" y="1008" class="s">Reference anchor: real KNOB fitting at plausible latch height; any hardware marker shown here is schematic and must not replace the official photo reference.</text>
+</svg>

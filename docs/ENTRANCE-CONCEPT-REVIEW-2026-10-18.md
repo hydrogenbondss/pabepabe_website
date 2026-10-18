@@ -1,12 +1,12 @@
-# PabePabe — Entrance Concept Review: Three Routes
+# PabePabe — Historical Entrance Concept Review (Superseded)
 
 **Date:** 18 October 2026  
-**Status:** Concept comparison for discussion only. None of these routes is approved art direction. No image has been generated for this review and no additional generation credits are authorised by it.  
+**Status:** Historical comparison only. Do not use the former manuscript-stage / page-fin wall, Route A-first recommendation, or the later Inside-Out Threshold experiment as current art direction. The current working authority is [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md); no entrance premise is selected. This archive records previously explored ideas only. No image has been generated for this review and no additional generation credits are authorised by it.  
 **Branch:** `restore/pabepabe-spatial-journey-2026-10-18`
 
 ## Decision in one sentence
 
-**Storyboard Route A first, keep Route B as the serious challenger, and do not advance Route C unless a sketch proves the mechanism can stay subordinate to the door and story.** This is a recommendation for the next design step, not permission to generate or to alter the live site.
+**Historical recommendation only:** the former Route A / B / C comparison below is superseded for wall design. Develop new product-specific hypotheses using [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md). Current scene allocation and product placement remain in [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md).
 
 The door remains a functional threshold, centred in the opening composition, with the real silver KNOB fitting at believable handle height on the right-hand latch edge. `#00072D` remains a brand anchor, not an automatic flat background. The real products must stay source-faithful.
 
@@ -20,23 +20,23 @@ These are public creative principles we are translating—not a claim that Walke
 
 ## Route A — Weather at the Threshold
 
-![Route A composition schematic](./ENTRANCE-ROUTE-A-WEATHER-AT-THRESHOLD.svg)
+![Revised Route A two-frame blocking study](./ENTRANCE-ROUTE-A-STORYBOARD.svg)
 
-**One-sentence story:** An ordinary door opens onto a room where fruit falls like weather; the Script Large is the improvised umbrella, and the weather stops precisely at the threshold.
+**One-sentence story:** A centered functional door opens onto a room where fruit falls like weather; the Script Large provides the primary shelter gesture, the Script Small catches the first fruit, and the weather stops precisely at the threshold.
 
-**First frame:** Full upright door near centre, almost frontal. The outside is quiet and dry. A narrow slice of fruit weather appears through the open door; enough of the bag and model should be visible to read the action, but the door still dominates the entry. The silver KNOB fitting is real and correctly located, not a magical new piece of hardware.
+**First frame:** A full upright door sits at the centre of the browser frame, almost frontal. The surrounding set is a deliberately constructed manuscript-stage: oversized page-like scenic fins with visible edges, ink marks and physical shadows create depth around the doorway. The set must not resemble a generic wall or the rejected Folded Stage. Outside the threshold is still and dry; through the partly open door, show a narrow slice of fruit weather and a glimpse of the Script Large. The real silver KNOB fitting sits at normal handle height on the right latch edge.
 
-**Opening / transition:** Scrolling opens the same door into the fully staged first scene. The fruit weather occupies the interior only. The next campaign beat can then proceed without a cut to an unrelated fantasy set.
+**Opening / transition:** Scrolling opens the same door into the fully staged first scene. Keep the same camera axis and light. Fruit weather occupies the interior only; the two Script sizes become distinct in the open reveal, not a row of catalogue props. This is the threshold into Scene 01, not a cut to an unrelated fantasy set.
 
 **One impossibility:** Weather has a sharp, physical boundary at the door plane.
 
-**What a set builder would make:** One practical doorway/proscenium; a shallow but convincing room beyond; layered fruit at foreground, middle and back depth; controlled suspended/falling fruit; a clear dry/wet or still/moving boundary; matched light between outside and inside. The door must remain plain enough not to become another concept.
+**What a set builder would make:** One practical doorway/proscenium; sculptural page-like flats arranged asymmetrically with real material thickness and visible shadows; a shallow room beyond; fruit layered at foreground, middle and back depth; controlled suspended/falling fruit; and a clear boundary between the dry side and the weather inside. The manuscript-stage is a construction proposal to test, not a locked palette or permission to generate.
 
-**Founder lens:** The product performs an understandable job, and the bag is necessary to the action. This comes closest to the brand's object-led premise.
+**Founder lens:** Both Script sizes have distinct jobs in one event; the products remain intact and necessary to the action. This better serves the current two-size product requirement.
 
 **Walker-informed lens:** The scene can feel monumental if the weather is composed at an unusual scale and photographed as a real event. The physical boundary creates a strong visual contradiction.
 
-**Main risk:** Fruit rain is a familiar surreal trope. If the frame only reads as “fruit falling behind a door,” it is not distinctive enough. The product silhouette and threshold boundary must deliver the idea at thumbnail size.
+**Main risk:** Fruit rain is a familiar surreal trope. If the frame only reads as “fruit falling behind a door,” it is not distinctive enough. Both bag silhouettes and the threshold boundary must deliver the idea at thumbnail size.
 
 **Verdict:** **Best route to storyboard first** because the entrance and campaign become one continuous story. Its originality is conditional: the composition must make the impossible boundary the image's central event, not rely on fruit alone.
 

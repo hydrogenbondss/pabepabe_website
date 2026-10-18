@@ -1,18 +1,18 @@
 # PabePabe Creative Direction — The Impossible Threshold + Campaign
 
 **Date:** 18 October 2026  
-**Status:** Existing working direction retained for reference. Following the rejected first entrance still, the overall story concept and scene sequence are pending an object-led creative review. No final entrance artwork, campaign stills or campaign footage are approved. See [OBJECT-LED-CREATIVE-RESET-2026-10-18.md](./OBJECT-LED-CREATIVE-RESET-2026-10-18.md) before generating or treating these scenes as creatively locked.  
+**Status:** Supporting historical working brief; use [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) as current visual authority and [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) for current four-scene product assignments. No entrance premise, final artwork, campaign stills or campaign footage are approved. Earlier route rankings in this brief are historical.  
 **Supersedes:** the 11–17 October hard-cut-only entrance and the subsequent Script Long Mini flight-guide journey. The creator explicitly removed the flying Mini as a guide and chose a direct door-to-campaign transition.
 **Entrance set-design treatment:** [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) preserves the door/knob and multi-format constraints; its “Folded Stage” premise is unapproved and must not be reused by default.
-**Entrance storyboard:** [ENTRANCE-STORYBOARD-2026-10-18.md](./ENTRANCE-STORYBOARD-2026-10-18.md) specifies the first four frames, responsive compositions and corrected normal handle-height estimate.
+**Historical entrance storyboard:** [ENTRANCE-STORYBOARD-2026-10-18.md](./ENTRANCE-STORYBOARD-2026-10-18.md) records door/motion constraints only; its Folded Stage wall and route are not approved art direction.
 
 ## The whole experience
 
-The current five scenes below remain working assignments, not five finally approved concepts. The creative reset must first connect the scenes through PabePabe's object/function logic. The fruit-rain and On-Off scenes currently have the clearest object-to-action relationship; the letter-wall, sunflower and floating-cloud ideas need critical review as documented in [OBJECT-LED-CREATIVE-RESET-2026-10-18.md](./OBJECT-LED-CREATIVE-RESET-2026-10-18.md).
+The earlier five-scene allocation and its On-Off campaign beat are historical and have been superseded by [the current four-scene evergreen KNOB review](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md); use that document for all product assignments. The creative reset must connect every current scene through PabePabe's object/function logic. The letter-office, script-page garden and final collection tableau should be challenged against the acceptance gate rather than retained for visual prettiness alone.
 
-**SURREAL ENTRANCE DOOR → SCROLL THROUGH THE THRESHOLD → FIVE-SCENE STOP-MOTION-INSPIRED FASHION CAMPAIGN → SEAMLESS ECOMMERCE**
+**SURREAL ENTRANCE DOOR → SCROLL THROUGH THE THRESHOLD → FOUR-SCENE STOP-MOTION-INSPIRED FASHION CAMPAIGN → SEAMLESS ECOMMERCE**
 
-The door is the entrance, not the product-tour guide. It opens directly into the fruit-rain campaign scene. There is no flying Script Long Mini interstitial and no unrelated hard cut from a door macro straight to a shop. The five campaign scenes have the product-family assignments below. The last scene becomes the product collection and the visitor can continue shopping without an awkward reset into a different-looking site.
+The door is the entrance, not the product-tour guide. It opens directly into the fruit-rain campaign scene. There is no flying Script Long Mini interstitial and no unrelated hard cut from a door macro straight to a shop. The four campaign scenes use evergreen KNOB product families only; the current assignments are defined in [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md). The last scene becomes the product collection and the visitor can continue shopping without an awkward reset into a different-looking site.
 
 ## 1. Non-negotiable entrance composition
 
@@ -58,7 +58,7 @@ The environment should feel handmade, material and physical: painted forms, visi
 
 ### Colour and materials
 
-Use `#00072D` as the creator-confirmed Brand Ink anchor; do not make it an automatic full-frame background. The older `#0E1B3D` interface token and generic Warm Cream pairing are not approved campaign palette. Draw companion hues from official product colours/materials—olive canvas, raw canvas/paper, coffee/nubuck leather, Smog Blue and actual silver hardware—and let each scene introduce only the accent belonging to its real subject. Compare the three source-led routes in [ENTRANCE-PALETTE-REVIEW-2026-10-18.md](./ENTRANCE-PALETTE-REVIEW-2026-10-18.md). The full palette remains open until it has been tested against the five-scene journey.
+Use `#00072D` as the creator-confirmed Brand Ink anchor; do not make it an automatic full-frame background. The older `#0E1B3D` interface token and generic Warm Cream pairing are not approved campaign palette. Draw companion hues from official product colours/materials—olive canvas, raw canvas/paper, coffee/nubuck leather, Smog Blue and actual silver hardware—and let each scene introduce only the accent belonging to its real subject. Compare the three source-led routes in [ENTRANCE-PALETTE-REVIEW-2026-10-18.md](./ENTRANCE-PALETTE-REVIEW-2026-10-18.md). The full palette remains open until it has been tested against the four-scene journey.
 
 ## 3. Photographic language and wardrobe
 
@@ -70,19 +70,18 @@ Wardrobe references: Phoebe Philo’s wearable restraint and considered proporti
 
 The clothes should support the bag and the situation. Avoid matching outfits, excessive prints, visible logos, costume-like surrealism or styling so extreme that the bag becomes secondary. Models should have distinct character, believable hands and posture, and natural or deadpan reactions.
 
-## 4. Five-scene campaign order and product assignments
+## 4. Current four-scene evergreen KNOB campaign
 
-**Product/source note:** The correct name is **KNOB Script Long Mini**. Use the older product's imagery from PabePabe's official website. PB14 folders are reference photos for the new collection only; do not use the similarly named PB14 folder or translate its Chinese folder label into this product's English name. Do not substitute KNOB Script Bag Small.
+**Authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) supersedes earlier five-scene assignments in this document and in downstream notes. On-Off is excluded from this campaign; it remains a normal catalogue product.
 
-The order is deliberately **hook → uncanny → intimacy → transformation → collection reveal**. Keep the following product families distinct. Confirm exact catalogue variant/colour naming from product source files before shooting; never invent details.
-
-| Scene | Surreal event | Hero products | Art direction and placement |
+| Scene | Surreal event | Products | Required placement |
 |---|---|---|---|
-| 01 — Fruit rain | In a city, different fruits fall from the sky. People react naturally and understatedly. The bag first shelters its holder like an umbrella; a subsequent stop-motion beat shows it collecting fruit. | **Black KNOB Script Large** — the non-Long Script KNOB family. Do not substitute Script Bag Long. | One hero bag, clear silhouette, script detail and silver hardware. Do not try to show umbrella and bucket functions in one cluttered frame. Keep the street credible enough that the event is uncanny. |
-| 02 — The postman | A postman gradually melts or merges into an office wall filled with letters and envelopes. The effect is uncanny, quiet and photographed matter-of-factly. | **Olive KNOB Tote** | The tote is the only hero bag. It is full of correspondence but retains its shape, handles and construction. Place it in the foreground or on-body where it reads clearly. Do not add a black leather bag just to use another product. |
-| 03 — Sunflower picnic | Three friends picnic on an impossibly giant sunflower. The main woman reclines on the blanket looking up; the others interact naturally. A wine bottle and a few glasses are supporting details. | **KNOB Script Bag Long, black/ink canvas** and **KNOB Script Long Mini in a non-black colourway** | The Long is the foreground hero on the blanket, turned to reveal its silhouette and two long handles. The Long Mini is worn on the second friend’s camera-facing shoulder, unobstructed by hair or arms. Keep only these two bags in this scene. Do not reintroduce the white mini croc as a third focal product. Use the exact older KNOB Script Long Mini photo from PabePabe's official-site imagery. The exact image and non-black colourway still need to be visually selected; do not use PB14 assets or substitute KNOB Script Bag Small. |
-| 04 — On-Off | A person operates the switch on the black On-Off bag in a dark room. The environment transforms into a fantastical twilight world with a breaching whale and rainbow. | **Pure-black On-Off bag** | Camera angle, framing, sitter’s pose and position remain unchanged before and after the switch; the environment changes. The bag and switch stay visible and recognisable. The atmosphere may take a broad tonal cue from vivid midnight-pop imagery, but the scene must be original and not copy a specific music video. |
-| 05 — Floating KNOB collection | A group of people are already above the clouds, each holding one KNOB bag by its strap and floating as though gravity has quietly stopped working. | **KNOB Mini, KNOB Small and KNOB Large**, in verified colourways and sizes | Build a final wide tableau with varied people, ages, ethnicities and silhouettes. Each person carries one bag. Make size and colour differences legible. Keep straps structurally credible; avoid a chaotic crowd that turns the products into tiny accessories. This scene is the collection reveal and ecommerce bridge. |
+| 01 — Fruit Weather | Fruit falls as impossible weather; the threshold keeps it inside the room. | **KNOB Script Bag Small + KNOB Script Large** | Large is the primary shelter gesture; Small is visibly carried/used to catch the first fruit. No Mini, Long or Long Mini. Use official-site product sources. |
+| 02 — The Unfinished Post | Postman / letter office; correspondence fills the environment and the postman begins merging into the wall. | **Olive Canvas KNOB Tote + all-leather KNOB Tote** | Both versions must be visible in the scene asset family and clearly differentiated by material. Official-site references; verify the exact leather variant. |
+| 03 — Script Garden | Giant sunflower picnic reauthored so the petals are oversized script pages and the script becomes a physical place. | **KNOB Script Bag Long + KNOB Script Long Mini** | Long foreground; Long Mini worn clearly by a second person. Long Mini is new/unreleased and sourced from PB14, under public name KNOB Script Long Mini. Do not use the croc-blue sample. |
+| 04 — The KNOB Collection | The final collection reveal takes place in a constructed room where floor/wall planes behave as if gravity has quietly stopped. | **KNOB Mini + KNOB bag SMALL + KNOB bag LARGE** | One true-to-source bag per model; sizes and verified colourways readable. The tableau must resolve into genuine ecommerce images. |
+
+The product assignment is current; the scene premises, exact colourways and campaign photographs remain subject to visual review. See the current review document for exact source and rejection rules.
 
 ## 5. Stop-motion and transition direction
 
@@ -90,8 +89,7 @@ Use a hybrid, not stop-motion everywhere for its own sake.
 
 - **Entrance:** controlled scroll-based camera movement and door opening. The set may respond in depth, but the camera path must feel physical and intentional.
 - **Campaign:** photographic stop-motion cadence, discrete changes in pose or object position, and carefully planned match cuts. Smooth motion is allowed where it improves legibility. Do not ask a single AI generation to invent the entire multi-scene film.
-- **Between scenes:** carry one visual element across a cut—fruit to envelope, paper to picnic cloth, a glass reflection to the On-Off switch, twilight sky to cloudscape. These are proposals to test, not requirements to force if a better edit appears.
-- **On-Off:** fixed-camera environment replacement is the signature transformation. The subject does not shift between states.
+- **Between scenes:** carry one visual element across a cut—fruit to envelope, paper to picnic cloth, paper to the picnic landscape, the final room's spatial plane into the ecommerce layout. These are proposals to test, not requirements to force if a better edit appears.
 - **Campaign exit:** the final floating-bag composition settles into deliberate positions that can resolve into real product images. Use compositional continuity, not a product morph that changes bag shape or hardware.
 
 Target campaign length: approximately 18–24 seconds, adjusted after the edit. Keep it skippable; the experience must never force a visitor to watch the whole film before shopping.

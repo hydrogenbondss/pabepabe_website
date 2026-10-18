@@ -1,6 +1,6 @@
-# PabePabe Campaign Shoot Manifest — Five-Scene Editorial
+# PabePabe Campaign Shoot Manifest — Evergreen KNOB Editorial
 
-**Creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md)  
+**Creative authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md)  
 **Film treatment:** [FILM-TREATMENT.md](./FILM-TREATMENT.md)  
 **Status:** Planned; no campaign masters, scene stills or final film exist or are approved.
 
@@ -14,17 +14,16 @@ The environment is physically tangible but violates reality. People act with nat
 
 Phoebe Philo-inspired restraint provides the wearable foundation; selected Comme des Garçons-inspired proportions and asymmetry add disruption. Treat this as an influence on silhouettes, not imitation of specific garments. Keep prints, logos and ornament restrained so the product remains the focal point. Each scene should have distinct styling that still belongs to the same editorial.
 
-## Five-scene cast and product assignments
+## Four-scene evergreen KNOB product assignments
 
-| Order | Scene | Hero product assignment | Product-placement rule | Social/editorial role |
+On-Off is excluded from this campaign; this does not de-list it from the ordinary ecommerce catalogue. Exact variant colourways remain open until source and launch status are confirmed.
+
+| Order | Scene | Required products | Placement / direction | Source-of-truth |
 |---|---|---|---|---|
-| 01 | Fruit rain in the city | Black **KNOB Script Large** (non-Long Script KNOB) | One hero bag; umbrella action and fruit-catching action are separate beats; show the front, script detail and silver hardware. | Immediate campaign hook; readable even at feed-thumbnail size. |
-| 02 | Postman merging into letter-covered office | Olive **KNOB Tote** | Single hero bag, full of correspondence but retaining silhouette and visible handles. No additional black leather bag. | Quiet uncanny portrait plus tote/detail frame. |
-| 03 | Picnic on a giant sunflower | **KNOB Script Bag Long**, black/ink canvas, and **KNOB Script Long Mini**, non-black colourway sourced from older official-site imagery | Long on blanket in foreground; Long Mini on the second friend’s camera-facing shoulder. Only these two bags in scene. | Lifestyle editorial; two-silhouette product comparison. |
-| 04 | Fixed-frame On-Off world change | Pure-black **On-Off** | Same subject/camera/pose before and after switch; only environment changes. Keep switch and bag visible. | Hero transformation short; before/after carousel pair. |
-| 05 | Floating cloud tableau | **KNOB Mini, Small and Large**, verified colourways | One bag per person; deliberate scale and colour distribution; distinguish sizes and keep straps plausible. | Collection reveal; individual bag portraits; ecommerce bridge. |
-
-The catalogue name and exact variant for the non-Long black Script KNOB and each selected colourway must be verified from canonical product data before capture. Do not silently rename products or show a non-shoppable/unreleased product as currently purchasable.
+| 01 | Fruit Weather | **KNOB Script Bag Small + KNOB Script Large** | Large provides the main shelter gesture; Small is visibly carried/used to catch a piece of fruit. Do not include Minis or Longs. The two bags need separate product-forward frames as well as the hero. | Official-site product imagery for the listed Script Small and Script Large; confirm exact variant. |
+| 02 | The Unfinished Post | **Olive Canvas KNOB Tote + all-leather KNOB Tote** | Olive canvas on-body; leather version in a separately lit sorting/foreground position. Show material difference and complete silhouettes. | Official KNOB Tote product page / source images; exact leather image to be visually verified. |
+| 03 | Script Garden | **KNOB Script Bag Long + KNOB Script Long Mini** | Script Long is the foreground hero; Script Long Mini is worn clearly by another person. The sunflower/picnic conceit must be re-authored so oversized script pages form the petals; reject if it reads as random fantasy scenery. | Script Long: official-site source. Script Long Mini: PB14 folder `references/pb14-products/knob-script-baguette-mini/` because this is an unreleased new product. Public name remains **KNOB Script Long Mini**. Never use the croc-blue sample. |
+| 04 | The KNOB Collection | **KNOB Mini + KNOB bag SMALL + KNOB bag LARGE** | One accurate product per model; clear true-scale sizes/colourways. The final scene must offer a spatial and tonal bridge to real product imagery. | Official-site catalogue references and verified variants; do not use the PB14 croc-blue sample. |
 
 ## Required outputs per scene
 
@@ -53,7 +52,7 @@ For each scene:
 - Let each scene have a distinct colour accent; retain the brand’s documented palette and product colours as anchors.
 - Do not put typography directly into the photography. Social copy and typographic treatments, if used, are added as separate design layers.
 - Feed masters should be composed for portrait; Reel/Story masters should be composed for 9:16. Do not crop one wide image into every deliverable.
-- The final floating-bag image should be composed against the actual first state of the ecommerce collection page.
+- The final collection image should be composed against the actual first state of the ecommerce collection page.
 
 ## Product and source restrictions
 

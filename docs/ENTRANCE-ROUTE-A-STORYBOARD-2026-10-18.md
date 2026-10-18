@@ -1,17 +1,17 @@
-# PabePabe — Route A Storyboard: Weather at the Threshold
+# PabePabe — Fruit Weather Storyboard: Threshold Blocking Study
 
 **Date:** 18 October 2026  
-**Status:** Storyboard proposal only. The route is recommended for critique, not creatively locked. This document and its SVG are hand-authored schematic material, not generated campaign artwork. No image-generation submission or credit is authorised.
+**Status:** Story and product-role blocking only. The SVG is not approved door/wall art, a motion prototype or an accurate product drawing. Its page-like fins / manuscript-stage are superseded. No entrance premise is selected; use [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) to develop one from the real KNOB/object relationship. The fruit-weather event remains the Scene 01 story test. No image-generation submission or paid credits are authorised.
 
 ## Creative decision
 
-Take Route A forward for a two-frame composition test because it best unites the door, the first campaign event and the real bag's role. Keep Route B — The Working Archive — as the side-by-side challenger. Do not advance the previous Machine Behind the Knob concept unless a later sketch proves it is stronger.
+Keep this storyboard only as a rough test of the fruit-weather event and the two products' distinct roles. Do not use its manuscript-stage/page-fin environment or the withdrawn Inside-Out Threshold as current art direction. First select a PabePabe-specific surreal premise using the visual-grammar tests; only then apply the selected set to these two story frames.
 
-The thesis is not “a bag turns into an umbrella.” The real **KNOB Script Large stays an intact, source-faithful bag**. The person simply holds it overhead as makeshift shelter in an impossible fruit storm. The bag is not redesigned, reshaped or presented as a waterproof product claim.
+The real **KNOB Script Large stays an intact, source-faithful bag**. One subject holds it overhead as an absurd shelter gesture in the impossible fruit weather; a second subject visibly carries/uses the **KNOB Script Bag Small** to catch the first falling fruit. This is staging, not a waterproof product claim. Neither product is redesigned, reshaped or replaced.
 
 ## The storyboard
 
-![Two-frame storyboard and Route B challenger thumbnail](./ENTRANCE-ROUTE-A-STORYBOARD.svg)
+![Revised two-frame storyboard and Route B challenger schematic](./ENTRANCE-ROUTE-A-STORYBOARD.svg)
 
 ### Frame 01 — The first glimpse
 
@@ -29,13 +29,13 @@ The opening frame must work as a still at thumbnail size. It cannot depend on th
 - The door opens farther on the same camera axis. Preserve the physical door, hinge relationship, latch edge and handle placement between the frames.
 - The room beyond reveals a fuller, carefully staged fruit storm. The model remains composed and uses the intact Script Large as makeshift shelter.
 - Keep enough foreground outside the doorway to show the boundary between quiet outside and fruit weather inside. The boundary must be visible but not drawn as a graphic effect.
-- The real bag silhouette, proportions, handle arrangement and material must be checked against the official [KNOB Script Bag LARGE product page](https://pabepabeofficial.com/products/knob-script-large) before detailed blocking or final production. That source describes an expandable ox-leather/canvas bag; preserve the real design rather than redrawing it to resemble an umbrella.
+- The Large must be checked against the official [KNOB Script Large product page](https://pabepabeofficial.com/products/knob-script-large); the Small must be checked against the official [KNOB Script Bag Small product page](https://pabepabeofficial.com/products/knob-script-bag-small). The current SVG uses plain schematic placeholders and does not represent either bag's actual silhouette, dimensions or material. That source describes an expandable ox-leather/canvas bag; preserve the real design rather than redrawing it to resemble an umbrella.
 - Fruit density must not hide the bag, face or hand position. Avoid making the product look like an actual umbrella or changing its physical form.
 - The door and the first campaign scene share light direction and spatial axis. Frame 02 should be usable as the first campaign frame, or lead to it through one controlled step—not a hard cut to a new world.
 
 ## Physical set proposal
 
-Build the door and frame as a real scenic unit, with one shallow room beyond. Stage the fruit at three depths, using controlled drops or carefully suspended fruit for the still. Keep the outside floor plane calm and the room's internal floor/light subtly different so the weather's boundary can be read.
+The entrance wall/set is intentionally unresolved. Whatever premise is eventually selected must work in a closed-door still before the fruit appears. Keep the room shallow enough to show depth, and stage fruit at foreground, middle and back depths inside only. The exterior stays quiet and dry. The fruit/weather boundary remains one narrative beat, not a substitute for a distinctive entrance concept.
 
 The illusion should come from the event's spatial containment and photographed fruit depth, not from warping the architecture. If it requires visible VFX, a busy particle layer, a glowing threshold or impossible product geometry to explain itself, simplify or reject it.
 
@@ -79,7 +79,7 @@ These are our review lenses, based on publicly documented approaches; no creativ
 
 ## Source / production gate
 
-Before detailed production, find the exact official product image for KNOB Script Large and verify the silver hardware source. Keep a source-of-truth product image separate from set / editorial references. Source the real set material and create desktop plus portrait compositions independently. No campaign image should be generated until this storyboard has been reviewed, a fresh cost quote is visible, and explicit generation approval has been given.
+Before detailed production, find exact official product images for both Script Small and Script Large and verify the silver hardware source. Keep source-of-truth product images separate from set/editorial references. Source the real set material and create desktop plus portrait compositions independently. No campaign image should be generated until this storyboard has been reviewed, a fresh cost quote is visible, and explicit generation approval has been given.
 
 ### Sources for the creative method
 

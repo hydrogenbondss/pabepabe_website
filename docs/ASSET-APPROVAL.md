@@ -1,30 +1,30 @@
-# Asset Approval — Entrance + Five-Scene Campaign
+# Asset Approval — Evergreen KNOB Entrance + Four-Scene Campaign
 
-**Current creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md).  
-**Status:** no final entrance artwork, scene stills or campaign footage are approved. Existing assets may support reference and technical blocking only.
+**Current visual authority:** [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) and [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md). **Current product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md).  
+**Status:** no final entrance artwork, scene stills or campaign footage are approved. This replaces the older five-scene / On-Off campaign allocation. On-Off remains a catalogue product but is excluded from this campaign.
 
 ## Current narrative assets
 
-| Asset | Current source/status | Approval gate |
+| Asset | Current source / status | Approval gate |
 |---|---|---|
-| Entrance door + surreal set | Existing door/world prototypes are not art-directed to the current Tim Walker / Shona Heath–inspired physical-set brief. | Approve centred door, unmistakably surreal set, material/light, desktop and portrait compositions. |
-| Actual silver KNOB door knob | Existing 98×98 crop remains provisional. | Confirm exact production model/finish from a high-resolution real-bag source; physical position is normal handle height on the door’s right latch side. |
-| Scene 01 — KNOB Script Large, black | Catalogue naming/variant to verify; campaign still unshot. | Source-faithful full-resolution product master; separate umbrella and fruit-catching beats; bag remains visible. |
-| Scene 02 — olive KNOB Tote | PB14/product images are object references only. | Full-resolution source and composition showing mail without obscuring bag shape or handles. |
-| Scene 03 — Script Bag Long + KNOB Script Long Mini | Use older KNOB Script Long Mini imagery from PabePabe's official website, not the PB14 folder. Exact source image and non-black colourway must be visually verified; do not substitute Script Bag Small. | Two source-faithful bags; only two products in scene; preserve handle/silhouette details. |
-| Scene 04 — pure-black On-Off | Existing product masters are low-resolution and not campaign footage. | Sharp source images of real switch and bag, plus matched fixed-camera before/after frames. |
-| Scene 05 — KNOB Mini/Small/Large | Exact colourways and variants to be selected from canonical catalogue. | Size and colour remain distinguishable; all bags source-accurate; final composition bridges to ecommerce. |
-| Campaign film | Real 18–24 second film not available as an approved asset. | Genuine approved campaign edit plus exact first/last frames, poster and responsive master. |
-| Social asset family | No approved multi-format scene package. | Per-scene feed portrait, 9:16 motion, supporting stills and carousel; entrance gets hero/detail/opening/threshold frames. |
+| Entrance door + surreal set | **No concept selected.** Text-led hypotheses in `ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md`; existing SVG is blocking only, with placeholder door/product silhouettes. | Test the shadow-state contradiction first and Script-capacity premise second. The still must immediately connect the impossible event to PabePabe object logic; set form/material remains open. Center the door; verify light/axis continuity. |
+| Actual silver KNOB door fitting | Existing small crop is provisional. | Verify exact production model and finish from a sharp real-bag source. Fit at normal human handle height on the door's right latch edge, toward the middle-right of the physical door. |
+| Scene 01 — KNOB Script Bag Small + KNOB Script Large | Older, listed product family. Campaign still unshot. | Both size silhouettes must be obvious in the scene asset family; official-site source images only. Large takes the shelter gesture; Small catches a piece of fruit. No Mini, Long or Long Mini. |
+| Scene 02 — Olive Canvas KNOB Tote + all-leather KNOB Tote | The official product page documents canvas and ox-leather constructions; exact leather image must be confirmed visually. | Both versions are required. Preserve handles, construction and material difference. Do not substitute a second canvas tote for the leather variant. |
+| Scene 03 — KNOB Script Bag Long + KNOB Script Long Mini | Script Long is on the official site. Script Long Mini is a new/unreleased PB14 item, not yet on the site. | Use official-site source for Script Long and actual PB14 reference for Long Mini. Public name must be **KNOB Script Long Mini** even though the internal PB14 folder contains the legacy label `knob-script-baguette-mini`. Do not substitute Script Small. Exclude croc-blue sample. |
+| Scene 04 — KNOB Mini + KNOB bag SMALL + KNOB bag LARGE | Regular KNOB family, separate from Script-family bags. | Select confirmed variants; one true-to-source bag per model; size and colour distinctions are readable. Never use the unsold PB14 croc-blue sample. |
+| Campaign film | No approved four-scene edit exists. | Genuine approved footage/frames, correct variant identities and exact first/last frames. Do not label prototype plates or walkthroughs as campaign footage. |
+| Social image family | No approved multi-format package. | Separate landscape, portrait feed and 9:16 compositions, plus supporting stills and a narrative carousel for the entrance and each of the four scenes. |
 
-## File discipline
+## Source discipline
 
-- Preserve reference product images unchanged; any crop/resize for blocking must be labelled as a derivative and not promoted to a final master.
-- Keep development plates and website walkthrough videos separate from the real campaign.
-- Do not use generated imagery to invent product, hardware, materials, colourways or campaign facts.
-- Maintain source path, dimensions, source owner, exact product/variant, rights/consent, target use and approval state in the asset manifest.
-- Production assets require explicit human review. CI passing does not approve images.
+- Use official-site product sources for older/live items and PB14 files for the new, unreleased KNOB Script Long Mini.
+- PB14 files are product references, not campaign photography. Current 800 px exports may guide blocking only; obtain the original full-resolution masters before final output.
+- Preserve product references unchanged. Crop/resize only as clearly marked derivatives; never redraw, recolour, warp or regenerate a product/hardware detail.
+- The PB14 croc-blue item is a sample and is not to be sold or shown in the campaign.
+- Record source path/URL, exact canonical product name, variant/colour, dimensions, source owner, usage permission and approval state for every asset.
+- Catalog snapshot data is not live stock confirmation; check current variant/launch status before publishing any CTA.
 
 ## Release gate
 
-The entrance set/door, source-accurate knob, five campaign scene masters, responsive social/site compositions and real campaign film must be reviewed in context. All required source masters and model/usage permissions must be verified. No asset promotion, merge or production deployment is authorized by this checklist.
+Review the entrance and every scene in desktop, portrait and mobile context. Confirm real product masters, hardware identity, variant truth, model/usage permissions and the actual ecommerce destination. No asset promotion, merge or production deployment is authorized by this file. Passing CI does not approve photography.

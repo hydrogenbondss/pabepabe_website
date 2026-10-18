@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="t d">
+<title id="t">PabePabe entrance study 02 — An Umbrella Catches a Cloud</title><desc id="d">Hand-authored composition blocking, not final art: a tall, centered wooden door embedded in a continuing facade, an upside-down umbrella visibly holding a cloud, a layered but welcoming dusk sky.</desc>
+<defs>
+ <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f5f0e7"/><stop offset="1" stop-color="#e8dfd3"/></linearGradient>
+ <linearGradient id="sky" x1="0" y1="0" x2=".16" y2="1"><stop stop-color="#10152e"/><stop offset=".31" stop-color="#2b385e"/><stop offset=".62" stop-color="#636787"/><stop offset=".83" stop-color="#a29aad"/><stop offset="1" stop-color="#e6b9a2"/></linearGradient>
+ <radialGradient id="glow" cx=".22" cy=".78" r=".60"><stop stop-color="#f5c8a8" stop-opacity=".55"/><stop offset=".5" stop-color="#dda5a6" stop-opacity=".19"/><stop offset="1" stop-color="#dda5a6" stop-opacity="0"/></radialGradient>
+ <linearGradient id="wall" x1="0" x2="1"><stop stop-color="#cdbdab"/><stop offset=".58" stop-color="#e2d4c3"/><stop offset="1" stop-color="#c4b3a0"/></linearGradient>
+ <linearGradient id="return" x1="0" x2="1"><stop stop-color="#8f8175"/><stop offset="1" stop-color="#b9a794"/></linearGradient>
+ <linearGradient id="wood" x1="0" x2="1"><stop stop-color="#583d32"/><stop offset=".2" stop-color="#895f47"/><stop offset=".5" stop-color="#a87854"/><stop offset=".78" stop-color="#7b513c"/><stop offset="1" stop-color="#50362e"/></linearGradient>
+ <linearGradient id="canopy" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#dba08e"/><stop offset=".5" stop-color="#b96c6d"/><stop offset="1" stop-color="#874b59"/></linearGradient>
+ <linearGradient id="cloud" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff4dc"/><stop offset=".55" stop-color="#e4dce0"/><stop offset="1" stop-color="#b9bfd4"/></linearGradient>
+ <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d6c7b7"/><stop offset="1" stop-color="#b9aa9a"/></linearGradient>
+ <filter id="shadow" x="-.25" y="-.4" width="1.5" height="1.8"><feGaussianBlur stdDeviation="12"/></filter>
+ <clipPath id="scene"><rect x="80" y="120" width="1440" height="810"/></clipPath>
+</defs>
+<rect width="1600" height="1120" fill="url(#paper)"/>
+<text x="80" y="45" fill="#6e6258" font-family="Arial, sans-serif" font-size="15" letter-spacing="3.2">PABEPABE · ENTRANCE / STUDY 02</text>
+<text x="80" y="88" fill="#171b2c" font-family="Georgia, serif" font-size="38">An Umbrella Catches a Cloud</text>
+<text x="1518" y="51" fill="#6e6258" font-family="Arial, sans-serif" font-size="13" letter-spacing="1.5" text-anchor="end">REVISED COMPOSITION</text>
+<text x="1518" y="76" fill="#6e6258" font-family="Arial, sans-serif" font-size="12" text-anchor="end">Hand-authored blocking · no generation</text>
+<g clip-path="url(#scene)">
+ <rect x="80" y="120" width="1440" height="810" fill="url(#sky)"/><rect x="80" y="120" width="1440" height="810" fill="url(#glow)"/>
+ <!-- Asymmetrical atmospheric strata; none is a repeated cloud icon. -->
+ <path d="M80 272 Q141 246 206 279 T337 309 Q285 315 233 302 T136 304 L80 289Z" fill="#c7c8d7" opacity=".17"/>
+ <path d="M756 221 Q808 206 859 234 T951 242 Q1003 246 1026 280 Q982 286 926 274 T836 261 Q788 254 756 221Z" fill="#c6cbdc" opacity=".14"/>
+ <path d="M1149 366 Q1202 347 1277 381 T1350 393 Q1400 391 1454 423 Q1408 431 1346 421 T1247 401 Q1183 389 1149 366Z" fill="#ecd0ca" opacity=".15"/>
+ <path d="M80 470 Q132 447 203 478 T298 500 Q337 515 360 541 Q315 541 254 527 T163 509 Q111 504 80 482Z" fill="#d7c9d8" opacity=".10"/>
+ <path d="M1000 510 Q1041 485 1107 511 T1190 530 Q1235 541 1266 576 Q1222 581 1171 563 T1078 545 Q1023 536 1000 510Z" fill="#bbc5db" opacity=".12"/>
+ <path d="M80 597 Q121 579 193 602 T299 624 Q345 640 372 664 Q325 661 263 648 T164 630 Q111 622 80 607Z" fill="#f0cbc0" opacity=".15"/>
+ <!-- Dry foreground plane: threshold and door have contact with the ground. -->
+ <path d="M80 804 Q350 797 640 803 T1190 801 T1520 797 V930 H80Z" fill="url(#ground)"/>
+ <path d="M80 804 Q350 797 640 803 T1190 801 T1520 797" fill="none" stroke="#f0dfcf" stroke-width="3" opacity=".5"/>
+ <path d="M80 858 Q315 850 553 856 M950 854 Q1227 843 1520 843 M80 899 Q306 893 511 897 M997 893 Q1267 885 1520 884" fill="none" stroke="#857a72" stroke-width="1.4" opacity=".15"/>
+ <path d="M730 803 L869 803 L913 930 L680 930Z" fill="#e2d2c2" opacity=".22"/>
+ <!-- Facade continues out of frame on the left; one short return gives actual depth. -->
+ <ellipse cx="790" cy="806" rx="470" ry="21" fill="#3d3540" opacity=".14" filter="url(#shadow)"/>
+ <path d="M80 429 H1264 L1315 452 V805 H80Z" fill="url(#wall)"/>
+ <path d="M1264 429 L1315 452 V805 H1264Z" fill="url(#return)"/>
+ <path d="M80 429 H1264 L1315 452 H80Z" fill="#eee0cf"/>
+ <path d="M80 429 H1264 V442 H80Z" fill="#e3d4c3"/><path d="M1264 429 L1315 452 V465 L1264 442Z" fill="#8f8073"/>
+ <path d="M80 452 H1264 V805 H80Z" fill="url(#wall)"/>
+ <path d="M80 632 H1264 M80 758 H1264" stroke="#b9a895" stroke-width="1.4" opacity=".13"/>
+ <!-- Taller door with plausible proportions, jamb depth and threshold. Hardware is a placeholder. -->
+ <path d="M687 435 H909 V794 H687Z" fill="#887765" opacity=".36"/>
+ <path d="M696 430 H902 V789 H696Z" fill="#f0e1cf"/>
+ <path d="M706 442 H892 V782 H706Z" fill="#49332c"/><path d="M713 449 H884 V778 H713Z" fill="url(#wood)"/>
+ <path d="M731 452 Q725 607 729 772 M757 451 Q762 610 761 773 M790 451 Q786 612 791 775 M824 451 Q829 611 828 774 M861 450 Q858 610 858 775" fill="none" stroke="#c7956e" stroke-width="2" opacity=".19"/>
+ <path d="M713 449 H884 V460 H713Z" fill="#c79168" opacity=".28"/><path d="M884 449 L892 442 V782 L884 778Z" fill="#342621" opacity=".6"/>
+ <rect x="704" y="782" width="190" height="10" fill="#c8b5a1"/><path d="M682 792 H916 L929 800 H669Z" fill="#8e7d6c"/><path d="M669 800 H929 V806 H669Z" fill="#e6d7c5"/>
+ <circle cx="858" cy="610" r="9" fill="#6e6c6b"/><circle cx="857" cy="609" r="6.7" fill="#d9dbda"/><ellipse cx="855" cy="607" rx="2.2" ry="3.1" fill="#fffdf3" opacity=".8"/><path d="M857 617 V620 M852 620 H862" stroke="#b8b9b5" stroke-width="1.5"/>
+ <!-- Cloud is behind the canopy; the near rim hides its bottom so it is cradled, not merely adjacent. -->
+ <path d="M321 307 Q309 291 346 278 Q366 258 398 269 Q423 250 452 278 Q482 272 504 299 Q523 305 503 330 Q477 338 443 330 Q416 341 377 331 Q345 338 321 307Z" fill="#a7aec8" opacity=".26" transform="translate(0 7)"/>
+ <path d="M327 301 Q312 285 349 274 Q366 257 399 266 Q421 250 452 277 Q481 272 502 297 Q520 301 504 327 Q480 335 443 327 Q419 339 379 328 Q350 336 327 301Z" fill="url(#cloud)"/>
+ <path d="M342 280 Q360 268 377 282 M398 268 Q416 260 430 277 M456 280 Q469 274 482 292" fill="none" stroke="#fff8e7" stroke-width="2.2" opacity=".55"/>
+ <!-- Inverted bowl-shaped umbrella, with ribs and hanging handle to make its function legible. -->
+ <path d="M298 309 Q337 347 409 357 Q480 347 525 309 Q512 364 409 390 Q309 364 298 309Z" fill="url(#canopy)" stroke="#794956" stroke-width="2.2"/>
+ <path d="M298 309 Q337 347 409 357 Q480 347 525 309" fill="none" stroke="#f5d0bd" stroke-width="3"/>
+ <path d="M316 326 Q348 352 409 357 M354 342 Q381 356 409 357 M464 342 Q438 356 409 357 M505 326 Q473 351 409 357" fill="none" stroke="#f2b8ad" stroke-width="1.8" opacity=".64"/>
+ <path d="M409 357 V424 Q409 437 422 437 Q433 437 433 426" fill="none" stroke="#61483f" stroke-width="5.5" stroke-linecap="round"/><path d="M409 357 V424 Q409 437 422 437 Q433 437 433 426" fill="none" stroke="#e0b6a1" stroke-width="1.4" stroke-linecap="round" opacity=".65"/>
+</g>
+<rect x="80" y="120" width="1440" height="810" fill="none" stroke="#bdb2a5"/>
+<text x="80" y="980" fill="#1b2034" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.6">WHAT CHANGED IN V02</text>
+<text x="80" y="1008" fill="#514a48" font-family="Arial, sans-serif" font-size="18">Taller door · continuing facade and one visible return · no suburban roof/window/garden · cloud now sits inside the umbrella.</text>
+<text x="80" y="1040" fill="#70635a" font-family="Arial, sans-serif" font-size="14">Dusk colours remain provisional. The key creative test is still whether this relationship feels specific to PabePabe, not merely whimsical.</text>
+<path d="M80 1067 H1520" stroke="#c7bbab"/>
+<text x="80" y="1094" fill="#70635a" font-family="Arial, sans-serif" font-size="12" letter-spacing="1">TEST ONLY · HARDWARE PLACEHOLDER · NO PAID GENERATION · NOT APPROVED ARTWORK</text>
+<text x="1520" y="1094" fill="#70635a" font-family="Arial, sans-serif" font-size="12" text-anchor="end">1600 × 1120 · hand-authored SVG</text>
+</svg>
