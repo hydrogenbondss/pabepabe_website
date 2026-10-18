@@ -1,7 +1,7 @@
 # PabePabe — Route A Storyboard: Weather at the Threshold
 
 **Date:** 18 October 2026  
-**Status:** Storyboard proposal only. The revised SVG is hand-authored blocking material, not generated campaign artwork or a product drawing. Route A is not creatively locked. No image-generation submission or paid credits are authorised.
+**Status:** Blocking study only. The revised SVG is not the actual door/wall art direction, not a motion prototype, not generated campaign artwork and not an accurate product drawing. The page-like wall fins are one exploratory placeholder only. See [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md): the physical set must be designed first, then the same camera/door must be storyboarded through approach, opening and crossing. Route A is not approved. No image-generation submission or paid credits are authorised.
 
 ## Creative decision
 
