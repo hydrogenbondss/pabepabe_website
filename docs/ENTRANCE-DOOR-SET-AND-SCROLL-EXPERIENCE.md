@@ -19,7 +19,7 @@ The door and its surrounding wall/set must be designed first as a compelling sti
 - **The wall is the hero.** It fills most of the frame and carries the architecture, geometry and impossible spatial relationship. It must be designed and judged before surface styling.
 - The door is deliberately ordinary: one plain wooden door in the right half of the wall. Do not over-design it or turn its shape into the concept.
 - The actual PabePabe KNOB-style hardware is reproduced from a sharp real-product photograph and mounted around the middle-right of the door panel at plausible hand height. This is the product signature. Its exact shape and finish must remain source-faithful.
-- Do not use “latch” as a creative premise, and do not assume the bag closure has a standard architectural spindle, latch or unverified mechanics.
+- The bag hardware is a visual/product reference only; do not infer any mechanical behaviour that has not been verified.
 - Wall geometry, door proportions, thickness, jamb, camera and light must remain consistent across the scroll journey.
 - The first still must show one clear impossible relationship in the wall itself. Asymmetry, a dark palette, texture or expensive fabrication are not the idea.
 - `#00072D` is a brand anchor, not a mandatory flat background. Do not choose the palette until one wall concept passes the static-read test.
@@ -89,7 +89,7 @@ On-Off is not part of this campaign sequence. Each scene can use a short pinned/
 
 1. **Wall-led concept still:** one front view proving the wall's contradiction at thumbnail size; the wall should dominate the composition.
 2. **Perspective study:** a three-quarter view that reveals the actual wall planes, depth, returns, door thickness and jamb.
-3. **Door/source overlay:** a plain wooden door with the correct, source-faithful PabePabe KNOB hardware placed around the middle-right of the panel at plausible hand height. No invented latch mechanics.
+3. **Door/source overlay:** a plain wooden door with the correct, source-faithful PabePabe KNOB hardware placed around the middle-right of the panel at plausible hand height. No unverified hardware mechanics.
 4. **Motion storyboard:** arrival, approach, door part-open, threshold crossing and first inside-scene frame. Track wall, door, camera and light across every frame.
 5. **Mobile motion plan:** a separate vertical composition, opening state and crossing—not a cropped desktop frame.
 6. **Interaction prototype:** scroll controls camera/door; reverse scroll works; Skip to Shop works; reduced-motion route works. No production integration before visual approval.
