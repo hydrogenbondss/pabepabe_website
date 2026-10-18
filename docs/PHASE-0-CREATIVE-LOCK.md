@@ -18,7 +18,9 @@
 | 10 | Access and mobile | **IMPLEMENTATION GATE** | Direct shop/product/cart paths, skip, keyboard/touch, reduced motion, and separately composed phone imagery. |
 | 11 | Branch and CI | **NOT RELEASE-READY** | PR #12 has a failing unit assertion on beat order; update tests and rerun full CI after implementation catches up to this direction. |
 
-**Current detail:** see [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md). It supersedes older five-scene and On-Off campaign assignments in other documents.\n\n## Rules
+**Current detail:** see [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md). It supersedes older five-scene and On-Off campaign assignments in other documents.
+
+## Rules
 
 - Do not revive the assistant-authored hard-cut-only direction or the flying Mini guide as the current brief.
 - Do not treat the existing flight-led runtime, old campaign cast data or any generated concept image as the approved production experience.
