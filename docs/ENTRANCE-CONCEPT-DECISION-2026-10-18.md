@@ -1,10 +1,10 @@
 # PabePabe — Entrance Concept Reset: Night Sky + Surreal Dream Logic
 
 **Date:** 18 October 2026  
-**Status:** Creative re-open. The centered wooden door remains the accepted anchor. The peeling-wall result is rejected. The proposed pocket-wall replacement is also withdrawn: it repeats the same mistake of over-structuring the set and forcing it to imitate bag construction. **No new visual premise is approved and no second generation is authorised.**  
+**Status:** Creative review reopened. The centred wooden door remains the accepted anchor. The peeling-wall and pocket-wall premises are withdrawn. The night-storm / reverse-fruit proposal is now also rejected: it read as ominous and contrived. The current study is **An Umbrella Catches a Cloud**—one upside-down umbrella holding a soft cloud over a modest, grounded entrance. This is a hand-authored composition study only; the concept is conditional, no final art is approved, and no new generation is authorised.  
 **Current creative authority:** this document reopens the entrance rather than selecting a final concept.  
 **Generation record:** [Stage 1 still](https://d8j0ntlcm91z4.cloudfront.net/user_3D9n01XOnau0mp9G8sIiSIuAWCf/hf_20261018_100017_8380e5e4-f64d-457a-8f42-76aa84c23b19.png) · job `8380e5e4-f64d-457a-8f42-76aa84c23b19`. Two credits spent on one still. Its centered door was accepted; its wall was rejected as a peeling surface. The job receipt reported `nano_banana_flash`, although `nano_banana_2` was requested; this model-routing discrepancy remains unresolved.  
-**Related references:** [Sky Composition Study — hand-authored rough blocking, not final artwork](./ENTRANCE-SKY-COMPOSITION-STUDY-2026-10-18.svg) · [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) · [PabePabe Surrealism Direction](./PABEPABE-SURREALISM-DIRECTION.md) · [Master Creative Direction](./MASTER-CREATIVE-DIRECTION.md).
+**Current study:** [An Umbrella Catches a Cloud — composition SVG](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.svg) · [concept rationale and rejection tests](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.md). **Historical only:** [Sky Composition Study](./ENTRANCE-SKY-COMPOSITION-STUDY-2026-10-18.svg) and its reverse-weather premise are withdrawn. See also [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md), [PabePabe Surrealism Direction](./PABEPABE-SURREALISM-DIRECTION.md), and [Master Creative Direction](./MASTER-CREATIVE-DIRECTION.md).
 
 ## 1. What was wrong with our approach
 
@@ -45,7 +45,9 @@ The V&A's account of Tim Walker's set-design collaboration with Shona Heath give
 
 These are starting points for art direction, not prompts ready for generation.
 
-### A. Lead territory — “The Storm Has Its Direction Wrong”
+### A. Withdrawn territory — “The Storm Has Its Direction Wrong”
+
+This proposal is retained below as historical reasoning only. It is rejected and must not be revived as the active lead: the reverse-fruit weather and night-storm staging made the setting feel ominous and over-explained.
 
 **One-sentence image logic:** A small, completely ordinary entrance stands on wet ground under an immense night sky; instead of rain falling, a few pieces of fruit are being drawn upward from the pavement into a low storm cloud.
 
@@ -88,9 +90,11 @@ This is the strongest working direction because it combines a grounded threshold
 
 **Risk:** This can become too close to Magritte's *Empire of Light*. Do not simply put a bright blue daytime sky over a night street. If used, it needs a different visual mechanism, palette, narrative and composition to avoid looking like a copy.
 
-## 5. Current recommendation
+## 5. Current composition study
 
-**Develop Territory A as the composition lead.** The first blocking logic is now explicit: credible entrance façade + wet ground + irregular night clouds + a small upward movement of fruit as reverse weather. The surreal action—not a fancy wall, colour grade or object pile—is the hero. See the [hand-authored blocking study](./ENTRANCE-SKY-COMPOSITION-STUDY-2026-10-18.svg) for the lead and one alternate reflection idea; it is a schematic, not approved artwork or a generation prompt.
+**The active study is An Umbrella Catches a Cloud.** A centred, human-scale wooden door belongs to a modest domestic entrance with a shallow roof, short side return, clear threshold and dry path. Off-axis in the upper-left sky, an everyday umbrella is turned upside down and acts as a vessel for one soft cloud. This single relationship is meant to feel curious and quietly absurd, not threatening. The dusk sky may hold ink blue naturally at the top, with lilac, pearl-grey cloud and a warm peach horizon; colour is not yet locked.
+
+See the [composition SVG](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.svg) and [concept rationale / rejection tests](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.md). These are hand-authored studies, not a final illustration or an approval to generate. The key test is whether the cloud clearly reads as caught by the umbrella at thumbnail size while the centred door remains the main anchor, and whether that absurdity feels specifically at home in PabePabe's world. If it reads as a cute prop, generic fantasy or an unrelated umbrella joke, reject or revise the concept instead of decorating it.
 
 Composition studies should test three things only: (1) enough ordinary façade to ground the door without becoming a wall-led set; (2) whether upward-moving fruit reads as an uncanny weather event at thumbnail size; and (3) whether the cloud masses feel naturally placed rather than arranged around the door. Do not add additional objects until these relationships work.
 
@@ -103,7 +107,9 @@ The next prompt draft may be prepared after the blocking is reviewed, but keep t
 - This source reference does not require the surrounding scene to resemble the bag, repeat its outline, or explain the product's closure.
 - The door must remain recognisably functional and grounded. The set around it is open to new direction.
 
-## 7. Proposed Stage 1 edit — exact prompt, not submitted
+## 7. Withdrawn prompt archive — do not reuse
+
+The prompt below belonged to the rejected reverse-fruit / night-storm concept. It is retained for decision history only. **Do not submit it.** A prompt for the umbrella-cloud concept has not been approved or priced; generation requires a separate fresh preflight and explicit user approval.
 
 **Composition reference:** [the first Stage 1 still](https://d8j0ntlcm91z4.cloudfront.net/user_3D9n01XOnau0mp9G8sIiSIuAWCf/hf_20261018_100017_8380e5e4-f64d-457a-8f42-76aa84c23b19.png). Use it only to preserve the accepted centered door and fitting while replacing the failed background.
 
