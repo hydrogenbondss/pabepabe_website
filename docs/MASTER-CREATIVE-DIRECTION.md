@@ -3,6 +3,7 @@
 **Status:** Canonical creative + product direction · current iteration  
 **Source:** Client / creative director master brief (sections 01–24)  
 **Specific entrance/campaign authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) defines the current centered surreal door → five-scene campaign → ecommerce journey. The former hard-cut-only route and the later flying-Mini guide are superseded.
+**Entrance set-design treatment:** [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) defines the lead proposed set and its composition/asset acceptance criteria.
 **Campaign product assignments:** the five-scene roles and working colourways are defined in the canonical reset and shoot manifest. Confirm canonical SKU/variant names before production.
 **Companions:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) · [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) · [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) · [FILM-TREATMENT.md](./FILM-TREATMENT.md) · [STAR-SYSTEM.md](./STAR-SYSTEM.md) · [VISUAL-SYSTEM.md](./VISUAL-SYSTEM.md) · [PHASE-ROADMAP.md](./PHASE-ROADMAP.md)
 
