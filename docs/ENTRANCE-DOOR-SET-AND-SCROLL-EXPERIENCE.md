@@ -97,4 +97,4 @@ On-Off is not part of this campaign sequence. Each scene can use a short pinned/
 
 ## Current decision
 
-**Next task: compare the current hypotheses in [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md), starting with The KNOB Turns the Shadow, Not the Door and keeping The Doorway Doesn't Measure the Room as the challenger.** These are text-led tests, not selected concepts. Reject both if neither passes the static-read, physical-construction and PabePabe-specificity tests; only then design a surviving premise in front/three-quarter views and storyboard the same door/camera crossing.
+**Next task: compare the current hypotheses in [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md), starting with The KNOB's Shadow Opens First and keeping The Doorway Doesn't Measure the Room as the challenger.** These are text-led tests, not selected concepts. Reject both if neither passes the static-read, physical-construction and PabePabe-specificity tests; only then design a surviving premise in front/three-quarter views and storyboard the same door/camera crossing.
