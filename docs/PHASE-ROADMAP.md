@@ -1,95 +1,50 @@
 # PabePabe Phase Roadmap — Acceptance Gates
 
 **Source of truth:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) and [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md).  
-**Commerce proposal:** [COMMERCE-EXPERIENCES-2026-10-18.md](./COMMERCE-EXPERIENCES-2026-10-18.md).  
-**Rule:** existing code does not bypass creative, product-source or asset approval.
+**Commerce proposals:** [COMMERCE-EXPERIENCES-2026-10-18.md](./COMMERCE-EXPERIENCES-2026-10-18.md).  
+**Rule:** prototypes, existing code and automated tests do not bypass creative approval or product-source verification.
 
 ## Current baseline
 
-- The current branch has a functioning scroll/camera journey in src/experience/journey.js, but the normal homepage currently hides it outside the QA path and initiates the hard-cut bypass instead.
-- That hard-cut-only approach in PR #11 is **not** the accepted creative experience and must not be merged as the production entrance.
-- The legacy journey is a useful implementation base, but currently uses the store KNOB Mini as its flying object, shows an under-developed/generic corridor and does not implement the creator's full intended progression.
-- The actual Script Long Mini is in PB14 reference assets, but current image exports are 800 px. The full-resolution master and exact hardware confirmation are still required.
-- The real campaign film is still marked pending. A development slate is not campaign footage.
-- Last executable hard-cut candidate CI passed, but those tests verify code behavior—not the intended creative. No real iPhone/Safari or screen-reader sign-off is claimed.
+- Current creative target: centred door in an unmistakably surreal, theatrical set → scroll opens and passes through the door → five-scene stop-motion-inspired campaign → floating KNOB collection resolves into ecommerce.
+- The Script Long Mini flight-guide interstitial is no longer in the current creative.
+- PR #11 implements the superseded hard-cut-only entrance. PR #12 contains an older flight-led scroll journey and campaign data that must be retargeted before production.
+- Last observed CI on PR #12 head 2f12f08987093365ae0867bcc3922117f3fe2407 failed one unit assertion in `tests/unit/journey-segments.test.js`: its expected beat order is stale relative to the code's added world beat. Build and E2E steps were skipped after the unit-test failure. Recheck status after the next code change.
+- The entrance hardware's exact production model/finish is not verified from the provisional 98×98 crop. The real five-scene campaign and responsive social image family are unshot/unapproved.
+- Product/variant naming and current availability must be verified before the shoot and checkout handoff.
 
-## PHASE 00 — Restore the source of truth
+## PHASE 00 — Source of truth
 
-**Deliver**
-- One canonical brief for door → surreal wall → scroll through the threshold → Script Long Mini in flight (handles as wings) → hallway progressively becomes PabePabe → real campaign film → shop.
-- A clear source-asset map that distinguishes the unreleased flight object from the currently shoppable KNOB Script Bag Long, Black + Canvas.
-- The visual references and surrealism rules; commerce try-on and membership proposals; current repository/code baseline.
-- A conflict register marking hard-cut-only restrictions as superseded rather than as client decisions.
+Deliver one canonical brief for the impossible threshold, five-scene campaign and ecommerce handoff; explicit product-family assignments; photography/set-design hierarchy; a multi-format image plan; and a source/branch/test-state register.
 
-**Acceptance**
-- No authoritative file claims the door journey must stop after a 1.5-second hard cut.
-- The Script Long Mini—not the current shoppable KNOB Mini—is the named flight object.
-- Campaign transition and shop handoff are part of the sequence.
-- Final client artwork approval is not falsely claimed.
+Acceptance: no current source document describes the old Mini-flight guide or hard-cut-only entry as the desired experience. All unresolved SKU/variant, hardware, image and CI gaps remain explicit.
 
-## PHASE 01 — Art direction and storyboarding
+## PHASE 01 — Entrance art direction
 
-**Deliver**
-- Beat-by-beat storyboard at real viewport proportions (desktop and portrait): central door, surreal wall, threshold crossing, flight, hallway transformation, campaign entry, shop handoff.
-- Specific visual thesis for the wall and hallway. Start plausible, add controlled dream contradictions, and grow the material/product language gradually.
-- Motion map for scroll progress: camera trajectory, door operation, bag position/scale/handle movement, hall transformation and film match.
-- Source-quality asset request list for the Script Long Mini, hardware, door and campaign film. The concept image is a mood reference only, not product/campaign footage.
+Deliver Tim Walker-led world-building and Shona Heath-inspired physical-set direction; centred-door composition and exact right-latch, normal-height knob placement; material, light, palette and spatial-contradiction studies; and independent wide/portrait entrance image plans.
 
-**Acceptance**
-- The surrealism is meaningful and tied to ordinary object/function relationships, not random props.
-- The same KNOB hardware is recognizable without faking a physically different fitting.
-- The long handles operate as wing forms while the real bag construction remains faithful.
-- The hallway becomes clearly PabePabe-specific before the film.
-- The sequence feels continuous as a still and in motion.
-- No paid generation, supplier contact, commissioning or deployment until separately approved.
+Acceptance: the background is surreal from the first frame, not a generic wall, mansion or natural setting. The door is centred; the hardware is not centred on the physical door. The still works without motion and has a recognisable PabePabe point of view.
 
-## PHASE 02 — Source assets and campaign capture
+## PHASE 02 — Campaign storyboard and social system
 
-**Deliver**
-- Full-resolution brand master/cutout of the actual unreleased Script Long Mini, plus source photos of its hardware and two long handles.
-- Verified production hardware model/finish; source-quality macro and physical door-hardware evidence.
-- Real authored wall/door background, passage/corridor assets and light/shadow continuity.
-- Real 18–24 second campaign film, with opening frame designed to continue the hall/flight trajectory and ending frame designed to resolve into shop.
-- Desktop and mobile compositions, asset manifest and explicit approved/rejected/pending states.
+Deliver five scene treatments in canonical order: Script Large fruit rain, Tote/postman, Script Long + non-black Long Mini picnic, On-Off fixed-frame transformation, KNOB size-family cloud finale. Include product placement, wardrobe, transition map and website/feed/9:16/carousel assets.
 
-**Acceptance**
-- No fabricated/redrawn bag hardware or distorted product shape.
-- Image dimensions are adequate for the intended use; 800 px PB14 exports are not promoted as final full-screen source masters.
-- The campaign transitions are matched to real approved footage.
-- Unreleased product use and publication timing are approved by the brand/client.
+Acceptance: every scene has a primary product, no unnecessary competing bag, one photographic identity and verified product sources. Social assets work independently.
 
-## PHASE 03 — Restore and test the scroll journey
+## PHASE 03 — Real assets and production
 
-**Build**
-- Make the spatial journey the normal first-visit homepage again.
-- Reuse the existing single-progress/camera engine if QA confirms it; do not stack a second scroll engine.
-- Swap the current KNOB Mini flight object for the verified PB14 Script Long Mini source.
-- Develop the wall/hall material and object progression; align the campaign entry/exit.
-- Preserve a visible Skip to shop action, direct product/cart bypass, keyboard/touch behavior, returning-visitor quick route and a deliberate reduced-motion version.
-- Keep a safe commerce fallback if any critical source asset or the real campaign film is unavailable; never show a blank block or call placeholder content final.
+Deliver source-accurate hardware and bag masters, entrance set/door images, scene stills and film, final first/last frames, poster, responsive versions and asset manifest.
 
-**Acceptance**
-- Desktop, tablet and portrait compositions tell the same story with intentional pacing.
-- Scroll remains native and reversible; it is not hijacked.
-- Door placement is physically plausible; surreal tension is in the wall/space.
-- Handles-as-wings motion preserves the real bag silhouette and construction.
-- The hallway-to-film and film-to-shop transitions are validated at their actual frame boundaries.
-- Current-head CI plus rendered screenshot review passes. Automated tests are not art-direction approval.
+Acceptance: source provenance, dimensions, product variant, usage rights and approval are recorded. Generated images are not misrepresented as product photography or final campaign assets. Mobile framing is authored, not a blind centre crop.
 
-## PHASE 04 — Commerce enhancements
+## PHASE 04 — Implement the current journey
 
-**Try-on pilot**
-- Add Try it on to selected, shoppable PDPs using source-faithful, true-to-scale WebAR if a pilot vendor passes due diligence.
-- Validate WebAR in this custom Vite storefront, camera permission flow, privacy/retention, asset cost, real scale, performance and supported devices.
-- Keep all standard dimensions, on-body editorial photography, variants, prices, stock state, cart and checkout usable when try-on is unavailable.
+Replace the former flight-led segment model with door → campaign scenes → ecommerce. Update the campaign data, journey runtime, tests and fallback behaviour to the approved scene order. Preserve native scroll, direct-shop routes, skip, reduced motion, keyboard/touch and no audio autoplay.
 
-**Membership**
-- Validate Visitor → Collector → Keeper thresholds against real AOV, margin and repeat-purchase behavior.
-- Confirm fulfilment capacity for early access, previews, reservations and care services.
-- Select a loyalty provider only after integration with the custom storefront and canonical Shopify customer/order records is verified. Never build tier status solely in browser local storage.
+Acceptance: CI passes including unit, build and browser suites. Door-to-scene-01 and scene-05-to-ecommerce transitions are reviewed as rendered image/video. No empty stage or development plate is presented as the real campaign. Real-device and accessibility checks are performed and separately recorded.
 
-## PHASE 05 — QA and launch
+## PHASE 05 — Commerce and launch QA
 
-Verify product truth, variant availability, PDPs, try-on, customer account/tier logic, cart persistence, Shopify checkout handoff, direct links, accessibility, responsive layouts, reduced motion, performance, SEO/canonical links, analytics and deployment. Reconcile release branches and confirm canonical domain. Record which tests were automated and which were performed on a real iPhone/Safari and screen reader.
+Verify product discovery, search, product pages, options, prices, stock/fulfilment, try-on if approved, membership if approved, cart/checkout, returns/shipping, analytics, canonical domain and release lineage.
 
-**Acceptance:** the memorable journey is coherent and accurate; commerce is frictionless; membership benefits are operationally sustainable; only approved images/footage are public; rollback is understood. Do not advance a gate because the code exists.
+Acceptance: commerce remains clear and reliable; direct purchase paths bypass the cinematic experience; all user-facing states and production assets are verified before release.
