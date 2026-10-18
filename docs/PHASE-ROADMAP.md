@@ -1,21 +1,21 @@
 # PabePabe Phase Roadmap — Acceptance Gates
 
-**Source of truth:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md), [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) and [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md).  
+**Source of truth:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md), [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md), [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) and [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md).  
 **Commerce proposals:** [COMMERCE-EXPERIENCES-2026-10-18.md](./COMMERCE-EXPERIENCES-2026-10-18.md).  
 **Rule:** prototypes, existing code and automated tests do not bypass creative approval or product-source verification.
 
 ## Current baseline
 
-- Current creative target: centred door in an unmistakably surreal, theatrical set → scroll opens and passes through the door → five-scene stop-motion-inspired campaign → floating KNOB collection resolves into ecommerce.
+- Current creative target: centred door in an unmistakably surreal, theatrical set → scroll opens and passes through the door → four-scene evergreen KNOB campaign → KNOB collection resolves into ecommerce.
 - The Script Long Mini flight-guide interstitial is no longer in the current creative.
 - PR #11 implements the superseded hard-cut-only entrance. PR #12 contains an older flight-led scroll journey and campaign data that must be retargeted before production.
 - Last observed CI on PR #12 head 2f12f08987093365ae0867bcc3922117f3fe2407 failed one unit assertion in `tests/unit/journey-segments.test.js`: its expected beat order is stale relative to the code's added world beat. Build and E2E steps were skipped after the unit-test failure. Recheck status after the next code change.
-- The entrance hardware's exact production model/finish is not verified from the provisional 98×98 crop. The real five-scene campaign and responsive social image family are unshot/unapproved.
+- The entrance hardware's exact production model/finish is not verified from the provisional 98×98 crop. The real four-scene campaign and responsive social image family are unshot/unapproved.
 - Product/variant naming and current availability must be verified before the shoot and checkout handoff.
 
 ## PHASE 00 — Source of truth
 
-Deliver one canonical brief for the impossible threshold, five-scene campaign and ecommerce handoff; explicit product-family assignments; photography/set-design hierarchy; a multi-format image plan; and a source/branch/test-state register.
+Deliver one canonical brief for the impossible threshold, four-scene campaign and ecommerce handoff; explicit product-family assignments; photography/set-design hierarchy; a multi-format image plan; and a source/branch/test-state register.
 
 Acceptance: no current source document describes the old Mini-flight guide or hard-cut-only entry as the desired experience. All unresolved SKU/variant, hardware, image and CI gaps remain explicit.
 
@@ -27,7 +27,7 @@ Acceptance: the background is surreal from the first frame, not a generic wall, 
 
 ## PHASE 02 — Campaign storyboard and social system
 
-Deliver five scene treatments in canonical order: Script Large fruit rain, Tote/postman, Script Long + non-black Long Mini picnic, On-Off fixed-frame transformation, KNOB size-family cloud finale. Include product placement, wardrobe, transition map and website/feed/9:16/carousel assets.
+Deliver four scene treatments in canonical order: Script Small + Large fruit weather; Olive Canvas + all-leather Tote mailroom; Script Long + new Script Long Mini Script Garden (PB14 source for Long Mini); regular KNOB Mini/Small/Large collection reveal. On-Off is excluded from this campaign. Include placement, exact source/variant truth, transitions and website/feed/9:16/carousel assets.
 
 Acceptance: every scene has a primary product, no unnecessary competing bag, one photographic identity and verified product sources. Social assets work independently.
 
