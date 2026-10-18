@@ -1,7 +1,7 @@
 # Higgsfield Production Brief — PabePabe Five-Scene Campaign
 
 **Date:** 18 October 2026  
-**Status:** Pre-production brief. No Higgsfield generation has been submitted. This document locks a proposed visual system and reference plan; it is not approval to spend credits or approval of final artwork.
+**Status:** Pre-production brief. One entrance still was generated as a paid proof-of-direction and rejected as the hero; no final artwork is approved. This document records the first prompt and its QA, plus the remaining production gates. The entrance palette is explicitly **not locked**.
 
 **Creative authority:** [Creative Direction Reset](./CREATIVE-DIRECTION-RESET-2026-10-18.md) · [Entrance Art Direction](./ENTRANCE-ART-DIRECTION-2026-10-18.md) · [Entrance Storyboard](./ENTRANCE-STORYBOARD-2026-10-18.md)
 
@@ -10,6 +10,14 @@
 Do not begin with video and do not batch-generate the campaign. Begin with one landscape entrance still. Its job is to prove the set-design idea, composition, photographic finish and hardware placement. Review it before preparing independently composed portrait and vertical versions. Generate motion only from approved stills, with one controllable action per shot.
 
 **Candidate still model:** Nano Banana Pro inside Higgsfield, using image references. This is a candidate, not a final paid-model selection. Check current settings and exact cost before submission. Start at 2K if the quote is acceptable. Do not use a one-click marketing-ad preset for this art-directed fashion work.
+
+### Palette reset — required before v02
+
+The first image used Night Navy and Warm Cream because those colours exist as website/interface tokens. That was a weak substitution for campaign art direction. The rendered result looked generic, and the exact set palette was never grounded in a comparative review of PabePabe's own product and campaign imagery. **Do not carry the v01 navy/cream palette into another generation by default.**
+
+The canonical [Visual System](./VISUAL-SYSTEM.md) explicitly says the entrance background's colour must be checked against approved PabePabe assets and that Night Navy must not be forced into the entrance. The canonical [Entrance Art Direction](./ENTRANCE-ART-DIRECTION-2026-10-18.md) also keeps the palette open.
+
+Before v02, review official PabePabe product/campaign images across multiple families and derive three genuinely differentiated palette routes from actual materials/colour relationships. Evaluate each with the cream/neutral door, silver hardware, the navy token only as a control—not a preferred option—and the entire campaign's five scene colours. Do not choose a replacement colour by intuition alone. Present the palettes as flat swatches with short rationale first; no extra generation until the palette is deliberately chosen and cost is quoted.
 
 ## 2. Product naming and collection-source correction
 
@@ -90,9 +98,11 @@ Use Models A, C and E rather than an anonymous crowd. A holds KNOB Bag Large in 
 
 These are prompt-ready art-direction briefs, not generation submissions. Add the exact product reference from Section 3 to the matching request. Use one coherent product input per scene.
 
-### Entrance — The Folded Stage (generate this first)
+### Entrance — The Folded Stage (v01 submitted; next test blocked on palette)
 
-**Composition:** 16:9 landscape, near-frontal camera. One plain, upright, warm-cream full-height door centred horizontally, occupying roughly 70–76% of frame height. Show latch edge, jamb and a little threshold depth.
+**v01 status:** the prompt below is recorded as-run for traceability, not an approved art direction. Its navy/cream palette is historical only and must not be automatically reused for v02.
+
+**Composition (v01):** 16:9 landscape, near-frontal camera. One plain, upright, warm-cream full-height door centred horizontally, occupying roughly 70–76% of frame height. Show latch edge, jamb and a little threshold depth.
 
 **Set:** a monumental matte Night Navy scenic wall-skin folds through itself asymmetrically behind the door, with a thick visible edge and Warm Cream reverse face. One side sweeps out of frame, passes behind itself and appears at an impossible depth above/right of the door. This is the entire surreal idea: no symmetric arch or decorative portal.
 
@@ -162,6 +172,6 @@ The existing hero prompt is the baseline test, not a final approved recipe. Do n
 - The exact official-site image URL and non-black variant for KNOB Script Long Mini must be selected visually. The current official sitemap/storefront search did not expose a separate Long Mini listing, so do not treat a sibling SKU or a PB14 photo as a confirmed reference.
 - The On-Off Black variant is currently listed unavailable in the repository catalogue snapshot. The campaign can portray it if approved, but the purchase handoff must not imply stock.
 - PB14 assets are 800 px exports. Obtain full-size masters for final campaign production.
-- Entrance palette and artwork remain unapproved.
+- Entrance palette and artwork remain unapproved. Navy/cream is not the approved palette; derive and compare routes from authentic PabePabe imagery before v02.
 - Campaign model reference photos do not yet exist; the casting bible is a proposal, not completed casting.
 - One entrance still has been generated as a paid proof-of-direction. No additional generations have been submitted or authorised.
