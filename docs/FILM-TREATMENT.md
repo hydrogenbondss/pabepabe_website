@@ -7,7 +7,7 @@
 
 **Everyday KNOB objects remain real; the world behaves impossibly around them.** Photograph the impossible as if it happened for real: tactile constructed sets, deadpan human behaviour, consistent editorial camera language and source-accurate products. The set does not mutate or deform the bags.
 
-The entrance is a centered-door still first: the exact KNOB Mini fitting sits on a plain wooden door, while the surrounding architectural wall makes one sculptural fold that behaves like supple accessory material. The short Higgsfield microfilm, if approved after the still is reviewed, is a separate five-second motion test—not the entire doorway journey. A later scroll-controlled entrance can open and cross the same door into Scene 01. The final scene resolves into real KNOB product imagery. Keep shopping accessible throughout.
+The entrance is a centered-door still first: the exact KNOB Mini fitting sits on a plain wooden door. Stage 1's door passed initial review, but the wall fold read as peeling plaster and has been rejected. The revised premise gives the otherwise flat architectural wall one tailored, canvas-lined pocket whose depth is impossible for the building. The new still has not been generated. Any short Higgsfield microfilm is a separate five-second test after the revised still is reviewed and explicitly approved—not the entire doorway journey. A later scroll-controlled entrance can open and cross the same door into Scene 01. Keep shopping accessible throughout.
 
 ## Four-scene sequence
 
