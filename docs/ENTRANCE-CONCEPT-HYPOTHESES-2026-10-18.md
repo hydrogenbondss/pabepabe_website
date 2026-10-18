@@ -1,7 +1,7 @@
 # PabePabe — Wall-First Entrance Hypotheses
 
 **Date:** 18 October 2026  
-**Status:** Revised after creative-direction review. These are unapproved wall-first hypotheses paired with a rough geometry-blocking SVG, not final artwork or a production brief. The SVG tests spatial logic only; the door and KNOB are schematic markers, not source-faithful product art. No AI images or videos have been generated and no production code has changed.  
+**Status:** Historical comparison only, superseded as active direction by [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md). The impossible-corner and shadow-room candidates have been demoted; the current development direction is **A Soft Fold in a Hard Wall** with a centered wooden door. The SVG tests rough spatial logic only. No AI images or videos have been generated and no production code has changed.  
 **Visual authority:** [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md).  
 **Experience authority:** [Entrance First — Wall-First Art Direction + Scroll Journey](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md).
 
@@ -131,6 +131,6 @@ Prepare one front view and one three-quarter view for each candidate, then at le
 
 ### Decision
 
-**Decision:** The two original candidates are not a final choice set. Refine the corner territory as **The Wall Refuses to Turn** according to [the entrance decision brief](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md). The previous SVG's simple misaligned grooves are not sufficient; the impossible depth order must be re-specified before a still is made. Do not develop the shadow-room idea in parallel at this stage.
+**Historical decision, superseded:** neither previous option was strong enough. The shifted-groove idea read as generic impossible architecture, and the shadow-room idea risked reading as a projection. The current direction is **A Soft Fold in a Hard Wall**—a centered wooden door with actual KNOB Mini hardware and one deliberate accessory-like fold in the rigid wall. See [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md).
 
 No wall material, palette, typography, motion polish, image generation, production code change, merge or deployment is approved by this document.
