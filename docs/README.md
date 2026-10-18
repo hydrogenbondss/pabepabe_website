@@ -4,7 +4,7 @@
 
 ## Creative review — current priority
 
-1. [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) — **current entrance authority**: the centred door passed initial review; the peeling-wall, pocket-wall and night-storm / reverse-fruit premises are withdrawn. The conditional study is **An Umbrella Catches a Cloud**. One still was generated earlier; no further still or video is approved. See the [study](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-V02-2026-10-18.svg) and [rejection tests](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-V02-2026-10-18.md).
+1. [ENTRANCE-CONCEPT-GATE-2026-10-19.md](./ENTRANCE-CONCEPT-GATE-2026-10-19.md) and [comparison board](./ENTRANCE-CONCEPT-COMPARISON-2026-10-19.svg) — **current entrance review gate**: compare the provisional umbrella-cloud lead with a cloud-at-threshold challenger; no concept is locked, no new still/video is approved and no generation is authorised. The [18 October reset](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) preserves the accepted door and rejected concepts.
 2. [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) — research authority for functional surrealism, constructed-set principles and disciplined contemporary Art Deco.
 3. [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) — earlier research/history; the shadow-room candidate is demoted and the shifted-groove SVG is not final art.
    - [WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg](./WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg) — schematic only, superseded by the refined direction brief.
@@ -21,7 +21,7 @@
 
 ## Current creative sequence
 
-**Centred wooden door with actual KNOB Mini hardware → a small, grounded domestic entrance beneath a welcoming evening sky, currently testing an upside-down umbrella holding a cloud → scroll opens and passes through the same door only after the still passes review → four-scene evergreen KNOB editorial campaign → collection resolves into real ecommerce imagery.**
+**Centred wooden door with actual KNOB Mini hardware → compare the umbrella-cloud and cloud-at-threshold entrance premises → approve a still and physical threshold sequence → scroll opens and passes through the same door → four-scene evergreen KNOB editorial campaign → collection resolves into real ecommerce imagery.**
 
 The Script Long Mini flight-guide interstitial is dropped from the current creative brief. The former hard-cut-only PR #11 route is not the selected experience. PR #12 contains earlier flight-led code; verify and reconcile runtime behaviour against the current brief before production. On-Off is not part of this campaign. The door is accepted as a direction; the umbrella-cloud composition and resulting artwork are not yet approved.
 
