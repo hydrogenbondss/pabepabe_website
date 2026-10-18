@@ -6,7 +6,7 @@
 
 ## Decision
 
-The Inside-Out Threshold is **withdrawn as the lead concept**. It was verbally clever but visually under-proven and not sufficiently tied to the KNOB product. The manuscript/page-fin wall, generic layered proscenium, floating-star world and earlier night-sky direction are not current art-direction answers.
+The Inside-Out Threshold and “A Soft Fold in a Hard Wall” are **withdrawn as active leads**. The first was visually under-proven; the second produced a wall that read as peeling plaster rather than functional surrealism. The manuscript/page-fin wall, generic layered proscenium, floating-star world and earlier night-sky direction are not current art-direction answers. The current test preserves the accepted centered door and replaces the wall premise with “The Wall Has a Pocket.”
 
 The recommended creative territory is:
 
@@ -24,7 +24,7 @@ Official source: [PabePabe](https://pabepabeofficial.com/). Contemporary reporti
 
 PabePabe describes its approach as harmonising sculptural art and everyday objects. Founder/designer Logan Chan describes giving overlooked everyday objects new jobs; examples include incorporating playable wind instruments into bags and putting an actual light switch on the On-Off bag. The brand's humour matters: it wants to be chic without becoming solemn or interchangeable.
 
-**Take for the entrance:** the surreal act must start with a recognisable object's function, material or category crossing—not arbitrary impossible geometry. Use the real KNOB Mini fitting on a centered ordinary door. Let the wall borrow one sculptural, accessory-like material behaviour for the double take.
+**Take for the entrance:** the surreal act must start with a recognisable object's function, material or category crossing—not arbitrary impossible geometry. Keep the real KNOB Mini fitting on a centered ordinary door. The new wall premise is functional displacement: a flat mineral wall acquires a tailored, canvas-lined pocket whose depth is physically impossible. The previous peel/fold effect is rejected.
 
 **Do not take:** generic luxury-surreal staging, giant object puns or a pile of unrelated product references.
 
@@ -124,7 +124,7 @@ The current scene allocation remains authoritative in [EVERGREEN-KNOB-CAMPAIGN-R
 
 | Scene | Product truth | Creative test | The cliché to reject |
 |---|---|---|---|
-| **Entrance → Scene 01** | Centered, complete plain wooden door with the real KNOB Mini fitting on its right-hand side at plausible handle height. The surrounding wall makes one sculptural fold. | Let an apparently rigid mineral wall fold once like supple accessory material, then return to a flat architectural plane. The product hardware is the real object cue; the fold is the material/category contradiction. | Generic Escher geometry; projection shadows; fixed 80%-wall composition; literal giant handbag; melting wall; decorative Deco arch; arbitrary ornament. |
+| **Entrance → Scene 01** | Centered, complete plain wooden door with the real KNOB Mini fitting on its right-hand side at plausible handle height. The wall remains mostly flat and contains one tailored, canvas-lined pocket with impossible depth. | Architecture acquires the pocket function and soft-goods construction of an accessory; the visible lining, bound edge and gusset prove the idea. The pocket must look deliberately built, not like damaged plaster or a standard cabinet. | Peeling/curling wall; generic niche/cabinet; random portal; fixed 80%-wall composition; literal giant handbag; melting wall; decorative Deco arch; arbitrary ornament. |
 | **01 — Fruit Weather** | KNOB Script Bag Small + KNOB Script Large. Bags stay intact. | Keep the weather inside the room and give the two real bag sizes different, necessary roles. Test whether the bag function and threshold rule form one memorable image. | Random floating fruit, fruit explosion, using the Large as a literal umbrella, or a familiar fruit-rain gag with no PabePabe-specific twist. |
 | **02 — The Unfinished Post** | Olive Canvas KNOB Tote + all-leather KNOB Tote. Verify both source images. | Make correspondence/delivery/material difference drive the action. Use repeated rhythm, alignment or interruption to bring Deco structure into the scene. | Decorative envelopes, museum display bays, post-office set dressing or a handbag catalogue with letters scattered around it. |
 | **03 — Script Garden** | KNOB Script Bag Long + actual PB14 KNOB Script Long Mini source. | Let script/pages and garden logic be causally related; oversized script pages need to behave as a constructed landscape. Preserve both silhouettes and approved colourways. | Generic sunflower fantasy, literal typography wallpaper or a flower with bags simply inserted. |
@@ -163,9 +163,9 @@ No generic luxury-hotel entrance; no period-set pastiche; no mandatory gold trim
 
 ## 7. Immediate next work
 
-1. Use [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) as the current creative authority: **A Soft Fold in a Hard Wall**. The centered door and wall's material contradiction are selected for development; the still is not approved.
+1. Use [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) as the current creative authority: **The Wall Has a Pocket**. Stage 1 confirmed the centered door is acceptable, but the wall read as peeling plaster and was rejected. The revised pocket premise is documented but has not yet been generated.
 2. Use the actual [KNOB Mini product photograph](https://pabepabeofficial.com/cdn/shop/files/IMG_4595_2048x2048.jpg?v=1755095874) as the hardware source. Do not substitute a generic doorknob. Note that the current KNOB bag SMALL version is listed as using magnetic closure.
-3. Review the still prompt against the brand-specific surrealism principles above. The wall must not be 80% by rule; composition should balance the centered door with the fold on both sides.
+3. Review the revised pocket-in-wall prompt against the brand-specific principles above. Keep the door centered and successful; make the pocket function, tailored lining, and impossible depth legible without turning the wall into a peeling surface or a literal handbag.
 4. The next technical stage is one proposed Higgsfield still test using the exact current brief and source hardware image. Present the model, input, output settings, live price/credit quote and fidelity risks; wait for explicit approval before submission.
 5. Only after the still is reviewed and approved should the separate five-second Higgsfield video test be quoted and brought back for approval. Preserve the four-scene product assignments and direct commerce access.
 6. No image/video generation, paid credits, production implementation, merge or deployment without separate explicit approval.
