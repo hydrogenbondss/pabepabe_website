@@ -43,9 +43,9 @@ The door opens directly into the campaign. The flying Script Long Mini guide and
 
 ## ACT I — THE IMPOSSIBLE THRESHOLD
 
-The opening image shows one full, upright door centred horizontally in the viewport. A silver KNOB-style fitting from the actual bags serves as the door knob. It sits at normal handle height near the door's right-hand latch edge, toward the middle-right of the physical door—not in the middle of the door panel.
+The opening image is led by a monumental wall whose own geometry carries the surreal idea. A plain wooden door sits in the wall's right half; the actual PabePabe KNOB-style fitting is placed around the middle-right of the door panel at plausible hand height. The door is an ordinary anchor, not the concept itself.
 
-The door is the grounded, legible object. The surrounding world must be unmistakably authored, but its set form is not locked. Use [the three-route entrance review](./ENTRANCE-CONCEPT-REVIEW-2026-10-18.md) as the current decision point. Route A is recommended for storyboarding only: an ordinary doorway opens directly onto the fruit-weather campaign scene, with the impossible weather boundary at the threshold. Do not revive folded architecture or the monumental latch mechanism by default. Whichever route survives sketch review must read at thumbnail size and have a physical-build explanation; if it cannot, reject it rather than rescue it with animation.
+The wall is the main visual event; the door remains plain wood with source-faithful PabePabe KNOB hardware. Use [Wall-First Entrance Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) as the current decision point. The first test is **The Wall Has an Impossible Corner**; **The Wall Casts a Room That Isn't There** is the challenger. Neither is approved. The wall premise must read at thumbnail size and hold up in a three-quarter perspective view; reject it rather than rescue it with animation.
 
 **Reference hierarchy:** Tim Walker leads the photography/world-building; Shona Heath informs physical set design and peculiar material craft. Carlijn Jacobs and Viviane Sassen are selective secondary references for editorial wit and colour/shadow. These are principles to translate into PabePabe's own language, not styles to imitate directly.
 
@@ -313,7 +313,7 @@ Purpose:
 
 ## WORLD
 
-Editorial and art-directed photography. The entrance is a centred door with the real silver KNOB-style hardware mounted at a physically correct handle position inside an unmistakably surreal, constructed set. Tim Walker leads world-building; Shona Heath informs physical-set principles. Five source-faithful product stories continue directly beyond the threshold, each composed for website and Instagram.
+Editorial and art-directed photography. The entrance is a wall-led, unmistakably surreal constructed set. The plain wooden door and real silver KNOB-style hardware are simple product anchors. Tim Walker informs authored world-building; Shona Heath informs physical-set thinking. Four source-faithful evergreen KNOB scenes continue directly beyond the threshold, each composed for website and Instagram.
 
 Purpose:
 
@@ -448,7 +448,7 @@ Collection cards must resolve to the correct PDP.
 
 The first-visit homepage is a single spatial story followed by fully usable commerce:
 
-1. **Entrance gate:** centred upright door within a tactile, unmistakably surreal constructed set; silver KNOB-style hardware at normal handle height on the right latch edge.
+1. **Entrance gate:** monumental wall-led set with one immediately legible impossible spatial relationship; plain wooden door in the right half and source-faithful KNOB hardware around the middle-right of its panel.
 2. **Threshold:** native scroll approaches and opens the door; the first fruit-rain scene appears beyond it.
 3. **Campaign:** four scenes, with the product family of each scene deliberately assigned and source-faithful.
 4. **Collection reveal:** the floating KNOB Mini/Small/Large tableau settles into the product collection.
@@ -526,7 +526,7 @@ Deliver:
 - full-door composition, knob placement, palette/material studies, light/camera rules;
 - separate wide and portrait compositions and image-family plan for hero/detail/opening/threshold frames.
 
-Acceptance: door is centred; physical knob remains at normal handle height on the right latch edge; surrounding set is unmistakably surreal and not generic; the static image reads before motion; the concept feels specific to PabePabe.
+Acceptance: the wall, not the door, leads the static composition; the wall's impossible rule reads before motion; the plain wooden door and real KNOB hardware remain accurate; the concept feels specific to PabePabe.
 
 ## PHASE 02 — FOUR-SCENE STORYBOARD AND SOCIAL IMAGE SYSTEM
 
