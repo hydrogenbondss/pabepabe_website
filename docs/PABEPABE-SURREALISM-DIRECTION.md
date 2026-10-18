@@ -15,7 +15,7 @@ Surrealism is not a generic wall, a random collection of unusual props or an ord
 
 ## Campaign logic
 
-Five stories give different PabePabe bag families a deliberate role: fruit rain / black non-Long KNOB Script Large; paper-filled office / olive KNOB Tote; giant sunflower picnic / Script Bag Long and PB14 KNOB Script baguette mini in the proposed Cream colourway (unreleased in current catalogue); fixed-frame world change / pure-black On-Off; floating collection / KNOB Mini, Small and Large.
+Five stories give different PabePabe bag families a deliberate role: fruit rain / black non-Long KNOB Script Large; paper-filled office / olive KNOB Tote; giant sunflower picnic / Script Bag Long and KNOB Script Long Mini in a verified non-black colourway, sourced from older official-site imagery (not PB14); fixed-frame world change / pure-black On-Off; floating collection / KNOB Mini, Small and Large.
 
 Each scene must make the bag’s form or function matter to the surreal event. Keep products source-faithful; fashion styling and environment never excuse fabricated hardware or altered bag construction.
 
