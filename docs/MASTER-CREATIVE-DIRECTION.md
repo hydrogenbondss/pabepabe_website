@@ -60,15 +60,15 @@ The entrance's first still must work independently and have separate desktop and
 
 The campaign's shared thesis is **the impossible photographed as if it were real**. It should feel like one photographer's editorial, with one consistent camera language, material rendering, skin/light treatment, grain and compositional discipline.
 
-The order and product assignment are:
+The current order and product assignment are defined by the [Evergreen KNOB Campaign Review](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md):
 
-1. **Fruit rain:** black KNOB Script Large—the non-Long Script KNOB family. The bag functions as an umbrella, then in a separate beat collects falling fruit.
-2. **The postman:** olive KNOB Tote in a correspondence-filled office, with the postman merging into the wall. The tote is the only hero bag.
-3. **The sunflower picnic:** black/ink-canvas KNOB Script Bag Long plus the KNOB Script Long Mini in a verified non-black colourway, sourced from older official-site imagery (not PB14). The Long sits in the foreground; the Mini is worn on the camera-facing shoulder of a friend. No third bag.
-4. **On-Off:** pure-black On-Off. The person operates the switch and the environment changes from a dark room to a surreal twilight whale/rainbow world. Camera, crop and subject pose remain fixed.
-5. **Floating KNOB collection:** KNOB Mini, Small and Large in verified size/colour variants, carried by distinct people floating among clouds. This is the collection reveal.
+1. **Fruit Weather:** KNOB Script Bag Small + KNOB Script Large. No Minis or Longs.
+2. **The Unfinished Post:** Olive Canvas KNOB Tote + all-leather KNOB Tote.
+3. **Script Garden:** KNOB Script Bag Long + KNOB Script Long Mini. The Long Mini is new/unreleased and uses PB14 references; the public name is KNOB Script Long Mini. Exclude the unsold croc-blue sample.
+4. **The KNOB Collection:** KNOB Mini + KNOB bag SMALL + KNOB bag LARGE.
 
-Detailed treatments and source gates live in [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) and [FILM-TREATMENT.md](./FILM-TREATMENT.md).
+On-Off is not part of this four-scene campaign. The earlier five-scene list in this master is superseded.
+
 
 ## 03. CAMPAIGN FILM — four-scene EDITORIAL
 
