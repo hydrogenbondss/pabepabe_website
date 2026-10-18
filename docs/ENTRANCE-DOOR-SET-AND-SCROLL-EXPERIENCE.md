@@ -1,4 +1,4 @@
-# Entrance First — Door/Wall Art Direction + Scroll Journey
+# Entrance First — Wall-First Art Direction + Scroll Journey
 
 **Priority:** This is the next design task, ahead of final campaign-scene art.  
 **Status:** Art-direction brief and interaction specification only. The entrance door/set is not yet approved artwork. The earlier page-fin / layered-proscenium treatment is superseded as an art-direction lead; the existing Route A SVG remains blocking-only. No campaign image generation, paid credits, runtime change or deployment is authorised by this document.  
@@ -14,56 +14,55 @@ The visitor keeps scrolling down. Scroll progress moves the camera and door thro
 
 The door and its surrounding wall/set must be designed first as a compelling still and then as a coherent physical space. The set cannot depend on motion to become interesting. The approved door, wall, camera axis and light need to continue into the first fruit-weather scene.
 
-## 2. Non-negotiable physical facts
+## 2. Non-negotiable composition and physical facts
 
-- One complete, upright door is the visual anchor, centred horizontally in the desktop composition and proportioned like a real functional door.
-- The silver KNOB-style fitting derived from an actual PabePabe bag is the actual door knob. It belongs on the door's right-hand latch edge at normal human handle height, toward the middle-right of the physical panel—not the centre of the panel.
-- Verify its exact form and finish from a sharp real-product photograph before final artwork. A generated fitting or the existing small crop is not proof of exact hardware.
-- Door geometry, hinge axis, thickness, jamb, handle height, camera and light must remain consistent across all movement frames.
-- The set must express one clear surreal contradiction from the first still. Asymmetry, a dark palette, texture or expensive-looking fabrication are not the surreal idea; the physical relationship itself must be impossible, legible and specific to PabePabe.
-- `#00072D` is a brand anchor, not a mandatory flat background. Supporting hues and material response are chosen after one set direction survives review.
+- **The wall is the hero.** It fills most of the frame and carries the architecture, geometry and impossible spatial relationship. It must be designed and judged before surface styling.
+- The door is deliberately ordinary: one plain wooden door in the right half of the wall. Do not over-design it or turn its shape into the concept.
+- The actual PabePabe KNOB-style hardware is reproduced from a sharp real-product photograph and mounted around the middle-right of the door panel at plausible hand height. This is the product signature. Its exact shape and finish must remain source-faithful.
+- Do not use “latch” as a creative premise, and do not assume the bag closure has a standard architectural spindle, latch or unverified mechanics.
+- Wall geometry, door proportions, thickness, jamb, camera and light must remain consistent across the scroll journey.
+- The first still must show one clear impossible relationship in the wall itself. Asymmetry, a dark palette, texture or expensive fabrication are not the idea.
+- `#00072D` is a brand anchor, not a mandatory flat background. Do not choose the palette until one wall concept passes the static-read test.
 - Desktop and phone compositions must be designed separately. The phone experience cannot be a centre crop of the desktop master.
-- The doorway is an entrance, not a product-tour guide. There is no flying Script Long Mini interstitial and no separate hallway flight.
+- The doorway is an entrance, not a product-tour guide. There is no flying Script Long Mini interstitial or separate hallway flight.
 
-## 3. The surreal premise is not selected yet
+## 3. The wall-led premise is not selected yet
 
-The Inside-Out Threshold was explored and is now **withdrawn as the lead concept**. It had a clever verbal description but was not shown to be immediately legible in an image or specific enough to PabePabe. The earlier manuscript/page-fin wall and layered proscenium are also superseded as art-direction leads. Keep the old SVG only for door and product-role blocking.
+The earlier concepts **The KNOB's Shadow Opens First** and **The Doorway Doesn't Measure the Room** are superseded. They gave too much conceptual weight to the door or treated the wall primarily as a surface for a shadow. The manuscript/page-fin wall and layered proscenium are also not current art-direction leads.
 
-Use [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) as the current creative brief and [Entrance Concept Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) as the current comparison set. The working territory is **surrealist object logic inside a disciplined contemporary Art Deco framework**: Deco supplies compositional order; one impossible relationship supplies the surreal event; the actual PabePabe object supplies the reason for it. Neither candidate is approved; reject both if the visual contradiction is not legible and specific enough.
+Use [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) as the creative framework and [Wall-First Entrance Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) as the current comparison set.
 
-Before selecting the door's surrounding architecture, develop concept hypotheses from the real KNOB/bag relationship. Each must identify:
+Current order:
+1. **A — The Wall Has an Impossible Corner:** test first. The wall's own architecture presents one visible spatial contradiction. The wooden door and real KNOB hardware are ordinary anchors.
+2. **B — The Wall Casts a Room That Isn't There:** challenger. The wall produces the coherent shadow of an interior that is not physically present.
 
-1. **The object source:** a real, verifiable feature, action, use or association.
-2. **The impossible rule:** one clear thing that ordinary logic no longer permits.
-3. **The static read:** why that contradiction is understood before scrolling.
-4. **The construction:** what a physical set builder makes and how depth, edge and light establish it.
-5. **The brand reason:** why PabePabe owns the concept rather than merely borrowing the visual style.
+Neither is approved. Reject both if the wall's impossible relationship is not clear in the first still or cannot be followed during the threshold crossing.
 
-Do not choose a wall shape because it is asymmetrical, ink-blue, richly textured or expensive-looking. Those are possible formal decisions only after the premise works. Art Deco is not a gold trim kit, and the door must not be made strange only by adding ornament around it.
+The creative premise must be stated as one sentence without material or colour adjectives. Before selection, test:
+1. **Wall-first read:** does the wall lead the frame, rather than work as a backdrop?
+2. **Impossible rule:** what spatial relationship is no longer possible?
+3. **Static legibility:** can a viewer read that contradiction before scrolling?
+4. **Construction/perspective:** what are the real planes, edges, reveals and shadow directions?
+5. **Door truth:** can the plain wood door and actual product KNOB remain accurate and ordinary?
+6. **Continuity:** can camera, wall and door travel into Scene 01 without a teleport or replacement door?
+7. **Ownability:** does it feel authored for PabePabe rather than like generic impossible architecture?
+8. **Commerce:** can a visitor bypass the experience and reach shop/product/cart at any point?
 
-## 3A. Entrance invariants (the premise may change; these do not)
-
-- One complete, upright, functional door remains the visual anchor, centred horizontally on desktop and proportioned like a real door.
-- The silver KNOB-style fitting is derived from the actual PabePabe bag hardware and placed on the door's right latch edge at normal handle height, toward the middle-right of the physical panel—not the centre. Verify its exact shape/finish from a sharp source image.
-- The door stays physically plausible: one hinge axis, believable thickness, visible jamb, consistent camera and light.
-- The set has to express its contradiction in the first still. Movement must reveal the premise, not rescue an unclear image.
-- The room beyond leads directly into Scene 01. Fruit weather remains the current opening-scene story test, not proof that the entrance-wall concept is solved.
-- `#00072D` is a brand anchor, not an automatic full-frame fill. Never use gold as a default Art Deco shorthand.
-- Desktop and mobile need separate compositions. No one wide master may be blindly cropped into every format.
+No finish, colour, decorative trim or motion polish may substitute for passing these tests.
 
 ## 4. Scroll choreography — one continuous journey
 
-A useful prototype uses a scroll-controlled immersive section with explicit progress states. It may temporarily pin the stage while the experience advances, but must not hijack scrolling or prevent the visitor from skipping to shopping. Motion follows actual scroll position rather than autoplay time.
+Scroll remains the visitor's input. It advances the camera through one continuous set; it must not autoplay or trap the visitor. The wall establishes the world before the door moves.
 
 | Scroll phase | What the visitor sees | What moves | Continuity rule |
 |---|---|---|---|
-| **0–12% · Arrival** | Full door and complete surrounding set, still and visually resolved. | Very slight parallax in foreground/set depth; the door remains centered and readable. | This frame must be strong as a static hero. |
-| **12–30% · Approach** | The same door grows in the frame as the viewer moves closer. | Camera push-in; layered set recedes at different rates. No random object animation. | Hardware stays at its real position on the door, with no drifting scale or location. |
-| **30–48% · Opening** | Door begins to swing inward; the first fruit-weather clue becomes visible in the gap. | Door rotates around a single believable hinge axis; jamb/door thickness reveal naturally. The camera continues on the same axis. | No camera teleport and no replacement door. Light and perspective remain coherent. |
-| **48–64% · Crossing** | The camera passes through the real threshold into the room. The doorframe moves past the edges of the viewport. | Camera crosses the plane; near jamb passes closer/faster than the back wall. Door settles open. Fruit is only inside. | This is the crucial motion proof: the viewer must feel they entered the space, not watched a door animation and then seen a cut. |
-| **64–100% · Scene 01 entry** | The campaign's first full composition resolves in the room beyond. Both Script sizes have distinct roles. | A restrained stop-motion cadence begins only after the entry composition is readable. | Preserve the visual bridge between the actual entrance set and the first campaign frame. No product morph. |
+| **0–12% · Arrival** | The complete wall-led composition. The impossible wall geometry is readable; a plain wooden door sits in the right half with the actual KNOB visible. | Only restrained depth/parallax where useful. | The wall must work as a still image without motion or copy. |
+| **12–30% · Approach** | The wall's impossible spatial rule becomes clearer as the camera approaches the door. | Camera advances on one authored path; the wall's real planes parallax. | Do not make the wall a decorative flat graphic. Keep the door/KNOB locked to the physical door. |
+| **30–48% · Opening** | The ordinary wooden door begins to swing inward; the room beyond starts to appear. | Door rotates about one consistent, believable hinge axis; camera continues. | The door stays ordinary and source-faithful. The wall does not morph into another structure. |
+| **48–64% · Crossing** | Camera passes through the same doorway; near wall/door jamb passes close to frame. | Camera crosses the threshold, with proper near/far parallax. | Do not cut to a replacement door, teleport the camera or lose the wall's spatial orientation. |
+| **64–100% · Scene 01 entry** | The fruit-weather scene becomes the main view inside the room. Both Script sizes have distinct roles. | Motion slows and settles into the campaign composition. | The wall/threshold provides a credible bridge to the first scene. Fruit weather is inside, not scattered over the exterior wall. |
 
-The percentages are a starting timing map, not final engineering values. Tune them after real browser prototype testing. Scrolling back up should reverse the journey coherently; the visitor must not be trapped inside a pinned section.
+These percentages are a starting timing map, not final engineering values. Tune them after browser testing. Scrolling back up should reverse the journey coherently.
 
 ## 5. Continue scrolling through the campaign
 
@@ -88,13 +87,16 @@ On-Off is not part of this campaign sequence. Each scene can use a short pinned/
 
 ## 7. What must exist before this phase can pass
 
-1. **Entrance premise and set design:** select a product-specific surreal rule first; then define the wall construction/material, full door silhouette, verified hardware, light and shadows.
-2. **Perspective view:** enough side/3/4 view to show the wall's depth, door thickness, jamb and how the camera can pass through it.
-3. **Motion storyboard:** at minimum arrival, approach, door part-open, threshold-crossing, and inside-scene frames; same door/camera/lighting tracked between every frame.
-4. **Product-source overlay:** real Script Small/Large references placed only as fidelity overlays or traced placements for blocking—not redrawn or represented by placeholder bag shapes as accurate.
-5. **Mobile motion plan:** its own first frame, opening frame and threshold crossing.
-6. **Interaction prototype:** scroll progress controls camera/door, scroll-back works, Skip to shop works, reduced-motion route works; no production integration until visual direction has approval.
+1. **Wall-led concept still:** one front view proving the wall's contradiction at thumbnail size; the wall should dominate the composition.
+2. **Perspective study:** a three-quarter view that reveals the actual wall planes, depth, returns, door thickness and jamb.
+3. **Door/source overlay:** a plain wooden door with the correct, source-faithful PabePabe KNOB hardware placed around the middle-right of the panel at plausible hand height. No invented latch mechanics.
+4. **Motion storyboard:** arrival, approach, door part-open, threshold crossing and first inside-scene frame. Track wall, door, camera and light across every frame.
+5. **Mobile motion plan:** a separate vertical composition, opening state and crossing—not a cropped desktop frame.
+6. **Interaction prototype:** scroll controls camera/door; reverse scroll works; Skip to Shop works; reduced-motion route works. No production integration before visual approval.
 
 ## Current decision
 
-**Next task: compare the current hypotheses in [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md), starting with The KNOB's Shadow Opens First and keeping The Doorway Doesn't Measure the Room as the challenger.** These are text-led tests, not selected concepts. Reject both if neither passes the static-read, physical-construction and PabePabe-specificity tests; only then design a surviving premise in front/three-quarter views and storyboard the same door/camera crossing.
+**Design and judge the wall first.** Test **The Wall Has an Impossible Corner** as the lead and **The Wall Casts a Room That Isn't There** as challenger. Keep the door plain wood; the actual KNOB fitting at middle-right of the door is the brand cue, not the premise. Neither wall concept is approved until it passes the still-image, three-quarter perspective and crossing-continuity tests.
+
+No images, production-code changes, merge or deployment are authorised by this document.
+
