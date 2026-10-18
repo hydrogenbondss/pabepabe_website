@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="930" viewBox="0 0 1600 930" role="img" aria-labelledby="title desc">
+<title id="title">PabePabe entrance concepts — comparison blocking</title>
+<desc id="desc">Three hand-authored schematic options using the same centered wooden door: an umbrella catching a cloud, a cloud resting at the threshold, and two incompatible weather conditions coexisting in one sky. These are composition diagrams, not campaign artwork.</desc>
+<defs>
+  <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111B42"/><stop offset="0.63" stop-color="#303759"/><stop offset="1" stop-color="#D6A4A0"/></linearGradient>
+  <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111B42"/><stop offset="0.7" stop-color="#424A69"/><stop offset="1" stop-color="#8F8EA3"/></linearGradient>
+  <linearGradient id="skyC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111B42"/><stop offset="0.55" stop-color="#303A62"/><stop offset="0.8" stop-color="#D7A29A"/><stop offset="1" stop-color="#F0C6A8"/></linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#725747"/><stop offset="0.5" stop-color="#AD8767"/><stop offset="1" stop-color="#7A5D4B"/></linearGradient>
+  <linearGradient id="cloud" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#F4F0E9"/><stop offset="1" stop-color="#BFC4D4"/></linearGradient>
+  <linearGradient id="warmCloud" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE0C9"/><stop offset="1" stop-color="#C8C9D9"/></linearGradient>
+  <g id="door">
+    <rect x="0" y="0" width="148" height="254" fill="#241D29" opacity=".24"/>
+    <rect x="7" y="7" width="134" height="247" fill="#46362F" stroke="#D9C6AE" stroke-width="2"/>
+    <rect x="17" y="17" width="114" height="226" fill="url(#wood)"/>
+    <path d="M38 18 V241 M72 18 V241 M105 18 V241" stroke="#5E463B" stroke-width="2" opacity=".45"/>
+    <path d="M20 24 H128 M20 237 H128" stroke="#D7B595" stroke-width="1.5" opacity=".55"/>
+    <rect x="117" y="121" width="10" height="13" rx="2" fill="#C4C5C8" stroke="#F4F0E9" stroke-width="1"/>
+    <circle cx="122" cy="127.5" r="4.5" fill="#D7D8D8" stroke="#6E7380" stroke-width="1"/>
+    <path d="M119 127.5 H125 M122 125 V130" stroke="#565B64" stroke-width=".8"/>
+  </g>
+  <g id="umbrella">
+    <path d="M0 0 Q-64 8 -82 47 Q-43 34 0 47 Q43 34 82 47 Q64 8 0 0Z" fill="#D1B2A7" stroke="#F1D6C6" stroke-width="2"/>
+    <path d="M0 1 V51 Q0 65 10 61" fill="none" stroke="#E7D9D0" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-58 26 Q-30 41 0 47 Q30 41 58 26" fill="none" stroke="#8C6E78" stroke-width="1.4" opacity=".7"/>
+  </g>
+</defs>
+<rect width="1600" height="930" fill="#F3EFE9"/>
+<text x="64" y="67" fill="#00072D" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="3.8" font-weight="700">PABEPABE  /  ENTRANCE REVIEW</text>
+<text x="64" y="119" fill="#00072D" font-family="Georgia, serif" font-size="42">Three visual stories. One unchanged door.</text>
+<text x="64" y="154" fill="#5C6070" font-family="Arial, Helvetica, sans-serif" font-size="17">Composition blocking only — compare the idea, not the finish. No concept is approved artwork.</text>
+<g transform="translate(64 195)">
+  <rect width="470" height="640" rx="5" fill="#E4DFD8"/>
+  <text x="24" y="35" fill="#00072D" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="2" font-weight="700">01 / CURRENT CANDIDATE</text>
+  <text x="24" y="66" fill="#00072D" font-family="Georgia, serif" font-size="28">An Umbrella Catches a Cloud</text>
+  <rect x="16" y="88" width="438" height="400" fill="url(#skyA)"/>
+  <path d="M16 332 Q90 295 164 327 T310 314 T454 323 V488 H16Z" fill="#746F83" opacity=".5"/>
+  <path d="M16 387 Q100 368 175 387 T330 375 T454 389 V488 H16Z" fill="#C9A09F" opacity=".36"/>
+  <path d="M28 155 Q72 123 126 145 T222 141 T318 150 T445 132" fill="none" stroke="#C0C2D0" stroke-width="14" opacity=".25"/>
+  <g transform="translate(250 190)">
+    <path d="M-71 32 Q-56 8 -31 14 Q-15 -12 12 5 Q35 -3 48 18 Q69 15 77 32 Q54 46 29 38 Q0 49 -26 38 Q-50 46 -71 32Z" fill="url(#cloud)" stroke="#F1EFEA" stroke-width="1.5"/>
+    <use href="#umbrella" xlink:href="#umbrella" transform="translate(0 45) rotate(180) scale(.75)"/>
+  </g>
+  <use href="#door" xlink:href="#door" transform="translate(177 229) scale(.78 1)"/>
+  <rect x="16" y="475" width="438" height="13" fill="#A8A0A0" opacity=".7"/>
+  <text x="24" y="527" fill="#00072D" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">The read</text>
+  <text x="24" y="553" fill="#33384F" font-family="Arial, Helvetica, sans-serif" font-size="15">An everyday object catches weather.</text>
+  <text x="24" y="584" fill="#55596A" font-family="Arial, Helvetica, sans-serif" font-size="14">Strongest instant readability; weakest</text>
+  <text x="24" y="605" fill="#55596A" font-family="Arial, Helvetica, sans-serif" font-size="14">risk is a familiar, overly cute trope.</text>
+</g>
+<g transform="translate(565 195)">
+  <rect width="470" height="640" rx="5" fill="#E4DFD8"/>
+  <text x="24" y="35" fill="#00072D" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="2" font-weight="700">02 / THRESHOLD CHALLENGER</text>
+  <text x="24" y="66" fill="#00072D" font-family="Georgia, serif" font-size="28">The Cloud Has Arrived</text>
+  <rect x="16" y="88" width="438" height="400" fill="url(#skyB)"/>
+  <path d="M16 159 Q93 129 164 155 T302 143 T454 149" fill="none" stroke="#B3BACA" stroke-width="18" opacity=".22"/>
+  <path d="M16 243 Q88 222 170 244 T310 232 T454 241" fill="none" stroke="#8990A7" stroke-width="23" opacity=".23"/>
+  <use href="#door" xlink:href="#door" transform="translate(177 218) scale(.78 1)"/>
+  <rect x="16" y="465" width="438" height="23" fill="#AAA8B1" opacity=".8"/>
+  <path d="M107 466 Q92 444 115 430 Q123 406 154 419 Q166 390 198 409 Q222 391 242 416 Q271 410 284 433 Q319 433 325 460 Q293 477 263 468 Q225 486 184 472 Q138 483 107 466Z" fill="url(#cloud)" stroke="#E8E5E5" stroke-width="1.5"/>
+  <path d="M142 459 Q170 447 190 461 T241 460 T290 461" fill="none" stroke="#8B91A7" stroke-width="2" opacity=".55"/>
+  <text x="24" y="527" fill="#00072D" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">The read</text>
+  <text x="24" y="553" fill="#33384F" font-family="Arial, Helvetica, sans-serif" font-size="15">Weather behaves like a physical visitor.</text>
+  <text x="24" y="584" fill="#55596A" font-family="Arial, Helvetica, sans-serif" font-size="14">More connected to the doorway; must</text>
+  <text x="24" y="605" fill="#55596A" font-family="Arial, Helvetica, sans-serif" font-size="14">read as one sculpted cloud, not fog.</text>
+</g>
+<g transform="translate(1066 195)">
+  <rect width="470" height="640" rx="5" fill="#E4DFD8"/>
+  <text x="24" y="35" fill="#00072D" font-family="Arial, Helvetica, sans-serif" font-size="13" letter-spacing="2" font-weight="700">03 / ATMOSPHERIC CHALLENGER</text>
+  <text x="24" y="66" fill="#00072D" font-family="Georgia, serif" font-size="28">Two Weathers, One Evening</text>
+  <rect x="16" y="88" width="438" height="400" fill="url(#skyC)"/>
+  <path d="M16 140 Q81 108 143 143 T274 136 T454 119 V191 Q379 206 319 186 T183 194 T16 184Z" fill="#202A50" opacity=".68"/>
+  <path d="M154 236 Q187 193 228 221 Q261 195 290 218 Q327 203 350 232 Q385 226 397 258 Q359 274 322 263 Q280 286 238 265 Q193 274 154 236Z" fill="url(#warmCloud)" opacity=".92"/>
+  <path d="M16 318 Q93 288 157 316 T287 305 T454 311 V488 H16Z" fill="#6E718A" opacity=".25"/>
+  <use href="#door" xlink:href="#door" transform="translate(177 229) scale(.78 1)"/>
+  <rect x="16" y="475" width="438" height="13" fill="#A8A0A0" opacity=".7"/>
+  <text x="24" y="527" fill="#00072D" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">The read</text>
+  <text x="24" y="553" fill="#33384F" font-family="Arial, Helvetica, sans-serif" font-size="15">Two incompatible light conditions coexist.</text>
+  <text x="24" y="584" fill="#55596A" font-family="Arial, Helvetica, sans-serif" font-size="14">Most editorial; weakest ownability and</text>
+  <text x="24" y="605" fill="#55596A" font-family="Arial, Helvetica, sans-serif" font-size="14">highest risk of generic surreal sky.</text>
+</g>
+<text x="64" y="883" fill="#737484" font-family="Arial, Helvetica, sans-serif" font-size="14">Schematic only • simplified hardware marker • not a product drawing, photographic reference, or generation approval</text>
+</svg>
