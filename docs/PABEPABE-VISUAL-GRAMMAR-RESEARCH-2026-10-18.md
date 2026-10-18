@@ -10,13 +10,23 @@ The Inside-Out Threshold is **withdrawn as the lead concept**. It was verbally c
 
 The recommended creative territory is:
 
-> **Surrealist object logic, held within a disciplined contemporary Art Deco framework.**
+> **PabePabe-specific functional surrealism, composed with contemporary Art Deco discipline.**
 
-This is a hypothesis to develop—not a locked palette, motif or entrance design. Art Deco supplies structure, geometry, rhythm and material discipline. Surrealism supplies the contradiction. PabePabe's actual objects supply the reason the contradiction exists.
+This is not generic impossible architecture. Art Deco supplies proportion, a central axis, stepped depth, rhythm and material discipline. Surrealism supplies one displacement or material/category contradiction. PabePabe's everyday-object logic supplies the reason that contradiction exists.
 
-The core rule: **keep the object recognisable; make its relationship to the world unexpectedly wrong.** Do not rely on asymmetry, dark colour, texture, ornament, expensive materials or “dreamlike” styling to do the job of an idea.
+The core rule: **keep the door and KNOB fitting recognisable; let the surrounding world borrow an unexpected function or material behaviour from the accessory.** Humour and recognisability matter as much as polish. Do not rely on asymmetry, dark colour, texture, ornament, expensive materials or “dreamlike” styling to do the job of an idea.
 
 ## 1. What the research tells us
+
+### Start with PabePabe itself — “Functional surrealism”
+
+Official source: [PabePabe](https://pabepabeofficial.com/). Contemporary reporting: [Harper's BAZAAR Singapore, “Can Fashion Still Shock And Inspire Us? Surrealism Says Yes” (8 October 2026)](https://www.harpersbazaar.com.sg/fashion/news-trends/surrealism-fashion-fall-winter-2026).
+
+PabePabe describes its approach as harmonising sculptural art and everyday objects. Founder/designer Logan Chan describes giving overlooked everyday objects new jobs; examples include incorporating playable wind instruments into bags and putting an actual light switch on the On-Off bag. The brand's humour matters: it wants to be chic without becoming solemn or interchangeable.
+
+**Take for the entrance:** the surreal act must start with a recognisable object's function, material or category crossing—not arbitrary impossible geometry. Use the real KNOB Mini fitting on a centered ordinary door. Let the wall borrow one sculptural, accessory-like material behaviour for the double take.
+
+**Do not take:** generic luxury-surreal staging, giant object puns or a pile of unrelated product references.
 
 ### A. Gentle Monster — connect the surreal world to a real product property
 
@@ -114,7 +124,7 @@ The current scene allocation remains authoritative in [EVERGREEN-KNOB-CAMPAIGN-R
 
 | Scene | Product truth | Creative test | The cliché to reject |
 |---|---|---|---|
-| **Entrance → Scene 01** | Monumental wall is the hero. One plain wooden door sits in the right half; the actual KNOB hardware is faithfully placed around the middle-right of the door panel. | Make the wall itself contain one legible spatial contradiction. The ordinary door and KNOB anchor human scale and product identity. | Door-led shadow gimmick; decorative Deco arch; asymmetry as a substitute for an idea; generic impossible architecture; a wall treated as a blank backdrop. |
+| **Entrance → Scene 01** | Centered, complete plain wooden door with the real KNOB Mini fitting on its right-hand side at plausible handle height. The surrounding wall makes one sculptural fold. | Let an apparently rigid mineral wall fold once like supple accessory material, then return to a flat architectural plane. The product hardware is the real object cue; the fold is the material/category contradiction. | Generic Escher geometry; projection shadows; fixed 80%-wall composition; literal giant handbag; melting wall; decorative Deco arch; arbitrary ornament. |
 | **01 — Fruit Weather** | KNOB Script Bag Small + KNOB Script Large. Bags stay intact. | Keep the weather inside the room and give the two real bag sizes different, necessary roles. Test whether the bag function and threshold rule form one memorable image. | Random floating fruit, fruit explosion, using the Large as a literal umbrella, or a familiar fruit-rain gag with no PabePabe-specific twist. |
 | **02 — The Unfinished Post** | Olive Canvas KNOB Tote + all-leather KNOB Tote. Verify both source images. | Make correspondence/delivery/material difference drive the action. Use repeated rhythm, alignment or interruption to bring Deco structure into the scene. | Decorative envelopes, museum display bays, post-office set dressing or a handbag catalogue with letters scattered around it. |
 | **03 — Script Garden** | KNOB Script Bag Long + actual PB14 KNOB Script Long Mini source. | Let script/pages and garden logic be causally related; oversized script pages need to behave as a constructed landscape. Preserve both silhouettes and approved colourways. | Generic sunflower fantasy, literal typography wallpaper or a flower with bags simply inserted. |
@@ -153,13 +163,12 @@ No generic luxury-hotel entrance; no period-set pastiche; no mandatory gold trim
 
 ## 7. Immediate next work
 
-1. Treat this research and grammar as the working creative brief. **The wall is the main event; the door is deliberately simple.**
-2. Compare [Wall-First Entrance Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md): **The Wall Has an Impossible Corner** first, and **The Wall Casts a Room That Isn't There** as challenger. Both are unapproved.
-3. Keep the baseline door plain wood, with the actual source-faithful KNOB hardware around the middle-right of the panel at plausible hand height. Do not assume unverified bag-hardware mechanics.
-4. Advance only if the wall's impossible rule is legible in a still and holds up in a three-quarter perspective view. Do not style or animate a weak premise.
-5. Once the wall-led still passes, test one silent five-second Higgsfield image-to-video microfilm: restrained camera push-in, minimal depth-based parallax, and optional tiny door movement only if the geometry and product stay stable. This is a motion proof or possible entrance teaser, not the whole scroll journey. Check the chosen model and credit cost at test time.
-6. Then storyboard the continuous scroll approach/open/cross movement. Preserve the four-scene product assignments and direct commerce access.
-7. No image/video generation, paid credits, production implementation, merge or deployment without separate explicit approval.
+1. Use [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) as the current creative authority: **A Soft Fold in a Hard Wall**. The centered door and wall's material contradiction are selected for development; the still is not approved.
+2. Use the actual [KNOB Mini product photograph](https://pabepabeofficial.com/cdn/shop/files/IMG_4595_2048x2048.jpg?v=1755095874) as the hardware source. Do not substitute a generic doorknob. Note that the current KNOB bag SMALL version is listed as using magnetic closure.
+3. Review the still prompt against the brand-specific surrealism principles above. The wall must not be 80% by rule; composition should balance the centered door with the fold on both sides.
+4. The next technical stage is one proposed Higgsfield still test using the exact current brief and source hardware image. Present the model, input, output settings, live price/credit quote and fidelity risks; wait for explicit approval before submission.
+5. Only after the still is reviewed and approved should the separate five-second Higgsfield video test be quoted and brought back for approval. Preserve the four-scene product assignments and direct commerce access.
+6. No image/video generation, paid credits, production implementation, merge or deployment without separate explicit approval.
 
 ## Research sources
 
