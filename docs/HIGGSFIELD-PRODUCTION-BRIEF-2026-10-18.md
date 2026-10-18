@@ -136,15 +136,27 @@ These are prompt-ready art-direction briefs, not generation submissions. Add the
 
 1. Curate the entrance hardware reference and the two chosen editorial references. Do not upload all product families for the entrance.
 2. Quote the exact cost for one 16:9 entrance still from the selected image model. Submit only after the cost is visible and acceptable.
-3. Generate one entrance still only and inspect the actual result.
-4. Review door centring, knob placement, fold geometry, tactile realism, palette, photographic quality and thumbnail legibility. Reject weak frames rather than animating them.
+3. Generate one entrance still only and inspect the actual result. **Completed 18 Oct 2026:** generation job `14bf105a-3da4-4a4b-b568-e2307355077e`; result [open entrance still](https://d8j0ntlcm91z4.cloudfront.net/user_3D9n01XOnau0mp9G8sIiSIuAWCf/hf_20261018_052146_14bf105a-3da4-4a4b-b568-e2307355077e.png). Cost preflight estimated 2 credits, and one image was submitted. The selected model option was `nano_banana_pro`; job metadata reports backend `nano_banana_2`.
+4. Review door centring, knob placement, fold geometry, tactile realism, palette, photographic quality and thumbnail legibility. **First-pass verdict: REFINE, not approved as the hero.** The door is centred and the silver knob is on the correct edge at plausible handle height, and the navy/cream relationship is promising. However, the wall fold reads as a nearly symmetrical draped curtain, the door has conventional raised panels/trim, the floorboards introduce a domestic interior cue, and the finish reads too much like a polished architectural render. Those issues conflict with the intended asymmetrical, hard-surface scenic construction and photographic tactility. Do not animate or build the website around this frame.
 5. Once approved, build a separate portrait composition, then develop the door-opening/fruit-rain pair.
 6. Generate casting reference portraits before campaign scene production if consistent faces are required.
 7. Generate each scene still with only its matching product and scene references. Locate the older KNOB Script Long Mini image on PabePabe's official website and select the exact product/colourway by visually checking the silhouette. Do not use PB14 as its source. Do not treat 800 px PB14 files as final masters for new-collection products.
 8. Once all stills are approved, create short image-to-video tests for individual controlled actions. Do not generate the entire film in one prompt.
 9. Check the end frame against real ecommerce product data, approved variants, stock/preorder status and actual shop design before connecting the immersive story to purchase.
 
-## 8. Blockers we must not disguise
+## 8. Next entrance iteration — prompt corrections (not yet submitted)
+
+Keep the successful parts of the first test: centred closed warm-cream door, real round silver fitting on the right latch edge, navy/cream palette and a monumental set. Change the following in the next prompt:
+
+- Make the scenic wall-skin a **rigid, fabricated architectural surface**, not cloth or curtains: painted scenic board, shaped plaster/fibreglass or layered set flats with visible constructed thickness and crisp edge shadows. No drapery, soft folds, fabric grain or hanging curtain silhouette.
+- Break the symmetry: one strong angled fold crosses behind and above the door and exits frame; one side has a thick exposed cut edge and the cream reverse plane, while the other side stays mostly open navy negative space. No matching left/right wings, hood, portal, arch or tunnel.
+- Use a **flat flush cream slab door** with only minimal real construction lines. No raised rectangular panels, ornamental moulding, oversized casing or multiple nested frames.
+- Remove the wood-plank floor. Use a seamless matte set floor or cropped threshold with no domestic interior cue.
+- Retain real-light photography, matte surfaces and believable contact shadows; avoid the shiny rubber/fabric look and over-smoothed CGI finish.
+
+The existing hero prompt is the baseline test, not a final approved recipe. Do not submit this next iteration until its credit cost is quoted and the user approves the additional generation.
+
+## 9. Blockers we must not disguise
 
 - KNOB Script Long Mini is the correct official name for Scene 03. Its exact official-site image and non-black colourway still need visual verification; the PB14 directory is not its source.
 - The exact official-site image URL and non-black variant for KNOB Script Long Mini must be selected visually. The current official sitemap/storefront search did not expose a separate Long Mini listing, so do not treat a sibling SKU or a PB14 photo as a confirmed reference.
@@ -152,4 +164,4 @@ These are prompt-ready art-direction briefs, not generation submissions. Add the
 - PB14 assets are 800 px exports. Obtain full-size masters for final campaign production.
 - Entrance palette and artwork remain unapproved.
 - Campaign model reference photos do not yet exist; the casting bible is a proposal, not completed casting.
-- No Higgsfield jobs have been submitted and no credits have been spent by this brief.
+- One entrance still has been generated as a paid proof-of-direction. No additional generations have been submitted or authorised.
