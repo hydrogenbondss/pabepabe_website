@@ -1,7 +1,7 @@
 # Entrance Composition Storyboard — The Folded Stage
 
 **Date:** 18 October 2026  
-**Status:** Historical Folded Stage storyboard. Do not use its wall-fold concept as current art direction. It preserves some door, motion and responsive-framing constraints only; no entrance premise is selected.  
+**Status:** Historical Folded Stage storyboard. Its wall-fold premise was tested and rejected because it read as peeling plaster. Keep only reusable constraints about centered-door framing, real hardware position, opening geometry and responsive composition. The active replacement premise is **The Wall Has a Pocket** in [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md); use that document for the wall art direction.  
 **Current visual authority:** [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md)  
 **Set-design direction:** [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md)
 
@@ -128,4 +128,4 @@ Do not move to final art, paid generation or implementation until a human review
 - Can the full door, knob placement and set logic be read in both landscape and portrait?
 - Does the image hold up beside real PabePabe product photography?
 
-**Current recommendation:** retain “The Folded Stage” as the lead route and use this storyboard for its first visual review. The composition and physical knob position are specified; the final palette, set fabrication, exact hardware and artwork remain pending.
+**Historical recommendation — superseded:** do not retain “The Folded Stage” or use its folded-wall art direction. The actual Stage 1 test kept the centered door but the wall read as peeling plaster. Preserve useful door/hardware constraints only; the pocket-wall premise, revised prompt and next approval gate are maintained in [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md).
