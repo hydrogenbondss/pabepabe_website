@@ -85,11 +85,11 @@ Scores below are qualitative art-direction estimates out of five, not measurable
 
 The same-scale [concept comparison board](./ENTRANCE-CONCEPT-COMPARISON-2026-10-19.svg) and the [five-beat entrance-to-Fruit-Weather continuity test](./ENTRANCE-THRESHOLD-CONTINUITY-TEST-2026-10-19.svg) are now recorded. The continuity test exposes the key difference: A has the clearer still; B is more integrated with the threshold but is at risk of reading as fog.
 
-1. **Advance Candidate 01 — the umbrella-cloud route — to a three-quarter physical-set blocking pass**, while keeping Candidate 02 as the final challenger. No image-generation prompt yet.
-2. The next drawing must keep the whole centered door legible, keep the umbrella-cloud fully off its silhouette, show the door's hinge/latch geometry in perspective, and demonstrate the same door beginning to open onto Fruit Weather.
-3. If the premise only works in a flat front-view diagram or the opening sequence makes the umbrella feel irrelevant, retire it rather than polish the vector indefinitely. Use Candidate 02 only if it can show one sculptural cloud without becoming floor fog or blocking the opening.
-4. Verify exact official product/hardware references before using them in detailed blocking. Entrance framing must lead naturally into Scene 01 without arbitrary bags or fruit in the closed-door hero.
-5. Only after the three-quarter blocking passes should a production preflight be prepared with reference images, model/settings, fidelity risks and a fresh live cost quote. Wait for separate explicit user approval before any generation.
+1. The [three-quarter physical-set blocking pass](./ENTRANCE-THREE-QUARTER-BLOCKING-2026-10-19.svg) is now available. It tests the centered door, a plain facade with a short side return, clear umbrella-cloud placement and the same doorway beginning to open onto Fruit Weather.
+2. **Current creative verdict:** the blocking passes basic composition and continuity at schematic level, so Candidate 01 remains the provisional lead. It does not settle the unresolved ownability risk; the umbrella-cloud premise is not yet S-tier or approved final art.
+3. Check whether the door remains the main focal point from the three-quarter angle and whether the cloud/umbrella read as a carefully built editorial event rather than a cute fantasy prop. If not, retire the umbrella rather than polish it indefinitely; Candidate 02 remains the only active challenger.
+4. Before any photographic prompt, verify the actual official hardware reference and exact Scene 01 product references. The closed-door hero must not contain arbitrary bags or fruit; the room's fruit-weather event appears when the door opens.
+5. Only after the physical blocking and ownability gate pass should a production preflight be prepared with exact references, model/settings, fidelity risks and a fresh live cost quote. Wait for separate explicit user approval before any generation.
 
 ## Canon and exclusions
 
