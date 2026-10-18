@@ -1,7 +1,7 @@
 # PabePabe — Wall-First Entrance Hypotheses
 
 **Date:** 18 October 2026  
-**Status:** Historical comparison only, superseded as active direction by [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md). The impossible-corner, shadow-room and “A Soft Fold in a Hard Wall” concepts have all been demoted; Stage 1 confirmed the centered door but rejected the wall as peeling plaster. The current proposed premise is **The Wall Has a Pocket**. The SVG tests rough spatial logic only. One still has been generated; no video or production-code change has occurred.  
+**Status:** Historical comparison only, superseded as active direction by [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md). The impossible-corner, shadow-room and “A Soft Fold in a Hard Wall” concepts have all been demoted; Stage 1 confirmed the centered door but rejected the wall as peeling plaster. The current task is dark-sky concept exploration; no premise is selected. The SVG tests rough spatial logic only. One still has been generated; no video or production-code change has occurred.  
 **Visual authority:** [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md).  
 **Experience authority:** [Entrance First — Wall-First Art Direction + Scroll Journey](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md).
 
@@ -131,6 +131,6 @@ Prepare one front view and one three-quarter view for each candidate, then at le
 
 ### Decision
 
-**Historical decision, superseded:** the shifted-groove and shadow-room options were too generic, and the subsequent wall-fold test read as peeling plaster. The current proposed direction is **The Wall Has a Pocket**—a centered wooden door with actual KNOB Mini hardware and one tailored, canvas-lined pocket with impossible depth integrated into the otherwise flat wall. The revised prompt has not been generated. See [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md).
+**Historical decision, superseded:** the shifted-groove and shadow-room options were too generic, and the subsequent wall-fold test read as peeling plaster. The wall-fold and pocket-wall concepts are both withdrawn. The next direction is a dark-sky world around the centered door, with a memorable surreal relationship developed before any prompt. See [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md).
 
 No wall material, palette, typography, motion polish, image generation, production code change, merge or deployment is approved by this document.
