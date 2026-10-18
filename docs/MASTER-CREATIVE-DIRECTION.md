@@ -526,7 +526,7 @@ Deliver:
 - full-door composition, knob placement, palette/material studies, light/camera rules;
 - separate wide and portrait compositions and image-family plan for hero/detail/opening/threshold frames.
 
-Acceptance: the centered door and real KNOB hardware remain accurate; the wall's tailored pocket reads as a functional bag pocket with impossible depth at thumbnail size; the concept feels specific to PabePabe. Reject any version that reads as peeling plaster, a conventional niche or a generic portal.
+Acceptance: the centered door and real KNOB hardware remain accurate; the dark-sky world feels authored and surprising rather than generic; the door is visibly grounded; the concept feels specific to PabePabe without forcing a bag-derived shape into the set.
 
 ## PHASE 02 — FOUR-SCENE STORYBOARD AND SOCIAL IMAGE SYSTEM
 
