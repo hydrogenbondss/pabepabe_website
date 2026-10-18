@@ -29,7 +29,7 @@ The opening frame must work as a still at thumbnail size. It cannot depend on th
 - The door opens farther on the same camera axis. Preserve the physical door, hinge relationship, latch edge and handle placement between the frames.
 - The room beyond reveals a fuller, carefully staged fruit storm. The model remains composed and uses the intact Script Large as makeshift shelter.
 - Keep enough foreground outside the doorway to show the boundary between quiet outside and fruit weather inside. The boundary must be visible but not drawn as a graphic effect.
-- The real bag silhouette, proportions, handle arrangement and material must be checked against the exact official KNOB Script Large reference before detailed blocking or final production.
+- The real bag silhouette, proportions, handle arrangement and material must be checked against the official [KNOB Script Bag LARGE product page](https://pabepabeofficial.com/products/knob-script-large) before detailed blocking or final production. That source describes an expandable ox-leather/canvas bag; preserve the real design rather than redrawing it to resemble an umbrella.
 - Fruit density must not hide the bag, face or hand position. Avoid making the product look like an actual umbrella or changing its physical form.
 - The door and the first campaign scene share light direction and spatial axis. Frame 02 should be usable as the first campaign frame, or lead to it through one controlled step—not a hard cut to a new world.
 
