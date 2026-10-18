@@ -51,7 +51,9 @@ The archive-wall idea is an earlier alternative, not a current lead direction. D
 
 **Decision gate:** develop product-specific surreal hypotheses, then test surviving candidates as front compositions and three-quarter physical-set views. No palette board, polished moodboard, image generation or implementation change before a premise passes the concept test. Keep #00072D as a brand anchor, not an automatic flat background; choose supporting colours only after the idea is legible.
 
-Product-specific reference paths and first colourway candidates are mapped in [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md). Treat its colourways as recommendations pending sellable-variant confirmation.\n\n## 3. Four-scene evergreen KNOB campaign
+Product-specific reference paths and first colourway candidates are mapped in [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md). Treat its colourways as recommendations pending sellable-variant confirmation.
+
+## 3. Four-scene evergreen KNOB campaign
 
 The product allocation is the decision; the set ideas below are direction to test, not approved final photographs.
 
