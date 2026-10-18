@@ -26,6 +26,31 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: var(--
 /* door: one master, one leaf, one hardware image. The camera moves the whole group. */
 .scene__door { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform; overflow: visible; }
 .unified-door { perspective: 1400px; }
+.unified-door__wall-anomaly {
+  position: absolute; inset: 0; z-index: 1; overflow: hidden;
+  pointer-events: none; mix-blend-mode: screen; opacity: .82;
+}
+/* One displaced architectural after-image: a shadow of the doorway that does
+   not obey the real frame. The real door and lock remain physically plausible. */
+.unified-door__wall-anomaly::before {
+  content: "";
+  position: absolute; left: -10%; top: 3%; width: 51%; height: 88%;
+  border: 1px solid rgba(245, 239, 221, .13);
+  border-left-color: transparent; border-bottom-color: rgba(245, 239, 221, .08);
+  clip-path: polygon(22% 0, 100% 8%, 80% 100%, 0 83%);
+  transform: translate3d(9%, -1%, 0) skewY(-8deg);
+  box-shadow: inset 0 0 0 1px rgba(14, 27, 61, .22), 24px 8px 0 -23px rgba(245, 239, 221, .16);
+}
+/* A displaced echo of the KNOB ring, enlarged onto the wall rather than a
+   decorative floating prop. It is an environmental shadow, not extra hardware. */
+.unified-door__wall-anomaly::after {
+  content: "";
+  position: absolute; right: 5%; top: 27%; width: clamp(72px, 15vw, 240px); aspect-ratio: 1;
+  border: 1px solid rgba(245, 239, 221, .16); border-radius: 50%;
+  box-shadow: inset 0 0 0 15px rgba(245, 239, 221, .018), 0 0 0 23px rgba(245, 239, 221, .025);
+  transform: rotate(24deg) scaleY(1.6);
+  opacity: .58;
+}
 .unified-door__swing {
   position: absolute; top: 0; z-index: 2; transform-style: preserve-3d; will-change: transform;
 }
@@ -42,7 +67,7 @@ html[data-page='home'] .header { position: fixed; left: 0; right: 0; top: var(--
 .unified-door__hit { z-index: 4; }
 
 /* world planes: architecture (and any optional overlays) share one depth order */
-.scene__world { position: absolute; inset: 0; isolation: isolate; }
+.scene__world { position: absolute; inset: 0; z-index: 2; isolation: isolate; }
 .arch { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; visibility: hidden; }
 .obj { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform, opacity; visibility: hidden; }
 /* moonlit grade: cutouts lit by the same night as the sky (object-entry only) */
@@ -222,7 +247,18 @@ html[data-page='home'] .shop-open__dock { background: #F5F4F2; }
 .hall {
   position: absolute; inset: 0; z-index: 1; visibility: hidden; overflow: hidden; pointer-events: none;
   background: #0E1B3D url('/assets/world/hallway.webp') center center / cover no-repeat;
+  transform-origin: 50% 50%; will-change: transform, filter;
 }
+.hall::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(111deg, transparent 0 43%, rgba(245,239,221,.10) 43.2% 43.5%, transparent 43.8%),
+    linear-gradient(74deg, transparent 0 66%, rgba(12,18,35,.34) 66.2% 66.8%, transparent 67.1%),
+    radial-gradient(ellipse at 72% 28%, rgba(190,169,132,.16), transparent 36%);
+  opacity: var(--hall-progress, 0);
+  mix-blend-mode: screen;
+}
+
 .hall__pier,
 .hall__floor,
 .hall__light { display: none; }

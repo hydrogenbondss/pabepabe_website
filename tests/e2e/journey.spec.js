@@ -9,8 +9,10 @@ async function goToProgress(page, p) {
 }
 
 test.describe('homepage journey', () => {
-  test('first visit lands on the door, not the shop', async ({ page }) => {
-    await page.goto('/');
+  /* The default entrance is now the knob match cut (tests/e2e/knob-cut.spec.js);
+     ?journey=1 keeps the legacy door journey reachable for QA. */
+  test('legacy door journey (?journey=1) lands on the door, not the shop', async ({ page }) => {
+    await page.goto('/?journey=1');
     await expect(page.locator('[data-journey]')).toHaveAttribute('data-act', 'door');
     await expect(page.locator('[data-door-master]')).toBeVisible();
     await expect(page.locator('[data-header]')).toHaveClass(/is-over/);
@@ -104,7 +106,7 @@ test.describe('homepage journey', () => {
   });
 
   test('skip goes straight to the shop and is remembered', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/?journey=1');
     await page.getByRole('link', { name: 'Skip to the shop' }).click();
     await expect(page.locator('[data-home-new] .card').first()).toBeInViewport();
     await page.goto('/');
@@ -234,8 +236,22 @@ test.describe('unified door', () => {
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  test('renders a static journey with a user-started film', async ({ page }) => {
+  test('normal visit presents the static door and a clear route to shop', async ({ page }) => {
     await page.goto('/');
+    await expect(page.locator('html')).toHaveClass(/reduce-motion/);
+    await expect(page.locator('[data-journey]')).toBeVisible();
+    await expect(page.locator('[data-door-master]')).toBeVisible();
+    await expect(page.locator('[data-match-cut]')).toBeHidden();
+    expect(await page.evaluate(() => Math.round(scrollY))).toBe(0);
+    const skip = page.getByRole('link', { name: 'Skip to the shop' });
+    await expect(skip).toBeVisible();
+    await skip.click();
+    await expect(page.locator('[data-home-new] .card').first()).toBeInViewport();
+  });
+
+  /* The reduced-motion version remains a static door with a usable direct-to-shop action. */
+  test('renders a static journey with a user-started film (?journey=1)', async ({ page }) => {
+    await page.goto('/?journey=1');
     await expect(page.locator('html')).toHaveClass(/journey-static/);
     await expect(page.locator('[data-door-master]')).toBeVisible();
     await expect(page.getByText(/not campaign footage/i)).toHaveCount(0);

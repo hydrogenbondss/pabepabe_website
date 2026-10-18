@@ -151,25 +151,51 @@ const SURFACE_MOBILE = {
 /* Scroll beats. Lengths are vh. Every beat after the door keeps a positive
    length: door → KNOB Mini flight → match → film → commerce.
    Mobile is a shorter passage, not the desktop scene pinned to a phone. */
-export const BEAT_ORDER = ['door', 'flight', 'match', 'film', 'commerce'];
+export const BEAT_ORDER = ['door', 'world', 'flight', 'match', 'film', 'commerce'];
+
+const STARS_DESKTOP = [
+  [-0.82, -0.24, 2.2, 7],
+  [0.74, 0.29, 3.1, 6],
+  [-0.32, 0.38, 4.1, 5],
+];
+const STARS_MOBILE = [
+  [-0.2, -0.24, 2.4, 5],
+  [0.18, 0.27, 3.4, 5],
+];
 
 export const COMPOSITIONS = {
   desktop: {
-    segments: { door: 210, flight: 34, match: 14, film: 24, commerce: 22 },
+    segments: { door: 130, world: 240, flight: 90, match: 12, film: 200, commerce: 60 },
     path: PATH_DESKTOP,
+    worldDepth: 3.6,
     surface: SURFACE_DESKTOP,
     architecture: ARCH_DESKTOP,
-    objects: [],
-    stars: [],
+    /* Actual PabePabe object forms enter one at a time and leave before growing
+       beyond their source resolution. This is the hallway's growing vocabulary,
+       not a random floating-product carousel. */
+    objects: [
+      { key: 'knob-large', x: -0.48, y: -0.02, z: 1.78, size: 0.28 },
+      { key: 'socket', x: 0.44, y: 0.12, z: 2.25, size: 0.25 },
+      { key: 'ocarina', x: -0.42, y: 0.12, z: 2.82, size: 0.27, ring: true },
+      { key: 'rainboot', x: 0.42, y: -0.08, z: 3.36, size: 0.25 },
+      { key: 'lyre', x: -0.32, y: -0.14, z: 3.9, size: 0.24 },
+    ],
+    stars: STARS_DESKTOP,
     titles: [],
   },
   mobile: {
-    segments: { door: 96, flight: 22, match: 10, film: 16, commerce: 16 },
+    segments: { door: 92, world: 176, flight: 64, match: 12, film: 178, commerce: 48 },
     path: PATH_MOBILE,
+    worldDepth: 3.0,
     surface: SURFACE_MOBILE,
     architecture: ARCH_MOBILE,
-    objects: [],
-    stars: [],
+    objects: [
+      { key: 'knob-large', x: -0.16, y: -0.02, z: 1.8, size: 0.22 },
+      { key: 'socket', x: 0.16, y: 0.1, z: 2.45, size: 0.2 },
+      { key: 'ocarina', x: -0.14, y: 0.12, z: 3.08, size: 0.2, ring: true },
+      { key: 'rainboot', x: 0.14, y: -0.05, z: 3.7, size: 0.19 },
+    ],
+    stars: STARS_MOBILE,
     titles: [],
   },
 };

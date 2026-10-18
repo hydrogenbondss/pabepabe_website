@@ -11,14 +11,15 @@ Older palette expansions in `ART-DIRECTION.md` (e.g. Night Blue `#12245A`, white
 
 | Token | Value | Role |
 |---|---|---|
-| **Night Navy** | `#0E1B3D` | Existing brand token; do not assume a sky/void or force it into the entrance background |
-| **Warm Cream** | `#F5EFDD` | Highlights, stars/marks, type on navy, selected chrome |
+| **Brand Ink** | `#00072D` | Main brand/campaign anchor confirmed by creator on 18 Oct 2026. Use deliberately and at meaningful scale, not as automatic full-frame fill. |
+| **Legacy Night Navy** | `#0E1B3D` | Existing token in earlier interface work; not the campaign anchor. Treat as legacy until a dedicated implementation pass reconciles code tokens. |
+| **Material neutral** | Sample from approved source imagery | Door/scenic neutral must be sampled from actual canvas, leather and paper references; do not assume a generic cream. |
 | **Near Black** | Near black (commerce UI) | Commercial interface / product layer framing |
-| **Product colour** | Brown, olive, yellow, pink, canvas, leather, metallic… | Comes from the objects |
+| **Product colour** | Olive canvas, coffee/nubuck leather, black/ink canvas, Smog Blue, metallic silver, and other verified variants | Comes from the real objects and exact source imagery |
 
 Rule:
 
-> The product should provide most of the colour. The interface frames it. The entrance background's material and colour choices must be checked against current approved PabePabe visual assets; do not reuse the old night-sky colour treatment by default.
+> The product and physical set should provide most of the colour. The interface frames it. `#00072D` is a main identity anchor, but it does not dictate one monochrome set or a repeated navy/cream pairing. Source supporting hues from real PabePabe product and campaign imagery; let each scene's subject own its accent.
 
 Do not introduce arbitrary UI colours. Do not build a rainbow interface.
 
@@ -148,4 +149,4 @@ Hard avoid (also §21): cyberpunk, neon, excessive 3D, psychedelic effects, glos
 
 ## Prototype note
 
-v5 already uses Night Navy / cream tokens, Instrument Serif, Archivo, and orbit marks. **KEEP as visual reference.** Adjust where master conflicts (commerce near-black framing, film act, glow restraint, star scarcity).
+Earlier v5 used Night Navy/cream interface tokens, Instrument Serif, Archivo and orbit marks. Keep typography/graphic elements only where they support the current creative direction. The earlier `#0E1B3D` token is not the confirmed campaign anchor; `#00072D` is. Do not translate the older interface palette into a generic navy-and-cream campaign.

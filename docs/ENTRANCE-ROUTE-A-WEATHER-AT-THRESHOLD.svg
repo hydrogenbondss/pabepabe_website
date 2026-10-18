@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f6f5f1"/>
+  <text x="54" y="54" fill="#00072d" font-family="Arial,sans-serif" font-size="17" letter-spacing="3">ROUTE A / WEATHER AT THE THRESHOLD</text>
+  <text x="54" y="86" fill="#555b68" font-family="Arial,sans-serif" font-size="13">COMPOSITION SCHEMATIC — NOT A PALETTE OR FINAL ARTWORK</text>
+  <rect x="70" y="125" width="1060" height="445" fill="#e7e6e0" stroke="#777d86" stroke-width="2"/>
+  <rect x="90" y="145" width="1020" height="405" fill="#f6f5f1"/>
+  <text x="118" y="184" fill="#555b68" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">DRY / ORDINARY OUTSIDE</text>
+  <text x="777" y="184" fill="#555b68" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">WEATHER EXISTS ONLY INSIDE</text>
+  <!-- door frame remains centred -->
+  <rect x="408" y="178" width="350" height="362" fill="#9da0a1" stroke="#00072d" stroke-width="7"/>
+  <rect x="430" y="198" width="305" height="342" fill="#d3d1ca" stroke="#686e78" stroke-width="2"/>
+  <!-- open door leaf, hinged left -->
+  <polygon points="430,198 568,245 568,540 430,540" fill="#bebcb5" stroke="#00072d" stroke-width="3"/>
+  <line x1="430" y1="198" x2="568" y2="245" stroke="#7b7e84" stroke-width="2"/>
+  <line x1="568" y1="245" x2="568" y2="540" stroke="#7b7e84" stroke-width="2"/>
+  <!-- actual knob: schematic only -->
+  <circle cx="548" cy="391" r="10" fill="#9ea1a4" stroke="#555b68" stroke-width="3"/>
+  <circle cx="548" cy="391" r="3" fill="#f6f5f1"/>
+  <!-- confined fruit rain within doorway opening -->
+  <rect x="570" y="204" width="165" height="336" fill="#c4c7c3" opacity="0.55"/>
+  <g stroke="#656b73" stroke-width="2" opacity="0.9">
+    <line x1="590" y1="211" x2="590" y2="256"/><line x1="628" y1="205" x2="628" y2="240"/>
+    <line x1="666" y1="212" x2="666" y2="263"/><line x1="706" y1="204" x2="706" y2="246"/>
+    <line x1="611" y1="283" x2="611" y2="316"/><line x1="682" y1="291" x2="682" y2="327"/>
+  </g>
+  <g fill="#9e9b8c" stroke="#00072d" stroke-width="1.5">
+    <ellipse cx="590" cy="271" rx="12" ry="16"/><ellipse cx="628" cy="254" rx="11" ry="15"/>
+    <ellipse cx="666" cy="279" rx="12" ry="15"/><ellipse cx="706" cy="261" rx="12" ry="16"/>
+    <ellipse cx="611" cy="331" rx="12" ry="16"/><ellipse cx="682" cy="343" rx="11" ry="15"/>
+  </g>
+  <!-- model silhouette with bag umbrella -->
+  <circle cx="650" cy="391" r="14" fill="#555b68"/>
+  <path d="M638 410 L663 410 L673 476 L631 476 Z" fill="#555b68"/>
+  <path d="M645 475 L641 521 M661 475 L665 521" stroke="#555b68" stroke-width="8" stroke-linecap="round"/>
+  <path d="M633 412 L606 445 M662 412 L690 444" stroke="#555b68" stroke-width="7" stroke-linecap="round"/>
+  <rect x="611" y="292" width="56" height="32" rx="2" fill="#00072d" stroke="#00072d" stroke-width="2"/>
+  <path d="M620 292 L620 284 Q620 275 630 275 L648 275 Q658 275 658 284 L658 292" fill="none" stroke="#00072d" stroke-width="3"/>
+  <path d="M638 324 L638 378" stroke="#00072d" stroke-width="3" stroke-dasharray="5 5"/>
+  <text x="784" y="250" fill="#00072d" font-family="Arial,sans-serif" font-size="15">ONE IMPOSSIBILITY:</text>
+  <text x="784" y="274" fill="#555b68" font-family="Arial,sans-serif" font-size="14">fruit weather stops</text>
+  <text x="784" y="296" fill="#555b68" font-family="Arial,sans-serif" font-size="14">at the door plane.</text>
+  <path d="M780 318 L735 318" stroke="#00072d" stroke-width="2" fill="none"/>
+  <path d="M742 311 L735 318 L742 325" stroke="#00072d" stroke-width="2" fill="none"/>
+  <text x="54" y="620" fill="#00072d" font-family="Arial,sans-serif" font-size="16">STORY: The door opens directly into the first campaign event; the Script Large acts as the umbrella.</text>
+  <text x="54" y="646" fill="#555b68" font-family="Arial,sans-serif" font-size="13">Product / weather boundary must read instantly at thumbnail size.</text>
+</svg>

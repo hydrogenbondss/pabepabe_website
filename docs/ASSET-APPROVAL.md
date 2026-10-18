@@ -1,41 +1,30 @@
-> **Current entrance direction (2026-10-11):** The live creative direction is [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md). The former impossible-perspective studies are rejected. The ordinary door + KNOB hardware match-cut route requires a source-accurate hardware macro (≥2048px on long edge) and a matching door-handle view. The current 98×98 crop is not production-ready. No door/setting, product macro or campaign image is newly approved by this note.
+# Asset Approval — Entrance + Five-Scene Campaign
 
-# Asset approval
+**Current creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md).  
+**Status:** no final entrance artwork, scene stills or campaign footage are approved. Existing assets may support reference and technical blocking only.
 
-The journey is reachable. These production assets are not approved. Do not replace `public/assets/world/door-master.webp`, `public/assets/world/door-leaf.webp`, or `public/assets/cutouts/knob-hardware-hires.png` from the Runway review folder.
+## Current narrative assets
 
-Review plates live in git history at `7ce2b5d`. On this branch only `build/runway-image-review/REVIEW.md` and `build/runway-image-review/contact-sheet.webp` stay tracked. The large PNGs are gitignored with `build/` and must not be copied into `public/` or emitted into `dist/`.
+| Asset | Current source/status | Approval gate |
+|---|---|---|
+| Entrance door + surreal set | Existing door/world prototypes are not art-directed to the current Tim Walker / Shona Heath–inspired physical-set brief. | Approve centred door, unmistakably surreal set, material/light, desktop and portrait compositions. |
+| Actual silver KNOB door knob | Existing 98×98 crop remains provisional. | Confirm exact production model/finish from a high-resolution real-bag source; physical position is normal handle height on the door’s right latch side. |
+| Scene 01 — KNOB Script Large, black | Catalogue naming/variant to verify; campaign still unshot. | Source-faithful full-resolution product master; separate umbrella and fruit-catching beats; bag remains visible. |
+| Scene 02 — olive KNOB Tote | PB14/product images are object references only. | Full-resolution source and composition showing mail without obscuring bag shape or handles. |
+| Scene 03 — Script Bag Long + KNOB Script Long Mini | Use older KNOB Script Long Mini imagery from PabePabe's official website, not the PB14 folder. Exact source image and non-black colourway must be visually verified; do not substitute Script Bag Small. | Two source-faithful bags; only two products in scene; preserve handle/silhouette details. |
+| Scene 04 — pure-black On-Off | Existing product masters are low-resolution and not campaign footage. | Sharp source images of real switch and bag, plus matched fixed-camera before/after frames. |
+| Scene 05 — KNOB Mini/Small/Large | Exact colourways and variants to be selected from canonical catalogue. | Size and colour remain distinguishable; all bags source-accurate; final composition bridges to ecommerce. |
+| Campaign film | Real 18–24 second film not available as an approved asset. | Genuine approved campaign edit plus exact first/last frames, poster and responsive master. |
+| Social asset family | No approved multi-format scene package. | Per-scene feed portrait, 9:16 motion, supporting stills and carousel; entrance gets hero/detail/opening/threshold frames. |
 
-Film status stays `pending`. Do not point the film slot at `docs/v5-journey.mp4`.
+## File discipline
 
-## Checklist
+- Preserve reference product images unchanged; any crop/resize for blocking must be labelled as a derivative and not promoted to a final master.
+- Keep development plates and website walkthrough videos separate from the real campaign.
+- Do not use generated imagery to invent product, hardware, materials, colourways or campaign facts.
+- Maintain source path, dimensions, source owner, exact product/variant, rights/consent, target use and approval state in the asset manifest.
+- Production assets require explicit human review. CI passing does not approve images.
 
-- [ ] door master approved by human
-- [ ] leaf derived from same camera/geometry
-- [ ] fixed jamb matches master camera
-- [ ] hardware source-accurate macro supplied
-- [ ] mobile crop approved
-- [ ] hallway plate approved
-- [ ] match plate contains no invented product
-- [ ] production WebP/AVIF derivatives generated
-- [ ] desktop and mobile screenshots reviewed
+## Release gate
 
-## Decided review verdicts
-
-These are not approvals.
-
-- door-master-candidate-01: reference direction only, not approved for production. Conventional, slightly plastic.
-- door-leaf-candidate-02: correct extraction type, edge fringe must be fixed before any production use. Not approved.
-- door-leaf-candidate-01: rejected, different door.
-- both jambs: rejected, camera does not match.
-- hallway-candidate-02: plate reference only, not approved. Bright left slit competes with the product path.
-- hallway-candidate-01: rejected. Infinite nested portal.
-- both match plates: rejected (invented bag / person).
-- commerce-bridge-candidate-01: empty compositing test only, diagonal wedge is not the final bridge.
-- commerce-bridge-candidate-02: rejected. Invented bag.
-
-## Hardware
-
-`hardwareProvisional` stays true while `knob-hardware-hires.png` is the 98×98 source crop. A source-accurate clasp macro of at least 2048px is an external dependency. Product photography in this repo does not contain that crop.
-
-The gate for replacing provisional threshold plates is not passed.
+The entrance set/door, source-accurate knob, five campaign scene masters, responsive social/site compositions and real campaign film must be reviewed in context. All required source masters and model/usage permissions must be verified. No asset promotion, merge or production deployment is authorized by this checklist.

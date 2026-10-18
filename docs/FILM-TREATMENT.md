@@ -1,148 +1,67 @@
-# Campaign Film Treatment — Act III
+# Campaign Film Treatment — Five-Scene Editorial
 
-**Canonical:** [`MASTER-CREATIVE-DIRECTION.md`](./MASTER-CREATIVE-DIRECTION.md) §§04–06  
-**Status:** Campaign-film requirement retained; entrance transition must be replanned around the 11 October concept. Shoot / edit / deliverables **NEEDS DECISION**.
+**Status:** Working treatment; not final artwork or footage.  
+**Creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md)  
+**Sequence:** surreal door → campaign → ecommerce.
 
----
+## Role
 
-## Critical distinction (do not confuse)
+The campaign film begins directly beyond the entrance door and ends by revealing the product collection. It is not a separate, unrelated video module, and it is not preceded by a flying Script Long Mini guide. The entrance movement and the film’s first frame must be designed together; the final floating-bag composition and the ecommerce collection state must also be designed together.
 
-| Asset | What it is | What it is not |
-|---|---|---|
-| **Campaign film (Act III)** | 18–24s Collection / brand film; emotional centre of the homepage | A UI demo |
-| **`docs/v5-journey.mp4`** | Site walkthrough of the v5 scroll journey (door → sky → shop) | The campaign film |
+Target duration: approximately 18–24 seconds. Adjust to the strongest edit rather than forcing equal time per scene. The film should feel like one fashion editorial photographed by the same photographer inside a set of related but distinct constructed worlds.
 
-**Phase 0 / Phase 2 rule:** never treat `v5-journey.mp4` as a stand-in for Act III in client decks or production. It may remain a **prototype documentation** asset only.
+## Photographer and set-design hierarchy
 
----
+- **Primary photographic/world-building reference:** Tim Walker — theatrical scale, constructed dream worlds, ambitious tableaux and narrative photography.
+- **Physical set-design reference:** Shona Heath — peculiar craftsmanship, tactile set construction and unexpected material relationships.
+- **Secondary visual references:** Carlijn Jacobs for contemporary surreal fashion-editorial wit; Viviane Sassen for colour, shadow and abstraction.
+- **Wardrobe direction:** wearable, understated fashion with selective Phoebe Philo-inspired restraint and Comme des Garçons-inspired silhouette disruption. Do not copy specific looks. The bag remains the hero.
 
-## Purpose
+## Five-scene sequence
 
-Make the visitor feel that the entrance's authored object story opens into a real PabePabe campaign — then resolve into product reality and shop.
+### 01 — Fruit rain / black KNOB Script Large
+In a city, fruit rains from the sky. People react naturally rather than performing broad comedy. The black non-Long KNOB Script bag first functions as an umbrella; a separate stop-motion beat shows it collecting fruit. Keep its silhouette, script detail and metal hardware visible. This establishes the campaign’s visual premise in the first few seconds.
 
-Communicate:
+### 02 — Postman / olive KNOB Tote
+In an office overwhelmed by letters and envelopes, a postman gradually merges into a paper-covered wall. The olive KNOB Tote is full of correspondence but retains its shape and handles. It is the only hero bag in this scene. The tone is quiet, uncanny and matter-of-fact.
 
-> PabePabe is an actual cultural / design / fashion object brand — not merely a novelty bag shop.
+### 03 — Sunflower picnic / Script Bag Long + KNOB Script Long Mini
+Three friends picnic on a giant sunflower. The main woman reclines on the blanket, looking upward; two friends interact naturally. A wine bottle and a few glasses are supporting details. The black/ink-canvas Script Bag Long sits in the foreground with both long handles visible. The KNOB Script Long Mini is on the camera-facing shoulder of the second friend, in a verified non-black colourway. Use the older product imagery from PabePabe's official website, not the PB14 folder; do not substitute KNOB Script Bag Small. No third bag; product comparison is between the two Script silhouettes.
 
-Sequence read:
+### 04 — On-Off / pure-black On-Off
+A person sits in a dark room holding the pure-black On-Off bag. They operate the switch, and the entire environment changes to an extraordinary twilight landscape with a breaching whale and a rainbow. Keep the camera, angle, crop, posture and subject position identical between before/after states. The bag and the actual switch stay legible. Use any music-video references only as broad mood cues; this must be an original PabePabe scene.
 
-**same-knob context match → PabePabe campaign → real objects / shop**
+### 05 — Floating KNOB collection / Mini, Small, Large
+A diverse group is already floating among clouds, each person holding one KNOB bag by its strap. Include verified Mini, Small and Large sizes and deliberate colourway variety. The pose and placement of every bag must be art-directed; no tangled straps, hidden silhouettes or crowding. This is the broad collection reveal and the visual bridge to ecommerce.
 
----
+## Shared photographic rules
 
-## Target length
+- Treat the impossible events as real, photographed events.
+- Keep one camera language: perspective, tonal contrast, skin, materials, grain and highlight treatment remain related across all scenes.
+- Use physical-set logic and tactile surfaces rather than generic glossy CGI.
+- Let each scene own a colour accent while the photography and restrained wardrobe unify the campaign.
+- Avoid unrelated effects, random floating objects, excessive glow, neon/cyberpunk and overdone slow motion.
+- Keep actual bags and hardware source-faithful. Product-reference images are not campaign masters.
 
-**Approximately 18–24 seconds.**
+## Transitions
 
-Short enough that it never becomes an obstacle to shopping. Exact cut length may flex with the edit.
+- Door → fruit rain: the open doorway reveals movement and colour; the first scene expands into the film frame. Maintain spatial continuity rather than cutting to an unrelated video player.
+- Fruit → post office: a foreground fruit or falling object gives way to an envelope or sheet of paper.
+- Post office → picnic: paper or an unfolded envelope becomes the blanket’s plane.
+- Picnic → On-Off: a controlled reflection or highlight leads to the switch detail.
+- On-Off → floating KNOB collection: the changed twilight sky expands into the cloud setting.
+- Floating collection → ecommerce: bags settle into purposeful positions, then resolve into actual product images and the product grid through compositional continuity, not object morphing.
 
----
+The proposed transitions are a starting edit map, not a requirement to force awkward visual tricks. The final film editor/art director may simplify a cut if it strengthens the rhythm.
 
-## Qualities (locked)
+## Required asset family
 
-The film should feel:
+- Campaign master: 18–24 seconds; approved edit with verified product footage.
+- Website landscape master: 16:9, 1920×1080.
+- Phone-first film: 9:16, separately composed at 1080×1920.
+- Exact first frame matched to the opening threshold composition.
+- Exact last frame matched to the ecommerce handoff.
+- Poster/reduced-motion still plus a short standalone social edit.
+- For each scene: wide still, independent feed portrait, 9:16 framing, product-detail still and carousel sequence.
 
-- fashion / editorial  
-- playful  
-- surreal  
-- human  
-- irreverent  
-- visually distinctive  
-- physically real  
-
-Products should be **worn, carried, handled, moved, encountered**.
-
-Humour and oddness are welcome.
-
----
-
-## Hard nos (locked)
-
-Do not:
-
-- perfume-commercial seriousness  
-- excessive slow motion  
-- generic model posing  
-- generic studio product shots  
-- “aspirational luxury” copy  
-- overproduced CGI  
-- conventional luxury-fashion clichés  
-
-Also inherit site hard nos that apply to tone: neon, cyberpunk, AI-looking surrealism, glossy futurism.
-
----
-
-## ENTRY — match-cut into the film
-
-**Principle locked:** the viewer must not feel that a video player suddenly appeared.
-
-First film frame is designed around the **final state of the surreal website environment**. Shared:
-
-- palette  
-- composition  
-- lighting logic  
-- object position  
-- camera direction  
-- spatial feeling  
-
-### Options for implementation (pick after tests — NEEDS DECISION)
-
-| Option | Description |
-|---|---|
-| **A. Camera push** | Web camera push → frame fills → live action continues |
-| **B. Object fill** | Surreal object approaches camera → fills frame → becomes real campaign scene |
-| **C. Equivalent** | Another match-cut that obeys the same continuity rules |
-
-Implementation team chooses the cleanest solution after testing; the principle does not move.
-
----
-
-## EXIT — match into the shop
-
-Final frame must prepare ecommerce:
-
-- recognisable PabePabe object  
-- clear surface / environment  
-- stable or slow-moving composition  
-- enough structure to transition into shop  
-
-Resolve:
-
-**editorial campaign → product reality → ecommerce**
-
-Possible devices:
-
-- camera pull-back  
-- matched composition  
-- surface becoming product-grid background  
-- campaign object becoming product photography  
-- environmental lighting becoming ecommerce palette  
-
-**Final film frame + first ecommerce frame = one designed pair.**
-
----
-
-## Assets still needed (human / production)
-
-| Need | Status | Owner action |
-|---|---|---|
-| Real Collection campaign film (18–24s master) | **MISSING** | Commission shoot / edit or supply existing approved cut |
-| Entry plate / first frame matching surreal end state | **MISSING** | Design with web art direction |
-| Exit plate / last frame matching shop open | **MISSING** | Design with ecommerce art direction |
-| Poster / poster frame for reduced-motion / skip path | **MISSING** | Still that preserves brand without autoplay |
-| Mobile crop / 9:16 or safe framing notes | **MISSING** | Same narrative, phone-first composition |
-| Sound policy | **LOCKED default: no audio on site** (existing art direction); film may be silent or muted-by-default — **confirm** | Decide mute / optional sound / captions |
-| Temporary Phase 2 scaffold | **NEEDS DECISION** | Approve or forbid placeholder while film is in production |
-
-Until the campaign film exists, Phase 2 can scaffold **hooks and transitions** but must not ship a fake “AI film” or recycle the walkthrough MP4 as Act III.
-
----
-
-## Acceptance (when Phase 2 claims film done)
-
-From master §23:
-
-- The film feels **native** to the website rather than inserted into it.  
-- Entry and exit do not read as a player chrome moment.  
-- Duration never blocks shopping.  
-- Visitor remembers the film as part of the journey.
+All source stills and footage remain pending until approved. Do not use development plates, walkthrough footage or generated product substitutions as the campaign.

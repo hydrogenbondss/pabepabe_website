@@ -4,15 +4,34 @@
 <!-- @include head -->
 <title>PabePabe — Functional Surrealism</title>
 <meta name="description" content="PabePabe makes everyday objects into sculptural leather bags. Door knobs, rain boots, sockets and instruments — designed in Hong Kong since 2018.">
-<link rel="preload" as="image" href="/assets/world/door-master.webp" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/cutouts/knob-mini.webp">
 <script>
-  /* Returning visitors and ?journey=0 start in the shop; ?journey=1 forces the door. */
+  /* Preload the normal first-visit door/world assets. The PB14 Script Long Mini
+     is imported by journey.js as a blocking reference; it is not a commerce SKU. */
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get('knobcut') || q.get('journey') === '0') return;
+    [
+      ['/assets/world/door-master.webp', 'high'],
+      ['/assets/world/door-leaf.webp', ''],
+      ['/assets/world/hallway.webp', ''],
+      ['/assets/cutouts/knob-hardware-hires.png', ''],
+    ].forEach(function (a) {
+      var l = document.createElement('link');
+      l.rel = 'preload'; l.as = 'image'; l.href = a[0];
+      if (a[1]) l.setAttribute('fetchpriority', a[1]);
+      document.head.appendChild(l);
+    });
+  })();
+  /* First visit runs the spatial journey; return visitors, ?journey=0 and URL hashes bypass to commerce. ?journey=1 forces the journey for QA. */
   (function () {
     var q = new URLSearchParams(location.search), d = document.documentElement, seen = 0;
     try { seen = +localStorage.getItem('pabe:journey:seen') || 0; } catch (e) {}
     var returning = seen && Date.now() - seen < 2592e6;
     if (q.get('journey') === '0' || (returning && q.get('journey') !== '1') || location.hash) d.classList.add('journey-skip');
+    /* Only hard-cut test modes suppress the spatial journey. Normal first
+       visits must keep the centered door at the top of the page. */
+    if (q.get('knobcut')) d.classList.add('journey-off');
+    else d.classList.remove('journey-off');
   })();
 </script>
 <script type="module" src="/pages/home.js"></script>
@@ -21,7 +40,18 @@
 <!-- @include header -->
 <main id="main">
 
-  <!-- ACT I–III: one stage, one camera. Door → dream world → campaign film. -->
+  <!-- TEST-ONLY HARNESS for the superseded two-frame hard cut. It is invoked
+       only with ?knobcut=test*; the production experience is the scroll-led
+       journey below, including door, surreal wall, Script Long Mini flight, hall and film. -->
+  <div class="knob-cut" data-match-cut data-frame="idle" hidden>
+    <figure class="knob-cut__frame" data-cut-slot="door" data-asset-slot="knob-cut/door"><img alt="" decoding="async"></figure>
+    <figure class="knob-cut__frame" data-cut-slot="bag" data-asset-slot="knob-cut/bag"><img alt="" decoding="async"></figure>
+    <p class="knob-cut__test-label mono" aria-hidden="true">Test mode · placeholder slates, not photography</p>
+    <button class="knob-cut__advance" type="button" data-cut-advance aria-label="Continue to the shop"></button>
+    <a class="knob-cut__skip journey__skip ui" href="#shop" data-cut-skip>Skip to the shop</a>
+  </div>
+
+  <!-- Main scroll-led spatial journey: centered door, surreal wall, PB14 Script Long Mini flight, hallway-to-campaign transition, then shop. -->
   <section class="journey" id="journey" aria-label="Entrance" data-journey data-journey-commerce data-beat="door" data-act="door">
     <div class="journey__stage" data-stage>
       <div class="scene" data-scene>
@@ -41,11 +71,12 @@
           <div class="hall__floor"></div>
           <div class="hall__light"></div>
           <figure class="hall__object" data-flight-object>
-            <img src="/assets/cutouts/knob-mini.webp" alt="KNOB Mini" width="444" height="459" data-flight-cutout>
+            <img alt="" width="800" height="800" decoding="async" data-flight-cutout>
           </figure>
         </div>
         <div class="scene__door unified-door" data-door data-door-state="closed" aria-label="PabePabe entrance">
           <img class="unified-door__master" data-door-master src="/assets/world/door-master.webp" alt="" width="2752" height="1536" decoding="async" fetchpriority="high">
+          <div class="unified-door__wall-anomaly" aria-hidden="true"></div>
           <div class="unified-door__swing" data-door-swing>
             <img class="unified-door__leaf" data-door-leaf src="/assets/world/door-leaf.webp" alt="" width="2752" height="1536" decoding="async">
             <img class="unified-door__hardware" data-door-hardware src="/assets/cutouts/knob-hardware-hires.png" alt="" aria-hidden="true" width="98" height="98" decoding="async" draggable="false" data-hardware-provisional="98">

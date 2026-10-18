@@ -1,31 +1,28 @@
-# Phase 00 — Audit and Creative Lock Checklist
+# Phase 00 — Creative Lock Checklist (18 October 2026)
 
-**Purpose:** establish one coherent brief, a trustworthy technical baseline and a user journey before concept production or code changes.  
-**Audit record:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md)  
-**Current entrance concept authority:** [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md)
+**Creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md)  
+**Audit:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md)  
+**Roadmap:** [PHASE-ROADMAP.md](./PHASE-ROADMAP.md)
 
 | # | Deliverable | Status | Gate |
 |---|---|---|---|
-| 1 | Brand and world principle | **LOCKED** | Functional surrealism expressed through real everyday objects, authored context shifts and source-accurate product imagery. |
-| 2 | Homepage narrative | **LEAD FOR STORYBOARD** | Normal door + actual KNOB hardware → context match cut → verified product / real campaign → shop. |
-| 3 | Entrance creative concept | **LEAD FOR STORYBOARD** | The Same Knob, Two Jobs; the former perspective-junction family is closed after A–D and final C failed. No visual asset is approved. |
-| 4 | Product source truth | **NEEDS VERIFICATION** | Confirm the exact target KNOB product SKU/variant and its source packshots. Do not infer “Long Mini” or silently substitute KNOB Mini. |
-| 5 | Door / setting / hardware assets | **NOT APPROVED** | Old plates are rejected or pending; source-accurate KNOB macro and matching door shot are required. |
-| 6 | Campaign film | **MISSING / NEEDS PRODUCTION** | Real campaign film and match frames required; the walkthrough MP4 is not Act III. |
-| 7 | Typography, palette and ecommerce personality | **RETAIN WITH SCOPE** | Preserve the broader system where it serves the brand; no night-sky palette or old entrance artwork is approved for this background. Sample current approved brand assets before locking scene materials/colours. |
-| 8 | Motion and access rules | **PRESERVE, THEN RETEST** | Single camera where sound; scroll reversal, skip, returning-visitor bypass, reduced motion, keyboard and mobile must be verified. |
-| 9 | Commerce and direct routes | **PRESERVE, THEN QA** | A visitor may shop directly; the narrative must never become a mandatory gate. |
-| 10 | Branch and release baseline | **BLOCKED FOR DEPLOYMENT** | Reconcile the branch divergence and verify CI/build before selecting a release base. |
+| 1 | Brand principle | **LOCKED** | Functional surrealism through recognizable everyday objects, authored dream logic and source-accurate PabePabe products. |
+| 2 | Homepage journey | **CURRENT DIRECTION SET; VISUALS/IMPLEMENTATION BLOCKED** | Centered door in a theatrical surreal set → scroll opens/passes through door → five-scene stop-motion-inspired campaign → floating KNOB finale resolves into ecommerce. |
+| 3 | Entrance set design | **NEEDS VISUAL REVIEW** | Tim Walker primary world-building reference; Shona Heath physical-set reference. No generic wall, mansion, natural backdrop or sterile geometric-only stage. |
+| 4 | Door hardware | **SOURCE VERIFICATION BLOCKED** | Actual silver KNOB-style bag hardware at normal handle height on the door’s right latch edge, middle-right of physical door; never centred on the door panel. Exact model/finish requires sharp source reference. |
+| 5 | Campaign scene/product assignments | **LOCKED FOR STORYBOARD; EXACT VARIANTS TO VERIFY** | Black non-Long KNOB Script Large; olive KNOB Tote; black/ink-canvas Script Bag Long + non-black Script Long Mini; pure-black On-Off; KNOB Mini/Small/Large final tableau. |
+| 6 | Photographer / set / wardrobe references | **LEAD HIERARCHY SET; GARMENTS OPEN** | Tim Walker + Shona Heath lead; Carlijn Jacobs and Viviane Sassen are selective supporting references. Wardrobe principle combines Phoebe Philo restraint and selective Comme des Garçons silhouette disruption. |
+| 7 | Campaign film and social outputs | **MISSING** | 18–24 second target edit; website landscape, portrait feed, 9:16 vertical, supporting stills and carousel for each scene. No existing plate or walkthrough is campaign footage. |
+| 8 | Product source and hardware fidelity | **BLOCKED** | PB14 images are references for the new collection only, not for older products or campaign masters. Use official-site imagery for older products including KNOB Script Long Mini; verify exact source image/colourway and hardware identity. |
+| 9 | Try-on and membership | **PROPOSALS ONLY** | See COMMERCE-EXPERIENCES-2026-10-18.md; no vendor selected or feature implemented. |
+| 10 | Access and mobile | **IMPLEMENTATION GATE** | Direct shop/product/cart paths, skip, keyboard/touch, reduced motion, and separately composed phone imagery. |
+| 11 | Branch and CI | **NOT RELEASE-READY** | PR #12 has a failing unit assertion on beat order; update tests and rerun full CI after implementation catches up to this direction. |
 
-## Phase 00 acceptance
+## Rules
 
-- [x] Current conflicts and approved creative principle recorded.
-- [x] Existing implementation and asset blockers inspected.
-- [x] Phase gates and user-path rules recorded.
-- [ ] Exact target KNOB catalog identity/source imagery verified.
-- [x] Perspective-junction family A–D and final C test recorded as rejected.
-- [x] New lead direction and story sequence recorded in ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md.
-- [ ] Storyboard and required source images reviewed and approved.
-- [ ] Production branch lineage, test/build status and canonical domain verified before release.
-
-**No homepage implementation or asset promotion is authorized by this checklist alone.** Phase 01 may now produce static concept directions for review.
+- Do not revive the assistant-authored hard-cut-only direction or the flying Mini guide as the current brief.
+- Do not treat the existing flight-led runtime, old campaign cast data or any generated concept image as the approved production experience.
+- No final product imagery may be generated, redrawn, recoloured, warped or distorted.
+- PB14 800 px exports may guide blocking for new-collection products only; older products must use official-site imagery. None of these are final large-screen masters.
+- No paid generation, purchase, commissioning, supplier contact, merge or deployment without separate authorization.
+- Passing CI proves technical behaviour only; it does not approve the art direction or photography.

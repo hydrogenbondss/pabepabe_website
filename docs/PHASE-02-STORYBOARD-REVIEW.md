@@ -1,58 +1,40 @@
-# Phase 02 — Storyboard Review Notes (11 October 2026)
+# Phase 02 — Storyboard and Source-Accuracy Review
 
-**Status:** Text-based preliminary assessment only. The actual storyboard PDF, contact sheet and schematic were supplied through a private Google Drive folder that this review environment could not access. No claim is made that the six visual panels have been inspected.
+**Status:** Required before final image production or runtime replacement.  
+**Creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md)  
+**Shoot manifest:** [PB14-CAMPAIGN-SHOOT-MANIFEST.md](./PB14-CAMPAIGN-SHOOT-MANIFEST.md)
 
-## Assessment of Grok Bot's report
+## Storyboard to review
 
-The six-beat structure is directionally sensible:
-1. Door as an independent still.
-2. Attention moves to the actual door hardware.
-3. A hard match cut to the recognizable KNOB hardware design in the real bag context.
-4. Reveal the full, verified product.
-5. Real campaign film only if/when available.
-6. Usable shop grid.
+The approved working order is:
 
-Strengths:
-- The hardware/source-accuracy blocker was surfaced instead of fabricated or hidden.
-- No generative hardware, fake bag or morph is proposed.
-- The storyboard preserves a still/reduced-motion opening and always-visible Shop access.
-- Campaign beat is honestly marked pending rather than pretending that a website walkthrough is campaign footage.
-- Product SKU confusion surfaced before image production.
+- Centered door, with the actual silver KNOB-style hardware correctly mounted on the right-hand latch side at normal handle height, inside a tactile impossible set.
+- Scroll-controlled approach and opening; the threshold reveals fruit rain directly.
+- Fruit rain — black non-Long KNOB Script Large.
+- Postman melting into a letter-filled office — olive KNOB Tote.
+- Giant sunflower picnic — black/ink-canvas Script Bag Long and the KNOB Script Long Mini in a verified non-black colourway, sourced from older official-site imagery (not PB14).
+- On-Off switch — fixed-camera before/after transformation with pure-black On-Off.
+- Floating cloud tableau — KNOB Mini, Small and Large, then a designed ecommerce handoff.
 
-Outstanding concerns:
-- A match cut by itself can still look like a routine product advertisement. The door frame must have a distinct authored composition and PabePabe graphic/typographic identity; the cut must create immediate recognition, not merely zoom into a close-up and then show a bag.
-- Do not let a long camera push, slow reveal or six beats turn the intro into a prolonged obstacle before shopping. Timing should be specified and tested; the still and direct shop path must work without motion.
-- The match is between the same recognizable hardware design in two contexts; do not claim the physical hardware piece is literally the same object unless that is true.
-- If the door requires hardware to be temporarily mounted, do not disassemble/damage a saleable bag or fabricate/paint the hardware. Confirm a safe, non-destructive fixture or arrange approved duplicate hardware of the exact design.
-- The full-product beat may identify the product in page-layer typography, but don't burn the product title/price into a source photograph. Keep commerce text accessible and updateable.
-- Public product page content currently has a pre-order notice dated 20 June 2026, which is in the past relative to this review date. Verify real variant availability and current price before using them in the page.
-- The camera/lighting match must be achievable with source photographs; if the current 800px shop images cannot support the required close detail, commission the photography rather than upscale them.
+No flying Mini guide or separate hallway-flight interstitial. The hallway is not an added beat; the entrance set and doorway opening provide the passage directly into the campaign.
 
-## Working product decision
+## Source-accuracy requirements
 
-**KNOB Script Bag Long — Black + Canvas** is the recommended working product/colorway for the storyboard.
+- Verify catalogue names, SKUs/variants and colours before locking each product.
+- Obtain full-resolution real-bag product masters and sharp hardware references.
+- Maintain the exact silhouette, proportions, handles, closure, hardware, colour and material of each bag.
+- Distinguish product reference photography from campaign imagery.
+- Use separate landscape, feed portrait and 9:16 compositions; do not centre-crop a single master for all uses.
 
-Reason: it is a product listed in the current public shop, unlike the reported unavailable “KNOB Script Long Mini”; the Black + Canvas colour contrast should preserve readability of the full bag in the reveal. This is a creative selection, not an inventory lock. Verify the exact Shopify variant, title, current price, availability and approved source image before publication.
+## Review gates
 
-Official product page: https://pabepabeofficial.com/products/knob-script-bag-long
+- Entrance set reads unmistakably surreal at thumbnail size and remains a clear centred door.
+- Knob is physically at normal handle height on the right latch edge; no modelled or AI-invented hardware is presented as verified.
+- Each scene has a clear hero product and does not mix unnecessary bag families.
+- The same photographic identity runs through all five scenes.
+- Wardrobe remains wearable with selective sculptural disruption.
+- Entrance → first scene and final scene → ecommerce transitions work as stills before motion is added.
+- All supporting Instagram posts/carousels can stand alone outside the website.
+- Reduced-motion and direct-to-shop routes are designed from the outset.
 
-## Required image deliverables for direct review
-
-The actual work still needs to be accessible from the GitHub working branch or another route that allows inspection without signing into Grok's private Drive:
-- storyboard.pdf
-- storyboard-contact-sheet.png
-- STORYBOARD.md
-- storyboard.svg
-- ASSET-AUDIT.md
-- PHOTOGRAPHY-SHOTLIST.md
-- READYMAG-REFERENCE-NOTES.md
-
-The report says the files are in a private Drive and local workspace; they are not yet committed. No binary artwork has been inspected here.
-
-## Gate
-
-Do not generate a final entrance image, spend paid credits, start motion tests, change application code or deploy until:
-1. The actual storyboard is directly inspectable and reviewed.
-2. The target variant is confirmed live/purchasable.
-3. The source-accurate hardware macro and matching door-hardware capture plan are approved.
-4. The door/setting composition has a clear visual identity independent of the transition.
+No campaign film or source-accurate product photography is considered complete until the actual files and intended uses are approved.

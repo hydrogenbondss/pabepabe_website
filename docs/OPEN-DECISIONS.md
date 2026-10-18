@@ -1,32 +1,31 @@
-# Open decisions and external dependencies
+# Open Decisions and External Dependencies
 
-Items below are not approvals. The phase roadmap determines when each decision must be settled.
+**Current creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md). These are working decisions and dependencies, not final artwork approval.
 
-## Creative / production
+## Creative decisions and production gates
 
-1. **Entrance concept** — The Same Knob, Two Jobs is the lead for storyboard/asset planning. No final image is approved; follow ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md.
-2. **Target KNOB product source truth** — working choice is **KNOB Script Bag Long, Black + Canvas** (https://pabepabeofficial.com/products/knob-script-bag-long). Confirm its exact Shopify variant, current purchasability, price/inventory and approved product photography. The indexed page shows HK$2,500 but retains a pre-order message dated 20 June 2026, so verify the live variant before publishing. Do not infer “Long Mini” or silently substitute KNOB Mini.
-3. **Door / setting photography** — create a deliberate door-and-setting photograph that suits the current storyboard; old door, jamb and impossible-perspective plates remain unapproved/rejected. Plan desktop and portrait compositions separately.
-4. **KNOB hardware match** — the current 98×98 crop is provisional. Capture a source-accurate macro at 2048px or more on the long edge and a matching view of the same verified hardware design on the ordinary door. No generation or upscale substitute.
-5. **Campaign film** — real 18–24 second human/editorial campaign footage is missing. Do not point the film slot at the website walkthrough MP4.
-6. **Film entry and exit frames** — choose the transition from real first/last frames after they exist; do not commit the experience to a placeholder-based match cut.
-7. **Launch without the final film** — decide explicitly whether to delay launch or remove/collapse the film beat. Never ship a fake campaign and call the act complete.
-8. **Notable products** — current provisional candidates are in the merchandising data; keep the set genuinely curated and capped at five. Confirm exact SKUs and whether this remains manually curated or moves to a Shopify metafield.
-9. **Sound** — default silent, with no autoplay audio unless explicitly approved.
+1. **Homepage experience — current direction.** Centered door in an unmistakably surreal, theatrical set → scroll-controlled opening and passage through the threshold → five-scene stop-motion-inspired editorial campaign → floating KNOB collection settles into real ecommerce imagery. The flying Script Long Mini guide/hallway interstitial is removed. PR #11's hard-cut-only route and PR #12's old flight-led implementation are not approved production experiences.
+2. **Entrance composition.** Door is centered in the viewport. Its silver KNOB-style hardware is on the right-hand latch side at normal handle height—middle-right of the physical door, never centred on the door panel. The surrounding environment must be surreal from the first frame; not a generic wall, mansion, natural landscape, empty portal or sterile geometric backdrop. Exact set design, materials, light and palette remain for visual review.
+3. **Reference hierarchy.** Tim Walker is the primary photography/world-building reference; Shona Heath is a key reference for physical set design. Carlijn Jacobs informs contemporary editorial wit and Viviane Sassen informs colour/shadow selectively. References should guide principles, not produce imitation.
+4. **Campaign film — five scene order/product families.**
+   - Fruit rain in a city — black KNOB Script Large, the non-Long Script KNOB family. Verify canonical SKU/variant naming.
+   - Postman merging into a letter-filled office — olive KNOB Tote.
+   - Giant sunflower picnic — black/ink-canvas KNOB Script Bag Long and a non-black KNOB Script Long Mini. Exactly two bag products in the scene.
+   - Fixed-frame dark-room-to-whale/rainbow transformation — pure-black On-Off.
+   - Floating collection tableau — KNOB Mini, Small and Large in verified colours/sizes.
+5. **Wardrobe.** Phoebe Philo-inspired restraint with selective Comme des Garçons-inspired silhouette disruption. This is a styling principle, not copied looks. Final garments, casting and scene-by-scene outfits remain open.
+6. **Social image system.** The entrance and each campaign scene need independently composed website landscape, Instagram-feed portrait and 9:16 vertical assets, plus supporting stills/carousel sequences. No single image should be blindly cropped to every placement. Exact export crops to be confirmed at publish time.
+7. **Source-quality bag/hardware assets.** Verify the actual silver hardware model and finish from a sharp source. Existing 98×98 KNOB crop is provisional. PB14 product photos are object references, not campaign photography; 800 px exports are for blocking only. Do not regenerate, transplant or distort the hardware or bag.
+8. **Film timing and seams.** Target 18–24 seconds, subject to edit. Plan door-to-first-scene and final-scene-to-ecommerce compositions together using actual approved frames. No generated placeholder or website walkthrough may be represented as campaign footage.
+9. **Current code mismatch.** The campaign data/runtime still reflects earlier flight/hard-cut assumptions. Retarget implementation and tests only after entrance composition and the five-scene storyboard have been approved. PR #12 currently has one CI unit-test failure: tests expect the older beat order; this is not a green release candidate.
+10. **Product availability truth.** KNOB Script Bag Long, Black + Canvas is a separate publicly listed catalogue item (product ID 9071191228568 / variant ID 48863316902040). Older repository reads reported HK$2,500 and available=true, but the public page previously showed a past-dated pre-order notice and stock-instability warning. Current variant-level inventory/fulfilment must be verified through authorized Shopify/admin before launch. Do not infer KNOB Script Long Mini availability from this sibling product listing; verify its own official product/image source and current selling status before launch.
+11. **Try-on experience.** Proposal: a “Try it on” enhancement on compatible product pages, prioritizing true-to-scale WebAR with source-faithful 3D assets. Vendor, asset cost, integration, browser support, privacy and analytics remain unverified. It is not implemented and no vendor has been contacted.
+12. **Membership.** Proposal: Visitor → Collector → Keeper, with benefits such as early access, archive previews and care/service perks rather than blanket discounts. Proposed rolling 12-month spend thresholds need validation against actual margins and operational ability before implementation.
 
-## Catalog, operations and domain
+## Remaining catalog, operations and release checks
 
-10. Confirm any uncertain series/collection mapping in the Shopify catalog before launch.
-11. Verify source quality and licensing for all product/body photography; reshoot if the only available image is reseller imagery.
-12. Confirm Instagram and Xiaohongshu handles before linking them.
-13. Confirm returns window, dispatch times and shipping policy against current business facts.
-14. **Canonical domain** — repository docs currently refer to pabepabe.com while Shopify is on pabepabeofficial.com. Verify the canonical storefront, redirects, canonical/SEO URLs and checkout handoff.
-15. **Release branch** — reconcile the candidate branch with the six commits present on cursor/pabepabe-production-2ab4 but absent from cursor/s-tier-pabepabe before production deployment.
-
-## Technical decisions already made
-
-- Preserve the one-camera/reversible journey implementation where behavior and visual QA justify it.
-- Keep a direct skip-to-shop and avoid forcing returning visitors through the cinematic sequence.
-- Respect reduced motion, keyboard input and mobile composition.
-- Do not use the rejected door-open clip if it morphs the product between shapes.
-- Do not promote any plate marked pending/rejected in the asset-approval checklist.
+- Verify exact product/variant names, colourways, stock, prices and product-page claims before shooting and launch.
+- Confirm licensing, model releases and source ownership for any existing editorial imagery.
+- Confirm social handles, canonical domain, redirects, SEO URLs, returns window, dispatch times and shipping policy.
+- Reconcile branch divergence and the current CI failure; no merge or production deployment is approved by this document.
+- Maintain direct product/cart routes, a clear skip-to-shop action, reduced-motion alternative and separately composed portrait layouts.

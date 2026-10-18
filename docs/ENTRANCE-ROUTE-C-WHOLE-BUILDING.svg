@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f6f5f1"/>
+  <text x="54" y="54" fill="#00072d" font-family="Arial,sans-serif" font-size="17" letter-spacing="3">ROUTE C / ONE TURN, WHOLE BUILDING</text>
+  <text x="54" y="86" fill="#555b68" font-family="Arial,sans-serif" font-size="13">COMPOSITION SCHEMATIC — NOT A PALETTE OR FINAL ARTWORK</text>
+  <rect x="66" y="124" width="1068" height="448" fill="#e2e1db" stroke="#777d86" stroke-width="2"/>
+  <!-- door remains central -->
+  <rect x="396" y="165" width="374" height="392" fill="#c7c5be" stroke="#00072d" stroke-width="7"/>
+  <rect x="416" y="184" width="334" height="373" fill="#dbd9d2" stroke="#737982" stroke-width="2"/>
+  <rect x="438" y="205" width="291" height="352" fill="#c0beb7" stroke="#858991" stroke-width="2"/>
+  <circle cx="698" cy="386" r="12" fill="#a2a5a7" stroke="#555b68" stroke-width="3"/>
+  <!-- monumental strike/latch assembly as one architectural plane -->
+  <path d="M710 386 L853 386 L853 222 L1080 222 L1080 270 L901 270 L901 435 L1080 435 L1080 483 L853 483 L853 412 L710 412 Z" fill="#b5b4ae" stroke="#00072d" stroke-width="5"/>
+  <path d="M853 222 L901 270 M853 483 L901 435" stroke="#777d86" stroke-width="3"/>
+  <rect x="944" y="291" width="107" height="121" fill="#f6f5f1" stroke="#00072d" stroke-width="3"/>
+  <text x="997" y="343" fill="#00072d" font-family="Arial,sans-serif" font-size="11" text-anchor="middle">STRIKE</text>
+  <text x="997" y="359" fill="#00072d" font-family="Arial,sans-serif" font-size="11" text-anchor="middle">PLATE</text>
+  <path d="M740 575 L740 600 L1000 600" fill="none" stroke="#00072d" stroke-width="2"/>
+  <text x="54" y="620" fill="#00072d" font-family="Arial,sans-serif" font-size="16">STORY: A real, ordinary KNOB fitting appears to operate the whole architectural latch.</text>
+  <text x="54" y="646" fill="#555b68" font-family="Arial,sans-serif" font-size="13">Risk: the fabricated mechanism may become the hero and feel like generic industrial design.</text>
+</svg>
