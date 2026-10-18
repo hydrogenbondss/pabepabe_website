@@ -49,7 +49,7 @@ The existing SVG is a hand-authored blocking schematic with placeholders for the
 
 The archive-wall idea is an earlier alternative, not a current lead direction. Do not commit to any previous wall idea before the object-led visual-grammar tests identify a stronger, PabePabe-specific premise.
 
-**Decision gate:** develop **The Wall Has a Pocket** with the approved centered-door composition and source-faithful KNOB Mini fitting. The wall-pocket must show a bound aperture, canvas lining, gusset and impossible depth while all surrounding plaster remains intact. No second generation until the creator approves the revised brief after the model-mapping issue is clarified and an in-account quote is obtained. No video generation is approved. Keep #00072D as a supporting brand anchor, not an automatic flat background.
+**Decision gate:** develop **The Wall Has a Pocket** with the centered-door composition and source-faithful KNOB Mini fitting. The wall-pocket must show a bound aperture, canvas lining, gusset and impossible depth while all surrounding plaster remains intact. Candidate edit: Seedream 5.0 Pro, one 16:9 2K still, live preflight quote 2.5 credits. Await explicit approval before the second generation. The first run's model-ID mismatch remains noted; verify the returned model on any next run. No video generation is approved. Keep #00072D as a supporting brand anchor, not an automatic flat background.
 
 Product-specific reference paths and first colourway candidates are mapped in [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md). Treat its colourways as recommendations pending sellable-variant confirmation.
 
