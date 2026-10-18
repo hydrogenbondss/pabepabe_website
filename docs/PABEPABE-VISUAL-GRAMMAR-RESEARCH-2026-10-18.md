@@ -157,8 +157,9 @@ No generic luxury-hotel entrance; no period-set pastiche; no mandatory gold trim
 2. Compare [Wall-First Entrance Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md): **The Wall Has an Impossible Corner** first, and **The Wall Casts a Room That Isn't There** as challenger. Both are unapproved.
 3. Keep the baseline door plain wood, with the actual source-faithful KNOB hardware around the middle-right of the panel at plausible hand height. Do not assume unverified bag-hardware mechanics.
 4. Advance only if the wall's impossible rule is legible in a still and holds up in a three-quarter perspective view. Do not style or animate a weak premise.
-5. Once the wall and door pass, storyboard the continuous scroll approach/open/cross movement. Preserve the four-scene product assignments and direct commerce access.
-6. No image generation, paid credits, production implementation, merge or deployment without separate explicit approval.
+5. Once the wall-led still passes, test one silent five-second Higgsfield image-to-video microfilm: restrained camera push-in, minimal depth-based parallax, and optional tiny door movement only if the geometry and product stay stable. This is a motion proof or possible entrance teaser, not the whole scroll journey. Check the chosen model and credit cost at test time.
+6. Then storyboard the continuous scroll approach/open/cross movement. Preserve the four-scene product assignments and direct commerce access.
+7. No image/video generation, paid credits, production implementation, merge or deployment without separate explicit approval.
 
 ## Research sources
 
