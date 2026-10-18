@@ -1,31 +1,31 @@
 # PabePabe — Object-Led Surrealism × Contemporary Art Deco
 
-**Status:** Current working visual framework; not a final entrance or campaign-art lock.
+**Status:** Current working visual framework; not a final entrance or campaign-art lock. Entrance art direction has been reopened to explore a dark-sky world and freer Surrealist dream logic.
 **Canonical:** [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) · [Master Creative Direction](./MASTER-CREATIVE-DIRECTION.md) · [Evergreen KNOB Campaign Review](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md).
 
 ## Central thesis
 
-**Surrealist object logic, held within a disciplined contemporary Art Deco framework.**
+**An authored dream-world, made tangible through PabePabe's taste, wit and object sensibility.**
 
-Art Deco provides compositional order, geometry, rhythm, edge and material precision. Surrealism introduces one clear impossible relationship. The actual PabePabe object makes that relationship specific to the brand.
+Contemporary Art Deco may contribute compositional discipline, proportion, rhythm and material precision, but it is not a template that every scene must obey. Surrealism can break rational space, time, scale, material and causality. It does not need a diagrammatic explanation; the image needs an authored, uncanny relationship rather than a random pile of effects.
 
-The Inside-Out Threshold, manuscript/page-fin wall and prior night-sky/floating-product entrance are not current leads. No entrance premise is selected.
+The previous wall-fold concept and the proposed pocket-wall replacement are withdrawn. A dark-sky environment is now being explored, but no entrance premise is selected.
 
 ## Creative rules
 
-1. Start from a real KNOB / bag detail, material, function or association; do not start from a mood word or wall shape.
-2. Keep the real product, silhouette, material, colourway and hardware source-faithful.
-3. Build one central contradiction per hero image. It must read before explanatory copy and without relying on motion.
-4. Let Deco geometry organise composition and transitions; never use gold trim, period arches, fan motifs or retro typography as shorthand.
-5. Make the impossible feel materially convincing. If the set's depth, edge, hinges, light and shadows cannot be explained, simplify the premise.
-6. The brand's visual language must travel from campaign stills to typography and motion to the shop, while making the commercial interface easier—not harder—to use.
+1. Begin with an image, association, atmospheric condition or narrative—not automatically with a bag feature or wall shape.
+2. Keep the actual product and KNOB fitting source-faithful when they appear. The surrounding set is not required to imitate a bag, flap, strap, closure or pocket.
+3. Let the image be illogical. Give it one dominant poetic rupture or dream association, rather than forcing every detail to obey a literal product story.
+4. Use Art Deco only where it strengthens proportion, rhythm or material contrast; never apply gold trim, period arches, fan motifs or retro typography as shorthand.
+5. Build the scene with physical conviction, but do not rationalise away the surrealism. Weather may have weight, objects may appear in the wrong place, and time or scale may contradict itself.
+6. Let the broader PabePabe identity come through wit, strange object relationships, craftsmanship, styling and the actual product—not literal set imitation.
 
 ## Entrance invariants
 
 - One full, upright, functional door remains centred in the desktop opening composition.
 - The silver KNOB-style fitting must be derived from a sharp real-product source and sit at normal handle height on the door's right-hand latch edge, toward the middle-right of the panel. Its exact geometry is not to be invented.
 - Preserve a believable hinge axis, visible door thickness, jamb and stable camera/light through approach, opening and threshold crossing.
-- Door / wall premise is open. Test object-led concepts against [the eight entrance gates](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) before choosing set material or palette.
+- Door / surrounding-world premise is open. The current exploration is a dark-sky world; test concepts before choosing a wall, ground treatment, object set or palette. Do not assume a product-derived wall motif.
 - Scroll drives the camera and door; scrolling back reverses coherently. Include Skip to Shop, reduced motion and a separately composed mobile journey.
 
 ## Four-scene campaign — current product allocation
@@ -41,12 +41,12 @@ Exact source rules and variant caveats remain in the [product source board](./KN
 
 - **Object → body → world:** alternate clean product truth, worn/used human scale and authored editorial worlds.
 - Use controlled typography: functional sans/mono for navigation, prices, filters and product facts; selective editorial serif for scene/collection titles.
-- #00072D is a brand anchor, not a requirement for an entirely navy stage. Silver is relevant because it comes from actual KNOB hardware. Supporting hues are selected from verified products and physical set sources. Gold is not mandatory.
+- #00072D is a brand anchor, not a required paint chip. Let it appear naturally if the scene calls for deep nocturnal atmosphere; the sky, cloud, object and light relationships should decide the palette. Silver belongs to the real KNOB fitting when it appears; it does not force the scene's other colours.
 - The scroll journey is motivated by approach, hinge rotation, camera crossing, then scene reveal. No random floating motion, fake product morphs or hard cuts that break physical continuity.
 - Composition should have Deco discipline but contemporary pacing. Never repeat the same ornamental trick in all four scenes.
 
 ## Avoid
 
-Generic hotel/mansion entrances, asymmetry treated as a concept, random surreal props, generic arches or gold-line borders, a page-fin/manuscript-stage default, floating clouds/moons/stars without a product-linked reason, cyberpunk/neon/glow/particles, polished but ungrounded CGI, and any change to actual bag geometry or hardware.
+Generic hotel/mansion entrances, random prop collages, the idea that every surreal element must literally derive from a bag feature, a forced navy/cream palette, generic arches or gold-line borders, cyberpunk/neon/glow/particles, polished but ungrounded CGI, and any alteration to the actual bag geometry or hardware. Clouds, moons, floating objects and impossible skies are not banned; they must make a memorable image rather than function as decoration.
 
 Use the research document for source benchmarks, the concept gates, and the next task order. No campaign generation, paid production, production-code change, merge or deployment is authorised by this creative framework.
