@@ -64,6 +64,23 @@ Scroll remains the visitor's input. It advances the camera through one continuou
 
 These percentages are a starting timing map, not final engineering values. Tune them after browser testing. Scrolling back up should reverse the journey coherently.
 
+## 5. Optional 5-second Higgsfield motion test
+
+The creator would like to test the approved entrance still as a very short, natural-feeling video in Higgsfield. This is a motion test after the wall concept and still composition pass review—not a way to discover the premise or rescue weak still art.
+
+**First test: one 5-second, silent, continuous shot.** Five seconds is a practical starting point across current image-to-video workflows; extend to six only if the selected model supports it and the extra second helps. Higgsfield's DoP workflow currently documents 3- or 5-second clips ([official guide](https://higgsfield.ai/creator-hub/help-center/ai-models/how-do-i-use-dop)); other Higgsfield video models have different duration ranges, so check the chosen model at test time.
+
+- Start on the approved wall-first still, with the same plain wooden door and source-faithful KNOB fitting.
+- Use one restrained, slow camera push-in and only the parallax justified by real wall depth.
+- Permit a very small start of the door opening only if it remains physically credible. Do not require the clip to complete the entire opening and threshold crossing.
+- Preserve wall planes/reveal lines, wood grain, door dimensions, KNOB size and position, light direction and main shadow geometry.
+- No object morphing, redesigned hardware, new props, flying products, dramatic zoom, montage cut, generated typography or audio in this first test.
+- If the model changes the wall or KNOB, reject the render. Do not prompt endlessly to fix it; protect the approved still/product detail in compositing or use a more controllable motion method.
+
+This is an optional **entrance microfilm** or motion proof, not the whole scroll journey. The website can later use the clip as a short hero moment, then continue with scroll-controlled movement or a static/reduced-motion route. The still must work without animation. Quote the cost and obtain approval before a paid generation; this brief does not authorise one now.
+
+**Acceptance:** natural motion; no visible geometry/texture drift; exact product detail preserved; wall's impossible rule still legible; ending state useful for the next homepage action.
+
 ## 5. Continue scrolling through the campaign
 
 After the threshold crossing, the page continues vertically through four evergreen KNOB scenes in the current order:
@@ -75,7 +92,7 @@ After the threshold crossing, the page continues vertically through four evergre
 
 On-Off is not part of this campaign sequence. Each scene can use a short pinned/reveal range only if it helps the composition. Don't force every event into scroll-scrubbing if a normal vertical transition tells the story better. The collection reveal must resolve into actual products and shopping controls rather than a fake product-grid illustration.
 
-## 6. Motion, accessibility and commercial rules
+## 7. Motion, accessibility and commercial rules
 
 - No autoplay audio.
 - Include a clear, always-reachable **Skip to shop** path and retain direct product/cart routes.
@@ -85,7 +102,7 @@ On-Off is not part of this campaign sequence. Each scene can use a short pinned/
 - Do not claim a fully seamless scroll experience until the crossing works in an actual browser on desktop and phone.
 - Use genuine approved campaign frames. Do not use product-image morphing to invent silhouettes, hardware, materials or colourways.
 
-## 7. What must exist before this phase can pass
+## 8. What must exist before this phase can pass
 
 1. **Wall-led concept still:** one front view proving the wall's contradiction at thumbnail size; the wall should dominate the composition.
 2. **Perspective study:** a three-quarter view that reveals the actual wall planes, depth, returns, door thickness and jamb.
@@ -96,7 +113,7 @@ On-Off is not part of this campaign sequence. Each scene can use a short pinned/
 
 ## Current decision
 
-**Design and judge the wall first.** Test **The Wall Has an Impossible Corner** as the lead and **The Wall Casts a Room That Isn't There** as challenger. Keep the door plain wood; the actual KNOB fitting at middle-right of the door is the brand cue, not the premise. Neither wall concept is approved until it passes the still-image, three-quarter perspective and crossing-continuity tests.
+**Design and judge the wall first.** Test **The Wall Has an Impossible Corner** as the lead and **The Wall Casts a Room That Isn't There** as challenger. Keep the door plain wood; the actual KNOB fitting at middle-right of the door is the brand cue, not the premise. Neither wall concept is approved until it passes the still-image, three-quarter perspective and crossing-continuity tests. After that, test one silent five-second Higgsfield microfilm with restricted movement; do not attempt the entire scroll journey in a single generated clip.
 
 No images, production-code changes, merge or deployment are authorised by this document.
 
