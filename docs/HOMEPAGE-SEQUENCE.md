@@ -4,7 +4,7 @@
 **Master:** [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md)  
 **Film treatment:** [FILM-TREATMENT.md](./FILM-TREATMENT.md)
 
-**Current product allocation:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md). This supersedes prior five-scene / On-Off assignments.\n**Status:** Current concept direction recorded; final entrance art, campaign footage and implementation are not approved. This supersedes the hard-cut-only entry and the Script Long Mini flight-guide route.
+**Current product allocation:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md). This supersedes prior four-scene / On-Off assignments.\n**Current campaign authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) supersedes older four-scene / On-Off assignments.\n**Status:** Current concept direction recorded; final entrance art, campaign footage and implementation are not approved. This supersedes the hard-cut-only entry and the Script Long Mini flight-guide route.
 
 ## The journey
 
