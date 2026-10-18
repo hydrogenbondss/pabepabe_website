@@ -4,7 +4,7 @@
 
 ## Creative review — current priority
 
-1. [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) — **current entrance authority**: the centered door passed initial review; the peeling-wall and pocket-wall concepts are withdrawn. The entrance is reopened around a dark-sky world and dream logic. One still has been generated; no second still or video is approved.
+1. [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) — **current entrance authority**: the centered door passed initial review; the peeling-wall and pocket-wall concepts are withdrawn. The working composition lead is **The Storm Has Its Direction Wrong**, a grounded entrance under irregular night clouds with fruit rising as reverse weather. One still has been generated; no second still or video is approved.
 2. [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) — research authority for functional surrealism, constructed-set principles and disciplined contemporary Art Deco.
 3. [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) — earlier research/history; the shadow-room candidate is demoted and the shifted-groove SVG is not final art.
    - [WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg](./WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg) — schematic only, superseded by the refined direction brief.
