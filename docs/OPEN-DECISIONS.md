@@ -1,34 +1,31 @@
 # Open Decisions and External Dependencies
 
-Items below are not approvals. Current creative authority is [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md). The earlier hard-cut-only decisions in this file's history are superseded.
+**Current creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md). These are working decisions and dependencies, not final artwork approval.
 
-## Creative / production
+## Creative decisions and production gates
 
-1. **Homepage journey** — restored creator-confirmed direction: centered door in a surreal wall → scroll through the threshold → unreleased PB14 KNOB Script Long Mini flies ahead using its two long handles as wings → hallway gradually becomes PabePabe-esque → seamless transition into the real campaign film → shop. The hard-cut-only runtime is not the current creative target. The detailed storyboard and final treatment still require creative/client review.
-2. **Flight object / hardware source** — PB14 references at `references/pb14-products/knob-script-baguette-mini/croc-black/` show the Script Long Mini with twin long handles and a round silver KNOB lock. The files are 800 px web exports; use them for storyboard/blocking only. The full-resolution master is required for final flight motion. The production hardware model/finish must be verified from sharp source evidence; the existing 98×98 crop is provisional. Do not substitute the currently shoppable KNOB Script Bag Long, Black + Canvas as the flight object.
-3. **Door and wall composition** — the door sits at the center of the page/view, but its real handle stays near the latch edge at normal handle height. The wall supplies the surreal tension; choose one clear spatial contradiction and let it develop as the visitor scrolls. Final wall material, anomaly and lighting still need an explicit storyboard decision; do not revert to a generic empty corridor.
-4. **Hallway's PabePabe evolution** — select a small number of actual product-form/material motifs (for example KNOB hardware, socket/object forms, instrument shapes, rainboot silhouettes, leather/croc texture, canvas, metal and lacquer). The relationship should grow progressively through the hall, not become a random prop collage.
-5. **Campaign film and seamless seam** — the actual 18–24 second campaign film is still missing in the repo. The hallway's vanishing point and the flight object's motion should match the film's first approved frame. Design the film's last frame for the shop handoff. Do not call the development plate or website walkthrough the campaign.
-6. **Mobile and access** — separately compose the door, flight path and hallway for portrait. Keep native scroll, skip-to-shop, keyboard/touch support, direct commerce URLs and a useful reduced-motion/static route. The current code's normal route hides the old journey; this must be addressed before the restored sequence is treated as implemented.
-7. **Product availability truth** — KNOB Script Bag Long, Black + Canvas (Shopify product ID `9071191228568`, variant `48863316902040`) remains a separate public catalog product. The repository's 14 Oct read recorded HK$2,500 and `available: true`; the public page shows “Add to cart” but also a site-wide stock-instability delivery warning and a pre-order notice with a past delivery date (20 June 2026). Current variant-level availability/fulfilment remains **UNRESOLVED** and must be checked through authorized Shopify/admin before launch. Do not use these old facts as proof that the unreleased Script Long Mini is purchasable.
-8. **Try-on experience** — proposal: “Try it on” on compatible product pages, prioritizing true-to-scale WebAR with a source-faithful 3D bag asset. WEARFITS Bags AR is the first vendor to evaluate; confirm custom Vite integration, true-to-scale asset creation costs, supported browsers, data/privacy terms and analytics before selecting. The feature is not yet implemented and no vendor has been contacted.
-9. **Membership tiers** — proposal: free earned membership, Visitor → Collector → Keeper. Suggested qualifying net fulfilled spend over rolling 12 months: HK$0/free, HK$3,000, HK$8,000 respectively; thresholds must be checked against actual order economics and operating capacity. Prefer early access, archive previews and care/service perks over blanket discounts. No loyalty vendor has been selected or contacted.
+1. **Homepage experience — current direction.** Centered door in an unmistakably surreal, theatrical set → scroll-controlled opening and passage through the threshold → five-scene stop-motion-inspired editorial campaign → floating KNOB collection settles into real ecommerce imagery. The flying Script Long Mini guide/hallway interstitial is removed. PR #11's hard-cut-only route and PR #12's old flight-led implementation are not approved production experiences.
+2. **Entrance composition.** Door is centered in the viewport. Its silver KNOB-style hardware is on the right-hand latch side at normal handle height—middle-right of the physical door, never centred on the door panel. The surrounding environment must be surreal from the first frame; not a generic wall, mansion, natural landscape, empty portal or sterile geometric backdrop. Exact set design, materials, light and palette remain for visual review.
+3. **Reference hierarchy.** Tim Walker is the primary photography/world-building reference; Shona Heath is a key reference for physical set design. Carlijn Jacobs informs contemporary editorial wit and Viviane Sassen informs colour/shadow selectively. References should guide principles, not produce imitation.
+4. **Campaign film — five scene order/product families.**
+   - Fruit rain in a city — black KNOB Script Large, the non-Long Script KNOB family. Verify canonical SKU/variant naming.
+   - Postman merging into a letter-filled office — olive KNOB Tote.
+   - Giant sunflower picnic — black/ink-canvas KNOB Script Bag Long and a non-black KNOB Script Long Mini. Exactly two bag products in the scene.
+   - Fixed-frame dark-room-to-whale/rainbow transformation — pure-black On-Off.
+   - Floating collection tableau — KNOB Mini, Small and Large in verified colours/sizes.
+5. **Wardrobe.** Phoebe Philo-inspired restraint with selective Comme des Garçons-inspired silhouette disruption. This is a styling principle, not copied looks. Final garments, casting and scene-by-scene outfits remain open.
+6. **Social image system.** The entrance and each campaign scene need independently composed website landscape, Instagram-feed portrait and 9:16 vertical assets, plus supporting stills/carousel sequences. No single image should be blindly cropped to every placement. Exact export crops to be confirmed at publish time.
+7. **Source-quality bag/hardware assets.** Verify the actual silver hardware model and finish from a sharp source. Existing 98×98 KNOB crop is provisional. PB14 product photos are object references, not campaign photography; 800 px exports are for blocking only. Do not regenerate, transplant or distort the hardware or bag.
+8. **Film timing and seams.** Target 18–24 seconds, subject to edit. Plan door-to-first-scene and final-scene-to-ecommerce compositions together using actual approved frames. No generated placeholder or website walkthrough may be represented as campaign footage.
+9. **Current code mismatch.** The campaign data/runtime still reflects earlier flight/hard-cut assumptions. Retarget implementation and tests only after entrance composition and the five-scene storyboard have been approved. PR #12 currently has one CI unit-test failure: tests expect the older beat order; this is not a green release candidate.
+10. **Product availability truth.** KNOB Script Bag Long, Black + Canvas is a separate publicly listed catalogue item (product ID 9071191228568 / variant ID 48863316902040). Older repository reads reported HK$2,500 and available=true, but the public page previously showed a past-dated pre-order notice and stock-instability warning. Current variant-level inventory/fulfilment must be verified through authorized Shopify/admin before launch. Do not infer availability of the unreleased Script Long Mini from this listing.
+11. **Try-on experience.** Proposal: a “Try it on” enhancement on compatible product pages, prioritizing true-to-scale WebAR with source-faithful 3D assets. Vendor, asset cost, integration, browser support, privacy and analytics remain unverified. It is not implemented and no vendor has been contacted.
+12. **Membership.** Proposal: Visitor → Collector → Keeper, with benefits such as early access, archive previews and care/service perks rather than blanket discounts. Proposed rolling 12-month spend thresholds need validation against actual margins and operational ability before implementation.
 
-## Catalog, operations and domain
+## Remaining catalog, operations and release checks
 
-10. Confirm any uncertain series/collection mapping in the Shopify catalog before launch.
-11. Verify source quality and licensing for all product/body photography; reshoot if the only available image is reseller imagery. Do not alter or regenerate PB14 product reference images; use only as supplied or crop/resize without changing product details.
-12. Confirm Instagram and Xiaohongshu handles before linking them.
-13. Confirm returns window, dispatch times, shipping policy and whether membership care/shipping benefits can be fulfilled against current business facts.
-14. **Canonical domain** — repository docs refer to pabepabe.com while Shopify is on pabepabeofficial.com. Verify canonical storefront, redirects, canonical/SEO URLs and checkout handoff.
-15. **Release branch** — reconcile the candidate branch with commits present on cursor/pabepabe-production-2ab4 but absent from cursor/s-tier-pabepabe before production deployment. Do not assume one branch is a drop-in replacement.
-16. **Campaign permissions** — confirm release timing/approval of the unreleased Script Long Mini and whether it may appear in public homepage narrative before its product page goes live.
-
-## Technical decisions
-
-- The normal homepage must run the scroll-driven spatial journey, not the two-frame hard cut. The old code uses the current shoppable KNOB Mini as its flight object and hides the journey outside `?journey=1`; it is not yet the creator's intended experience.
-- Use the existing single-progress/camera engine as the implementation baseline if it proves sound. Replace the flight asset with the source-accurate PB14 Script Long Mini, improve the hall's object/material progression and connect the scene to real campaign footage.
-- Keep direct skip-to-shop, interaction cancellation where needed, reduced-motion handling, keyboard/touch access and direct-to-commerce routes. Commerce must work if the journey or campaign assets fail.
-- Try-on and membership enhance the product/account experience; neither should interrupt the cinematic entrance.
-- Do not use the generated storyboard as product photography or campaign footage.
-- No external supplier/brand outreach, asset purchase, photographer booking, commission, paid generation, loyalty service, or production deployment is approved by these notes.
+- Verify exact product/variant names, colourways, stock, prices and product-page claims before shooting and launch.
+- Confirm licensing, model releases and source ownership for any existing editorial imagery.
+- Confirm social handles, canonical domain, redirects, SEO URLs, returns window, dispatch times and shipping policy.
+- Reconcile branch divergence and the current CI failure; no merge or production deployment is approved by this document.
+- Maintain direct product/cart routes, a clear skip-to-shop action, reduced-motion alternative and separately composed portrait layouts.
