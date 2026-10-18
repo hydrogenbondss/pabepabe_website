@@ -2,30 +2,28 @@
 
 ## Canonical direction
 
-1. [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) — current spatial journey and visual rules: centered door in surreal wall → scroll threshold → Script Long Mini flight → PabePabe hallway → campaign → shop.
+1. [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) — current entrance art direction, photographer/set-design hierarchy, five-scene campaign and multi-format social system.
 2. [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md) — brand, product, campaign, commerce and implementation standards.
-3. [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) — scroll beat sequence, access rules and source-accuracy gates.
-4. [PHASE-ROADMAP.md](./PHASE-ROADMAP.md) — implementation and production acceptance gates.
-5. [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) and [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) — audit and creative-lock state.
-6. [PHASE-01-CONCEPT-REVIEW.md](./PHASE-01-CONCEPT-REVIEW.md) and [PHASE-02-STORYBOARD-REVIEW.md](./PHASE-02-STORYBOARD-REVIEW.md) — storyboard and source-accuracy requirements.
-7. [knob-cut/PHOTO-AUDIT-AND-SHOOT-BRIEF-2026-10-15.md](./knob-cut/PHOTO-AUDIT-AND-SHOOT-BRIEF-2026-10-15.md) — rewritten source/shot requirements for the full scroll journey.
-8. [COMMERCE-EXPERIENCES-2026-10-18.md](./COMMERCE-EXPERIENCES-2026-10-18.md) — product-page try-on and membership proposals.
-9. [OPEN-DECISIONS.md](./OPEN-DECISIONS.md) — source, availability, production and integration dependencies.
-10. [ASSET-APPROVAL.md](./ASSET-APPROVAL.md) — approval status for real source assets.
+3. [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) — door-to-campaign-to-ecommerce sequence and access rules.
+4. [FILM-TREATMENT.md](./FILM-TREATMENT.md) and [PB14-CAMPAIGN-SHOOT-MANIFEST.md](./PB14-CAMPAIGN-SHOOT-MANIFEST.md) — five-scene story, product placements and asset family.
+5. [PHASE-ROADMAP.md](./PHASE-ROADMAP.md), [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) and [PHASE-01-CONCEPT-REVIEW.md](./PHASE-01-CONCEPT-REVIEW.md) — current review/production gates.
+6. [PHASE-02-STORYBOARD-REVIEW.md](./PHASE-02-STORYBOARD-REVIEW.md) — source-accuracy and visual-review requirements.
+7. [COMMERCE-EXPERIENCES-2026-10-18.md](./COMMERCE-EXPERIENCES-2026-10-18.md) — product-page try-on and membership proposals.
+8. [OPEN-DECISIONS.md](./OPEN-DECISIONS.md) — unresolved product/source, production and release dependencies.
+9. [ASSET-APPROVAL.md](./ASSET-APPROVAL.md) — approved/pending/rejected asset status.
 
 ## Current creative sequence
 
-**Centered door in a surreal wall → scroll through the threshold → unreleased PB14 KNOB Script Long Mini in flight, two handles as wings → hallway becomes increasingly PabePabe-esque → seamless entry to the real campaign film → shop.**
+**Centered door in a tactile, unmistakably surreal set → scroll opens and passes through the door → five-scene stop-motion-inspired editorial campaign → floating KNOB collection resolves into real ecommerce imagery.**
 
-The former hard-cut-only interpretation is superseded. It was an assistant-authored narrowing, not a change requested by the creator. PR #11 contains that hard-cut-only implementation and must not be merged as the production entrance.
+The Script Long Mini flight-guide interstitial is dropped. The former hard-cut-only PR #11 route is not the selected experience. PR #12 contains earlier flight-led code and must be updated to this current brief before it can be considered for production. No current entrance or campaign artwork is approved.
 
-## Current asset truth
+## Product/asset truth
 
-The PB14 Script Long Mini source images are 800 px references; the full-resolution master and precise hardware verification are still needed. The real campaign film is not yet available as an approved asset. Generated storyboard imagery is exploratory only, not product photography or campaign footage.
+The door hardware must match actual silver KNOB bag hardware, with exact model/finish verified from a sharp source. Product names, variants and colourways must be checked before campaign capture. Existing PB14 exports are object references, not campaign photographs. The real film and its first/last frames remain missing. Social output must be planned as a native image family, not just crops of one website hero.
 
 ## Archived records
 
-- [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md) — archived redirect, not current authority.
-- [GROK-PHASE-02-SAME-KNOB-TWO-JOBS.md](./GROK-PHASE-02-SAME-KNOB-TWO-JOBS.md) — legacy filename/redirect only.
-- [PABEPABE-SURREALISM-DIRECTION.md](./PABEPABE-SURREALISM-DIRECTION.md) — surrealism principles are active again; exact previous perspective-junction tests are not the target.
-- [knob-cut/FRAME-ALIGNMENT-BOARD.svg](./knob-cut/FRAME-ALIGNMENT-BOARD.svg) — archived two-frame framing exercise, not the current journey storyboard.
+- [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md) — archived hard-cut-only route, not current authority.
+- [GROK-PHASE-02-SAME-KNOB-TWO-JOBS.md](./GROK-PHASE-02-SAME-KNOB-TWO-JOBS.md) — legacy record.
+- [knob-cut/FRAME-ALIGNMENT-BOARD.svg](./knob-cut/FRAME-ALIGNMENT-BOARD.svg) — archived hard-cut framing exercise, not the current homepage storyboard.
