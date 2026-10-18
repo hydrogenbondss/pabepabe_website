@@ -4,6 +4,8 @@
 **Status:** Lead proposal for visual review. This is a composition/set-design brief, not approved final artwork, a build drawing or production photography.  
 **Creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md)
 
+**Composition storyboard:** [ENTRANCE-STORYBOARD-2026-10-18.md](./ENTRANCE-STORYBOARD-2026-10-18.md) sets out the exact proposed proportions, wall-fold logic, opening sequence and multi-format frames. It corrects the earlier too-low knob-height estimate.
+
 ## Creative thesis
 
 **One ordinary door sits inside a theatrical wall that behaves impossibly.**
@@ -28,7 +30,7 @@ The set should look authored and tactile: a crafted scenic installation photogra
 ### Actual bag-style knob
 
 - The door knob is the real silver KNOB-style hardware design from the bags, not a generic household lever or oversized decorative sphere.
-- It sits near the door's right-hand latch edge at normal human handle height, roughly 60–65% down from the top of the leaf and approximately 8–12% inward from its right edge as a starting layout guide. Final mounting must follow the real hardware and door construction.
+- It sits near the door's right-hand latch edge at normal human handle height, roughly 46–52% down from the top of the leaf and approximately 7–9% inward from its right edge as a starting layout guide. Final mounting must follow the real hardware and door construction.
 - “Middle-right” means its physical location on the door, not the centre of the image. Never move the knob to the door panel's centre for symmetry.
 - It should be readable in the full-door image while retaining believable physical scale.
 - Verify the exact production model, finish, orientation and mounting from a sharp source photograph of the actual bag before final photography. A concept rendering is not proof of hardware fidelity.
