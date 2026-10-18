@@ -4,9 +4,10 @@
 
 ## Creative review — current priority
 
-1. [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) — **current creative authority**: contemporary brand benchmarks, surrealism and Art Deco principles, proposed visual grammar and concept gates. Wall-first entrance; no premise is approved.
-2. [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) — current wall-first comparison. **The Wall Has an Impossible Corner** is the first test; **The Wall Casts a Room That Isn't There** is the challenger. Neither is approved.
-   - [WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg](./WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg) — rough front and three-quarter blocking study for both hypotheses; door/KNOB are schematic markers, not finished product art.
+1. [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) — **current entrance direction**: develop “The Wall Refuses to Turn”; exact still brief, acceptance gates and later Higgsfield motion gate. The still is not yet approved.
+2. [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) — research authority for functional surrealism, construction-led set design and disciplined contemporary Art Deco.
+3. [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) — research/history of the wall-first candidates; the shadow-room candidate is demoted, and the former misaligned-groove sketch is not final art.
+   - [WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg](./WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg) — schematic only, superseded by the refined direction brief; not approved art.
 3. [ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md](./ENTRANCE-DOOR-SET-AND-SCROLL-EXPERIENCE.md) — wall-first set authority and continuous scroll approach → opening → crossing. The door is plain wood with source-faithful PabePabe KNOB hardware; the wall carries the concept.
 4. [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) — current four-scene product allocation and source rules; campaign art follows premise selection.
 5. [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md) — official-site product references, PB14 sources and variant caveats.
