@@ -8,7 +8,7 @@
 
 ## The whole experience
 
-The earlier five-scene allocation below has been superseded by [the current four-scene evergreen KNOB review](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md); use that document for all product assignments. The creative reset must first connect the scenes through PabePabe's object/function logic. The fruit-rain and On-Off scenes currently have the clearest object-to-action relationship; the letter-wall, sunflower and floating-cloud ideas need critical review as documented in [OBJECT-LED-CREATIVE-RESET-2026-10-18.md](./OBJECT-LED-CREATIVE-RESET-2026-10-18.md).
+The earlier five-scene allocation and its On-Off campaign beat are historical and have been superseded by [the current four-scene evergreen KNOB review](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md); use that document for all product assignments. The creative reset must connect every current scene through PabePabe's object/function logic. The letter-office, script-page garden and final collection tableau should be challenged against the acceptance gate rather than retained for visual prettiness alone.
 
 **SURREAL ENTRANCE DOOR → SCROLL THROUGH THE THRESHOLD → FOUR-SCENE STOP-MOTION-INSPIRED FASHION CAMPAIGN → SEAMLESS ECOMMERCE**
 
