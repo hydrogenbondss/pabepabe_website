@@ -448,7 +448,7 @@ Collection cards must resolve to the correct PDP.
 
 The first-visit homepage is a single spatial story followed by fully usable commerce:
 
-1. **Entrance gate:** monumental wall-led set with one immediately legible impossible spatial relationship; plain wooden door in the right half and source-faithful KNOB hardware around the middle-right of its panel.
+1. **Entrance gate:** centered plain wooden door within a sculptural set; exact KNOB Mini fitting on the door's handle side, with one flap-like fold in the surrounding rigid wall. Judge as one centered composition, not a right-third door against a wall-led frame.
 2. **Threshold:** native scroll approaches and opens the door; the first fruit-rain scene appears beyond it.
 3. **Campaign:** four scenes, with the product family of each scene deliberately assigned and source-faithful.
 4. **Collection reveal:** the floating KNOB Mini/Small/Large tableau settles into the product collection.
