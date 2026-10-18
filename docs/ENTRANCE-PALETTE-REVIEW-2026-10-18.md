@@ -2,7 +2,7 @@
 
 **Date:** 18 October 2026  
 **Status:** Superseded as a palette-first proposal. No route selected or approved. The creator correctly judged that the three routes were still generic colour recipes rather than real art direction. No new image generation is authorized by this document.  
-**Authority:** The creator has confirmed **`#00072D`** as one of PabePabe's main colours. This is the campaign/brand anchor for further art direction.
+**Authority:** [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md). The creator has confirmed **`#00072D`** as one of PabePabe's main colours. It is a brand anchor, not a route or default background.
 
 ## The governing idea
 
@@ -41,6 +41,6 @@ These are starting hypotheses to sharpen, not final concepts. We should select o
 Keep `#00072D` as the creator-confirmed brand anchor. Sample companion colours from approved product photography only after a premise has been selected. Do not rely on the current palette board's placeholder swatches. Silver hardware remains source-faithful; raw canvas, olive canvas, coffee/nubuck leather, paper and the subject's own colour are material evidence, not automatic palette names. The final palette must serve the selected premise and remain coherent across the five scenes.
 ## Recommendation
 
-Do not proceed with flat swatch strips as the next deliverable. Resolve the premise and composition first, then derive the palette from the actual product references and test it across the whole five-scene journey.
+Do not proceed with flat swatch strips as the next deliverable. Resolve the premise and composition first, then derive the palette from the actual product references and test it across the current four-scene evergreen KNOB journey.
 
 No supporting hex value should be locked until sampled from the exact source image. No new Higgsfield generation should happen until the route is deliberately selected, the new prompt removes the failed symmetry/panel/floor details, the selected model backend is confirmed as far as the tool allows, and a fresh cost estimate is shown.
