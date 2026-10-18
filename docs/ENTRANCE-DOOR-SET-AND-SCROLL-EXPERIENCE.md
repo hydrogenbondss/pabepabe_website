@@ -1,4 +1,4 @@
-# Entrance First — Wall-First Art Direction + Scroll Journey
+# Entrance First — Centered Door + Pocket-Wall Art Direction + Scroll Journey
 
 **Priority:** This is the next design task, ahead of final campaign-scene art.  
 **Status:** Art-direction brief and interaction specification only. The entrance door/set is not yet approved artwork. The earlier page-fin / layered-proscenium treatment is superseded as an art-direction lead; the existing Route A SVG remains blocking-only. No campaign image generation, paid credits, runtime change or deployment is authorised by this document.  
@@ -18,8 +18,8 @@ The door and its surrounding wall/set must be designed first as a compelling sti
 
 - **The door is centered.** One complete plain wooden door sits at the visual centre of the landscape composition, upright and at believable human scale.
 - Use the actual silver fitting from the official PabePabe KNOB Mini product photograph—not a generic round doorknob. Preserve the real round backplate, protruding metal knob/lock face and visible key detail. Place it on the door's right-hand side at plausible handle height, matching the creator's specified middle-right position.
-- The wall has generous space on both sides of the door, but no fixed 80% wall-area rule. Its composition must balance the centered door with the wall's one sculptural fold.
-- The active surreal premise is a single material/category contradiction: an otherwise rigid, matte mineral architectural wall makes one deep fold as if part of it were supple accessory material, then returns to a flat plane. It must look like a physically authored set, not digital liquefaction, a curtain or soft upholstery.
+- The centered door remains the anchor, with generous wall on both sides and no fixed wall-area percentage. The left side contains one tailored pocket integrated into the otherwise flat wall.
+- The first wall test failed: its fold read as peeling plaster. The replacement premise is one functional/category contradiction: a rigid mineral wall contains a tailored, canvas-lined pocket with impossible depth. The aperture must have a clean bound edge, visible gusset and deliberate flap lip; the surrounding wall stays flat and intact.
 - The door itself stays simple. No ornamental panels, extra hardware inventions or separate impossible door action.
 - The actual knob fitting is a visual/product cue. Do not infer an unverified mechanical function from the bag hardware.
 - Door proportions, thickness, jamb, camera and light must remain consistent across the scroll journey.
@@ -28,13 +28,13 @@ The door and its surrounding wall/set must be designed first as a compelling sti
 - Desktop and phone compositions must be designed separately; mobile is not a centre crop of desktop.
 - Maintain direct commerce routes, skip-to-shop, reduced motion and natural scroll access.
 
-## 3. Current premise — A Soft Fold in a Hard Wall
+## 3. Current premise — The Wall Has a Pocket
 
 The earlier concepts **The KNOB's Shadow Opens First**, **The Doorway Doesn't Measure the Room**, **The Wall Has an Impossible Corner** and **The Wall Casts a Room That Isn't There** are superseded as active leads. They over-relied on generic doorway tricks, impossible geometry or shadow effects.
 
 Use [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) and [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) as the active creative authority.
 
-PabePabe's “Functional surrealism” starts with everyday objects given new jobs and sculptural meaning. The current entrance translates that idea into one material contradiction: the centered wooden door carries the actual KNOB Mini fitting; the surrounding rigid wall makes one accessory-like fold and then returns to a flat architectural plane. The fold must be visible through depth, edge thickness and light, not painted lines or arbitrary geometry.
+PabePabe's “Functional surrealism” starts with everyday objects given new jobs and sculptural meaning. The entrance reverses the KNOB bag's object logic: the actual KNOB Mini fitting returns to a centered wooden door, while the wall borrows the bag's pocket function and tailored construction. The wall stays flat and intact except for one clean, bound pocket opening; dark canvas lining, a visible gusset and impossible recess depth—not peeling plaster—must make the Surrealist contradiction legible.
 
 The previous blocking SVG is historical. It is not proof that the current concept works. The still remains unapproved until it passes the brief's acceptance gate.
 
@@ -44,8 +44,8 @@ Scroll remains the visitor's input. It advances the camera through one continuou
 
 | Scroll phase | What the visitor sees | What moves | Continuity rule |
 |---|---|---|---|
-| **0–12% · Arrival** | The complete centered-door composition. The plain wooden door is fully visible; the wall's single soft-material fold is legible on both sides. | Only restrained depth/parallax where useful. | The still must work without motion or copy. |
-| **12–30% · Approach** | The fold's real depth becomes clearer as the camera approaches the centered door. | Camera advances on one authored path; wall relief gives limited parallax. | Do not animate or reshape the fold; keep the door and KNOB locked to the door. |
+| **0–12% · Arrival** | The complete centered-door composition. The plain wooden door is fully visible; one tailored pocket is clearly integrated into the otherwise flat wall on the left. | Restrained depth/parallax only if the pocket's actual construction justifies it. | The still must work without motion or copy; no peeling-wall effect. |
+| **12–30% · Approach** | The pocket's impossible depth becomes clearer as the camera approaches the centered door. | Camera advances on one authored path; pocket lip, binding and inner lining provide the limited parallax. | Do not animate or reshape the pocket; keep the door and KNOB locked to the door. |
 | **30–48% · Opening** | The ordinary wooden door begins to swing inward; the room beyond starts to appear. | Door rotates about one consistent, believable hinge axis; camera continues. | The door stays ordinary and source-faithful. The wall does not morph into another structure. |
 | **48–64% · Crossing** | Camera passes through the same doorway; near wall/door jamb passes close to frame. | Camera crosses the threshold, with proper near/far parallax. | Do not cut to a replacement door, teleport the camera or lose the wall's spatial orientation. |
 | **64–100% · Scene 01 entry** | The fruit-weather scene becomes the main view inside the room. Both Script sizes have distinct roles. | Motion slows and settles into the campaign composition. | The wall/threshold provides a credible bridge to the first scene. Fruit weather is inside, not scattered over the exterior wall. |
@@ -92,7 +92,7 @@ On-Off is not part of this campaign sequence. Each scene can use a short pinned/
 
 ## 8. What must exist before this phase can pass
 
-1. **Wall-led concept still:** one front view proving the wall's contradiction at thumbnail size; the wall should dominate the composition.
+1. **Pocket-wall concept still:** one front view proving that the centered door is ordinary and the wall has a real-looking but physically impossible pocket; do not make the wall dominate simply through area.
 2. **Perspective study:** a three-quarter view that reveals the actual wall planes, depth, returns, door thickness and jamb.
 3. **Door/source overlay:** a plain wooden door with the correct, source-faithful PabePabe KNOB hardware placed around the middle-right of the panel at plausible hand height. No unverified hardware mechanics.
 4. **Motion storyboard:** arrival, approach, door part-open, threshold crossing and first inside-scene frame. Track wall, door, camera and light across every frame.
@@ -101,7 +101,7 @@ On-Off is not part of this campaign sequence. Each scene can use a short pinned/
 
 ## Current decision
 
-**Design the centered door and its surrounding wall as one image.** The active concept is **A Soft Fold in a Hard Wall**: one plain wooden door centered in the frame, with the exact KNOB Mini fitting from source, surrounded by a rigid architectural wall that folds once like supple accessory material. The still must pass thumbnail, material-read and three-quarter perspective checks before any video. Once the still is ready for generation, stop and get explicit approval for Higgsfield Stage 1; after the still is reviewed, Stage 2 (five-second video) requires its own separate approval.
+**Design the centered door and its surrounding wall as one image.** Stage 1's centered door passed initial review, but the wall fold was rejected because it looked like peeling plaster. The revised concept is **The Wall Has a Pocket**: one plain centered wooden door with the exact KNOB Mini fitting, beside a tailored, canvas-lined pocket that recedes impossibly into an otherwise flat architectural wall. The revised still prompt is not approved for generation yet. It must pass thumbnail, construction-read and three-quarter perspective checks; Stage 2 (video) remains on hold and requires its own separate approval.
 
 No images, production-code changes, merge or deployment are authorised by this document.
 
