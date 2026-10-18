@@ -49,7 +49,7 @@ The route is worth keeping only if a physical contact point and contact shadow m
 
 ## Creative decision
 
-**Advance Route A to a more exact physical-set blocking pass, keep Route B as the last challenger, and do not develop Route C.** This is a direction for the next no-cost design stage, not approval of the umbrella as final art.
+**Route A has now advanced to a three-quarter physical-set blocking pass** in [ENTRANCE-THREE-QUARTER-BLOCKING-2026-10-19.svg](./ENTRANCE-THREE-QUARTER-BLOCKING-2026-10-19.svg). Keep Route B as the last challenger, and do not develop Route C. This is a no-cost design-stage advancement, not approval of the umbrella as final art.
 
 Route A remains conditional: its ownability is the unresolved issue. The next pass must show the door from a three-quarter angle with the umbrella-cloud still off the door's silhouette, then show that same door beginning to open into Fruit Weather. If the concept only works in a flat front-view diagram, retire it instead of generating an image.
 
