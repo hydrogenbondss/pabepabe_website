@@ -4,14 +4,15 @@
 
 1. [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) — current entrance art direction, photographer/set-design hierarchy, five-scene campaign and multi-format social system.
 2. [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) — proposed “The Folded Stage” entrance set, physical knob placement and website/Instagram frames.
-3. [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md) — brand, product, campaign, commerce and implementation standards.
-4. [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) — door-to-campaign-to-ecommerce sequence and access rules.
-5. [FILM-TREATMENT.md](./FILM-TREATMENT.md) and [PB14-CAMPAIGN-SHOOT-MANIFEST.md](./PB14-CAMPAIGN-SHOOT-MANIFEST.md) — five-scene story, product placements and asset family.
-6. [PHASE-ROADMAP.md](./PHASE-ROADMAP.md), [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) and [PHASE-01-CONCEPT-REVIEW.md](./PHASE-01-CONCEPT-REVIEW.md) — current review/production gates.
-7. [PHASE-02-STORYBOARD-REVIEW.md](./PHASE-02-STORYBOARD-REVIEW.md) — source-accuracy and visual-review requirements.
-8. [COMMERCE-EXPERIENCES-2026-10-18.md](./COMMERCE-EXPERIENCES-2026-10-18.md) — product-page try-on and membership proposals.
-9. [OPEN-DECISIONS.md](./OPEN-DECISIONS.md) — unresolved product/source, production and release dependencies.
-10. [ASSET-APPROVAL.md](./ASSET-APPROVAL.md) — approved/pending/rejected asset status.
+3. [ENTRANCE-STORYBOARD-2026-10-18.md](./ENTRANCE-STORYBOARD-2026-10-18.md) — exact door proportions, set-fold logic, scroll/opening beats and first-scene handoff.
+4. [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md) — brand, product, campaign, commerce and implementation standards.
+5. [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) — door-to-campaign-to-ecommerce sequence and access rules.
+6. [FILM-TREATMENT.md](./FILM-TREATMENT.md) and [PB14-CAMPAIGN-SHOOT-MANIFEST.md](./PB14-CAMPAIGN-SHOOT-MANIFEST.md) — five-scene story, product placements and asset family.
+7. [PHASE-ROADMAP.md](./PHASE-ROADMAP.md), [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) and [PHASE-01-CONCEPT-REVIEW.md](./PHASE-01-CONCEPT-REVIEW.md) — current review/production gates.
+8. [PHASE-02-STORYBOARD-REVIEW.md](./PHASE-02-STORYBOARD-REVIEW.md) — source-accuracy and visual-review requirements.
+9. [COMMERCE-EXPERIENCES-2026-10-18.md](./COMMERCE-EXPERIENCES-2026-10-18.md) — product-page try-on and membership proposals.
+10. [OPEN-DECISIONS.md](./OPEN-DECISIONS.md) — unresolved product/source, production and release dependencies.
+11. [ASSET-APPROVAL.md](./ASSET-APPROVAL.md) — approved/pending/rejected asset status.
 
 ## Current creative sequence
 
