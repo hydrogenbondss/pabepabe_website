@@ -1,6 +1,6 @@
 # Open Decisions and External Dependencies
 
-**Current visual authority:** [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) and [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md). **Current product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md). The four-scene evergreen KNOB assignment supersedes earlier five-scene plans. These are working decisions, not final artwork approval.
+**Current entrance authority:** [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md), where “The Wall Refuses to Turn” is selected for development but the still is not approved. **Research authority:** [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md). **Current product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md). The four-scene evergreen KNOB assignment supersedes earlier five-scene plans. These are working decisions, not final artwork approval.
 
 ## Creative decisions and production gates
 
