@@ -1,14 +1,14 @@
 # Homepage Sequence — The Impossible Threshold + Evergreen KNOB Campaign
 
-**Current visual authority:** [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) records that Stage 1's centered door was accepted but the peeling-wall effect was rejected; **The Wall Has a Pocket** is the revised, not-yet-generated premise. **Current creative/product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md), which supersedes earlier five-scene / On-Off campaign assignments.  
+**Current visual authority:** [ENTRANCE-CONCEPT-DECISION-2026-10-18.md](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) records that the centered door was accepted, but the wall-fold and pocket-wall premises were withdrawn. The entrance is reopened for dark-sky and dream-logic exploration; no new premise is selected. **Current creative/product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md), which supersedes earlier five-scene / On-Off campaign assignments.  
 **Master:** [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md)  
 **Film treatment:** [FILM-TREATMENT.md](./FILM-TREATMENT.md)  
 **Status:** Direction is under visual review; no entrance art, campaign footage or implementation is approved.
 
 ## The journey
 
-1. **The centered door and pocket wall.** One plain wooden door is centered horizontally and fully visible. Keep the accepted door and exact KNOB Mini fitting from the official source photograph. The otherwise flat chalk/mineral wall contains one clean, tailored pocket opening on the left: bound edge, dark canvas lining, visible gusset, and a recess deeper than the wall can physically contain. No peeling plaster, conventional cabinet/niche, or literal giant bag.
-2. **The impossible set.** The background's surrealism comes from one clear function/category contradiction: architecture has acquired a usable tailored pocket with impossible depth. The reveal must read immediately, be physically constructed and feel specific to PabePabe—not a generic niche, peeling wall, luxury-house entrance, plain portal or sterile abstract backdrop.
+1. **The centered door and night-sky world.** Keep one complete, ordinary wooden door centered horizontally and the exact KNOB Mini fitting from the official source photograph. The door must have a believable threshold/grounding; do not place it arbitrarily in empty sky. The surrounding world is open to a dark sky, clouds and unexpected object relationships. Do not force the wall to imitate bag construction or force #00072D into a flat background.
+2. **The impossible set.** The surrealism must come from an authored, uncanny relationship in the world—such as sky/weather occupying an impossible place or ordinary objects behaving according to dream logic—not a generic dark backdrop with random floating props. It does not need to imitate a bag component. The premise is still being developed.
 3. **Scroll through the threshold.** Scroll controls the approach and opening. Camera axis, door geometry and light remain coherent as the visitor crosses into the first campaign scene. There is no flying Mini guide, hallway interstitial or brief door-to-hardware hard cut ending at the shop.
 4. **The four-scene evergreen KNOB campaign.** Use one consistent stop-motion-inspired editorial language across four distinct scenes:
    - **Fruit Weather:** KNOB Script Bag Small + KNOB Script Large; no Minis or Longs.
