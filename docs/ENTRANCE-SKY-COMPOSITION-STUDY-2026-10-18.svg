@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+<title id="title">PabePabe entrance — sky composition blocking</title>
+<desc id="desc">Hand-authored rough composition study, not final artwork or AI-generated image. The lead shows a centered grounded doorway under irregular storm clouds. A few pieces of fruit rise from wet pavement into a low cloud as reverse weather. An alternative uses a wet-ground reflection showing fruit weather not visible in the sky.</desc>
+<defs>
+<marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#e8b781"/></marker>
+<g id="fruit"><path d="M0-8C-7-13-11-5-10 1C-9 8-3 11 0 8C4 11 10 5 10-1C10-7 5-12 0-8Z" fill="#d4a06f" stroke="#f0d8b7" stroke-width="1.2"/><path d="M0-8Q-1-13 3-15" stroke="#a4ae95" stroke-width="1.6" fill="none"/><path d="M2-12Q7-16 9-12Q6-8 2-12Z" fill="#819077"/></g>
+</defs>
+<rect width="1440" height="900" fill="#f1eee6"/>
+<text x="45" y="43" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2.4" fill="#5c5952">PABEPABE / ENTRANCE STUDY 03</text>
+<text x="45" y="82" font-family="Georgia,serif" font-size="32" fill="#1d211f">The Storm Has Its Direction Wrong</text>
+<text x="45" y="109" font-family="Arial,sans-serif" font-size="13" fill="#68655f">Composition blocking only · not final artwork · not an AI-generated image</text>
+<!-- Lead: dark sky -->
+<rect x="45" y="135" width="850" height="478" fill="#11151b"/>
+<path d="M45 135H405C389 158 365 159 350 176C326 189 302 177 283 196C255 207 231 192 211 203C188 211 166 203 150 185C128 192 105 176 95 158L45 158Z" fill="#333944"/>
+<path d="M45 135H270C259 151 239 145 225 160C206 174 190 164 176 176C151 181 136 169 124 178C102 179 83 166 76 151H45Z" fill="#484e59"/>
+<path d="M610 135H895V295C872 289 859 269 838 272C817 257 801 243 778 249C755 240 746 223 725 221C701 207 689 184 674 174C650 181 627 160 610 135Z" fill="#2a3039"/>
+<path d="M45 357C97 344 131 357 157 346C187 334 208 351 227 368C249 377 269 375 289 393L289 494H45Z" fill="#242a33"/>
+<path d="M700 380C724 359 752 365 772 384C794 395 814 384 833 399C853 418 875 414 895 408V525H690C699 491 686 454 700 430Z" fill="#272d36"/>
+<rect x="45" y="519" width="850" height="94" fill="#252a31"/>
+<path d="M45 538C146 528 206 545 298 536S458 545 552 536S738 547 895 536" fill="none" stroke="#737c84" stroke-width="2" opacity=".7"/>
+<!-- ordinary, small entrance facade -->
+<path d="M337 292L360 273H535L557 292Z" fill="#aaa59a"/>
+<rect x="346" y="292" width="202" height="232" fill="#827f77"/>
+<path d="M346 330H548M346 478H548" stroke="#a09b90" stroke-width="1.2" opacity=".65"/>
+<rect x="382" y="304" width="130" height="220" fill="#3f3028" stroke="#b5ab9b" stroke-width="4"/>
+<rect x="391" y="313" width="112" height="202" fill="#4a382d"/>
+<path d="M408 313V515M487 313V515" stroke="#69503e" stroke-width="1.4" opacity=".65"/>
+<circle cx="494" cy="428" r="7" fill="#c6c9c6" stroke="#f0ece4" stroke-width="1.4"/>
+<path d="M365 524H529L546 536H350Z" fill="#aaa69b"/>
+<use href="#fruit" transform="translate(271 510) scale(.85)"/>
+<use href="#fruit" transform="translate(236 444) scale(.62) rotate(14)"/>
+<use href="#fruit" transform="translate(302 399) scale(.5) rotate(-18)"/>
+<path d="M270 528C253 492 256 472 240 453S275 415 298 386" fill="none" stroke="#e8b781" stroke-width="1.7" stroke-dasharray="4 6" marker-end="url(#arr)" opacity=".9"/>
+<rect x="61" y="151" width="201" height="26" fill="#0d1014" opacity=".95"/>
+<text x="72" y="169" font-family="Arial,sans-serif" font-size="12" letter-spacing="1.2" fill="#f2eee5">A / REVERSE WEATHER</text>
+<text x="45" y="642" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#282a27">LEAD — THE WEATHER PULLS FRUIT UPWARD</text>
+<text x="45" y="666" font-family="Arial,sans-serif" font-size="13" fill="#5f5c55">Ordinary door, credible threshold, wet ground. The impossible action belongs to the weather.</text>
+<text x="45" y="687" font-family="Arial,sans-serif" font-size="13" fill="#5f5c55">Facade is context, not hero. Dashed path is study notation, not final art.</text>
+<!-- Challenger: impossible reflection -->
+<rect x="930" y="135" width="465" height="262" fill="#11151b"/>
+<path d="M930 135H1100C1091 154 1074 154 1060 167C1042 180 1022 169 1008 184C984 188 965 177 950 192L930 190Z" fill="#343a45"/>
+<path d="M1215 135H1395V255C1374 250 1358 235 1341 241C1324 223 1307 220 1288 225C1265 213 1250 193 1238 177Z" fill="#292f39"/>
+<path d="M1121 231L1136 218H1200L1214 231Z" fill="#aaa59a"/>
+<rect x="1128" y="231" width="78" height="109" fill="#827f77"/>
+<rect x="1145" y="240" width="44" height="100" fill="#403027" stroke="#b5ab9b" stroke-width="2"/>
+<circle cx="1181" cy="292" r="3.5" fill="#c6c9c6"/>
+<rect x="930" y="340" width="465" height="57" fill="#252a31"/>
+<path d="M930 360C1012 354 1082 369 1154 360S1295 370 1395 357" fill="none" stroke="#737c84" stroke-width="1.8" opacity=".7"/>
+<path d="M1127 344L1121 396M1208 344L1214 396" stroke="#8e969f" stroke-width="1.5" opacity=".6"/>
+<use href="#fruit" transform="translate(1004 370) scale(.42)"/>
+<use href="#fruit" transform="translate(1035 381) scale(.32)"/>
+<use href="#fruit" transform="translate(1061 368) scale(.27)"/>
+<rect x="944" y="151" width="267" height="26" fill="#0d1014" opacity=".95"/>
+<text x="955" y="169" font-family="Arial,sans-serif" font-size="11" letter-spacing="1" fill="#f2eee5">B / THE GROUND KNOWS NEXT</text>
+<text x="930" y="425" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#282a27">CHALLENGER — PRE-ECHO REFLECTION</text>
+<text x="930" y="449" font-family="Arial,sans-serif" font-size="13" fill="#5f5c55">Pavement reflects fruit weather absent from the real sky.</text>
+<text x="930" y="470" font-family="Arial,sans-serif" font-size="13" fill="#5f5c55">More poetic, but harder to read and render faithfully.</text>
+<rect x="930" y="510" width="465" height="178" fill="#e3ded3"/>
+<text x="952" y="540" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#3b3b36">ART-DIRECTION DECISION</text>
+<text x="952" y="573" font-family="Georgia,serif" font-size="23" fill="#222522">Advance A as lead.</text>
+<text x="952" y="600" font-family="Arial,sans-serif" font-size="13" fill="#5f5c55">Clearer cause-and-effect; a quiet bridge</text>
+<text x="952" y="620" font-family="Arial,sans-serif" font-size="13" fill="#5f5c55">to Scene 01 without bags or forced motifs.</text>
+<text x="952" y="640" font-family="Arial,sans-serif" font-size="13" fill="#5f5c55">B stays as a more poetic alternative.</text>
+<text x="952" y="666" font-family="Arial,sans-serif" font-size="12" fill="#7a756d">Not approved for generation.</text>
+<text x="45" y="752" font-family="Georgia,serif" font-size="23" fill="#232622">What we are not doing</text>
+<text x="45" y="781" font-family="Arial,sans-serif" font-size="14" fill="#5f5c55">No floating standalone door · no monumental wall · no bag-shaped cloud · no forced blue fill · no symmetrical cloud arch</text>
+<text x="45" y="805" font-family="Arial,sans-serif" font-size="14" fill="#5f5c55">No arbitrary moon or star field · no neon or glow · no fruit wallpaper or tidy constellation · no explanatory copy in the final image</text>
+<line x1="45" y1="833" x2="1395" y2="833" stroke="#c8c2b7" stroke-width="1"/>
+<text x="45" y="860" font-family="Arial,sans-serif" font-size="13" fill="#5f5c55">Next: refine real entrance context, cloud depth and fruit count/scale; then bring the exact prompt, settings and a fresh quote for approval.</text>
+</svg>
