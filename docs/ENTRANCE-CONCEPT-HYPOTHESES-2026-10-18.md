@@ -124,6 +124,32 @@ The closed-door still hints at the written cue; the door opens and the cue's eve
 | Main cliché risk | Ordinary dramatic shadow | Generic bigger-on-the-inside room | Page prop + fruit-rain trope |
 | Decision | **Test first** | Keep as product-led challenger | Do not lead with it |
 
+## Creative-director gate review
+
+This is a qualitative creative judgement, not user-testing data.
+
+### A — The KNOB's Shadow Opens First
+
+- **Strength:** The product detail can be the source of the impossible event, and the mismatch works in a single closed-door still. The concept also gives the scroll journey a meaningful sequence rather than adding motion for decoration.
+- **Unproven:** Whether viewers will read the open-door shadow as originating from the KNOB, rather than interpreting it as a regular door shadow or a separate projection.
+- **Production risk:** High. An impossible shadow needs a precise visual anchor and physical-looking light. The team must not fake a random graphic silhouette and call it a constructed set.
+- **Gate:** Advance only to rough blocking / light logic. If the origin point at the actual silver KNOB is not unambiguous at thumbnail size, reject A.
+
+### B — The Doorway Doesn't Measure the Room
+
+- **Strength:** It has a real product-function connection: the Script pages give specific expanded lengths for Small and Large.
+- **Unproven:** Whether that fact yields an ownable entrance image rather than a generic magical-room reveal.
+- **Production risk:** Medium–high. The room's change must occur along one clearly measured axis while its exterior reference remains fixed; otherwise it becomes simple forced perspective.
+- **Gate:** Keep it as a side-by-side challenger. If its interior/exterior discrepancy cannot be understood in one still without words, reject it rather than decorating it with Art Deco rules.
+
+### C — Script Calls the Weather
+
+This is not the current entrance lead. It may be useful as a story-writing lens within Scene 01, but the script cue should not become page-wall decoration or a visual pun that has to be read before the image makes sense.
+
+### Decision
+
+**A deserves the first rough logic test; B deserves a fair challenger test. Neither has earned approval.** No wall material, palette, typography, set detail or motion polish should be selected yet. If both fail, the right move is to develop a new object-derived premise—not to choose the less-bad option merely to keep production moving.
+
 ## Test plan — before choosing materials or palette
 
 1. Make one simple front-view blocking study for A and B using the same door size, hardware location, floor line and camera distance. These should be diagrams/blocking, not polished artwork.
