@@ -1,12 +1,14 @@
 # PabePabe Creative Direction — The Impossible Threshold + Campaign
 
 **Date:** 18 October 2026  
-**Status:** Current working direction. The concept and product-story assignments below are the source of truth for further art direction; no final entrance artwork, campaign stills or campaign footage are approved.  
+**Status:** Existing working direction retained for reference. Following the rejected first entrance still, the overall story concept and scene sequence are pending an object-led creative review. No final entrance artwork, campaign stills or campaign footage are approved. See [OBJECT-LED-CREATIVE-RESET-2026-10-18.md](./OBJECT-LED-CREATIVE-RESET-2026-10-18.md) before generating or treating these scenes as creatively locked.  
 **Supersedes:** the 11–17 October hard-cut-only entrance and the subsequent Script Long Mini flight-guide journey. The creator explicitly removed the flying Mini as a guide and chose a direct door-to-campaign transition.
-**Entrance set-design treatment:** [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) defines the lead proposal, “The Folded Stage,” with the required door/knob geometry, physical set character and multi-format image family.
+**Entrance set-design treatment:** [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) preserves the door/knob and multi-format constraints; its “Folded Stage” premise is unapproved and must not be reused by default.
 **Entrance storyboard:** [ENTRANCE-STORYBOARD-2026-10-18.md](./ENTRANCE-STORYBOARD-2026-10-18.md) specifies the first four frames, responsive compositions and corrected normal handle-height estimate.
 
 ## The whole experience
+
+The current five scenes below remain working assignments, not five finally approved concepts. The creative reset must first connect the scenes through PabePabe's object/function logic. The fruit-rain and On-Off scenes currently have the clearest object-to-action relationship; the letter-wall, sunflower and floating-cloud ideas need critical review as documented in [OBJECT-LED-CREATIVE-RESET-2026-10-18.md](./OBJECT-LED-CREATIVE-RESET-2026-10-18.md).
 
 **SURREAL ENTRANCE DOOR → SCROLL THROUGH THE THRESHOLD → FIVE-SCENE STOP-MOTION-INSPIRED FASHION CAMPAIGN → SEAMLESS ECOMMERCE**
 
