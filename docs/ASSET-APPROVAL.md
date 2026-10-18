@@ -1,13 +1,13 @@
 # Asset Approval — Evergreen KNOB Entrance + Four-Scene Campaign
 
-**Current creative authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md).  
+**Current visual authority:** [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) and [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md). **Current product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md).  
 **Status:** no final entrance artwork, scene stills or campaign footage are approved. This replaces the older five-scene / On-Off campaign allocation. On-Off remains a catalogue product but is excluded from this campaign.
 
 ## Current narrative assets
 
 | Asset | Current source / status | Approval gate |
 |---|---|---|
-| Entrance door + surreal set | Route A is the first storyboard candidate; Route B remains the challenger. Revised SVG is blocking only; it includes both Script-size roles but figures/product silhouettes remain placeholders, not source-accurate campaign assets. | The first still must already feel theatrical and surreal—not a generic wall, mansion, landscape or sterile portal. Center the door; verify light/axis continuity. |
+| Entrance door + surreal set | **No concept selected.** Text-led hypotheses in `ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md`; existing SVG is blocking only, with placeholder door/product silhouettes. | Test the shadow-state contradiction first and Script-capacity premise second. The still must immediately connect the impossible event to PabePabe object logic; set form/material remains open. Center the door; verify light/axis continuity. |
 | Actual silver KNOB door fitting | Existing small crop is provisional. | Verify exact production model and finish from a sharp real-bag source. Fit at normal human handle height on the door's right latch edge, toward the middle-right of the physical door. |
 | Scene 01 — KNOB Script Bag Small + KNOB Script Large | Older, listed product family. Campaign still unshot. | Both size silhouettes must be obvious in the scene asset family; official-site source images only. Large takes the shelter gesture; Small catches a piece of fruit. No Mini, Long or Long Mini. |
 | Scene 02 — Olive Canvas KNOB Tote + all-leather KNOB Tote | The official product page documents canvas and ox-leather constructions; exact leather image must be confirmed visually. | Both versions are required. Preserve handles, construction and material difference. Do not substitute a second canvas tote for the leather variant. |
