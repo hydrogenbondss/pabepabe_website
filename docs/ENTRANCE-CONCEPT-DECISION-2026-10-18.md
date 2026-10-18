@@ -12,7 +12,7 @@ Develop the refined wall-first version of the impossible-corner idea under the w
 
 ### The one impossible rule
 
-A monumental, continuous architectural wall contains one deep, stepped reveal. The reveal appears to travel behind the near corner of the wall, then re-emerges across the front face as though it has passed through its own solid structure. It has no visible join, cap, opening or separate added ribbon. The same piece of architecture appears to be both behind and in front of the same corner.
+A monumental, continuous architectural wall contains one deep, stepped reveal. The reveal appears to travel behind the near corner of the wall, then re-emerges across the front face as though it has passed through its own solid structure. After re-emerging, it continues horizontally towards the plain wooden door and ends in visual alignment with the KNOB fitting's height, without touching the hardware or implying a mechanical connection. It has no visible join, cap, opening or separate added ribbon. The same architectural reveal appears to be both behind and in front of the same corner.
 
 The contradiction must be legible through **depth, edge and shadow**, not through drawn lines or surface decoration. It is one impossible relationship only—not a maze, a collection of impossible corners, or a wall made of many floating pieces.
 
@@ -23,7 +23,7 @@ This is a camera-composed surreal set, not a claim that a conventional wall can 
 - **Format:** landscape 16:9 hero composition. Mobile is a separate later composition, not a blind centre crop.
 - **Hierarchy:** the architectural wall occupies roughly 78–85% of the visual field. The impossible return sits left of centre and is the primary focal event. The door is secondary.
 - **Door:** one plain, natural medium-warm wooden door in the right third of the wall. No ornate panels, exaggerated frame, decorative handle set, or independent surreal action. Keep the full door visible and its proportions believable.
-- **KNOB:** use the actual PabePabe KNOB fitting as the door's knob, placed around the middle-right of the door panel at plausible hand height, matching the creator's specified composition. Do not move it to the centre of the panel or substitute generic ornamental hardware. The rough silver circle in the blocking SVG is only a location marker.
+- **KNOB:** this is not a generic ball-shaped doorknob. The actual product detail is a small protruding silver cylindrical lock/fitting on a round backplate, with a key slot visible on its face. Use the official KNOB bag photograph as a hardware reference; preserve this assembly's visible design and scale, mounted around the middle-right of the wooden door panel at plausible hand height. Do not copy the bag's leather strap, bag surface or dangling key charm onto the door. The rough silver circle in the blocking SVG is only a location marker. Official reference: [KNOB bag SMALL close-up](https://pabepabeofficial.com/cdn/shop/files/IMG_0904_ab7c7187-33f7-4903-94d6-588c3cc50135_2048x2048.jpg?v=1741711160).
 - **Wall construction:** broad solid architectural planes, one controlled stepped recess and one continuous reveal with contradictory depth order. The reveal must look carved into a substantial wall, not painted onto it and not like a floating strip.
 - **Perspective:** front-biased three-quarter view, enough angle to reveal thickness and return depth without wide-angle distortion. Correct verticals, ordinary eye-level camera, no extreme low angle.
 - **Lighting:** one clear, directional key light from upper left with coherent contact shadows. Shadow shape should support the geometry, not become a second unrelated surreal event.
@@ -53,6 +53,36 @@ The still is ready for motion only when all are true:
 7. Removing the colour treatment would not remove the idea. The premise depends on the spatial relationship, not on palette.
 
 If this still fails, do not try to save it by moving to Higgsfield. Refine or reject the still first.
+
+## Pre-generation approval packet — review before any Higgsfield action
+
+**Nothing below has been submitted.** This packet defines the proposed work so the creator can approve or reject it before any image or video generation.
+
+### Stage 1 — create the entrance still in Higgsfield
+
+The still does not exist yet. The first required output is one landscape **16:9, 2K concept still** of “The Wall Refuses to Turn.” The wall's spatial contradiction must be legible in the still; the plain wooden door occupies the right third; the authentic KNOB assembly is around the middle-right of that door panel.
+
+**Model candidate:** Nano Banana 2, because the current Higgsfield model catalogue lists 16:9 output and image-reference inputs. A source photograph of the real silver fitting would be supplied strictly as a hardware reference. Do not use Marketing Studio product-ad modes; this is a conceptual editorial set, not a product ad.
+
+**Proposed still prompt:**
+
+> A single 16:9, 2K, photoreal editorial architectural set photograph for PabePabe's Functional Surrealism website entrance. The monumental continuous wall dominates approximately 80% of the frame. One substantial recessed architectural reveal travels into the wall's deep return, appears to pass behind its near corner, then re-emerges through the solid front-facing plane as if the same piece of architecture occupies two incompatible depth positions. The reveal then continues horizontally toward the door and ends in visual alignment with the door hardware's height, without touching it. This must read through solid edge thickness, perspective and coherent shadow—not painted stripes, decorative grooves, floating ribbons or a maze. Front-biased three-quarter view, corrected verticals, ordinary eye-level camera. One plain, flat-faced natural walnut wooden door with a modest believable frame occupies the right third, fully visible and secondary to the wall. Place the small authentic PabePabe KNOB-style silver fitting around the middle-right of the door panel at plausible hand height: use the supplied product photograph only to reference its round backplate, short protruding cylindrical lock and key-slot face; do not copy its leather strap, bag or key charm onto the door. Tactile warm chalk-limestone plaster, deep ink navy #00072D only inside the deepest return, natural walnut, restrained cool silver. One directional light from upper left, coherent contact shadows. Contemporary geometric discipline, not period-decor Art Deco. No people, bags, extra objects, extra doors, arches, page-fin forms, lettering, glow, neon, gold trim or multiple surreal events. It must feel like a constructed physical set with one impossible spatial rule. Preserve the full door, small fitting and strong wall-first hierarchy.
+
+**Fidelity caveat:** a generated still is only a concept draft. Do not treat its hardware as exact product art unless it matches the source photograph. If necessary, replace the generated fitting with the actual photographed product detail before approving a video start frame.
+
+### Stage 2 — video test only after the still is reviewed
+
+**Model candidate:** Seedance 2.5 image-to-video. **Settings:** 5 seconds, 720p, 16:9, one clip, audio off. The current public model listing documents 5-second image-to-video and prices from roughly $0.144 to $0.3236 per second at 480p–720p—about **$0.72–$1.62 for five seconds via the public API price reference**, before any account-specific differences or discounts. See [Higgsfield Seedance 2.5 pricing/model page](https://open.higgsfield.ai/models/bytedance/seedance-2.5/image-to-video/playground). The creator's actual in-account quote must be checked before submission; this public reference is not a quote for their account.
+
+**Proposed video prompt:**
+
+> Animate the supplied approved still as one continuous five-second shot. Preserve the composition and the exact scene. Use only a very slow 2–3% camera push-in with minimal natural parallax from the wall's existing depth. The wooden door stays closed for this first test. The wall's reveal topology, every architectural edge, vertical, surface texture and shadow relationship remains stable; the walnut door and its exact silver KNOB fitting remain fixed in shape, scale and position. No opening door yet, no object movement, no changing materials, no wall melting or breathing, no sliding reveals, no knob deformation, no extra props, no people, no cuts, no zoom jump, no camera shake, no lettering and no audio. The result should feel like a carefully photographed physical set acquiring a little life, not a new interpretation of the still.
+
+**Acceptance / rejection:** reject the video if the wall's topology changes, the door grain crawls, the hardware shape drifts, or the impossible rule becomes less legible. Do not spend repeated generations trying to rescue an unstable concept.
+
+### Explicit approval stop
+
+**The next action is to ask for approval to use Higgsfield for Stage 1 only—the entrance still.** Do not submit it until the creator explicitly approves the exact plan. After the still is reviewed, prepare a fresh video-generation approval with the actual start frame, model, settings, exact in-account cost and final prompt. Do not combine image and video into one unreviewed paid run.
 
 ## Future Higgsfield test — prepare now, do not run yet
 
