@@ -4,7 +4,7 @@
 
 ## Creative review — current priority
 
-1. [Creative Search Reset](./CREATIVE-SEARCH-RESET-2026-10-19.md), [three-mechanism comparison board](./CREATIVE-SEARCH-RESET-2026-10-19.svg) and [Shadow Opens First blocking test](./SHADOW-OPENS-FIRST-BLOCKING-2026-10-19.svg) — **current entrance concept path**. The umbrella/cloud route is demoted, not to be polished further. Candidate A advances only to a no-generation continuity test; kill it if the open-door shadow does not read instantly or turns ominous. No production code, merge, deployment or paid generation is authorised.
+1. [Creative Search Reset](./CREATIVE-SEARCH-RESET-2026-10-19.md), [three-mechanism comparison board](./CREATIVE-SEARCH-RESET-2026-10-19.svg), [Shadow Opens First stress test](./SHADOW-OPENS-FIRST-STRESS-TEST-2026-10-19.md) and [three-quarter blocking test](./SHADOW-OPENS-FIRST-THREE-QUARTER-TEST-2026-10-19.svg) — **current entrance concept path**. The umbrella/cloud route is demoted. The initial shadow schematic did not prove legibility; the new three-quarter test is still a hypothesis, not approval. Kill it if the open-door shadow is not immediately recognisable, reads as a familiar generic device, or does not lead naturally into Fruit Weather. No production code, merge, deployment or paid generation is authorised.
 2. [PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) — research authority for functional surrealism, constructed-set principles and disciplined contemporary Art Deco.
 3. [ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md) — earlier research/history; the shadow-room candidate is demoted and the shifted-groove SVG is not final art.
    - [WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg](./WALL-FIRST-ENTRANCE-BLOCKING-2026-10-18.svg) — schematic only, superseded by the refined direction brief.
@@ -21,7 +21,7 @@
 
 ## Current creative sequence
 
-**Centred wooden door with actual KNOB hardware → test whether an impossible open-door shadow can precede the physical opening → if it passes, the same door opens and crosses into Fruit Weather → four-scene evergreen KNOB editorial campaign → collection resolves into real ecommerce imagery.**
+**Centred wooden door with actual KNOB hardware → one strict test of an open-door shadow preceding the physical opening → if the effect reads and feels ownable, the same door opens and crosses into Fruit Weather → four-scene evergreen KNOB editorial campaign → collection resolves into real ecommerce imagery.**
 
 The Script Long Mini flight-guide interstitial is dropped from the current creative brief. The former hard-cut-only PR #11 route is not the selected experience. PR #12 contains earlier flight-led code; verify and reconcile runtime behaviour against the current brief before production. On-Off is not part of this campaign. The door is accepted as a direction; the umbrella-cloud composition and resulting artwork are not yet approved.
 
