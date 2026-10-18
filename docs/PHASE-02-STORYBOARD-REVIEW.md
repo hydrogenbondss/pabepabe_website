@@ -1,22 +1,21 @@
 # Phase 02 — Storyboard and Source-Accuracy Review
 
 **Status:** Required before final image production or runtime replacement.  
-**Creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md)  
+**Creative authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md)  
 **Shoot manifest:** [PB14-CAMPAIGN-SHOOT-MANIFEST.md](./PB14-CAMPAIGN-SHOOT-MANIFEST.md)
 
 ## Storyboard to review
 
-The approved working order is:
+The current order is:
 
-- Centered door, with the actual silver KNOB-style hardware correctly mounted on the right-hand latch side at normal handle height, inside a tactile impossible set.
-- Scroll-controlled approach and opening; the threshold reveals fruit rain directly.
-- Fruit rain — black non-Long KNOB Script Large.
-- Postman melting into a letter-filled office — olive KNOB Tote.
-- Giant sunflower picnic — black/ink-canvas Script Bag Long and the KNOB Script Long Mini in a verified non-black colourway, sourced from older official-site imagery (not PB14).
-- On-Off switch — fixed-camera before/after transformation with pure-black On-Off.
-- Floating cloud tableau — KNOB Mini, Small and Large, then a designed ecommerce handoff.
+- Centered upright door with actual silver KNOB-style hardware mounted at normal handle height on the right-hand latch side, inside a tactile, unmistakably surreal set.
+- Scroll-controlled approach/opening; threshold reveals Fruit Weather directly.
+- **Scene 01 — Fruit Weather:** KNOB Script Bag Small + KNOB Script Large. No Mini, Long or Long Mini.
+- **Scene 02 — The Unfinished Post:** Olive Canvas KNOB Tote + all-leather KNOB Tote.
+- **Scene 03 — Script Garden:** KNOB Script Bag Long + new/unreleased KNOB Script Long Mini, sourced from PB14. Public name is KNOB Script Long Mini; exclude the croc-blue sample.
+- **Scene 04 — The KNOB Collection:** regular KNOB Mini + KNOB bag SMALL + KNOB bag LARGE, then the designed ecommerce handoff.
 
-No flying Mini guide or separate hallway-flight interstitial. The hallway is not an added beat; the entrance set and doorway opening provide the passage directly into the campaign.
+On-Off is excluded from this campaign. No flying Mini guide or separate hallway-flight interstitial; the door opening is the passage directly into Scene 01.
 
 ## Source-accuracy requirements
 
@@ -31,7 +30,7 @@ No flying Mini guide or separate hallway-flight interstitial. The hallway is not
 - Entrance set reads unmistakably surreal at thumbnail size and remains a clear centred door.
 - Knob is physically at normal handle height on the right latch edge; no modelled or AI-invented hardware is presented as verified.
 - Each scene has a clear hero product and does not mix unnecessary bag families.
-- The same photographic identity runs through all five scenes.
+- The same photographic identity runs through all four scenes.
 - Wardrobe remains wearable with selective sculptural disruption.
 - Entrance → first scene and final scene → ecommerce transitions work as stills before motion is added.
 - All supporting Instagram posts/carousels can stand alone outside the website.
