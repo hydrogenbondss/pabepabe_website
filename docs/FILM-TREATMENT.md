@@ -25,8 +25,8 @@ In a city, fruit rains from the sky. People react naturally rather than performi
 ### 02 — Postman / olive KNOB Tote
 In an office overwhelmed by letters and envelopes, a postman gradually merges into a paper-covered wall. The olive KNOB Tote is full of correspondence but retains its shape and handles. It is the only hero bag in this scene. The tone is quiet, uncanny and matter-of-fact.
 
-### 03 — Sunflower picnic / Script Bag Long + Script Long Mini
-Three friends picnic on a giant sunflower. The main woman reclines on the blanket, looking upward; two friends interact naturally. A wine bottle and a few glasses are supporting details. The black/ink-canvas Script Bag Long sits in the foreground with both long handles visible. The non-black Script Long Mini is on the camera-facing shoulder of the second friend. No third bag; product comparison is between the two Script silhouettes.
+### 03 — Sunflower picnic / Script Bag Long + PB14 Script baguette mini
+Three friends picnic on a giant sunflower. The main woman reclines on the blanket, looking upward; two friends interact naturally. A wine bottle and a few glasses are supporting details. The black/ink-canvas Script Bag Long sits in the foreground with both long handles visible. The proposed Cream PB14 KNOB Script baguette mini is on the camera-facing shoulder of the second friend. Use the exact PB14 source photos; this variant is unreleased in the current catalogue and must not be substituted with Script Bag Small. No third bag; product comparison is between the two Script silhouettes.
 
 ### 04 — On-Off / pure-black On-Off
 A person sits in a dark room holding the pure-black On-Off bag. They operate the switch, and the entire environment changes to an extraordinary twilight landscape with a breaching whale and a rainbow. Keep the camera, angle, crop, posture and subject position identical between before/after states. The bag and the actual switch stay legible. Use any music-video references only as broad mood cues; this must be an original PabePabe scene.
