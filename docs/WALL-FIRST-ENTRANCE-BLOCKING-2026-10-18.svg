@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1420" viewBox="0 0 1600 1420" role="img" aria-labelledby="title desc">
+<title id="title">PabePabe wall-first entrance blocking study</title>
+<desc id="desc">An authored schematic comparing two unapproved entrance-wall hypotheses in front and three-quarter views. Each includes the same plain wooden door on the right side of a large architectural wall, with a small silver KNOB marker at the middle-right of the door. Candidate A tests an impossible architectural corner. Candidate B tests a wall that casts the shadow of a room that is not physically present. This is a geometry blocking study, not final art or a product rendering.</desc>
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="0.9" y2="1">
+    <stop offset="0" stop-color="#f3f0e8"/>
+    <stop offset="1" stop-color="#ddd8ce"/>
+  </linearGradient>
+  <linearGradient id="wallFront" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#efede5"/>
+    <stop offset="1" stop-color="#d8d4ca"/>
+  </linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#9b7554"/>
+    <stop offset=".5" stop-color="#b58d68"/>
+    <stop offset="1" stop-color="#876345"/>
+  </linearGradient>
+  <linearGradient id="wallSide" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#c6c1b6"/>
+    <stop offset="1" stop-color="#aaa498"/>
+  </linearGradient>
+  <linearGradient id="knob" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fbfcfd"/>
+    <stop offset=".5" stop-color="#aab0b6"/>
+    <stop offset="1" stop-color="#737b84"/>
+  </linearGradient>
+  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="4" dy="7" stdDeviation="7" flood-color="#00072D" flood-opacity=".14"/>
+  </filter>
+  <pattern id="grain" width="22" height="36" patternUnits="userSpaceOnUse">
+    <path d="M4 0 C2 11 8 23 4 36 M15 0 C12 15 18 22 15 36" stroke="#6d4e35" stroke-opacity=".18" stroke-width="1" fill="none"/>
+  </pattern>
+  <style>
+    .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 15px; letter-spacing: 3px; fill: #525766; }
+    .headline { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 32px; fill: #00072D; }
+    .subhead { font-family: Arial, Helvetica, sans-serif; font-size: 16px; fill: #525766; }
+    .candidate { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 21px; letter-spacing: .6px; fill: #00072D; }
+    .label { font-family: Arial, Helvetica, sans-serif; font-size: 13px; letter-spacing: 1.3px; fill: #535969; }
+    .note { font-family: Arial, Helvetica, sans-serif; font-size: 14px; fill: #3e4553; }
+    .tiny { font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: .8px; fill: #525766; }
+    .panel { fill: #fbfaf6; stroke: #c7c4bd; stroke-width: 1.3; }
+    .construction { fill: none; stroke: #626a7b; stroke-width: 1.6; stroke-dasharray: 5 5; }
+    .edge { fill: none; stroke: #747a86; stroke-width: 1.5; }
+  </style>
+</defs>
+<rect width="1600" height="1420" fill="#e9e6df"/>
+<text x="54" y="42" class="kicker">PABEPABE / ENTRANCE STUDY / 18 OCTOBER 2026</text>
+<text x="54" y="88" class="headline">WALL FIRST. DOOR SECOND.</text>
+<text x="54" y="119" class="subhead">Blocking only — test spatial logic before material, palette, styling or motion.</text>
+<rect x="54" y="145" width="1492" height="56" fill="#00072D"/>
+<text x="78" y="178" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#ffffff" letter-spacing="1.5">CONSTANT ACROSS BOTH TESTS</text>
+<text x="432" y="178" font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#ffffff">Large architectural wall · plain wooden door in the right half · real product KNOB marker at the panel's middle-right</text>
+
+<!-- HYPOTHESIS A -->
+<rect x="54" y="224" width="1492" height="533" rx="2" class="panel"/>
+<text x="80" y="263" class="candidate">A / THE WALL HAS AN IMPOSSIBLE CORNER</text>
+<text x="80" y="291" class="note">The wall's own construction appears to violate one continuous spatial rule.</text>
+<rect x="80" y="312" width="698" height="390" fill="#e5e1d7" stroke="#c7c4bd"/>
+<text x="100" y="339" class="label">01 / FRONT ELEVATION</text>
+<!-- front wall mass -->
+<rect x="107" y="361" width="644" height="302" fill="url(#wallFront)" stroke="#777d87" stroke-width="1.5"/>
+<!-- giant architectural plane, discreet stepped profile -->
+<path d="M107 361 H466 V390 H491 V625 H466 V663 H107 Z" fill="#d1ccc1" stroke="#86827a" stroke-width="1.5"/>
+<path d="M107 386 H431 V408 H452 V605 H431 V635 H107" fill="none" stroke="#aaa59a" stroke-width="2"/>
+<!-- impossible horizontal reveals - two different alignments at the apparent same corner -->
+<path d="M138 431 H445" fill="none" stroke="#575e6f" stroke-width="5"/>
+<path d="M490 407 H702" fill="none" stroke="#575e6f" stroke-width="5"/>
+<path d="M138 581 H445" fill="none" stroke="#575e6f" stroke-width="5"/>
+<path d="M490 612 H702" fill="none" stroke="#575e6f" stroke-width="5"/>
+<!-- visual corner emphasis -->
+<path d="M466 390 L491 407 L491 612 L466 625" fill="none" stroke="#00072D" stroke-width="2.5"/>
+<circle cx="466" cy="431" r="6" fill="#c04f3c"/>
+<circle cx="491" cy="407" r="6" fill="#c04f3c"/>
+<circle cx="466" cy="581" r="6" fill="#c04f3c"/>
+<circle cx="491" cy="612" r="6" fill="#c04f3c"/>
+<!-- plain wood door on the right of the wall -->
+<g filter="url(#softShadow)">
+  <rect x="583" y="418" width="132" height="245" fill="url(#wood)" stroke="#674831" stroke-width="2"/>
+  <rect x="591" y="426" width="116" height="229" fill="url(#grain)" opacity=".7"/>
+  <path d="M600 426 V655 M697 426 V655" stroke="#76563c" stroke-opacity=".45" stroke-width="1"/>
+  <circle cx="691" cy="543" r="9" fill="#4c3d31" opacity=".55"/>
+  <circle cx="691" cy="543" r="7.2" fill="url(#knob)" stroke="#666d76" stroke-width="1"/>
+</g>
+<text x="605" y="687" class="tiny">PLAIN WOOD / KNOB MARKER</text>
+<!-- floor and dimension -->
+<path d="M94 664 H760" class="edge"/>
+<text x="112" y="686" class="tiny">WALL OCCUPIES MOST OF FRAME</text>
+
+<!-- A perspective -->
+<rect x="801" y="312" width="720" height="390" fill="#e5e1d7" stroke="#c7c4bd"/>
+<text x="821" y="339" class="label">02 / THREE-QUARTER VIEW</text>
+<path d="M834 382 L1289 361 L1485 411 L1021 437 Z" fill="#c4c0b6" stroke="#777d87" stroke-width="1.5"/>
+<path d="M834 382 L1021 437 L1021 651 L834 596 Z" fill="#d6d1c7" stroke="#777d87" stroke-width="1.5"/>
+<path d="M1021 437 L1485 411 L1485 625 L1021 651 Z" fill="url(#wallFront)" stroke="#777d87" stroke-width="1.5"/>
+<!-- impossible reveal line: forward-facing line appears to emerge on receding plane at incompatible elevation -->
+<path d="M865 432 L1009 475 L1114 445 L1419 428" fill="none" stroke="#575e6f" stroke-width="5"/>
+<path d="M865 548 L1009 586 L1114 611 L1419 594" fill="none" stroke="#575e6f" stroke-width="5"/>
+<path d="M1009 475 L1114 445 L1114 611 L1009 586" fill="none" stroke="#00072D" stroke-width="2.5"/>
+<circle cx="1009" cy="475" r="6" fill="#c04f3c"/>
+<circle cx="1114" cy="445" r="6" fill="#c04f3c"/>
+<circle cx="1009" cy="586" r="6" fill="#c04f3c"/>
+<circle cx="1114" cy="611" r="6" fill="#c04f3c"/>
+<!-- perspective door -->
+<path d="M1279 422 L1397 416 L1397 601 L1279 607 Z" fill="url(#wood)" stroke="#674831" stroke-width="2"/>
+<path d="M1288 427 L1388 422 L1388 594 L1288 600 Z" fill="url(#grain)" opacity=".6"/>
+<path d="M1298 427 L1298 599 M1379 423 L1379 594" stroke="#76563c" stroke-opacity=".45" stroke-width="1.2"/>
+<ellipse cx="1380" cy="515" rx="8" ry="9" fill="url(#knob)" stroke="#666d76" stroke-width="1" transform="rotate(-3 1380 515)"/>
+<path d="M823 652 L1497 628" class="edge"/>
+<text x="822" y="683" class="tiny">TEST WHETHER THE CORNER STAYS IMPOSSIBLE IN DEPTH — OTHERWISE REJECT</text>
+
+<!-- HYPOTHESIS B -->
+<rect x="54" y="779" width="1492" height="533" rx="2" class="panel"/>
+<text x="80" y="818" class="candidate">B / THE WALL CASTS A ROOM THAT ISN'T THERE</text>
+<text x="80" y="846" class="note">The wall is physically shallow; its shadow describes a deeper interior than the set contains.</text>
+<rect x="80" y="867" width="698" height="390" fill="#e5e1d7" stroke="#c7c4bd"/>
+<text x="100" y="894" class="label">03 / FRONT ELEVATION</text>
+<rect x="107" y="916" width="644" height="302" fill="url(#wallFront)" stroke="#777d87" stroke-width="1.5"/>
+<!-- projected room shadow shape on the wall -->
+<path d="M137 1191 L137 1010 L242 954 L449 997 L449 1133 L350 1089 L242 1060 Z" fill="#4b5261" opacity=".93"/>
+<path d="M137 1010 L242 1060 L449 1133 M242 954 L242 1060 M242 954 L449 997 L449 1133" fill="none" stroke="#272e3d" stroke-width="3"/>
+<path d="M160 1021 L242 978 L414 1014" fill="none" stroke="#9da2aa" stroke-opacity=".6" stroke-width="1.5"/>
+<!-- soft light source direction -->
+<path d="M114 935 L185 968" stroke="#a67d44" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M176 958 L185 968 L172 966" fill="none" stroke="#a67d44" stroke-width="2"/>
+<!-- same door -->
+<g filter="url(#softShadow)">
+  <rect x="583" y="973" width="132" height="245" fill="url(#wood)" stroke="#674831" stroke-width="2"/>
+  <rect x="591" y="981" width="116" height="229" fill="url(#grain)" opacity=".7"/>
+  <path d="M600 981 V1210 M697 981 V1210" stroke="#76563c" stroke-opacity=".45" stroke-width="1"/>
+  <circle cx="691" cy="1098" r="9" fill="#4c3d31" opacity=".55"/>
+  <circle cx="691" cy="1098" r="7.2" fill="url(#knob)" stroke="#666d76" stroke-width="1"/>
+</g>
+<path d="M94 1219 H760" class="edge"/>
+<text x="112" y="1242" class="tiny">SHADOW MUST READ AS DEPTH, NOT A MURAL</text>
+
+<!-- B perspective -->
+<rect x="801" y="867" width="720" height="390" fill="#e5e1d7" stroke="#c7c4bd"/>
+<text x="821" y="894" class="label">04 / THREE-QUARTER VIEW</text>
+<path d="M834 938 L1289 916 L1485 966 L1021 992 Z" fill="#c4c0b6" stroke="#777d87" stroke-width="1.5"/>
+<path d="M834 938 L1021 992 L1021 1207 L834 1153 Z" fill="#d6d1c7" stroke="#777d87" stroke-width="1.5"/>
+<path d="M1021 992 L1485 966 L1485 1180 L1021 1207 Z" fill="url(#wallFront)" stroke="#777d87" stroke-width="1.5"/>
+<!-- room-like shadow across a shallow corner -->
+<path d="M853 981 L1000 1022 L1116 1010 L1310 1049 L1192 1092 L1045 1057 L932 1021 Z" fill="#4b5261" opacity=".91"/>
+<path d="M853 981 L932 1021 L932 1120 L1045 1160 L1192 1190" fill="none" stroke="#272e3d" stroke-width="3"/>
+<path d="M1000 1022 L1000 1117 L1116 1152 L1310 1182" fill="none" stroke="#272e3d" stroke-width="3"/>
+<!-- perspective door on right -->
+<path d="M1279 977 L1397 971 L1397 1156 L1279 1162 Z" fill="url(#wood)" stroke="#674831" stroke-width="2"/>
+<path d="M1288 982 L1388 977 L1388 1149 L1288 1155 Z" fill="url(#grain)" opacity=".6"/>
+<ellipse cx="1380" cy="1070" rx="8" ry="9" fill="url(#knob)" stroke="#666d76" stroke-width="1" transform="rotate(-3 1380 1070)"/>
+<path d="M823 1207 L1497 1183" class="edge"/>
+<text x="822" y="1242" class="tiny">TEST SHADOW/SPACE CONNECTION AS THE CAMERA APPROACHES</text>
+
+<text x="54" y="1350" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#00072D" letter-spacing="1">GATE: A MUST READ AS ONE IMPOSSIBLE WALL CORNER; B MUST READ AS A SPACE-SHAPED SHADOW. IF EITHER READS AS DECORATION, REJECT IT.</text>
+<text x="54" y="1380" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#555b67">Concept blocking only. Wall planes and door are schematic; the silver circle marks KNOB placement, not an exact product rendering. No palette, finish or hardware details approved.</text>
+</svg>
