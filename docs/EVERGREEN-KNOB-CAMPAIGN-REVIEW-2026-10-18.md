@@ -51,7 +51,7 @@ A physical archive wall contains impossible full-scale rooms behind shallow aper
 
 **Decision gate:** compare two rough thumbnails, Route A and Route B. No palette board, polished moodboard, Higgsfield generation or implementation change before the composition test has been reviewed. Keep `#00072D` as a deliberate brand-material anchor, not an automatic flat background. Derive supporting colours only after the concept and exact source products are chosen.
 
-## 3. Four-scene evergreen KNOB campaign
+Product-specific reference paths and first colourway candidates are mapped in [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md). Treat its colourways as recommendations pending sellable-variant confirmation.\n\n## 3. Four-scene evergreen KNOB campaign
 
 The product allocation is the decision; the set ideas below are direction to test, not approved final photographs.
 
@@ -110,7 +110,7 @@ A concept advances only if it passes every criterion:
 ## 6. Immediate next actions
 
 1. Revise the Route A two-frame blocking sketch so it shows the correct entrance environment and plans for **both** Script sizes; place one Route B thumbnail beside it.
-2. Assemble a source board using actual official-site references for Script Small, Script Large, KNOB Tote (olive canvas and leather) and Script Long; use the genuine PB14 Long Mini reference, with the internal legacy folder name clearly separated from public naming.
+2. Review [KNOB-PRODUCT-SOURCE-BOARD.md](./KNOB-PRODUCT-SOURCE-BOARD.md): official-site references for Script Small, Script Large, KNOB Tote (olive canvas and leather) and Script Long; genuine PB14 Long Mini contact sheets with public/internal naming separated.
 3. Make a separate three-size KNOB collection source board for Mini / regular Small / regular Large; verify variants and remove every croc-blue sample image.
 4. Review the rough compositions against the seven acceptance criteria. Revise the premise before touching palette or using image tools.
 5. Only after explicit visual approval, prepare the full Higgsfield/production brief and obtain a fresh visible cost quote and separate approval before any paid or AI generation.
