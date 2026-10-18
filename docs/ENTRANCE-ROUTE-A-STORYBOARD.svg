@@ -1,90 +1,144 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980">
-  <rect width="1600" height="980" fill="#f6f5f1"/>
-  <text x="54" y="58" fill="#00072d" font-family="Arial,sans-serif" font-size="19" letter-spacing="3">ROUTE A / TWO-FRAME STORYBOARD</text>
-  <text x="54" y="91" fill="#555b68" font-family="Arial,sans-serif" font-size="14">BLOCKING STUDY ONLY — PROPORTIONS, PALETTE AND PRODUCT DETAIL ARE NOT LOCKED</text>
-  <!-- frame 1 -->
-  <rect x="54" y="126" width="730" height="590" fill="#e6e5df" stroke="#777d86" stroke-width="2"/>
-  <text x="78" y="161" fill="#00072d" font-family="Arial,sans-serif" font-size="16" letter-spacing="2">FRAME 01 / FIRST LOOK</text>
-  <rect x="78" y="180" width="682" height="510" fill="#f6f5f1" stroke="#a3a5a6" stroke-width="1"/>
-  <text x="98" y="210" fill="#555b68" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">DRY OUTSIDE</text>
-  <rect x="263" y="224" width="314" height="444" fill="#aeb0b0" stroke="#00072d" stroke-width="6"/>
-  <rect x="281" y="243" width="278" height="425" fill="#d0cec8" stroke="#686e78" stroke-width="2"/>
-  <!-- open leaf -->
-  <polygon points="281,243 392,282 392,668 281,668" fill="#b9b7b0" stroke="#00072d" stroke-width="3"/>
-  <circle cx="374" cy="445" r="8" fill="#9ea1a4" stroke="#555b68" stroke-width="3"/>
-  <!-- glimpse of confined fruit weather, minimal -->
-  <rect x="395" y="246" width="164" height="422" fill="#b9bdba" opacity="0.65"/>
-  <g stroke="#555b68" stroke-width="2">
-    <line x1="423" y1="250" x2="423" y2="277"/><line x1="472" y1="247" x2="472" y2="271"/><line x1="524" y1="250" x2="524" y2="283"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" role="img" aria-labelledby="title desc">
+  <title id="title">PabePabe Route A storyboard revision: Weather at the Threshold</title>
+  <desc id="desc">A hand-authored blocking schematic showing a centered door inside a tactile paper-stage set, followed by the revealed fruit-weather scene with both Script Small and Script Large product placeholders. Route B Working Archive remains a challenger. This is not final campaign art or a product drawing.</desc>
+  <defs>
+    <linearGradient id="inkStage" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00072D"/>
+      <stop offset="0.58" stop-color="#18224a"/>
+      <stop offset="1" stop-color="#35405a"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0d8c7"/>
+      <stop offset="1" stop-color="#bdb29d"/>
+    </linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#353a4e"/>
+      <stop offset="1" stop-color="#171c32"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="7" dy="8" stdDeviation="7" flood-color="#00072D" flood-opacity=".24"/>
+    </filter>
+    <clipPath id="clipA"><rect x="70" y="190" width="690" height="490" rx="2"/></clipPath>
+    <clipPath id="clipB"><rect x="840" y="190" width="690" height="490" rx="2"/></clipPath>
+  </defs>
+
+  <rect width="1600" height="1100" fill="#f0eee7"/>
+  <text x="55" y="48" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="16" letter-spacing="4">PABEPABE / CREATIVE REVIEW / 18 OCTOBER 2026</text>
+  <text x="55" y="87" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="700">ROUTE A — WEATHER AT THE THRESHOLD</text>
+  <text x="55" y="115" fill="#4b5264" font-family="Arial,Helvetica,sans-serif" font-size="14" letter-spacing="1">REVISED BLOCKING STUDY · NOT FINAL ART · PRODUCT SHAPES ARE PLACEHOLDERS</text>
+
+  <!-- Frame 01 -->
+  <rect x="50" y="140" width="730" height="585" fill="#faf9f5" stroke="#00072D" stroke-width="1.5"/>
+  <text x="72" y="169" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" letter-spacing="2">01 / THE FIRST GLIMPSE</text>
+  <rect x="70" y="190" width="690" height="490" fill="url(#inkStage)"/>
+  <g clip-path="url(#clipA)">
+    <!-- The environment is a built manuscript-stage, not a flat wall. -->
+    <path d="M70 190 L234 190 L204 421 L70 475 Z" fill="#273251" stroke="#070d30" stroke-width="4"/>
+    <path d="M92 205 L213 205 L188 394 L92 432 Z" fill="url(#paper)" stroke="#00072D" stroke-width="3"/>
+    <path d="M111 230 L196 230 M108 248 L194 248 M106 266 L192 266 M104 284 L190 284 M101 302 L187 302 M99 320 L185 320 M96 338 L183 338 M94 356 L181 356" fill="none" stroke="#646778" stroke-width="2" opacity=".78"/>
+    <path d="M590 190 L760 190 L760 466 L653 426 Z" fill="#25314e" stroke="#070d30" stroke-width="4"/>
+    <path d="M628 199 L746 199 L746 412 L660 388 Z" fill="url(#paper)" stroke="#00072D" stroke-width="3"/>
+    <path d="M647 220 L733 220 M645 240 L733 240 M642 260 L733 260 M640 280 L733 280 M638 300 L733 300 M635 320 L733 320 M633 340 L733 340 M631 360 L733 360" fill="none" stroke="#65697a" stroke-width="2" opacity=".75"/>
+    <path d="M70 575 C190 542 245 584 342 566 S558 542 760 584 L760 680 L70 680 Z" fill="#17203e" stroke="#070d30" stroke-width="4"/>
+    <path d="M70 620 C212 586 290 628 407 607 S613 602 760 622" fill="none" stroke="#737b91" stroke-width="2" opacity=".65"/>
+    <!-- suspended page fins create asymmetrical depth -->
+    <path d="M245 190 L291 190 L274 430 L231 416 Z" fill="#d6cbb7" stroke="#00072D" stroke-width="3" filter="url(#shadow)"/>
+    <path d="M257 215 L282 215 M255 234 L280 234 M253 253 L279 253 M251 272 L277 272 M249 291 L276 291 M247 310 L275 310" stroke="#737182" stroke-width="2"/>
+    <path d="M513 190 L562 190 L583 439 L533 451 Z" fill="#d6cbb7" stroke="#00072D" stroke-width="3" filter="url(#shadow)"/>
+    <path d="M523 216 L563 220 M525 236 L565 240 M527 256 L567 260 M529 276 L569 280 M531 296 L571 300 M533 316 L573 320" stroke="#737182" stroke-width="2"/>
+    <!-- centered door and narrow reveal -->
+    <rect x="298" y="238" width="214" height="385" fill="#5f667a" stroke="#090f31" stroke-width="7"/>
+    <rect x="310" y="250" width="190" height="360" fill="#c8bfaf" stroke="#8f8a83" stroke-width="2"/>
+    <rect x="317" y="257" width="176" height="346" fill="#333a51"/>
+    <path d="M317 257 L420 278 L420 603 L317 603 Z" fill="url(#door)" stroke="#050b2b" stroke-width="3"/>
+    <path d="M420 278 L493 257 L493 603 L420 603 Z" fill="#b8b0a2" stroke="#00072D" stroke-width="2"/>
+    <!-- only a few falling fruits beyond the crack -->
+    <path d="M443 286 L443 311 M467 302 L467 327 M450 350 L450 371" stroke="#e4d7bc" stroke-width="1.8" opacity=".8"/>
+    <ellipse cx="443" cy="319" rx="8" ry="10" fill="#b9a56c" stroke="#00072D" stroke-width="1.5"/>
+    <ellipse cx="467" cy="335" rx="8" ry="10" fill="#a34d3a" stroke="#00072D" stroke-width="1.5"/>
+    <ellipse cx="450" cy="379" rx="8" ry="10" fill="#7b8a51" stroke="#00072D" stroke-width="1.5"/>
+    <!-- actual hardware position marker: right latch edge, at human handle height -->
+    <circle cx="416" cy="440" r="9" fill="#bec2c6" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="416" cy="440" r="3" fill="#535d70"/>
+    <text x="86" y="651" fill="#f0eee7" font-family="Arial,Helvetica,sans-serif" font-size="12" letter-spacing="1">DRY / STILL</text>
+    <text x="552" y="651" fill="#f0eee7" font-family="Arial,Helvetica,sans-serif" font-size="12" letter-spacing="1">FRUIT WEATHER</text>
   </g>
-  <g fill="#9f9d91" stroke="#00072d" stroke-width="1.5">
-    <ellipse cx="423" cy="286" rx="8" ry="11"/><ellipse cx="472" cy="280" rx="8" ry="10"/><ellipse cx="524" cy="292" rx="8" ry="11"/>
+  <text x="88" y="704" fill="#4b5264" font-family="Arial,Helvetica,sans-serif" font-size="12">The set is already tactile and strange; the door is not pasted onto a blank wall.</text>
+
+  <!-- Frame 02 -->
+  <rect x="820" y="140" width="730" height="585" fill="#faf9f5" stroke="#00072D" stroke-width="1.5"/>
+  <text x="842" y="169" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" letter-spacing="2">02 / THE FULL REVEAL</text>
+  <rect x="840" y="190" width="690" height="490" fill="url(#inkStage)"/>
+  <g clip-path="url(#clipB)">
+    <path d="M840 190 L1005 190 L974 425 L840 468 Z" fill="#273251" stroke="#070d30" stroke-width="4"/>
+    <path d="M861 204 L982 204 L955 394 L861 432 Z" fill="url(#paper)" stroke="#00072D" stroke-width="3"/>
+    <path d="M880 228 L965 228 M878 247 L963 247 M876 266 L961 266 M874 285 L959 285 M872 304 L957 304 M870 323 L955 323" fill="none" stroke="#646778" stroke-width="2" opacity=".78"/>
+    <path d="M1338 190 L1530 190 L1530 470 L1432 430 Z" fill="#25314e" stroke="#070d30" stroke-width="4"/>
+    <path d="M1380 199 L1516 199 L1516 405 L1434 385 Z" fill="url(#paper)" stroke="#00072D" stroke-width="3"/>
+    <path d="M1395 219 L1504 219 M1395 240 L1504 240 M1395 261 L1504 261 M1395 282 L1504 282 M1395 303 L1504 303 M1395 324 L1504 324 M1395 345 L1504 345" stroke="#65697a" stroke-width="2" opacity=".75"/>
+    <path d="M840 575 C975 542 1074 587 1174 565 S1390 545 1530 584 L1530 680 L840 680 Z" fill="#17203e" stroke="#070d30" stroke-width="4"/>
+    <!-- open door leaf to left; same axis and hardware -->
+    <rect x="1050" y="238" width="218" height="385" fill="#5f667a" stroke="#090f31" stroke-width="7"/>
+    <rect x="1062" y="250" width="194" height="360" fill="#333a51" stroke="#8f8a83" stroke-width="2"/>
+    <path d="M1062 250 L981 278 L981 603 L1062 610 Z" fill="url(#door)" stroke="#050b2b" stroke-width="3" filter="url(#shadow)"/>
+    <circle cx="1047" cy="440" r="9" fill="#bec2c6" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="1047" cy="440" r="3" fill="#535d70"/>
+    <!-- the one impossibility: fruit falls inside the room only -->
+    <line x1="1268" y1="224" x2="1268" y2="620" stroke="#d9d2c2" stroke-width="2" stroke-dasharray="7 7" opacity=".9"/>
+    <g stroke="#dcd2bd" stroke-width="2" fill="none" opacity=".95">
+      <path d="M1298 211 L1298 244 M1344 199 L1344 236 M1393 215 L1393 251 M1440 199 L1440 237 M1483 213 L1483 247"/>
+      <path d="M1317 279 L1317 310 M1372 270 L1372 301 M1425 280 L1425 312 M1474 274 L1474 307"/>
+    </g>
+    <g stroke="#00072D" stroke-width="1.5">
+      <ellipse cx="1298" cy="250" rx="10" ry="12" fill="#b9a56c"/>
+      <ellipse cx="1344" cy="242" rx="10" ry="12" fill="#a34d3a"/>
+      <ellipse cx="1393" cy="257" rx="10" ry="12" fill="#7b8a51"/>
+      <ellipse cx="1440" cy="243" rx="10" ry="12" fill="#b9a56c"/>
+      <ellipse cx="1483" cy="253" rx="10" ry="12" fill="#a34d3a"/>
+      <ellipse cx="1317" cy="318" rx="10" ry="12" fill="#7b8a51"/>
+      <ellipse cx="1372" cy="309" rx="10" ry="12" fill="#b9a56c"/>
+      <ellipse cx="1425" cy="320" rx="10" ry="12" fill="#a34d3a"/>
+      <ellipse cx="1474" cy="315" rx="10" ry="12" fill="#7b8a51"/>
+    </g>
+    <!-- model 1, with Script Large placeholder overhead -->
+    <circle cx="1303" cy="391" r="12" fill="#d1c7b7"/>
+    <path d="M1291 407 L1317 407 L1326 485 L1282 485 Z" fill="#a9adba" stroke="#00072D" stroke-width="2"/>
+    <path d="M1294 416 L1266 373 M1315 416 L1335 369" fill="none" stroke="#a9adba" stroke-width="7" stroke-linecap="round"/>
+    <path d="M1294 485 L1288 566 M1315 485 L1320 566" fill="none" stroke="#a9adba" stroke-width="8" stroke-linecap="round"/>
+    <rect x="1279" y="334" width="70" height="34" fill="#00072D" stroke="#f0eee7" stroke-width="1.5"/>
+    <path d="M1293 334 L1293 328 Q1293 320 1301 320 L1327 320 Q1335 320 1335 328 L1335 334" fill="none" stroke="#f0eee7" stroke-width="2.5"/>
+    <text x="1314" y="355" fill="#f0eee7" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="middle">LARGE</text>
+    <!-- model 2, Script Small placeholder catching a fruit -->
+    <circle cx="1414" cy="430" r="11" fill="#d1c7b7"/>
+    <path d="M1402 445 L1427 445 L1434 510 L1395 510 Z" fill="#8e95a6" stroke="#00072D" stroke-width="2"/>
+    <path d="M1405 454 L1379 480 M1424 454 L1443 476" fill="none" stroke="#8e95a6" stroke-width="6" stroke-linecap="round"/>
+    <path d="M1404 510 L1401 566 M1427 510 L1430 566" fill="none" stroke="#8e95a6" stroke-width="7" stroke-linecap="round"/>
+    <rect x="1416" y="476" width="42" height="27" fill="#d5c8b0" stroke="#00072D" stroke-width="2"/>
+    <path d="M1423 476 L1423 470 Q1423 464 1430 464 L1444 464 Q1451 464 1451 470 L1451 476" fill="none" stroke="#00072D" stroke-width="2.5"/>
+    <text x="1437" y="493" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="7" text-anchor="middle">SMALL</text>
+    <ellipse cx="1438" cy="464" rx="7" ry="9" fill="#a34d3a" stroke="#00072D" stroke-width="1.5"/>
+    <text x="862" y="651" fill="#f0eee7" font-family="Arial,Helvetica,sans-serif" font-size="12" letter-spacing="1">OUTSIDE STAYS STILL</text>
+    <text x="1284" y="651" fill="#f0eee7" font-family="Arial,Helvetica,sans-serif" font-size="12" letter-spacing="1">WEATHER STOPS AT THRESHOLD</text>
   </g>
-  <!-- partial model and source-faithful bag silhouette placeholder -->
-  <circle cx="477" cy="395" r="10" fill="#555b68"/>
-  <path d="M467 408 L488 408 L496 469 L458 469 Z" fill="#555b68"/>
-  <path d="M466 467 L464 511 M488 467 L491 511" stroke="#555b68" stroke-width="6" stroke-linecap="round"/>
-  <path d="M468 416 L449 441 M488 416 L510 437" stroke="#555b68" stroke-width="5" stroke-linecap="round"/>
-  <rect x="454" y="328" width="45" height="25" rx="2" fill="#00072d" stroke="#00072d" stroke-width="2"/>
-  <path d="M462 328 L462 323 Q462 315 471 315 L483 315 Q492 315 492 323 L492 328" fill="none" stroke="#00072d" stroke-width="3"/>
-  <path d="M476 353 L476 381" stroke="#00072d" stroke-width="2" stroke-dasharray="4 4"/>
-  <text x="101" y="623" fill="#555b68" font-family="Arial,sans-serif" font-size="12">ONE CLEAR CLUE THROUGH THE OPENING</text>
-  <path d="M205 604 L270 604 L313 563" stroke="#00072d" stroke-width="2" fill="none"/>
-  <path d="M306 563 L313 563 L310 570" stroke="#00072d" stroke-width="2" fill="none"/>
-  <!-- frame 2 -->
-  <rect x="816" y="126" width="730" height="590" fill="#e6e5df" stroke="#777d86" stroke-width="2"/>
-  <text x="840" y="161" fill="#00072d" font-family="Arial,sans-serif" font-size="16" letter-spacing="2">FRAME 02 / FULL REVEAL</text>
-  <rect x="840" y="180" width="682" height="510" fill="#f6f5f1" stroke="#a3a5a6" stroke-width="1"/>
-  <rect x="1010" y="205" width="352" height="456" fill="#aeb0b0" stroke="#00072d" stroke-width="6"/>
-  <!-- open door leaf to side -->
-  <polygon points="1010,205 902,250 902,661 1010,661" fill="#b9b7b0" stroke="#00072d" stroke-width="3"/>
-  <circle cx="986" cy="431" r="8" fill="#9ea1a4" stroke="#555b68" stroke-width="3"/>
-  <!-- interior weather, contained within doorway / room -->
-  <rect x="1014" y="209" width="344" height="448" fill="#c4c7c3"/>
-  <g stroke="#555b68" stroke-width="2">
-    <line x1="1030" y1="218" x2="1030" y2="257"/><line x1="1071" y1="216" x2="1071" y2="247"/>
-    <line x1="1110" y1="218" x2="1110" y2="258"/><line x1="1150" y1="215" x2="1150" y2="249"/>
-    <line x1="1195" y1="218" x2="1195" y2="257"/><line x1="1237" y1="215" x2="1237" y2="250"/>
-    <line x1="1282" y1="218" x2="1282" y2="258"/><line x1="1322" y1="217" x2="1322" y2="249"/>
-    <line x1="1048" y1="276" x2="1048" y2="309"/><line x1="1130" y1="280" x2="1130" y2="318"/>
-    <line x1="1215" y1="279" x2="1215" y2="315"/><line x1="1300" y1="276" x2="1300" y2="313"/>
-  </g>
-  <g fill="#9f9d91" stroke="#00072d" stroke-width="1.4">
-    <ellipse cx="1030" cy="266" rx="11" ry="14"/><ellipse cx="1071" cy="256" rx="10" ry="13"/>
-    <ellipse cx="1110" cy="269" rx="11" ry="14"/><ellipse cx="1150" cy="258" rx="10" ry="13"/>
-    <ellipse cx="1195" cy="268" rx="11" ry="14"/><ellipse cx="1237" cy="259" rx="10" ry="13"/>
-    <ellipse cx="1282" cy="269" rx="11" ry="14"/><ellipse cx="1322" cy="257" rx="10" ry="13"/>
-    <ellipse cx="1048" cy="319" rx="10" ry="13"/><ellipse cx="1130" cy="328" rx="11" ry="14"/>
-    <ellipse cx="1215" cy="325" rx="10" ry="13"/><ellipse cx="1300" cy="323" rx="11" ry="14"/>
-  </g>
-  <!-- full model and bag -->
-  <circle cx="1180" cy="388" r="15" fill="#555b68"/>
-  <path d="M1163 406 L1197 406 L1210 492 L1150 492 Z" fill="#555b68"/>
-  <path d="M1163 490 L1157 579 M1198 490 L1205 579" stroke="#555b68" stroke-width="9" stroke-linecap="round"/>
-  <path d="M1168 415 L1128 455 M1194 415 L1232 454" stroke="#555b68" stroke-width="8" stroke-linecap="round"/>
-  <!-- bag is drawn as bag, not umbrella; product silhouette must be replaced by exact source reference in actual artwork -->
-  <rect x="1100" y="315" width="70" height="42" rx="2" fill="#00072d" stroke="#00072d" stroke-width="2"/>
-  <path d="M1110 315 L1110 307 Q1110 296 1122 296 L1148 296 Q1160 296 1160 307 L1160 315" fill="none" stroke="#00072d" stroke-width="4"/>
-  <path d="M1135 357 L1135 379" stroke="#00072d" stroke-width="3" stroke-dasharray="4 4"/>
-  <!-- boundary -->
-  <line x1="1010" y1="205" x2="1010" y2="661" stroke="#00072d" stroke-width="3" stroke-dasharray="10 7"/>
-  <text x="1375" y="305" fill="#00072d" font-family="Arial,sans-serif" font-size="13">WEATHER</text>
-  <text x="1375" y="324" fill="#00072d" font-family="Arial,sans-serif" font-size="13">STOPS HERE</text>
-  <path d="M1371 337 L1359 337 L1359 355" stroke="#00072d" stroke-width="2" fill="none"/>
-  <text x="858" y="623" fill="#555b68" font-family="Arial,sans-serif" font-size="12">PRODUCT STAYS AN INTACT BAG</text>
-  <path d="M1052 610 L1113 570 L1134 359" stroke="#00072d" stroke-width="2" fill="none"/>
-  <path d="M1127 366 L1134 359 L1140 366" stroke="#00072d" stroke-width="2" fill="none"/>
-  <!-- challenge thumbnail -->
-  <rect x="54" y="752" width="1492" height="162" fill="#eeede7" stroke="#b6b7b2" stroke-width="2"/>
-  <text x="78" y="784" fill="#00072d" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">CHALLENGER THUMBNAIL / ROUTE B</text>
-  <rect x="82" y="803" width="145" height="89" fill="#d5d4ce" stroke="#00072d" stroke-width="2"/>
-  <rect x="91" y="810" width="28" height="34" fill="#f6f5f1" stroke="#777d86"/>
-  <rect x="123" y="810" width="28" height="34" fill="#f6f5f1" stroke="#777d86"/>
-  <rect x="155" y="810" width="28" height="34" fill="#f6f5f1" stroke="#777d86"/>
-  <rect x="119" y="843" width="70" height="49" fill="#b9b7b0" stroke="#00072d" stroke-width="2"/>
-  <circle cx="175" cy="867" r="3.5" fill="#555b68"/>
-  <text x="250" y="830" fill="#00072d" font-family="Arial,sans-serif" font-size="16">The Working Archive</text>
-  <text x="250" y="856" fill="#555b68" font-family="Arial,sans-serif" font-size="14">A shallow archive wall contains full-scale worlds behind its bays.</text>
-  <text x="250" y="880" fill="#555b68" font-family="Arial,sans-serif" font-size="14">More exhibition-led and brand-specific; less direct as an entrance-to-campaign handoff.</text>
-  <text x="1120" y="953" fill="#555b68" font-family="Arial,sans-serif" font-size="12" text-anchor="end">Hand-authored schematic only. Not final art, not a product drawing, not colour approval.</text>
+  <text x="858" y="704" fill="#4b5264" font-family="Arial,Helvetica,sans-serif" font-size="12">Script Large = shelter gesture · Script Small = catches the first fruit · silhouettes are placeholders</text>
+
+  <!-- Route B challenger -->
+  <rect x="50" y="755" width="1500" height="245" fill="#faf9f5" stroke="#00072D" stroke-width="1.5"/>
+  <text x="72" y="786" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" letter-spacing="2">ROUTE B / THE WORKING ARCHIVE — CHALLENGER ONLY</text>
+  <rect x="74" y="808" width="530" height="168" fill="url(#inkStage)"/>
+  <path d="M92 827 L223 827 L223 930 L92 930 Z" fill="#d6cbb7" stroke="#00072D" stroke-width="4"/>
+  <path d="M230 827 L361 827 L361 930 L230 930 Z" fill="#a6acb9" stroke="#00072D" stroke-width="4"/>
+  <path d="M368 827 L499 827 L499 930 L368 930 Z" fill="#d6cbb7" stroke="#00072D" stroke-width="4"/>
+  <path d="M99 838 L215 838 L215 920 L99 920 Z" fill="#202a49"/>
+  <path d="M237 838 L354 838 L354 920 L237 920 Z" fill="#303b58"/>
+  <path d="M375 838 L492 838 L492 920 L375 920 Z" fill="#202a49"/>
+  <rect x="257" y="862" width="72" height="114" fill="#b0a898" stroke="#00072D" stroke-width="3"/>
+  <circle cx="317" cy="913" r="5" fill="#bec2c6" stroke="#fff" stroke-width="1.5"/>
+  <path d="M112 858 L199 858 M112 874 L199 874 M112 890 L199 890" stroke="#aeb6c8" stroke-width="2"/>
+  <path d="M389 858 L476 858 M389 874 L476 874 M389 890 L476 890" stroke="#aeb6c8" stroke-width="2"/>
+  <text x="632" y="835" fill="#00072D" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700">One physical archive wall; full-scale rooms behind shallow openings.</text>
+  <text x="632" y="869" fill="#4b5264" font-family="Arial,Helvetica,sans-serif" font-size="15">Keep it theatrical and impossible—not a museum grid, product shelf or catalogue UI.</text>
+  <text x="632" y="900" fill="#4b5264" font-family="Arial,Helvetica,sans-serif" font-size="15">Route A wins only if the product pair, doorway and weather boundary read immediately.</text>
+  <text x="632" y="931" fill="#4b5264" font-family="Arial,Helvetica,sans-serif" font-size="15">If that fails at thumbnail size, compare Route B before generating campaign art.</text>
+  <text x="1540" y="1038" fill="#5d6270" font-family="Arial,Helvetica,sans-serif" font-size="12" text-anchor="end">Schematic only · Not a product drawing · Not final art direction · No image-generation submission</text>
 </svg>
