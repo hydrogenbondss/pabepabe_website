@@ -2,10 +2,10 @@
 
 **Status:** Canonical creative + product direction · current iteration  
 **Source:** Client / creative director master brief (sections 01–24)  
-**Specific entrance concept review:** [ENTRANCE-CONCEPT-REVIEW-2026-10-18.md](./ENTRANCE-CONCEPT-REVIEW-2026-10-18.md) compares three original routes. Route A — Weather at the Threshold — is recommended for a two-frame storyboard first, not approved artwork. Route B remains the challenger; Route C — the former Machine Behind the Knob — is not the lead.
-**Journey/product-assignment reference:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) documents the existing centered door → five-scene campaign → ecommerce journey and product assignments. The former hard-cut-only route and flying-Mini guide are superseded.
+**Current scene/product authority:** [EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md](./EVERGREEN-KNOB-CAMPAIGN-REVIEW-2026-10-18.md) supersedes conflicting four-scene/On-Off assignments in this older master.\n**Specific entrance concept review:** [ENTRANCE-CONCEPT-REVIEW-2026-10-18.md](./ENTRANCE-CONCEPT-REVIEW-2026-10-18.md) compares three original routes. Route A — Weather at the Threshold — is recommended for a two-frame storyboard first, not approved artwork. Route B remains the challenger; Route C — the former Machine Behind the Knob — is not the lead.
+**Journey/product-assignment reference:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) documents the existing centered door → four-scene evergreen KNOB campaign → ecommerce journey. The former hard-cut-only route and flying-Mini guide are superseded.
 **Legacy art-direction reference:** [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) retains door/hardware and composition constraints only. Its “Folded Stage” premise is not an approved set direction.
-**Campaign product assignments:** the five-scene roles and working colourways are defined in the canonical reset and shoot manifest. Confirm canonical SKU/variant names before production.
+**Campaign product assignments:** the current four-scene roles are defined in the evergreen KNOB campaign review. Confirm canonical SKU/variant names before production.
 **Companions:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md) · [PHASE-0-CREATIVE-LOCK.md](./PHASE-0-CREATIVE-LOCK.md) · [HOMEPAGE-SEQUENCE.md](./HOMEPAGE-SEQUENCE.md) · [FILM-TREATMENT.md](./FILM-TREATMENT.md) · [STAR-SYSTEM.md](./STAR-SYSTEM.md) · [VISUAL-SYSTEM.md](./VISUAL-SYSTEM.md) · [PHASE-ROADMAP.md](./PHASE-ROADMAP.md)
 
 > This document governs brand, product, campaign, commerce and implementation standards. The current threshold, campaign-scene and image-system direction is governed by [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md); try-on and membership are proposals in [COMMERCE-EXPERIENCES-2026-10-18.md](./COMMERCE-EXPERIENCES-2026-10-18.md). Neither hard-cut-only nor flight-guide code is current creative authority.
@@ -36,9 +36,9 @@ The central principle:
 
 The homepage is one continuous, scroll-led spatial narrative:
 
-**CENTRED DOOR IN AN IMPOSSIBLE SET → SCROLL THROUGH THE OPENING → FIVE-SCENE CAMPAIGN → FLOATING KNOB COLLECTION → ECOMMERCE**
+**CENTRED DOOR IN AN IMPOSSIBLE SET → SCROLL THROUGH THE OPENING → four-scene CAMPAIGN → FLOATING KNOB COLLECTION → ECOMMERCE**
 
-The door opens directly into the campaign. The flying Script Long Mini guide and separate flight/hallway interstitial have been removed from the current concept. The campaign is a five-scene stop-motion-inspired fashion editorial; its final collection tableau resolves into actual ecommerce product imagery.
+The door opens directly into the campaign. The flying Script Long Mini guide and separate flight/hallway interstitial have been removed from the current concept. The campaign is a four-scene stop-motion-inspired fashion editorial; its final collection tableau resolves into actual ecommerce product imagery.
 
 ## ACT I — THE IMPOSSIBLE THRESHOLD
 
@@ -56,7 +56,7 @@ Scroll controls the approach, door opening and passage through the threshold. Ke
 
 The entrance's first still must work independently and have separate desktop and portrait compositions. Motion extends the image; it must not rescue a weak composition.
 
-## ACT III — THE FIVE-SCENE CAMPAIGN
+## ACT III — THE four-scene CAMPAIGN
 
 The campaign's shared thesis is **the impossible photographed as if it were real**. It should feel like one photographer's editorial, with one consistent camera language, material rendering, skin/light treatment, grain and compositional discipline.
 
@@ -70,11 +70,11 @@ The order and product assignment are:
 
 Detailed treatments and source gates live in [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) and [FILM-TREATMENT.md](./FILM-TREATMENT.md).
 
-## 03. CAMPAIGN FILM — FIVE-SCENE EDITORIAL
+## 03. CAMPAIGN FILM — four-scene EDITORIAL
 
 **Target duration:** approximately 18–24 seconds, subject to edit.
 
-Use photographic stop-motion cadence, planned still compositions, discrete changes in position and purposeful match cuts. Smooth movement is welcome where it helps readability; do not force every transition into an AI-generated morph. Scene changes may carry a visual motif: fruit to letter, paper to picnic cloth, glass reflection to switch, twilight sky to clouds.
+Use photographic stop-motion cadence, planned still compositions, discrete changes in position and purposeful match cuts. Smooth movement is welcome where it helps readability; do not force every transition into an AI-generated morph. Scene changes may carry a visual motif: fruit to letter, paper to picnic landscape, the final room's spatial plane to the ecommerce layout.
 
 Wardrobe uses Phoebe Philo-inspired wearable restraint with selective Comme des Garçons-inspired silhouette disruption. The styling is a principle, not a copy of particular garments. The bag stays the hero.
 
@@ -243,9 +243,9 @@ Use colour sampled from actual PabePabe canvas, leather, paper and source imager
 
 ### Product and scene colour
 
-Olive canvas, black/ink canvas, coffee/nubuck leather, Smog Blue and other verified colourways should come from their exact product imagery. Each story may introduce a distinct accent intrinsic to its subject—fruit, correspondence, sunflower, the On-Off transformation and the real collection. These accents should not be forced into one global rainbow.
+Olive canvas, black/ink canvas, coffee/nubuck leather, Smog Blue and other verified colourways should come from their exact product imagery. Each story may introduce a distinct accent intrinsic to its subject—fruit, correspondence, sunflower, the final KNOB collection. These accents should not be forced into one global rainbow.
 
-The [Entrance Palette Review](./ENTRANCE-PALETTE-REVIEW-2026-10-18.md) proposes three source-led relationships for comparison. The navy/cream v01 still was rejected as generic. The next entrance palette is not approved until compared beside real products and the five-scene sequence.
+The [Entrance Palette Review](./ENTRANCE-PALETTE-REVIEW-2026-10-18.md) proposes three source-led relationships for comparison. The navy/cream v01 still was rejected as generic. The next entrance palette is not approved until compared beside real products and the four-scene sequence.
 
 Rule:
 
@@ -449,12 +449,12 @@ The first-visit homepage is a single spatial story followed by fully usable comm
 
 1. **Entrance gate:** centred upright door within a tactile, unmistakably surreal constructed set; silver KNOB-style hardware at normal handle height on the right latch edge.
 2. **Threshold:** native scroll approaches and opens the door; the first fruit-rain scene appears beyond it.
-3. **Campaign:** five scenes, with the product family of each scene deliberately assigned and source-faithful.
+3. **Campaign:** four scenes, with the product family of each scene deliberately assigned and source-faithful.
 4. **Collection reveal:** the floating KNOB Mini/Small/Large tableau settles into the product collection.
 5. **Shop:** verified names, prices, sizes/variants, availability and purchase actions.
 6. The remaining homepage modules: curated notable products, collections, Gallery/Store, Art Stories, stockists/social and footer.
 
-The flying Script Long Mini guide and separate hallway-flight interstitial are removed from the current concept. The film is the five-scene campaign, not a separate disconnected homepage module.
+The flying Script Long Mini guide and separate hallway-flight interstitial are removed from the current concept. The film is the four-scene campaign, not a separate disconnected homepage module.
 
 Direct shop/product/cart routes, reduced-motion, accessible skip and checkout remain independent of the cinematic journey.
 
@@ -464,7 +464,7 @@ Direct shop/product/cart routes, reduced-motion, accessible skip and checkout re
 
 Mobile is a separately composed version of the same story, not a shrunken desktop:
 
-**centred door in surreal set → threshold opens → five-scene campaign → floating collection → shop**
+**centred door in surreal set → threshold opens → four-scene campaign → floating collection → shop**
 
 Compose the door, knob placement, opening frame, each campaign scene and collection bridge specifically for portrait viewing. Keep the physical knob in its correct position; never centre it on the door panel to make a crop symmetrical. The scene's hero bag must stay large and legible.
 
@@ -512,7 +512,7 @@ The order is intentionally gated. Existing code can be reused only where it serv
 ## PHASE 00 — SOURCE-OF-TRUTH RESET
 
 Deliver:
-- one canonical brief covering the centred surreal door, direct threshold into the five-scene campaign, product-family assignments, Instagram asset system and ecommerce exit;
+- one canonical brief covering the centred surreal door, direct threshold into the four-scene campaign, product-family assignments, Instagram asset system and ecommerce exit;
 - a clear conflict register that labels the hard-cut-only route and flying-Mini guide as superseded;
 - exact product/source dependencies, branch state and current CI limitations.
 
@@ -527,7 +527,7 @@ Deliver:
 
 Acceptance: door is centred; physical knob remains at normal handle height on the right latch edge; surrounding set is unmistakably surreal and not generic; the static image reads before motion; the concept feels specific to PabePabe.
 
-## PHASE 02 — FIVE-SCENE STORYBOARD AND SOCIAL IMAGE SYSTEM
+## PHASE 02 — four-scene STORYBOARD AND SOCIAL IMAGE SYSTEM
 
 Deliver:
 - exact compositions, bag placements, wardrobe principles and transitions for all five campaign scenes;
@@ -545,11 +545,11 @@ Acceptance: every asset has source, product/variant, dimensions, usage, licensin
 
 ## PHASE 04 — IMPLEMENT THE APPROVED JOURNEY
 
-Retarget the current flight-led code and campaign data to the approved entrance → five-scene campaign → ecommerce journey. Do not treat PR #11's hard-cut-only runtime or PR #12's old Mini-flight segments as production-ready. Update the segment contract and tests to the new beat order before claiming CI is green.
+Retarget the current flight-led code and campaign data to the approved entrance → four-scene campaign → ecommerce journey. Do not treat PR #11's hard-cut-only runtime or PR #12's old Mini-flight segments as production-ready. Update the segment contract and tests to the new beat order before claiming CI is green.
 
 Preserve direct commerce routes, skip-to-shop, reduced motion, keyboard/touch support, no audio autoplay and graceful fallback if any asset fails. Use scroll progression intentionally without locking the visitor in a long forced film.
 
-Acceptance: rendered desktop and phone states match the approved artwork; door opening flows into scene 01; all five scenes are in order; final tableau resolves into product reality; no blank or fake stage appears when assets are missing.
+Acceptance: rendered desktop and phone states match the approved artwork; door opening flows into scene 01; all four scenes are in order; final tableau resolves into product reality; no blank or fake stage appears when assets are missing.
 
 ## PHASE 05 — COMMERCE, QA AND LAUNCH
 
@@ -575,7 +575,7 @@ It unmistakably feels like PabePabe.
 
 ### EXPERIENCE
 
-The homepage should feel like one continuous PabePabe experience: centered surreal door, scroll-controlled passage into a five-scene editorial campaign, floating KNOB collection reveal and seamless ecommerce handoff. The campaign must be publishable as a coherent Instagram image system, while direct shopping and accessibility remain reliable.
+The homepage should feel like one continuous PabePabe experience: centered surreal door, scroll-controlled passage into a four-scene editorial campaign, floating KNOB collection reveal and seamless ecommerce handoff. The campaign must be publishable as a coherent Instagram image system, while direct shopping and accessibility remain reliable.
 
 ### FILM
 
