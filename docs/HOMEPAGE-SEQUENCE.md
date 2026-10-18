@@ -1,39 +1,51 @@
-# Homepage Sequence — Spatial Journey (18 October 2026)
+# Homepage Sequence — The Impossible Threshold + Campaign
 
 **Creative authority:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md)  
 **Master:** [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md)  
-**Commerce:** [COMMERCE-EXPERIENCES-2026-10-18.md](./COMMERCE-EXPERIENCES-2026-10-18.md)
+**Film treatment:** [FILM-TREATMENT.md](./FILM-TREATMENT.md)
 
-**Status:** the creator's original scroll-led door → flight → hall → campaign concept is restored as the intended direction. The two-frame hard-cut-only branch is not an approved replacement for this experience. Production assets and the real campaign film are not yet complete.
+**Status:** Current concept direction recorded; final entrance art, campaign footage and implementation are not approved. This supersedes the hard-cut-only entry and the Script Long Mini flight-guide route.
 
 ## The journey
 
-1. **Door in the middle of the page.** A full, ordinary door is centered in the visitor's view. The KNOB hardware sits near the latch edge at plausible handle height and matches the recognizable hardware design of the PB14 Script Long Mini.
-2. **Surreal wall.** The door's surroundings start physically believable, but a controlled visual contradiction appears in the wall, shadow, geometry or relationship of objects. Do not start with random floating props or generic stars.
-3. **Scroll through the threshold.** The native scroll progress opens the door and carries the viewer through it. The door edge, light and camera axis continue into the next space; no unrelated scene cut.
-4. **Script Long Mini takes flight.** Use the actual unreleased bag from the PB14 references. Its two long handles become wings; they flex/beat with restrained, asymmetric movement while the real bag body, hardware and materials stay faithful.
-5. **The hallway becomes PabePabe.** As the viewer follows the bag, the environment increasingly echoes actual product forms and materials—KNOB metal, sockets, instrument shapes, rainboot silhouettes, leather/croc texture, canvas, lacquer, plaster and stone. The progression should feel dreamlike and authored, not a generic corridor with products pasted onto it.
-6. **Seamless campaign entry.** The hallway's vanishing point and the bag's movement align with the opening frame of the real campaign film. This seam must be designed from actual approved footage, not a generated placeholder or website walkthrough.
-7. **Commerce handoff.** The campaign's ending frame is designed to resolve into product reality and the product grid. Shopping becomes calmer and clear while the PabePabe personality remains.
+1. **The gate and door.** One closed, upright door is centred horizontally in the viewport. A silver KNOB-style fitting from the actual bags is mounted as its real door knob at normal height on the right-hand latch side, never in the centre of the physical panel.
+2. **The impossible set.** The entrance background is surreal from the first frame: a tactile, theatrical environment with physically constructed forms, impossible scale or perspective, and one dominant contradiction. No generic wall, luxury-house entrance, natural landscape, plain portal or sterile abstract backdrop.
+3. **Scroll through the threshold.** Scroll controls the approach and opening. The camera and the environment retain a coherent axis and sense of space as the door opens and the viewer enters the first campaign scene. There is no flying Mini guide and no brief door-to-hardware hard cut that ends at shop.
+4. **The five-scene campaign.** The campaign uses stop-motion-inspired editorial photography and controlled motion:
+   - Fruit rain — black non-Long KNOB Script Large.
+   - Postman merging into letter-filled office — olive KNOB Tote.
+   - Giant sunflower picnic — black/ink-canvas Script Bag Long and non-black Script Long Mini.
+   - On-Off switch transforms the fixed-frame environment — pure-black On-Off.
+   - People floating with KNOB Mini, Small and Large — the collection reveal.
+5. **Seamless commerce handoff.** The floating-bag finale settles into an arrangement that resolves into genuine product images and the collection page, with direct product details and purchase controls.
 
-## Interaction rules
+## Scroll and playback model
 
-- Scroll controls the journey; do not autoplay the cinematic sequence or trap the visitor in scroll hijacking.
-- Keep an obvious, keyboard-accessible **Skip to shop** route.
-- Direct product, series, cart and checkout links must bypass the homepage journey.
-- Reduced-motion users receive an intentionally art-directed static version and a direct route to campaign/shop—not an empty block and not forced motion.
-- On mobile, separately compose door, flying bag and hall for portrait framing. Do not simply crop desktop frames.
-- Use the existing single-progress/camera system as a starting point, but review it for the restored story. The current runtime hides the old journey outside the QA route and uses the wrong KNOB Mini cutout; these are implementation gaps to fix before the intended narrative can run.
-- The campaign film is a required destination of this homepage narrative. It remains blocked until real approved footage exists.
+- Use one coherent scroll progression, with a pinned/staged section only where it materially improves the door transition; do not trap or hijack the page.
+- Once the visitor enters the campaign, the short film may play muted or advance in a controlled sequence, but shopping must never be gated behind watching it. Preserve a clear Skip to shop path.
+- Use deliberate match cuts and stop-motion steps between scenes; do not force every transition into a fluid AI morph.
+- The On-Off scene keeps subject position, angle and frame fixed while the environment changes.
+- The final composition and first ecommerce state must be designed together.
+- No autoplay audio. Provide meaningful reduced-motion/static and mobile alternatives.
 
-## Source-accuracy gates
+## Image delivery plan
 
-The hero flight object is the unreleased KNOB Script Long Mini in `references/pb14-products/knob-script-baguette-mini/croc-black/`, not the shoppable KNOB Script Bag Long, Black + Canvas. The PB14 folder contains 800 px web exports; use them to block movement only. Obtain the full-resolution source master before final flight rendering.
+- Entrance: wide website hero, independently composed portrait hero, contextual hardware detail, door-opening frame and interior/threshold frame.
+- For each campaign scene: wide homepage/film composition, independent Instagram-feed portrait, separate 9:16 Reel/Story framing, two supporting stills, and a carousel story sequence.
+- Do not bake typography into photography. Use page-level typography when it strengthens the brand story.
+- Instagram/social compositions are publishable assets in their own right, not desktop crops or website screenshots.
 
-The door hardware's exact production model/finish still needs confirmation against a source-quality macro of the same Script Long Mini. The current 98×98 crop is provisional. Do not redraw, transplant or hallucinate hardware.
+## Source accuracy and current blockers
 
-No generated concept art may be used as the real product or campaign asset. Keep all production slots blocked until approved source material is available.
+The door's knob must match verified real KNOB bag hardware; its exact model/finish is not confirmed from the existing 98×98 crop. The final door-hardware visual needs a sharp source-quality reference. PB14 product photos are reference objects, not campaign imagery, and current exports are too small for final large-screen campaign use. The real 18–24 second film and its final first/last frames are missing.
 
-## Related commerce decisions
+The current homepage code and campaign data do not yet match this story. PR #11's hard-cut-only implementation is not the selected experience; PR #12's older flight-led code also needs to be retargeted before it can be considered for release. Automated tests do not constitute creative approval.
 
-The PDP should gain a **Try it on** enhancement as described in [COMMERCE-EXPERIENCES-2026-10-18.md](./COMMERCE-EXPERIENCES-2026-10-18.md). Membership should remain an account/commerce feature, not an interruption within the cinematic entrance.
+## Approval gates
+
+1. Approve the entrance art direction and full-door composition.
+2. Verify the actual hardware source and product-specific detail images.
+3. Approve all five scene compositions and their variants.
+4. Build the door-to-first-scene and final-scene-to-commerce transitions from actual approved frames.
+5. Implement responsive, reduced-motion, skip and direct-shopping routes.
+6. Run CI plus rendered desktop/phone review; real-device and accessibility checks must be performed separately before launch.
