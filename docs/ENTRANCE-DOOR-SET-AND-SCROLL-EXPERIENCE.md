@@ -16,37 +16,27 @@ The door and its surrounding wall/set must be designed first as a compelling sti
 
 ## 2. Non-negotiable composition and physical facts
 
-- **The wall is the hero.** It fills most of the frame and carries the architecture, geometry and impossible spatial relationship. It must be designed and judged before surface styling.
-- The door is deliberately ordinary: one plain wooden door in the right half of the wall. Do not over-design it or turn its shape into the concept.
-- The actual PabePabe KNOB-style hardware is reproduced from a sharp real-product photograph and mounted around the middle-right of the door panel at plausible hand height. This is the product signature. Its exact shape and finish must remain source-faithful.
-- The bag hardware is a visual/product reference only; do not infer any mechanical behaviour that has not been verified.
-- Wall geometry, door proportions, thickness, jamb, camera and light must remain consistent across the scroll journey.
-- The first still must show one clear impossible relationship in the wall itself. Asymmetry, a dark palette, texture or expensive fabrication are not the idea.
-- `#00072D` is a brand anchor, not a mandatory flat background. Do not choose the palette until one wall concept passes the static-read test.
-- Desktop and phone compositions must be designed separately. The phone experience cannot be a centre crop of the desktop master.
-- The doorway is an entrance, not a product-tour guide. There is no flying Script Long Mini interstitial or separate hallway flight.
+- **The door is centered.** One complete plain wooden door sits at the visual centre of the landscape composition, upright and at believable human scale.
+- Use the actual silver fitting from the official PabePabe KNOB Mini product photograph—not a generic round doorknob. Preserve the real round backplate, protruding metal knob/lock face and visible key detail. Place it on the door's right-hand side at plausible handle height, matching the creator's specified middle-right position.
+- The wall has generous space on both sides of the door, but no fixed 80% wall-area rule. Its composition must balance the centered door with the wall's one sculptural fold.
+- The active surreal premise is a single material/category contradiction: an otherwise rigid, matte mineral architectural wall makes one deep fold as if part of it were supple accessory material, then returns to a flat plane. It must look like a physically authored set, not digital liquefaction, a curtain or soft upholstery.
+- The door itself stays simple. No ornamental panels, extra hardware inventions or separate impossible door action.
+- The actual knob fitting is a visual/product cue. Do not infer an unverified mechanical function from the bag hardware.
+- Door proportions, thickness, jamb, camera and light must remain consistent across the scroll journey.
+- Contemporary Art Deco provides central-axis order, precise edges, stepped depth and rhythm—not a vintage decoration kit.
+- `#00072D` is a brand anchor, not a mandatory flat background. Colour does not carry the idea.
+- Desktop and phone compositions must be designed separately; mobile is not a centre crop of desktop.
+- Maintain direct commerce routes, skip-to-shop, reduced motion and natural scroll access.
 
-## 3. The wall-led premise is not selected yet
+## 3. Current premise — A Soft Fold in a Hard Wall
 
-The earlier concepts **The KNOB's Shadow Opens First** and **The Doorway Doesn't Measure the Room** are superseded. They gave too much conceptual weight to the door or treated the wall primarily as a surface for a shadow. The manuscript/page-fin wall and layered proscenium are also not current art-direction leads.
+The earlier concepts **The KNOB's Shadow Opens First**, **The Doorway Doesn't Measure the Room**, **The Wall Has an Impossible Corner** and **The Wall Casts a Room That Isn't There** are superseded as active leads. They over-relied on generic doorway tricks, impossible geometry or shadow effects.
 
-Use [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) as the creative framework and [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) as the current direction authority. The blocking SVG remains schematic only; the former equal comparison between the corner and shadow hypotheses is superseded.
+Use [PabePabe Visual Grammar Research](./PABEPABE-VISUAL-GRAMMAR-RESEARCH-2026-10-18.md) and [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) as the active creative authority.
 
-Current direction: **The Wall Refuses to Turn.** A single substantial architectural reveal appears to pass behind its near corner and re-emerge through its own solid front plane, reversing depth order without a visible join. The wall carries the contradiction; the door is plain wood in the right third, with the real KNOB fitting around the middle-right of its panel. The shadow-room idea is demoted, and the existing SVG is only a rough sketch—not evidence that the concept already works.
+PabePabe's “Functional surrealism” starts with everyday objects given new jobs and sculptural meaning. The current entrance translates that idea into one material contradiction: the centered wooden door carries the actual KNOB Mini fitting; the surrounding rigid wall makes one accessory-like fold and then returns to a flat architectural plane. The fold must be visible through depth, edge thickness and light, not painted lines or arbitrary geometry.
 
-See [Entrance Concept Decision](./ENTRANCE-CONCEPT-DECISION-2026-10-18.md) for material, lighting, camera, still acceptance and later video criteria. The still remains unapproved.
-
-The creative premise must be stated as one sentence without material or colour adjectives. Before selection, test:
-1. **Wall-first read:** does the wall lead the frame, rather than work as a backdrop?
-2. **Impossible rule:** what spatial relationship is no longer possible?
-3. **Static legibility:** can a viewer read that contradiction before scrolling?
-4. **Construction/perspective:** what are the real planes, edges, reveals and shadow directions?
-5. **Door truth:** can the plain wood door and actual product KNOB remain accurate and ordinary?
-6. **Continuity:** can camera, wall and door travel into Scene 01 without a teleport or replacement door?
-7. **Ownability:** does it feel authored for PabePabe rather than like generic impossible architecture?
-8. **Commerce:** can a visitor bypass the experience and reach shop/product/cart at any point?
-
-No finish, colour, decorative trim or motion polish may substitute for passing these tests.
+The previous blocking SVG is historical. It is not proof that the current concept works. The still remains unapproved until it passes the brief's acceptance gate.
 
 ## 4. Scroll choreography — one continuous journey
 
@@ -54,8 +44,8 @@ Scroll remains the visitor's input. It advances the camera through one continuou
 
 | Scroll phase | What the visitor sees | What moves | Continuity rule |
 |---|---|---|---|
-| **0–12% · Arrival** | The complete wall-led composition. The impossible wall geometry is readable; a plain wooden door sits in the right half with the actual KNOB visible. | Only restrained depth/parallax where useful. | The wall must work as a still image without motion or copy. |
-| **12–30% · Approach** | The wall's impossible spatial rule becomes clearer as the camera approaches the door. | Camera advances on one authored path; the wall's real planes parallax. | Do not make the wall a decorative flat graphic. Keep the door/KNOB locked to the physical door. |
+| **0–12% · Arrival** | The complete centered-door composition. The plain wooden door is fully visible; the wall's single soft-material fold is legible on both sides. | Only restrained depth/parallax where useful. | The still must work without motion or copy. |
+| **12–30% · Approach** | The fold's real depth becomes clearer as the camera approaches the centered door. | Camera advances on one authored path; wall relief gives limited parallax. | Do not animate or reshape the fold; keep the door and KNOB locked to the door. |
 | **30–48% · Opening** | The ordinary wooden door begins to swing inward; the room beyond starts to appear. | Door rotates about one consistent, believable hinge axis; camera continues. | The door stays ordinary and source-faithful. The wall does not morph into another structure. |
 | **48–64% · Crossing** | Camera passes through the same doorway; near wall/door jamb passes close to frame. | Camera crosses the threshold, with proper near/far parallax. | Do not cut to a replacement door, teleport the camera or lose the wall's spatial orientation. |
 | **64–100% · Scene 01 entry** | The fruit-weather scene becomes the main view inside the room. Both Script sizes have distinct roles. | Motion slows and settles into the campaign composition. | The wall/threshold provides a credible bridge to the first scene. Fruit weather is inside, not scattered over the exterior wall. |
@@ -111,7 +101,7 @@ On-Off is not part of this campaign sequence. Each scene can use a short pinned/
 
 ## Current decision
 
-**Design and judge the wall first.** Test **The Wall Has an Impossible Corner** as the lead and **The Wall Casts a Room That Isn't There** as challenger. Keep the door plain wood; the actual KNOB fitting at middle-right of the door is the brand cue, not the premise. Neither wall concept is approved until it passes the still-image, three-quarter perspective and crossing-continuity tests. After that, test one silent five-second Higgsfield microfilm with restricted movement; do not attempt the entire scroll journey in a single generated clip.
+**Design the centered door and its surrounding wall as one image.** The active concept is **A Soft Fold in a Hard Wall**: one plain wooden door centered in the frame, with the exact KNOB Mini fitting from source, surrounded by a rigid architectural wall that folds once like supple accessory material. The still must pass thumbnail, material-read and three-quarter perspective checks before any video. Once the still is ready for generation, stop and get explicit approval for Higgsfield Stage 1; after the still is reviewed, Stage 2 (five-second video) requires its own separate approval.
 
 No images, production-code changes, merge or deployment are authorised by this document.
 
