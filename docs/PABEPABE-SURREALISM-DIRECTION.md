@@ -9,7 +9,7 @@
 
 Contemporary Art Deco may contribute compositional discipline, proportion, rhythm and material precision, but it is not a template that every scene must obey. Surrealism can break rational space, time, scale, material and causality. It does not need a diagrammatic explanation; the image needs an authored, uncanny relationship rather than a random pile of effects.
 
-The wall-fold, pocket-wall and night-storm / reverse-fruit premises are withdrawn. The conditional study is **An Umbrella Catches a Cloud**: a modest, grounded entrance under a welcoming dusk sky, with an upside-down umbrella acting as a vessel for one soft cloud. See the [composition study](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.svg) and [rejection tests](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-2026-10-18.md). This remains exploratory, not final art or generation approval.
+The wall-fold, pocket-wall and night-storm / reverse-fruit premises are withdrawn. The conditional study is **An Umbrella Catches a Cloud**: a modest, grounded entrance under a welcoming dusk sky, with an upside-down umbrella acting as a vessel for one soft cloud. See the [composition study](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-V02-2026-10-18.svg) and [rejection tests](./ENTRANCE-UMBRELLA-CLOUD-COMPOSITION-STUDY-V02-2026-10-18.md). This remains exploratory, not final art or generation approval.
 
 ## Creative rules
 
