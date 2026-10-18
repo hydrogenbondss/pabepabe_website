@@ -6,20 +6,23 @@
 
 | # | Deliverable | Status | Gate |
 |---|---|---|---|
-| 1 | Brand principle | **LOCKED** | Functional surrealism through recognizable everyday objects, dream logic and source-accurate PabePabe products. |
-| 2 | Homepage journey | **CREATIVE DIRECTION RESTORED; STORYBOARD/ASSETS BLOCKED** | Centered door in surreal wall → scroll through threshold → PB14 Script Long Mini flight with two handles as wings → progressively PabePabe hallway → seamless real campaign → shop. |
-| 3 | Flight object | **SOURCE IDENTIFIED; FULL MASTER MISSING** | Unreleased KNOB Script Long Mini from PB14; do not substitute current KNOB Mini or the shoppable Bag Long. |
-| 4 | Exact KNOB hardware | **UNVERIFIED** | Verify actual production model/finish from a source-quality macro. Existing 98×98 crop is provisional. |
-| 5 | Surreal wall and hallway | **NEEDS ART-DIRECTION APPROVAL** | Begin believable, introduce a specific dream contradiction, then evolve using real PabePabe object/material motifs. No generic empty corridor or random prop collage. |
-| 6 | Campaign film | **MISSING / REQUIRED DESTINATION** | Real 18–24 second campaign film; its opening aligns to the hallway, its end aligns to the shop. Development slate is not footage. |
-| 7 | Try-on commerce feature | **PROPOSAL ONLY** | Pilot true-to-scale WebAR on a currently shoppable bag after vendor, source asset and privacy checks. |
-| 8 | Membership | **PROPOSAL ONLY** | Visitor → Collector → Keeper; validate thresholds and operations before selecting provider. |
-| 9 | Access, fallback and responsive design | **IMPLEMENTATION GATE** | Direct shop bypass, skip, keyboard/touch, reduced motion and a separately composed portrait journey. |
+| 1 | Brand principle | **LOCKED** | Functional surrealism through recognizable everyday objects, authored dream logic and source-accurate PabePabe products. |
+| 2 | Homepage journey | **CURRENT DIRECTION SET; VISUALS/IMPLEMENTATION BLOCKED** | Centered door in a theatrical surreal set → scroll opens/passes through door → five-scene stop-motion-inspired campaign → floating KNOB finale resolves into ecommerce. |
+| 3 | Entrance set design | **NEEDS VISUAL REVIEW** | Tim Walker primary world-building reference; Shona Heath physical-set reference. No generic wall, mansion, natural backdrop or sterile geometric-only stage. |
+| 4 | Door hardware | **SOURCE VERIFICATION BLOCKED** | Actual silver KNOB-style bag hardware at normal handle height on the door’s right latch edge, middle-right of physical door; never centred on the door panel. Exact model/finish requires sharp source reference. |
+| 5 | Campaign scene/product assignments | **LOCKED FOR STORYBOARD; EXACT VARIANTS TO VERIFY** | Black non-Long KNOB Script Large; olive KNOB Tote; black/ink-canvas Script Bag Long + non-black Script Long Mini; pure-black On-Off; KNOB Mini/Small/Large final tableau. |
+| 6 | Photographer / set / wardrobe references | **LEAD HIERARCHY SET; GARMENTS OPEN** | Tim Walker + Shona Heath lead; Carlijn Jacobs and Viviane Sassen are selective supporting references. Wardrobe principle combines Phoebe Philo restraint and selective Comme des Garçons silhouette disruption. |
+| 7 | Campaign film and social outputs | **MISSING** | 18–24 second target edit; website landscape, portrait feed, 9:16 vertical, supporting stills and carousel for each scene. No existing plate or walkthrough is campaign footage. |
+| 8 | Product source and hardware fidelity | **BLOCKED** | PB14 images are references, not campaign masters; full-resolution product sources and hardware identity must be verified. |
+| 9 | Try-on and membership | **PROPOSALS ONLY** | See COMMERCE-EXPERIENCES-2026-10-18.md; no vendor selected or feature implemented. |
+| 10 | Access and mobile | **IMPLEMENTATION GATE** | Direct shop/product/cart paths, skip, keyboard/touch, reduced motion, and separately composed phone imagery. |
+| 11 | Branch and CI | **NOT RELEASE-READY** | PR #12 has a failing unit assertion on beat order; update tests and rerun full CI after implementation catches up to this direction. |
 
 ## Rules
 
-- Do not revive the assistant-authored hard-cut-only restriction as the client brief.
-- No final product imagery may be generated, redrawn, recoloured or distorted.
-- PB14 800 px exports are references for blocking, not large-screen production masters.
+- Do not revive the assistant-authored hard-cut-only direction or the flying Mini guide as the current brief.
+- Do not treat the existing flight-led runtime, old campaign cast data or any generated concept image as the approved production experience.
+- No final product imagery may be generated, redrawn, recoloured, warped or distorted.
+- PB14 800 px exports may guide blocking but are not final large-screen masters.
 - No paid generation, purchase, commissioning, supplier contact, merge or deployment without separate authorization.
-- Automated tests establish technical behavior; they do not approve art direction.
+- Passing CI proves technical behaviour only; it does not approve the art direction or photography.
