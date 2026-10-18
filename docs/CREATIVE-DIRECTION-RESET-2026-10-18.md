@@ -4,6 +4,7 @@
 **Status:** Current working direction. The concept and product-story assignments below are the source of truth for further art direction; no final entrance artwork, campaign stills or campaign footage are approved.  
 **Supersedes:** the 11–17 October hard-cut-only entrance and the subsequent Script Long Mini flight-guide journey. The creator explicitly removed the flying Mini as a guide and chose a direct door-to-campaign transition.
 **Entrance set-design treatment:** [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) defines the lead proposal, “The Folded Stage,” with the required door/knob geometry, physical set character and multi-format image family.
+**Entrance storyboard:** [ENTRANCE-STORYBOARD-2026-10-18.md](./ENTRANCE-STORYBOARD-2026-10-18.md) specifies the first four frames, responsive compositions and corrected normal handle-height estimate.
 
 ## The whole experience
 
