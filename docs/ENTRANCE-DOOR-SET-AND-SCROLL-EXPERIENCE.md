@@ -19,7 +19,7 @@ The door and its surrounding wall/set must be designed first as a compelling sti
 - **The door is centered.** One complete plain wooden door sits at the visual centre of the landscape composition, upright and at believable human scale.
 - Use the actual silver fitting from the official PabePabe KNOB Mini product photograph—not a generic round doorknob. Preserve the real round backplate, protruding metal knob/lock face and visible key detail. Place it on the door's right-hand side at plausible handle height, matching the creator's specified middle-right position.
 - The centered door remains the anchor, but the surrounding set is reopened to a dark-sky world; there is no mandatory wall feature or fixed wall-area percentage. The door must be grounded in a believable threshold or plane.
-- The first wall test failed because the fold read as peeling plaster. The pocket-wall replacement is also withdrawn: it wrongly forces bag-derived construction into the scenery. The new art-direction task is to create a dark-sky world whose clouds, objects, scale or light obey an authored dream logic. The door stays grounded; the sky is not merely a navy backdrop.
+- The first wall test failed because the fold read as peeling plaster. The pocket-wall replacement is also withdrawn: it wrongly forces bag-derived construction into the scenery. The working lead is a grounded entrance with a modest, ordinary facade and wet pavement, under irregular night clouds. A few pieces of fruit rise from the ground into a low storm cloud as reverse weather. See the [rough composition study](./ENTRANCE-SKY-COMPOSITION-STUDY-2026-10-18.svg). The door stays grounded; the sky is not merely a navy backdrop.
 - The door itself stays simple. No ornamental panels, extra hardware inventions or separate impossible door action.
 - The actual knob fitting is a visual/product cue. Do not infer an unverified mechanical function from the bag hardware.
 - Door proportions, thickness, jamb, camera and light must remain consistent across the scroll journey.
@@ -28,7 +28,7 @@ The door and its surrounding wall/set must be designed first as a compelling sti
 - Desktop and phone compositions must be designed separately; mobile is not a centre crop of desktop.
 - Maintain direct commerce routes, skip-to-shop, reduced motion and natural scroll access.
 
-## 3. Current premise — Sky-led concept exploration
+## 3. Current working composition — The Storm Has Its Direction Wrong
 
 The earlier concepts **The KNOB's Shadow Opens First**, **The Doorway Doesn't Measure the Room**, **The Wall Has an Impossible Corner** and **The Wall Casts a Room That Isn't There** are superseded as active leads. They over-relied on generic doorway tricks, impossible geometry or shadow effects.
 
