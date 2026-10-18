@@ -1,13 +1,13 @@
 # PabePabe — Entrance Concept Gate: Three Stories, One Door
 
 **Date:** 19 October 2026  
-**Status:** Creative review artifact only. No entrance premise is approved final artwork; this document does not authorize image/video generation, paid credits, production-code changes, merge or deployment.  
+**Status:** HISTORICAL / SUPERSEDED by [Creative Search Reset](./CREATIVE-SEARCH-RESET-2026-10-19.md). The umbrella-cloud route is demoted and must not be polished further. This file records the prior comparison only; it does not authorize image/video generation, paid credits, production-code changes, merge or deployment.  
 **Current project:** [PR #13 — four-scene evergreen KNOB direction](https://github.com/hydrogenbondss/pabepabe_website/pull/13)  
 **Comparison blocking:** [Open the editable SVG board](./ENTRANCE-CONCEPT-COMPARISON-2026-10-19.svg)
 
 ## Executive decision
 
-**Keep “An Umbrella Catches a Cloud” as the lead candidate for now, but do not lock it.** It has the clearest immediate visual action and the most direct connection to the incoming Fruit Weather scene. Its weakness is ownability: without careful physical craft and fashion-editorial composition, it could become a familiar, cute fantasy image rather than a memorable PabePabe entrance.
+**Historical decision only:** the umbrella-cloud route once led on readability, but it did not solve ownability. Do not use this as the current lead; the new direction is [Shadow Opens First](./SHADOW-OPENS-FIRST-BLOCKING-2026-10-19.svg), subject to the strict kill test in the [Creative Search Reset](./CREATIVE-SEARCH-RESET-2026-10-19.md).
 
 Advance it only alongside one challenger, **“The Cloud Has Arrived.”** Do not keep generating variants of the umbrella drawing simply because it already has a v02. Retire the third territory, **“Two Weathers, One Evening,”** unless a genuinely distinctive composition emerges; its current promise leans too heavily on atmosphere and risks familiar Magritte-like surrealism.
 
