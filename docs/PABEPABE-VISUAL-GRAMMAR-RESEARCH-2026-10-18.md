@@ -34,7 +34,7 @@ Official reference: [The Keyhole](https://schiaparelli.com/en/collections/les-tr
 
 Schiaparelli documents its keyhole emblem as originating in a clasp on a handbag and continuing across bags, jewellery, shoes, buttons and clothing. The lesson is strategic: a recognisable hardware detail can become a repeatable house code when it has a real product origin and is used with consistency.
 
-**Take for PabePabe:** Investigate the actual silver KNOB fitting, opening/closing, turning, latch, handle and threshold as possible compositional or motion rules. Let the verified hardware determine what is distinctive. A motif should encode a product relationship or action—not simply decorate the wall.
+**Take for PabePabe:** Inspect the actual silver KNOB fitting and verify its real action before using it as a compositional or motion rule. The door can use the hardware as a visual signature without making assumptions about how the bag closure works. A motif should encode a verified product relationship—not simply decorate the wall.
 
 **Do not take:** the keyhole, anatomical motifs, gold body parts or Schiaparelli's explicit visual vocabulary. This is a method reference, not a form reference.
 
@@ -155,7 +155,7 @@ No generic luxury-hotel entrance; no period-set pastiche; no mandatory gold trim
 
 1. Treat this research and grammar as the working creative brief. **The wall is the main event; the door is deliberately simple.**
 2. Compare [Wall-First Entrance Hypotheses](./ENTRANCE-CONCEPT-HYPOTHESES-2026-10-18.md): **The Wall Has an Impossible Corner** first, and **The Wall Casts a Room That Isn't There** as challenger. Both are unapproved.
-3. Keep the baseline door plain wood, with the actual source-faithful KNOB hardware around the middle-right of the panel at plausible hand height. Do not introduce a latch or assume unverified bag-hardware mechanics.
+3. Keep the baseline door plain wood, with the actual source-faithful KNOB hardware around the middle-right of the panel at plausible hand height. Do not assume unverified bag-hardware mechanics.
 4. Advance only if the wall's impossible rule is legible in a still and holds up in a three-quarter perspective view. Do not style or animate a weak premise.
 5. Once the wall and door pass, storyboard the continuous scroll approach/open/cross movement. Preserve the four-scene product assignments and direct commerce access.
 6. No image generation, paid credits, production implementation, merge or deployment without separate explicit approval.
