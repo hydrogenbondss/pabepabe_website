@@ -1,6 +1,6 @@
 # PabePabe Phase Roadmap — Acceptance Gates
 
-**Source of truth:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md) and [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md).  
+**Source of truth:** [CREATIVE-DIRECTION-RESET-2026-10-18.md](./CREATIVE-DIRECTION-RESET-2026-10-18.md), [ENTRANCE-ART-DIRECTION-2026-10-18.md](./ENTRANCE-ART-DIRECTION-2026-10-18.md) and [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md).  
 **Commerce proposals:** [COMMERCE-EXPERIENCES-2026-10-18.md](./COMMERCE-EXPERIENCES-2026-10-18.md).  
 **Rule:** prototypes, existing code and automated tests do not bypass creative approval or product-source verification.
 
