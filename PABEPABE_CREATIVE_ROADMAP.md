@@ -62,18 +62,34 @@ Many people float in the sky, holding on to differently coloured KNOB bags as if
 
 Transitions are intentionally brief, discrete and photographic. Simplify any transition that harms product clarity or pacing.
 
-## Door — the creative direction is locked
+## Door and wall — locked concept, staged art approval
 
-**Choose Route A, Weather at the Threshold, revised to match the founder's city-road Fruit Weather concept.** Do not reopen the three-route debate. The door is the literal threshold into Scene 01, not an independent art object or a detour.
+**Locked overall concept:** Weather at the Threshold. A public road and its lane markings lead straight into an ordinary door; opening it eventually reveals a busy city street where fruit is raining. The door is the literal threshold into the first campaign scene, not an independent art object or a detour. Do not reopen the route debate.
 
-- One ordinary, full, upright wooden door, centred horizontally and fully visible. In the wide hero it should occupy roughly the middle of the composition (about 55–65% of frame height, not 80%+); leave enough surrounding set visible to establish the world. Compose portrait/mobile separately instead of blindly cropping the desktop image.
-- The door sits in a tactile, theatrical, physically constructed street/set. One clear impossibility: **a public road and its lane markings lead into a normal door, which opens directly onto a full city street where fruit is raining.** The road perspective continues through the threshold. This is a designed, physical-looking set, not a generic wall, blank portal, mansion, natural landscape or graveyard-like space.
-- Door remains ordinary and functional; no ornate panels and no bag-shaped architecture. Use restrained timber, asphalt/road markings and the real scene's natural fruit colour as authored material cues. Bright/overcast editorial daylight should make the opening feel playful and legible, not horror-dark.
-- The actual silver KNOB-style fitting sits at normal handle height on the door's **right-hand latch edge** (middle-right of the physical door), never centred on the door panel. Its exact model/finish must be source-verified from real product references; do not invent or redraw it as if verified.
-- **Frame 01:** strong still of the closed/just-cracked door, unmistakably authored set visible around it. Through the opening, reveal a small but legible glimpse of the city road, fruit rain and the real Script Large. It must work as a still, without animation.
-- **Frame 02:** scroll opens the same door on the same camera axis. Reveal enough of the road, cars, pedestrians and fruit rain to understand the full scene; establish a direct spatial handoff into Scene 01. Preserve hinge, door edge, latch and hardware position between frames.
-- Scroll/motion is stop-motion-inspired and controlled, with a useful static/reduced-motion state, native scroll, keyboard/touch accessibility, an explicit Skip to shop path, and no autoplay audio. Shopping must never require someone to watch the campaign.
-- Do not use the rejected first entrance still as the production hero. Do not revive “The Same Knob, Two Jobs” as a hard-cut-to-shop route, the flying Mini guide, the Folded Stage, the monumental latch mechanism, or Route B's archive-wall detour.
+### Gate 1 — the door-and-wall composition (the active task)
+
+**The first artwork is one standalone desktop still of the closed door and the complete surrounding set. It is for approving the wall, door, threshold, materials, light and composition only.** The door is closed. Do not show or hint through a gap at the city beyond. There must be no falling fruit, people, cars beyond the doorway, Script Large, or other bags in this proof. Those belong to the later reveal and first campaign scene, not this art-direction gate. Do not generate the opening state or motion at this stage.
+
+Build this composition from these specific decisions:
+
+- **Canvas and composition:** landscape 16:9 proof, target 2688 × 1520. One ordinary, full, upright wooden door, centred horizontally and fully visible, occupying about 62% of the image height (acceptable range 55–65%, never 80%+). Keep generous but composed wall margins on both sides and enough road foreground to read the street perspective. Use the existing geometry as a guide, not as a reason to keep discussing frame engineering.
+- **Wall:** one continuous, full-width urban façade that reads as a built surface rather than a blank studio backdrop. Recommended finish for this first art pass: matte, muted warm-stone/putty mineral render, with restrained natural trowel/paint variation and a clean, visible return at the doorway so the wall has real thickness. Keep it cared-for, not ruined: no fake cracks, peeling paint, moss, grime, graffiti, tiles, ornamental mouldings, decorative arches, extra windows, signs, lamps or plants. Do not add arbitrary wall graphics or a logo.
+- **Door:** simple, flat-faced, medium-warm natural timber with fine, believable grain. Normal everyday construction and an ordinary frame/jamb; no ornate panels, carved detail, exaggerated rustic distress, monumental proportions or luxury-hotel styling. Keep verticals straight and proportions approximately 90:210.
+- **Street plane:** real-looking charcoal asphalt occupies the foreground and meets the wall at the threshold without a floating edge or impossible floor geometry. Use restrained, off-white road markings in perspective that lead directly to the closed door and stop at the threshold. No zebra crossing, arrows, extra traffic furniture or unrelated props. The single odd idea is that the public road runs into a normal door.
+- **Hardware:** a real silver fitting at normal handle height on the door's right-hand latch edge, never centred on the panel. Use genuine pixels from the original high-resolution source when compositing it; do not let the image model redraw the hardware. The 4960 px IMG_7506 source is a working candidate only: do not claim it is identical to the Script hardware, and do not upscale the existing 472 px cut-out into a final asset. The exact source/finish remains honestly identified.
+- **Camera and light:** near-frontal, human eye-level view with natural perspective, straight verticals and enough real jamb shadow to show depth. Bright, soft daylight should reveal timber grain, wall finish and silver metal without dramatic spotlighting, a dark cinematic grade, glowing edges, haze or horror shadows. Keep the material hierarchy clear: warm timber, quiet mineral wall, dark road, real silver fitting.
+- **What makes it PabePabe-specific:** the road terminating at an ordinary working door and the real, product-derived silver fitting. Do not try to manufacture distinctiveness with random surreal objects, a bag-shaped wall, oversized hardware, fantasy architecture or decorative effects. No baked-in text.
+
+**Gate 1 review:** show Jeffrey this single closed-door/wall image and record the specific visual changes requested. Do not call it approved until he approves it. No credits are to be spent until the current itemised quote for this single image and retry cap has been presented and explicitly approved.
+
+### Gate 2 — the reveal (blocked until Gate 1 passes)
+
+Only after the door-and-wall artwork is approved, create the matching open-door state on the same camera axis and set. The door opens onto the city street and fruit rain. The genuine Script Large may be visible as part of that reveal, composited from its actual source image rather than invented by the generator; the available 800–966 px source is only suitable for a small glimpse, not a campaign hero. The road perspective and lane markings continue through the threshold. Review this reveal separately before testing any movement.
+
+The final website sequence may use matched held images, but frames are delivery assets—not the creative goal. Do not resume the CSS turning-door route by default. Any later movement should preserve the approved door, wall, lighting, hardware and camera rather than redesigning them.
+
+- The entrance must ultimately have a useful static/reduced-motion state, native scroll, keyboard/touch accessibility, an explicit Skip to shop path and no autoplay audio. Shopping must never require someone to watch the campaign.
+- Do not use rejected entrance stills as production art. Do not revive the night-sky route, floating Mini guide, Folded Stage, monumental latch mechanism, or archive-wall detour.
 
 ## Instagram and campaign deliverables
 
@@ -99,12 +115,16 @@ Do not bake copy into the photos. Each scene must read without the homepage cont
 
 ## Definition of done for the door
 
-1. The chosen direction above exists in the repo as the one active entrance brief.
-2. The ordinary centred door, correctly located source-verified hardware, theatrical road set and glimpse of Fruit Weather read in the first still.
-3. Opening/scroll leads spatially into the city fruit-rain scene on the same axis.
-4. The rendered desktop and phone compositions are both intentional; no blank stage, generic placeholder, rejected old art or broken crop is presented as finished.
-5. Skip-to-shop and reduced-motion/static states work; no scroll trap, audio autoplay, inaccessible hidden links or broken commerce route.
-6. Unit tests, build and browser tests are run; failures are reported honestly.
-7. The work is on the correct branch and is not deployed/merged without approval.
+**Gate 1 — current acceptance target**
+1. One standalone, closed-door desktop still shows the complete wall/facade, door, threshold, road foreground and source-accurate silver fitting.
+2. The ordinary centred door, visible jamb depth, road markings, material surfaces, daylight and composition pass founder art-direction review.
+3. This proof contains no opening reveal, city beyond the door, fruit rain, people, cars beyond the threshold, Script Large, other bags or motion.
+4. The current itemised price and retry cap are approved before any paid generation.
 
-**Next action is execution, not another approval loop.**
+**Gate 2 — later, only after Gate 1 passes**
+5. A separately reviewed open-door state reveals the city fruit-rain scene on the same axis, with any product glimpse sourced from the real Script Large photo.
+6. Desktop and portrait/mobile compositions are developed intentionally; mobile is not a blind crop.
+7. Skip-to-shop, reduced-motion/static states, keyboard/touch paths and commerce access work in the built experience.
+8. Unit tests, build and browser tests are run; failures are reported honestly. Work is on the correct branch and is not merged or deployed without approval.
+
+A technically reachable sequence is not a creative pass. A beautiful still is not approved artwork until the founder approves it.
