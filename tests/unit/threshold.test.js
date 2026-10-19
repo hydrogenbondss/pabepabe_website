@@ -117,8 +117,8 @@ describe('leaf mode: background + leaf turned on a fixed hinge', () => {
     expect(steps.slice(0, 5).map(s => s.id)).toEqual(['door-leaf-closed', 'door-leaf-cracked', 'door-leaf-half', 'door-leaf-open', 'fruit-weather-a']);
     const half = leafMarkup(steps[2], 'desktop', true);
     const leaf = half.slice(half.indexOf('data-leaf '));
-    expect(leaf).toMatch(/transform-origin:0% 50%;transform:rotateY\(-48\.00deg\)/);
-    expect(leaf).toMatch(/data-leaf-edge style="left:100%;width:3\.000%;transform-origin:0% 50%;transform:rotateY\(90deg\)/);
+    expect(leaf).toMatch(/transform-origin:0% 50%;transform:translateZ\(calc\(var\(--box-w\) \* -0\.01524\)\) rotateY\(48\.00deg\)/);
+    expect(leaf).toMatch(/data-leaf-edge style="left:100%;width:4\.400%;transform-origin:0% 50%;transform:rotateY\(90deg\)/);
     expect(leaf.indexOf('data-knob-overlay')).toBeGreaterThan(0);
     expect(half).toMatch(/PLACEHOLDER LEAF/);
   });
@@ -139,7 +139,7 @@ describe('leaf mode v2: thickness, light, contact shadow, proud knob, overrides'
     expect([...face].sort((a, b) => a - b)).toEqual(face);
     const lift = st.map(s => s.edge.lighten - s.edge.darken);
     expect([...lift].sort((a, b) => a - b)).toEqual(lift);
-    expect(set.edge.thickness).toBeCloseTo(0.03, 3);
+    expect(set.edge.thickness).toBeCloseTo(0.044, 3);
   });
 
   it('projects the free corner: closed sits on the rect, opening toward the viewer moves it in and enlarges it', () => {
@@ -153,12 +153,41 @@ describe('leaf mode v2: thickness, light, contact shadow, proud knob, overrides'
     expect(contactShadowPolygon(set, set.steps[2], aspect).split(',')).toHaveLength(4);
   });
 
+  it('swings away from the viewer: every step stays inside the doorway, recessed behind the reveal', () => {
+    for (const bp of BPS) {
+      const s = ENTRANCE.leaf[bp];
+      const asp = BREAKPOINTS[bp].aspect;
+      const r = s.rect;
+      const opts = { perspective: s.perspective, aspect: asp, hinge: s.hinge, vanish: s.vanish, recess: s.reveal.depth * r.w };
+      expect(s.steps.map(t => t.angle)).toEqual([0, 18, 48, 78]);
+      for (const t of s.steps) {
+        const fp = leafFootprint(r, t.angle, opts);
+        expect(fp.scale).toBeLessThanOrEqual(1);
+        expect(fp.free.x).toBeGreaterThanOrEqual(r.x - 1e-9);
+        expect(fp.free.x).toBeLessThanOrEqual(r.x + r.w + 1e-9);
+        expect(fp.free.y).toBeLessThanOrEqual(r.y + r.h + 1e-9);
+        expect(fp.hinge.x).toBeGreaterThanOrEqual(r.x);
+      }
+    }
+  });
+
+  it('draws the doorway reveal in 3D and clips the stage to the doorway opening', () => {
+    const m = leafMarkup({ leafStep: set.steps[3] }, 'desktop', true, set);
+    const doc = new DOMParser().parseFromString(m, 'text/html');
+    expect([...doc.querySelectorAll('[data-leaf-reveal]')].map(n => n.dataset.leafReveal)).toEqual(['jamb-l', 'jamb-r', 'head', 'sill']);
+    const stage = doc.querySelector('[data-leaf-stage]').getAttribute('style');
+    expect(stage).toMatch(/clip-path:inset\(11\.500% 45\.500% 20\.500% 41\.800%\)/);
+    expect(stage).toMatch(/perspective-origin:48\.150% /);
+    const none = leafMarkup({ leafStep: set.steps[3] }, 'desktop', true, { ...set, reveal: { ...set.reveal, depth: 0 } });
+    expect(none).not.toMatch(/data-leaf-reveal/);
+  });
+
   it('renders per-step face/edge light, a contact shadow, and a knob standing proud with a drop-shadow', () => {
     const step = { leafStep: set.steps[3] };
     const m = leafMarkup(step, 'desktop', false, set);
     expect(m).toMatch(/data-leaf-shadow[^>]*opacity:0\.240/);
-    expect(m).toMatch(/rgba\(0,0,0,0\.440\) 0%, rgba\(0,0,0,0\.260\) 100%/);
-    expect(m).toMatch(/tf-leaf__edge-light" style="opacity:0\.160"/);
+    expect(m).toMatch(/rgba\(0,0,0,0\.520\) 0%, rgba\(0,0,0,0\.320\) 100%/);
+    expect(m).toMatch(/tf-leaf__edge-light" style="opacity:0\.120"/);
     expect(m).toMatch(/translateZ\(calc\(var\(--box-w\) \* 0\.00635\)\)/);
     expect(m).toMatch(/filter:drop-shadow\(1px 2px 2\.5px rgba\(0,0,0,0\.450\)\)/);
     expect(m.indexOf('data-knob-overlay')).toBeGreaterThan(m.indexOf('data-leaf '));

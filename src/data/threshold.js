@@ -97,9 +97,20 @@ const DOOR_NEEDS = 'Ordinary full wooden door, centred, 55–65% of frame height
    hinge in stepped angles (CSS perspective + rotateY), darker at each step.
    The KNOB is a child of the leaf, so it turns with it.
    rect: the leaf's closed position in the frame box (fractions).
-   hinge: 'left' | 'right' edge of the leaf. angle: degrees; negative swings
-   the latch edge toward the viewer (as in the v1 drafts), positive away.
+   hinge: 'left' | 'right' edge of the leaf. angle: degrees; positive swings
+   the latch edge AWAY from the viewer, into the street (an inward-opening
+   door, pushed open). Negative (toward the viewer, as in the v1 drafts)
+   makes the leaf grow past the doorway head and jamb, which read as a paper
+   cut-out pasted on the set, so it is no longer used.
    perspective: camera distance as a multiple of the frame box width.
+   vanish: perspective origin (camera axis) in box fractions; must match the
+   background plate's vanishing point once a master plate exists. Default:
+   doorway centre at KNOB height (provisional).
+   reveal: wall thickness of the doorway as a fraction of leaf width (an
+   11 cm wall on a 90 cm leaf ≈ 0.12). The leaf hangs at the back of the
+   reveal, the jamb/head/sill faces are drawn in the same 3D space, and
+   everything is clipped to the doorway opening, so the leaf can never
+   poke out over the wall. Set depth 0 if a master plate paints its own.
    knob: centre + size as fractions of the LEAF (x of leaf width, y of leaf
    height, size of leaf height). All numbers provisional. */
 /* Per-step lighting, all provisional (Motion Director owns final values):
@@ -111,9 +122,9 @@ const DOOR_NEEDS = 'Ordinary full wooden door, centred, 55–65% of frame height
    contact.opacity  sharp contact line at the leaf's bottom edge */
 const LEAF_STEPS = [
   { id: 'closed', angle: 0, still: true, face: { darken: 0, gradient: 0.05 }, edge: { darken: 0.45, lighten: 0 }, shadow: { opacity: 0.38, spread: 1 }, contact: { opacity: 0.6 } },
-  { id: 'cracked', angle: -18, face: { darken: 0.05, gradient: 0.09 }, edge: { darken: 0.28, lighten: 0 }, shadow: { opacity: 0.34, spread: 1.1 }, contact: { opacity: 0.58 } },
-  { id: 'half', angle: -48, face: { darken: 0.14, gradient: 0.14 }, edge: { darken: 0.08, lighten: 0.06 }, shadow: { opacity: 0.3, spread: 1.25 }, contact: { opacity: 0.52 } },
-  { id: 'open', angle: -78, still: true, face: { darken: 0.26, gradient: 0.18 }, edge: { darken: 0, lighten: 0.16 }, shadow: { opacity: 0.24, spread: 1.4 }, contact: { opacity: 0.45 } },
+  { id: 'cracked', angle: 18, face: { darken: 0.07, gradient: 0.1 }, edge: { darken: 0.22, lighten: 0 }, shadow: { opacity: 0.34, spread: 1.1 }, contact: { opacity: 0.58 } },
+  { id: 'half', angle: 48, face: { darken: 0.18, gradient: 0.16 }, edge: { darken: 0.1, lighten: 0.04 }, shadow: { opacity: 0.3, spread: 1.25 }, contact: { opacity: 0.52 } },
+  { id: 'open', angle: 78, still: true, face: { darken: 0.32, gradient: 0.2 }, edge: { darken: 0, lighten: 0.12 }, shadow: { opacity: 0.24, spread: 1.4 }, contact: { opacity: 0.45 } },
 ];
 
 const leafSet = ({ rect, knob: k }) => ({
@@ -124,7 +135,7 @@ const leafSet = ({ rect, knob: k }) => ({
      src: optional edge texture (tall, thin). color: fallback when there is
      no texture; when a leaf image loads, the runtime samples its latch-edge
      column and darkens it instead (sampleEdge). */
-  edge: { src: null, status: null, thickness: 0.03, color: '#9E8F77', sampleEdge: true, sampleDarken: 0.78 },
+  edge: { src: null, status: null, thickness: 0.044, color: '#9E8F77', sampleEdge: true, sampleDarken: 0.78 },
   /* floor contact shadow: band height as a fraction of leaf height, blur
      as a fraction of leaf width */
   shadow: { band: 0.035, blur: 0.06, color: '0, 0, 0' },
@@ -138,6 +149,8 @@ const leafSet = ({ rect, knob: k }) => ({
   rect,
   hinge: 'left',
   perspective: 1.6,
+  vanish: { x: rect.x + rect.w / 2, y: rect.y + rect.h * k.y },
+  reveal: { depth: 0.12, color: '#D8C9AE', shade: { jamb: 0.1, head: 0.28, sill: -0.06 } },
   knob: k,
   steps: LEAF_STEPS,
 });

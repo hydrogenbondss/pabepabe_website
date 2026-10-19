@@ -52,6 +52,8 @@ html.threshold-sequence { scroll-snap-type: y proximity; }
   position: absolute; inset: 0; z-index: 1;
   perspective: calc(var(--box-w) * var(--persp, 1.6)); perspective-origin: 50% 50%;
 }
+.tf-leafworld { position: absolute; inset: 0; z-index: 2; transform-style: preserve-3d; }
+.tf-reveal { position: absolute; pointer-events: none; backface-visibility: visible; }
 .tf-leaf { position: absolute; z-index: 2; transform-style: preserve-3d; }
 .tf-leaf__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
 .tf-leaf__light { position: absolute; inset: 0; pointer-events: none; }

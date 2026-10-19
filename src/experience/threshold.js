@@ -157,30 +157,37 @@ export function knobMarkup(k, bp, qa, overlay = KNOB_OVERLAY) {
 
 /**
  * Where the leaf's bottom free corner lands on screen at `angle`, as box
- * fractions (x of width, y of height). Mirrors the CSS: rotateY about the
- * hinge edge, perspective = `perspective` × box width, origin at box centre.
+ * fractions (x of width, y of height). Mirrors the CSS: the leaf hangs
+ * `recess` box-widths behind the wall face, turns by rotateY about the hinge
+ * edge, perspective = `perspective` × box width, origin at `vanish` (box
+ * fractions; default box centre).
  */
-export function leafFootprint(rect, angle, { perspective = 1.6, aspect = [16, 9], hinge = 'left' } = {}) {
+export function leafFootprint(rect, angle, { perspective = 1.6, aspect = [16, 9], hinge = 'left', vanish = null, recess = 0 } = {}) {
   const H = aspect[1] / aspect[0];
   const P = perspective;
-  const cx = 0.5, cy = H / 2;
+  const cx = vanish ? vanish.x : 0.5;
+  const cy = vanish ? vanish.y * H : H / 2;
   const hx = hinge === 'right' ? rect.x + rect.w : rect.x;
   const lx = (hinge === 'right' ? -1 : 1) * rect.w;
   const a = (angle * Math.PI) / 180;
   const x = lx * Math.cos(a);
-  const z = -lx * Math.sin(a);
+  const z = -recess - lx * Math.sin(a);
   const sc = P / (P - z);
+  const s0 = P / (P + recess);
   const yb = (rect.y + rect.h) * H;
   return {
-    hinge: { x: hx, y: rect.y + rect.h },
+    hinge: { x: cx + (hx - cx) * s0, y: (cy + (yb - cy) * s0) / H },
     free: { x: cx + (hx + x - cx) * sc, y: (cy + (yb - cy) * sc) / H },
     scale: sc,
   };
 }
 
+/** recess of the leaf behind the wall face, in box widths */
+const leafRecess = set => (set.reveal?.depth ?? 0) * set.rect.w;
+
 /** Floor contact shadow polygon (box %) for one step. */
 export function contactShadowPolygon(set, st, aspect) {
-  const fp = leafFootprint(set.rect, st.angle, { perspective: set.perspective, aspect, hinge: set.hinge });
+  const fp = leafFootprint(set.rect, st.angle, { perspective: set.perspective, aspect, hinge: set.hinge, vanish: set.vanish, recess: leafRecess(set) });
   const band = set.shadow.band * set.rect.h * (st.shadow?.spread ?? 1);
   const pts = [
     [fp.hinge.x, fp.hinge.y - band * 0.25],
@@ -237,14 +244,34 @@ export function leafMarkup(step, bp, qa, set = ENTRANCE.leaf[bp], overlay = KNOB
   const sh = set.shadow;
   const shadow = html`<div class="tf-leaf-shadow" data-leaf-shadow aria-hidden="true" style="filter:blur(calc(var(--box-w) * ${n(r.w * sh.blur, 5)}));opacity:${n(st.shadow?.opacity ?? 0.3)}"><span style="clip-path:polygon(${contactShadowPolygon(set, st, aspect)});background:rgb(${sh.color})"></span></div>`;
 
+  /* doorway reveal: jamb, head and sill faces from the wall face (z 0) back
+     to the leaf plane (z -depth), in the same 3D space as the leaf */
+  const rv = set.reveal;
+  const D = leafRecess(set);
+  const dz = `calc(var(--box-w) * ${n(D, 5)})`;
+  const shade = v => (v >= 0 ? `rgba(0,0,0,${n(v)})` : `rgba(255,255,255,${n(-v)})`);
+  const face3 = (cls, box, tf, sh) => html`<span class="tf-reveal ${cls}" data-leaf-reveal="${cls.replace('tf-reveal--', '')}" aria-hidden="true" style="${box};background:linear-gradient(${shade(sh)}, ${shade(sh)}), ${rv?.color};transform:${tf}"></span>`;
+  const reveal = rv && D > 0 ? [
+    face3('tf-reveal--jamb-l', `left:${pct(r.x)};top:${pct(r.y)};width:${dz};height:${pct(r.h)};transform-origin:0 50%`, 'rotateY(90deg)', rv.shade.jamb),
+    face3('tf-reveal--jamb-r', `left:${pct(r.x + r.w)};top:${pct(r.y)};width:${dz};height:${pct(r.h)};transform-origin:0 50%`, 'rotateY(90deg)', rv.shade.jamb),
+    face3('tf-reveal--head', `left:${pct(r.x)};top:${pct(r.y)};width:${pct(r.w)};height:${dz};transform-origin:50% 0`, 'rotateX(-90deg)', rv.shade.head),
+    face3('tf-reveal--sill', `left:${pct(r.x)};top:${pct(r.y + r.h)};width:${pct(r.w)};height:${dz};transform-origin:50% 0`, 'rotateX(-90deg)', rv.shade.sill),
+  ].join('') : '';
+  const vx = set.vanish ? set.vanish.x : 0.5;
+  const vy = set.vanish ? set.vanish.y : 0.5;
+  /* clip to the doorway opening so nothing of the leaf shows over the wall */
+  const clip = `inset(${pct(r.y)} ${pct(1 - r.x - r.w)} ${pct(1 - r.y - r.h)} ${pct(r.x)})`;
+
   const src = layer => (layer.src ? (layer.status || 'local') : 'pending');
   const badge = qa ? html`<p class="tf-badge mono" data-slot-status="${set.leaf.status || 'pending'}">LEAF MODE · ${st.id} · ${st.angle}° · bg ${src(set.background)} / leaf ${src(set.leaf)} / edge ${e.src ? src(e) : 'colour'} · ${bp}</p>` : '';
   return html`
     <div class="tf-box tf-box--leaf${set.background.src ? '' : ' tf-box--pending'}" data-door-mode="leaf" data-leaf-step="${st.id}" data-slot-status="${set.leaf.status || 'pending'}" style="--persp:${set.perspective}">
       ${raw(bg)}
-      <div class="tf-leafstage">
+      <div class="tf-leafstage" data-leaf-stage style="perspective-origin:${pct(vx)} ${pct(vy)};clip-path:${clip}">
         ${raw(shadow)}
-        <div class="tf-leaf" data-leaf data-hinge="${set.hinge}" style="left:${pct(r.x)};top:${pct(r.y)};width:${pct(r.w)};height:${pct(r.h)};transform-origin:${right ? '100%' : '0%'} 50%;transform:rotateY(${n(st.angle, 2)}deg)">
+        <div class="tf-leafworld">
+        ${raw(reveal)}
+        <div class="tf-leaf" data-leaf data-hinge="${set.hinge}" style="left:${pct(r.x)};top:${pct(r.y)};width:${pct(r.w)};height:${pct(r.h)};transform-origin:${right ? '100%' : '0%'} 50%;transform:translateZ(calc(var(--box-w) * ${n(-D, 5)})) rotateY(${n(st.angle, 2)}deg)">
           ${raw(face)}
           <span class="tf-leaf__light" data-leaf-light style="background:${faceLight}" aria-hidden="true"></span>
           <span class="tf-leaf__edge" data-leaf-edge style="${edgeStyle}" aria-hidden="true">
@@ -253,6 +280,7 @@ export function leafMarkup(step, bp, qa, set = ENTRANCE.leaf[bp], overlay = KNOB
           </span>
           ${raw(contact)}
           ${raw(knobImg)}
+        </div>
         </div>
       </div>
       ${raw(badge)}

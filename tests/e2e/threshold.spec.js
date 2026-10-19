@@ -179,7 +179,12 @@ test.describe('threshold — QA view', () => {
       const kb = await layer.locator('[data-leaf] [data-knob-overlay]').evaluate(n => n.getBoundingClientRect().toJSON());
       const kx = kb.left + kb.width / 2, ky = kb.top + kb.height / 2;
       expect(kx).toBeGreaterThan(leaf.left);
-      expect(kx).toBeLessThan(leaf.right + 2);
+      /* The KNOB stands proud of the face (translateZ). With the leaf turned
+         away by a, its centre moves out along the face normal by depth*sin(a),
+         past the FACE outline (leaf.right) but never past the door's full
+         silhouette, which includes the latch-edge thickness face (eb.right).
+         Bound by that silhouette, not by an arbitrary allowance. */
+      expect(kx).toBeLessThan(Math.max(leaf.right, eb.right) + 1);
       expect(ky).toBeGreaterThan(leaf.top);
       expect(ky).toBeLessThan(leaf.bottom);
       await expect(layer.locator('[data-leaf-shadow]')).toHaveCount(1);
