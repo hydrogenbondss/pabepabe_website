@@ -147,6 +147,59 @@ Either way, the layers are marked `local`: QA only, never shown to visitors.
    ```
    It is deep-merged over `ENTRANCE.leaf`, so you can also try `rect`, `knob`, `perspective`, `edge`, `shadow` or `steps` numbers. It is loaded only by `npm run dev` and is not in production builds (checked: a marker in the file did not appear in `dist/`). Note `public/_local/` files are copied into a local `dist/` by `npm run build` but are never committed, so they never reach Vercel.
 
+## WebKit — the leaf looks flat in Playwright's WebKit (read before "fixing" it)
+
+**What QA sees.** In the Playwright `iphone` project (WebKit), the half-open leaf
+has no taper: its far edge is the same height as the hinge edge.
+
+**Root cause (Likely, from the evidence below; not verified on a device).**
+Playwright's Linux WebKit build (26.x, GTK/WPE, no GPU: no `/dev/dri` on the
+test box) *paints* 3D transforms using only their affine part. Its *layout*
+geometry is projective and matches Chromium's to within 0.1 px, so the bug is
+in the paint step, not our CSS.
+
+Evidence:
+
+- **Layout matches.** `getBoundingClientRect()` of the leaf, the edge face and
+  the contact strip is identical in Chromium and WebKit at every step. One
+  example, iPhone half step: contact top 523.0 vs 523.1, edge bottom 524.3.
+- **Paint differs.** Fill the leaf with magenta and count pixels per column.
+  Same page, iPhone viewport, DPR 1, half step:
+  - Chromium: hinge 405 px, free edge 365 px.
+  - WebKit: hinge 413 px, free edge 413 px.
+- **No CSS form fixes it.** All of these paint flat in WebKit:
+  - `perspective` on the stage;
+  - `perspective()` in the element's own transform;
+  - a `perspective()` wrapper with `preserve-3d`;
+  - `will-change`, `translateZ(0)` and `backface-visibility`;
+  - Motion's translated perspective,
+    `translate(Δ) perspective(P) translate(−Δ)`, with Δ = vanishing point −
+    transform-origin.
+
+  In a minimal repro, Chromium paints the translated form pixel-identically to
+  the parent `perspective` (+48°: 198/180 px; −48°: 200/224 px). WebKit paints
+  every variant flat (199/200 px).
+- **The environment doesn't change it.** These made no difference:
+  `WEBKIT_FORCE_COMPOSITING_MODE`, `LIBGL_ALWAYS_SOFTWARE`,
+  `WEBKIT_DISABLE_DMABUF_RENDERER`, and headed mode.
+- **The "inline" version isn't real perspective.** QA's "inlineFn" capture shows
+  a parallelogram, which is affine shear, not foreshortening.
+
+**Decision.** Keep the stage-`perspective` CSS. Motion's translated form
+renders the same in Chromium and fixes nothing in WebKit, so adopting it would
+only add complexity.
+
+**Tests.**
+- The leaf v2 test asserts projective *layout* in both engines: the receding
+  edge face is shorter than the hinge edge.
+- `leaf v2: PAINTED perspective` asserts the painted taper. It is a real check
+  in Chromium and marked `test.fail` in WebKit. Playwright flags it if WebKit
+  ever starts passing; remove the mark then.
+
+**Outstanding.** Check on a real iPhone (Safari composites on the GPU, so it
+Likely renders correctly). Until then, do not judge the door's depth from
+WebKit screenshots.
+
 ## Door frames (for Motion Director)
 
 `ENTRANCE.frames.desktop` / `.mobile` — arrays of slots, **default 3** (closed, half open, open) per breakpoint; 2 also works (drop `door-01b`). Frame count may differ per breakpoint; steps rebuild when the breakpoint changes. `still: true` marks which frames appear in reduced motion.

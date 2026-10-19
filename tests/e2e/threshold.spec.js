@@ -198,8 +198,14 @@ test.describe('threshold — QA view', () => {
       const cb = await layer.locator('[data-leaf] [data-leaf-contact]').evaluate(n => n.getBoundingClientRect().toJSON());
       expect(cb.width).toBeGreaterThan(leaf.width * 0.8);
       expect(Math.abs(cb.left - leaf.left)).toBeLessThan(8);
-      expect(cb.top).toBeGreaterThan(leaf.bottom - 30);
-      expect(cb.bottom).toBeLessThan(leaf.bottom + 30);
+      /* The bottom edge rises toward the far (latch) corner as it recedes, so
+         the strip's top follows the latch-edge face's bottom, not the leaf's
+         (hinge-side) bottom. Measured identical in Chromium and WebKit. */
+      expect(cb.top).toBeGreaterThan(eb.bottom - 4);
+      expect(cb.bottom).toBeLessThan(leaf.bottom + 4);
+      /* projective LAYOUT: once turned, the receding latch edge is shorter
+         than the hinge edge (holds in both engines; see the paint test) */
+      if (i >= 2) expect(eb.height).toBeLessThan(leaf.height * 0.97);
       if (i >= 2) {
         /* a point just inside the doorway's latch-side jamb is street, not leaf */
         const door = await layer.locator('.tf-leaf-doorway').evaluate(n => n.getBoundingClientRect().toJSON());
@@ -210,6 +216,35 @@ test.describe('threshold — QA view', () => {
         expect(hit).toBe(false);
       }
     }
+  });
+
+  test('leaf v2: PAINTED perspective — the far edge of the half-open leaf is shorter than the hinge edge', async ({ page, browserName }) => {
+    /* Known failure: Playwright's Linux WebKit (GTK/WPE, no GPU) paints 3D
+       transforms with their affine part only, although its layout geometry
+       is projective (see docs/THRESHOLD-RUNTIME.md, "WebKit"). Every CSS form
+       tried paints flat there. Real iPhone Safari is still unverified. If this
+       starts passing in WebKit, Playwright will flag it, so remove the mark. */
+    test.fail(browserName === 'webkit', 'Linux Playwright WebKit paints 3D transforms affine-only');
+    await page.goto('/?qa=1&door=leaf');
+    await page.evaluate(() => window.__threshold.goTo(2));
+    await page.waitForTimeout(250);
+    const sel = '[data-step-layer="2"] [data-leaf]';
+    await page.addStyleTag({ content: `${sel} > *:not(.tf-leaf__ph){visibility:hidden!important} ${sel} .tf-leaf__ph{background:#f0f!important;color:transparent!important;border:0!important}` });
+    const box = await page.locator(sel).boundingBox();
+    const buf = await page.screenshot({ clip: { x: box.x - 4, y: box.y - 4, width: box.width + 8, height: box.height + 8 }, scale: 'css' });
+    const r = await page.evaluate(async b64 => {
+      const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
+      const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+      const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+      const d = g.getImageData(0, 0, c.width, c.height).data;
+      const col = x => { let k = 0; for (let y = 0; y < c.height; y++) { const j = (y * c.width + x) * 4; if (d[j] > 200 && d[j + 1] < 80 && d[j + 2] > 200) k++; } return k; };
+      const xs = [...Array(c.width).keys()].filter(x => col(x) > 0);
+      return { cols: xs.length, hinge: col(xs[1]), free: col(xs[xs.length - 2]) };
+    }, buf.toString('base64'));
+    test.info().annotations.push({ type: 'painted-taper', description: JSON.stringify(r) });
+    expect(r.cols).toBeGreaterThan(10);
+    /* measured: Chromium desktop 538/568 = 0.947; WebKit iPhone 413/413 = 1 */
+    expect(r.free / r.hinge).toBeLessThan(0.97);
   });
 
   test('leaf v2: ?leafSrc= loads a test leaf in QA only', async ({ page }) => {
