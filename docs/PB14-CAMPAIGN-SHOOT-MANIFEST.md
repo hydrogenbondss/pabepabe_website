@@ -1,5 +1,8 @@
 # PB14 campaign shoot manifest
 
+> **CREATIVE LOCK — 19 OCTOBER 2026.** This file is historical/reference material, not the active source of truth. Follow the root [PABEPABE_CREATIVE_ROADMAP.md](../PABEPABE_CREATIVE_ROADMAP.md) for the approved four-scene campaign, product assignments, door direction, transitions and execution gates. It supersedes conflicting details below, including the old five-scene/On-Off plan, the flying-Mini route and “The Same Knob, Two Jobs” hard-cut entrance. Do not use this file to reopen or override those decisions.
+
+
 None of these assets exist. There is no campaign film, no campaign still, and no campaign poster. Do not substitute the homepage development slate, `docs/v5-journey.mp4`, or the product photos in `references/pb14-products/`. Those product photos are the objects. They are not this shoot. Do not recolour them.
 
 The homepage stays: door, dream world, surface, development slate, shop. The slate is a placeholder (`development-placeholder`). The shop is not redesigned here. Until a real final frame exists, the film exit dock stays on `knob-bag-large`.
