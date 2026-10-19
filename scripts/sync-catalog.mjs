@@ -17,6 +17,7 @@
 import sharp from 'sharp';
 import { mkdir, writeFile, access } from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const STORE = process.env.SHOPIFY_STORE_URL || 'https://pabepabeofficial.com';
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -91,8 +92,29 @@ async function saveImage(handle, index, src) {
   return { kind, w, h: Math.round((meta.height / meta.width) * w) };
 }
 
-function toCents(price) {
+export function toCents(price) {
   return Math.round(parseFloat(price) * 100);
+}
+
+/** One Shopify products.json product → one snapshot entry (pure; tested). */
+export function snapshotProduct(p, images) {
+  return {
+    handle: p.handle,
+    shopifyId: p.id,
+    title: p.title,
+    createdAt: p.created_at,
+    options: p.options.map(o => o.name),
+    variants: p.variants.map(v => ({
+      id: v.id,
+      title: v.title,
+      options: [v.option1, v.option2, v.option3].filter(Boolean),
+      priceCents: toCents(v.price),
+      compareAtCents: v.compare_at_price ? toCents(v.compare_at_price) : null,
+      available: v.available,
+      image: images.find(img => img.shopifyId === v.featured_image?.id)?.file ?? null,
+    })),
+    images: images.map(({ shopifyId, ...rest }) => rest),
+  };
 }
 
 async function main() {
@@ -114,23 +136,7 @@ async function main() {
       images.push({ file, shopifyId: img.id, variantIds: img.variant_ids, ...info });
     }
 
-    out.push({
-      handle: p.handle,
-      shopifyId: p.id,
-      title: p.title,
-      createdAt: p.created_at,
-      options: p.options.map(o => o.name),
-      variants: p.variants.map(v => ({
-        id: v.id,
-        title: v.title,
-        options: [v.option1, v.option2, v.option3].filter(Boolean),
-        priceCents: toCents(v.price),
-        compareAtCents: v.compare_at_price ? toCents(v.compare_at_price) : null,
-        available: v.available,
-        image: images.find(img => img.shopifyId === v.featured_image?.id)?.file ?? null,
-      })),
-      images: images.map(({ shopifyId, ...rest }) => rest),
-    });
+    out.push(snapshotProduct(p, images));
     console.log(`  ✓ ${p.handle} — ${p.variants.length} variants, ${images.length} images`);
   }
 
@@ -140,7 +146,10 @@ async function main() {
   console.log(`Wrote ${path.relative(ROOT, SNAPSHOT)} (${out.length} products)`);
 }
 
-main().catch(err => {
-  console.error(err);
-  process.exit(1);
-});
+/* Run only as a script, so tests can import the pure mapper. */
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch(err => {
+    console.error(err);
+    process.exit(1);
+  });
+}

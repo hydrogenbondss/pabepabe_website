@@ -16,6 +16,10 @@ html[data-page='home'] .shop-arrival {
 /* Threshold gated off (the normal visit): the header is sticky and in flow,
    so the shop starts right under it. No clearance band, no blank first screen. */
 html[data-page='home'] .threshold[hidden] ~ .shop-arrival { padding-top: 0; scroll-margin-top: calc(var(--announce-h) + var(--head-h)); }
+/* the featured row has no visible title (unapproved name removed); only the
+   Shop all link sits above the cards, on the right */
+.shop-arrival__head--link { justify-content: flex-end; align-items: baseline; padding-top: 18px; }
+.shop-arrival__head--link > p { margin: 0 auto 0 0; } /* QA threshold eyebrow only */
 
 /* first shop frame: the campaign's final frame lands in the dock */
 .shop-open {

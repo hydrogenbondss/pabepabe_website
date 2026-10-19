@@ -1,0 +1,11 @@
+{
+  "id": 1, "handle": "knob-bag-small", "title": "KNOB bag SMALL", "created_at": "2025-01-01T00:00:00+08:00",
+  "options": [{ "name": "Color" }],
+  "images": [{ "id": 11, "src": "https://example.invalid/a.jpg", "width": 1600, "height": 1600, "variant_ids": [101] }],
+  "variants": [
+    { "id": 101, "title": "Black", "option1": "Black", "option2": null, "option3": null, "price": "1880.00", "compare_at_price": null, "available": true, "featured_image": { "id": 11 } },
+    { "id": 102, "title": "Black leather ( Delivery after 28 Sept, 2026)", "option1": "Black leather ( Delivery after 28 Sept, 2026)", "option2": null, "option3": null, "price": "1880.00", "compare_at_price": null, "available": false, "featured_image": null },
+    { "id": 103, "title": "Gray", "option1": "Gray", "option2": null, "option3": null, "price": "1880.00", "compare_at_price": "2080.00", "available": false, "featured_image": null },
+    { "id": 104, "title": "Gray - PREORDER - delivery after 15 Oct 2099", "option1": "Gray - PREORDER - delivery after 15 Oct 2099", "option2": null, "option3": null, "price": "1880.00", "compare_at_price": null, "available": true, "featured_image": null }
+  ]
+}

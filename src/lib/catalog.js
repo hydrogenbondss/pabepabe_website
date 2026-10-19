@@ -66,7 +66,7 @@ export function parseVariantTitle(title) {
   };
 }
 
-function normaliseVariants(raw) {
+export function normaliseVariants(raw) {
   const variants = raw.map(v => {
     const parsed = parseVariantTitle(v.title);
     const options = v.options.length > 1 ? v.options.map(o => titleCase(o)) : [parsed.name];
