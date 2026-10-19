@@ -51,8 +51,10 @@ Each breakpoint has its own composition — the phone frames are **not** crops o
 
 | breakpoint | when | frame | deliver |
 |---|---|---|---|
-| desktop | wider than 760 px, not a portrait tablet | 16:9 | 2880×1620 webp (2048 px long edge minimum) |
-| mobile | ≤ 760 px, or portrait < 1100 px | 9:16 | 1152×2048 webp (2048 px long edge minimum) |
+| desktop | wider than 760 px, not a portrait tablet | 2688×1520 (≈16:9) | 2688×1520 webp |
+| mobile | ≤ 760 px, or portrait < 1100 px | 1520×2688 (≈9:16) | 1520×2688 webp |
+
+The box aspect comes from `BREAKPOINTS[bp].aspect` in `src/data/threshold.js` (set to Visuals' draft frame size, 19 Oct). Change it there if the final size differs; CSS follows.
 
 The box covers the stage (viewport minus header) and is centred; edges crop by screen shape. Keep the door, KNOB and anything that must read inside `SAFE_AREA` (desktop x 4–96 %, y 5–95 %; phone x 10–90 %, y 5–95 %). All frames of one breakpoint must be the same size and camera so the hinge, door edge and KNOB stay put. QA guides draw the door zone (desktop: 60 % of frame height, centred), the KNOB point, the lane-marking lines and the safe area — guides only, not art.
 
@@ -63,6 +65,31 @@ slot('door-01', { …, status: 'draft', src: { desktop: '/assets/campaign/door-0
 ```
 
 Draft first; switch to `'master'` only after Jeffrey approves.
+
+## Two door modes
+
+`ENTRANCE.mode` in `src/data/threshold.js` — `'frames'` (default) or `'leaf'`. In QA, `?door=frames` / `?door=leaf` forces either without editing config.
+
+**(a) frames** — full pre-rendered frames per breakpoint + a separate KNOB overlay per frame (below).
+
+**(b) leaf** — `ENTRANCE.leaf.desktop` / `.mobile`:
+
+```js
+{
+  background: { src, status },   // fixed set + doorway view, NO leaf in it
+  leaf:       { src, status },   // flat, front-on closed leaf, transparent, same pixel scale
+  rect: { x, y, w, h },          // leaf's closed position in the frame box (fractions)
+  hinge: 'left' | 'right',
+  perspective: 1.6,              // camera distance × frame-box width
+  knob: { x, y, size },          // in LEAF fractions (size = fraction of leaf height); child of the leaf
+  steps: [ { id: 'closed', angle: 0, shade: 0, still: true },
+           { id: 'cracked', angle: -16, shade: .06 },
+           { id: 'half', angle: -48, shade: .16 },
+           { id: 'open', angle: -78, shade: .28, still: true } ],
+}
+```
+
+Each step is one held frame: the leaf is drawn at that angle with `perspective` on the stage and `transform-origin` at the hinge edge, a black shade layer at `shade` opacity, and the KNOB inside the leaf so it turns with it. Negative angles swing the latch edge toward the viewer (as in the v1 drafts); positive away. Swaps are still hard — no tween between angles. Visitors only get leaf steps when **both** background and leaf are `master`; until then they get the fallback. With no files, QA draws a neutral placeholder background (doorway in grey) and a neutral placeholder leaf, both labelled "not art". Rect and knob numbers are **provisional**, estimated from the v1 drafts.
 
 ## Door frames (for Motion Director)
 
@@ -82,8 +109,8 @@ knob: { x: 0.565, y: 0.54, size: 0.026, scaleX: 1, rotateY: 0, provisional: true
 - `size` — knob diameter as a fraction of frame **height**.
 - `scaleX` — horizontal narrowing (1 = face on).
 - `rotateY` — degrees, applied with `perspective(600px)` for a turning door.
-- `knob: null` hides it on that frame (default for `door-02`, fully open).
-- `provisional: true` — **all current numbers are provisional defaults**; Motion Director supplies the real per-frame values once frames exist. The half-open defaults are `scaleX 0.72, rotateY -28`.
+- `knob: null` hides it on that frame.
+- `provisional: true` — **all current numbers are provisional defaults**, taken from Visuals' v1 drafts (`/workspace/pabepabe/door-frames-v1/knob-positions.json`: closed desktop centre 1424,667 Ø46 of 2688×1520; half 1130,640 squashed 36/46; open 994,617; phone closed 823,1256 Ø44 of 1520×2688; half 580,1226; open 496,1222, squash 36/44), converted to fractions so they scale. The v1 frame images are **not** shipped (3 of 6 failed QA). Motion Director supplies final numbers.
 
 Transform order: `translate(-50%,-50%) perspective(600px) rotateY(…) scaleX(…)`.
 
@@ -94,7 +121,8 @@ Transform order: `translate(-50%,-50%) perspective(600px) rotateY(…) scaleX(�
 | KNOB overlay (front) | `public/assets/hardware/knob-original-7506-front-472.webp` (+ `-236`) | 472 px disc, native pixels | reference | **Original KNOB-family hardware**, cut from Shopify KNOB mini photo IMG_7506 (4960 px). **Not claimed identical to KNOB Script hardware.** Brand confirmation of the door fitting model/finish still open. |
 | KNOB side view | `/workspace/pabepabe/knob-hires/knob-side-7535-v2.jpg` (outside repo) | 1073 px | reference | From full IMG_7535. **Depth reference only, never shown.** |
 | Older KNOB crop | `public/assets/cutouts/knob-hardware-hires.png` | 98 px | reference | Superseded; not used. |
-| Door frames ×3 per breakpoint | — | 2880×1620 / 1152×2048 | **pending** | Owner: Visuals. |
+| Door frames ×3 per breakpoint (frames mode) | — | 2688×1520 / 1520×2688 | **pending** | Owner: Visuals. v1 drafts exist outside the repo; not wired (3 of 6 failed QA). |
+| Door background + flat leaf per breakpoint (leaf mode) | — | same | **pending** | Alternative build; runtime ready. |
 | Fruit Weather A, B, C + transition | — | same | **pending** | Script Large hero (Shopify "Knob Script Large"). |
 | Unfinished Post A, B + transition | — | same | **pending** | KNOB Tote "Black" + "Olive Canvas". |
 | Script Garden A, B, C + transition | — | same | **pending** | Croc Long and B/W canvas Long Mini are unreleased (PB14 800 px refs only). |

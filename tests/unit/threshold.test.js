@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { ENTRANCE, SCENES, SCENE_IDS, KNOB_OVERLAY, SAFE_AREA, SLOT_STATUS } from '../../src/data/threshold.js';
-import { buildSteps, resolveProduct, layerMarkup, knobTransform, knobMarkup } from '../../src/experience/threshold.js';
+import { buildSteps, resolveProduct, layerMarkup, knobTransform, knobMarkup, leafSteps, leafMarkup } from '../../src/experience/threshold.js';
 import { stepIndexAt, trackHeight, keyDirection } from '../../src/experience/frame-sequence.js';
 import { getProduct } from '../../src/lib/catalog.js';
 
@@ -67,9 +67,12 @@ describe('door frames and KNOB overlay', () => {
     expect(KNOB_OVERLAY.provenance).toMatch(/original KNOB-family hardware/);
     expect(KNOB_OVERLAY.provenance).toMatch(/Not verified identical to KNOB Script/);
     for (const bp of BPS) {
+      const closed = ENTRANCE.frames[bp][0].knob;
+      expect(closed.x).toBeGreaterThan(0.5);
+      expect(closed.scaleX).toBe(1);
       for (const f of ENTRANCE.frames[bp]) {
         if (!f.knob) continue;
-        expect(f.knob.x).toBeGreaterThan(0.5);
+        expect(f.knob.x).toBeGreaterThan(SAFE_AREA[bp].x[0]);
         expect(f.knob.x).toBeLessThan(SAFE_AREA[bp].x[1]);
         expect(f.knob.y).toBeGreaterThan(0.4);
         expect(f.knob.y).toBeLessThan(0.65);
@@ -83,6 +86,39 @@ describe('door frames and KNOB overlay', () => {
     expect(knobTransform({ scaleX: 0.7, rotateY: -30 })).toBe('translate(-50%, -50%) perspective(600px) rotateY(-30.00deg) scaleX(0.7000)');
     expect(knobMarkup(null, 'desktop', false)).toBe('');
     expect(knobMarkup({ x: 0.6, y: 0.5, size: 0.02, scaleX: 1, rotateY: 0 }, 'desktop', false)).toContain('data-knob-overlay');
+  });
+});
+
+describe('leaf mode: background + leaf turned on a fixed hinge', () => {
+  it('steps closed → cracked → half → open, darker each time, knob inside the leaf', () => {
+    for (const bp of BPS) {
+      const set = ENTRANCE.leaf[bp];
+      expect(set.steps.map(s => s.id)).toEqual(['closed', 'cracked', 'half', 'open']);
+      const shades = set.steps.map(s => s.shade);
+      expect([...shades].sort((a, b) => a - b)).toEqual(shades);
+      expect(set.knob.x).toBeGreaterThan(0.5);
+      expect(set.knob.x).toBeLessThan(1);
+      expect(set.knob.y).toBeGreaterThan(0);
+      expect(set.knob.y).toBeLessThan(1);
+    }
+  });
+
+  it('visitors never get leaf steps until background and leaf are master', () => {
+    expect(leafSteps(ENTRANCE.leaf.desktop, { qa: false })).toEqual([]);
+    expect(buildSteps({ breakpoint: 'desktop', doorMode: 'leaf' })[0].id).toBe('entrance-fallback');
+    const ready = { ...ENTRANCE.leaf.desktop, background: { src: '/b.webp', status: 'master' }, leaf: { src: '/l.webp', status: 'master' } };
+    expect(leafSteps(ready, { qa: false }).map(s => s.id)).toEqual(['door-leaf-closed', 'door-leaf-cracked', 'door-leaf-half', 'door-leaf-open']);
+    expect(leafSteps(ready, { qa: false, still: true }).map(s => s.id)).toEqual(['door-leaf-closed', 'door-leaf-open']);
+  });
+
+  it('QA leaf mode renders the knob as a child of the rotating leaf, hinge fixed', () => {
+    const steps = buildSteps({ breakpoint: 'desktop', qa: true, doorMode: 'leaf' });
+    expect(steps.slice(0, 5).map(s => s.id)).toEqual(['door-leaf-closed', 'door-leaf-cracked', 'door-leaf-half', 'door-leaf-open', 'fruit-weather-a']);
+    const half = leafMarkup(steps[2], 'desktop', true);
+    const leaf = half.slice(half.indexOf('data-leaf '));
+    expect(leaf).toMatch(/transform-origin:0% 50%;transform:rotateY\(-48\.00deg\)/);
+    expect(leaf.indexOf('data-knob-overlay')).toBeGreaterThan(0);
+    expect(half).toMatch(/PLACEHOLDER LEAF/);
   });
 });
 

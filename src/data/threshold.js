@@ -23,9 +23,12 @@
 
 export const SLOT_STATUS = Object.freeze(['reference', 'draft', 'master']);
 
+/* Frame box per breakpoint. Aspect follows the draft door frames from
+   Visuals (2688×1520 desktop ≈16:9, 1520×2688 phone ≈9:16). Every frame
+   and layer of one breakpoint must be exactly this size. */
 export const BREAKPOINTS = Object.freeze({
-  desktop: { aspect: [16, 9], minLongEdge: 2048, deliver: '2880×1620 webp (16:9), 2048 px long edge minimum' },
-  mobile: { aspect: [9, 16], minLongEdge: 2048, deliver: '1152×2048 webp (9:16), 2048 px long edge minimum' },
+  desktop: { aspect: [2688, 1520], minLongEdge: 2048, deliver: '2688×1520 webp (≈16:9), 2048 px long edge minimum' },
+  mobile: { aspect: [1520, 2688], minLongEdge: 2048, deliver: '1520×2688 webp (≈9:16), 2048 px long edge minimum' },
 });
 
 /* Safe area inside each frame box. The stage sits below the header and
@@ -66,7 +69,10 @@ export const KNOB_OVERLAY = Object.freeze({
 /* x, y: centre (fraction of box width / height). size: diameter as a
    fraction of box height. scaleX: horizontal narrowing (1 = face-on).
    rotateY: degrees, with perspective, for a door turning on its hinge.
-   provisional: true until Motion Director supplies per-frame numbers. */
+   provisional: true until Motion Director supplies per-frame numbers.
+   Current numbers: Visuals' v1 draft frames (/workspace/pabepabe/door-frames-v1/
+   knob-positions.json, 19 Oct) converted to fractions. The v1 frame images
+   themselves are NOT shipped (3 of 6 failed QA). */
 const knob = (x, y, size, { scaleX = 1, rotateY = 0, provisional = true } = {}) => ({ x, y, size, scaleX, rotateY, provisional });
 
 /* ---------- entrance (door frames) ----------
@@ -78,19 +84,60 @@ const knob = (x, y, size, { scaleX = 1, rotateY = 0, provisional = true } = {}) 
    frame 01 and frame 02, shown as plain stacked stills under reduced motion. */
 const DOOR_NEEDS = 'Ordinary full wooden door, centred, 55–65% of frame height, in a hand-built street set. Road surface and lane markings run into the door and continue through it. KNOB fitting position on the RIGHT latch edge at handle height (the real KNOB is a separate overlay layer). Daylight.';
 
+/* ---------- leaf mode ----------
+   Alternative door build: one fixed set/background image per breakpoint +
+   one flat, front-on door-leaf image that the runtime turns about a fixed
+   hinge in stepped angles (CSS perspective + rotateY), darker at each step.
+   The KNOB is a child of the leaf, so it turns with it.
+   rect: the leaf's closed position in the frame box (fractions).
+   hinge: 'left' | 'right' edge of the leaf. angle: degrees; negative swings
+   the latch edge toward the viewer (as in the v1 drafts), positive away.
+   perspective: camera distance as a multiple of the frame box width.
+   knob: centre + size as fractions of the LEAF (x of leaf width, y of leaf
+   height, size of leaf height). All numbers provisional. */
+const LEAF_STEPS = [
+  { id: 'closed', angle: 0, shade: 0, still: true },
+  { id: 'cracked', angle: -16, shade: 0.06 },
+  { id: 'half', angle: -48, shade: 0.16 },
+  { id: 'open', angle: -78, shade: 0.28, still: true },
+];
+
+const leafSet = ({ rect, knob: k }) => ({
+  background: { src: null, status: null, needs: 'Fixed set/background: street set, door frame (jambs, head, threshold) and the doorway view of the fruit-rain street, with NO leaf in it.' },
+  leaf: { src: null, status: null, needs: 'Flat, front-on door leaf (closed), same pixel scale as the background, cut out on transparency, KNOB position left clean.' },
+  rect,
+  hinge: 'left',
+  perspective: 1.6,
+  knob: k,
+  steps: LEAF_STEPS,
+});
+
+const LEAF = {
+  /* rects estimated from the v1 closed drafts; knob from knob-positions.json */
+  desktop: leafSet({ rect: { x: 0.418, y: 0.115, w: 0.127, h: 0.68 }, knob: { x: (1424 / 2688 - 0.418) / 0.127, y: (667 / 1520 - 0.115) / 0.68, size: (46 / 1520) / 0.68, provisional: true } }),
+  mobile: leafSet({ rect: { x: 0.37, y: 0.27, w: 0.185, h: 0.44 }, knob: { x: (823 / 1520 - 0.37) / 0.185, y: (1256 / 2688 - 0.27) / 0.44, size: (44 / 2688) / 0.44, provisional: true } }),
+};
+
+export const DOOR_MODES = Object.freeze(['frames', 'leaf']);
+
 export const ENTRANCE = Object.freeze({
   id: 'entrance',
   title: 'The door',
+  /* 'frames': full pre-rendered frames + per-frame KNOB overlay (default).
+     'leaf':   background + rotating leaf + KNOB child. QA can force either
+               with ?door=frames or ?door=leaf. */
+  mode: 'frames',
+  leaf: LEAF,
   frames: {
     desktop: [
-      slot('door-01', { label: 'Frame 01 — door closed, glimpse of fruit rain + Script Large', needs: DOOR_NEEDS, still: true, knob: knob(0.565, 0.54, 0.026), alt: 'An ordinary wooden door standing on a city road, its lane markings running under the door.' }),
-      slot('door-01b', { label: 'Frame 01b — door half open, same camera', needs: 'Same camera, hinge and door edge as frame 01. Door about half open.', knob: knob(0.552, 0.54, 0.024, { scaleX: 0.72, rotateY: -28 }) }),
-      slot('door-02', { label: 'Frame 02 — door fully open onto the fruit-rain street', needs: 'Same camera as frame 01. Door open; road, cars, pedestrians and falling fruit visible through it, aligned with Fruit Weather frame A.', still: true, knob: null, alt: 'The door open onto a busy city street where fruit is falling from the sky.' }),
+      slot('door-01', { label: 'Frame 01 — door closed, glimpse of fruit rain + Script Large', needs: DOOR_NEEDS, still: true, knob: knob(1424 / 2688, 667 / 1520, 46 / 1520), alt: 'An ordinary wooden door standing on a city road, its lane markings running under the door.' }),
+      slot('door-01b', { label: 'Frame 01b — door half open, same camera', needs: 'Same camera, hinge and door edge as frame 01. Door about half open.', knob: knob(1130 / 2688, 640 / 1520, 46 / 1520, { scaleX: 36 / 46 }) }),
+      slot('door-02', { label: 'Frame 02 — door fully open onto the fruit-rain street', needs: 'Same camera as frame 01. Door open; road, cars, pedestrians and falling fruit visible through it, aligned with Fruit Weather frame A.', still: true, knob: knob(994 / 2688, 617 / 1520, 46 / 1520, { scaleX: 36 / 46 }), alt: 'The door open onto a busy city street where fruit is falling from the sky.' }),
     ],
     mobile: [
-      slot('door-01', { label: 'Frame 01 — door closed (phone composition)', needs: DOOR_NEEDS, still: true, knob: knob(0.658, 0.53, 0.02), alt: 'An ordinary wooden door standing on a city road, its lane markings running under the door.' }),
-      slot('door-01b', { label: 'Frame 01b — door half open (phone)', needs: 'Same camera as phone frame 01.', knob: knob(0.62, 0.53, 0.019, { scaleX: 0.72, rotateY: -28 }) }),
-      slot('door-02', { label: 'Frame 02 — door fully open (phone composition)', needs: 'Same camera as phone frame 01.', still: true, knob: null, alt: 'The door open onto a busy city street where fruit is falling from the sky.' }),
+      slot('door-01', { label: 'Frame 01 — door closed (phone composition)', needs: DOOR_NEEDS, still: true, knob: knob(823 / 1520, 1256 / 2688, 44 / 2688), alt: 'An ordinary wooden door standing on a city road, its lane markings running under the door.' }),
+      slot('door-01b', { label: 'Frame 01b — door half open (phone)', needs: 'Same camera as phone frame 01.', knob: knob(580 / 1520, 1226 / 2688, 44 / 2688, { scaleX: 36 / 44 }) }),
+      slot('door-02', { label: 'Frame 02 — door fully open (phone composition)', needs: 'Same camera as phone frame 01.', still: true, knob: knob(496 / 1520, 1222 / 2688, 44 / 2688, { scaleX: 36 / 44 }), alt: 'The door open onto a busy city street where fruit is falling from the sky.' }),
     ],
   },
 });

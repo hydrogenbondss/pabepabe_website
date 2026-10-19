@@ -9,7 +9,7 @@
  * an honest fallback (contents page for the door, product photographs for a
  * scene). QA mode (?qa=1, or the dev server) shows every slot, labelled.
  */
-import { ENTRANCE, SCENES, BREAKPOINTS, SAFE_AREA, HARDWARE, KNOB_OVERLAY } from '../data/threshold.js';
+import { ENTRANCE, SCENES, BREAKPOINTS, SAFE_AREA, HARDWARE, KNOB_OVERLAY, DOOR_MODES } from '../data/threshold.js';
 import { getProduct } from '../lib/catalog.js';
 import { html, raw, formatPrice } from '../lib/format.js';
 import { createFrameSequence } from './frame-sequence.js';
@@ -27,12 +27,24 @@ const visibleToVisitor = (s, bp) => s.status === 'master' && hasFile(s, bp);
  *   still: reduced-motion / no-animation list (frame 01 + frame 02, one per scene)
  * @returns {Array<{ id, scene, kind: 'frame'|'fallback', slot, index }>}
  */
-export function buildSteps({ breakpoint, qa = false, still = false, entrance = ENTRANCE, scenes = SCENES }) {
+const layerReady = l => Boolean(l?.src) && l.status === 'master';
+
+/** Door steps in leaf mode: one per stepped angle, if the layers may be shown. */
+export function leafSteps(set, { qa, still }) {
+  if (!set) return [];
+  if (!qa && !(layerReady(set.background) && layerReady(set.leaf))) return [];
+  return set.steps.filter(st => !still || st.still)
+    .map(st => ({ id: `door-leaf-${st.id}`, scene: 'entrance', kind: 'leaf', slot: null, leafStep: st }));
+}
+
+export function buildSteps({ breakpoint, qa = false, still = false, entrance = ENTRANCE, scenes = SCENES, doorMode = entrance.mode || 'frames' }) {
   const steps = [];
   const pick = frames => frames.filter(f => (!still || f.still) && (qa || visibleToVisitor(f, breakpoint)));
 
-  const door = pick(entrance.frames[breakpoint] || []);
-  if (door.length) for (const f of door) steps.push({ id: f.id, scene: 'entrance', kind: 'frame', slot: f });
+  const door = doorMode === 'leaf'
+    ? leafSteps(entrance.leaf?.[breakpoint], { qa, still })
+    : pick(entrance.frames[breakpoint] || []).map(f => ({ id: f.id, scene: 'entrance', kind: 'frame', slot: f }));
+  if (door.length) steps.push(...door);
   else steps.push({ id: 'entrance-fallback', scene: 'entrance', kind: 'fallback', slot: null });
 
   for (const scene of scenes) {
@@ -70,18 +82,19 @@ function statusLabel(slot) {
 }
 
 function doorGuides(bp, k) {
-  /* QA-only composition guides for Visuals and Motion. Not art. */
-  const [aw, ah] = BREAKPOINTS[bp].aspect;
-  const doorH = bp === 'desktop' ? 0.6 : 0.46;
-  const doorW = doorH * 0.45 * (ah / aw);
-  const top = bp === 'desktop' ? 0.24 : 0.3;
-  const left = 0.5 - doorW / 2;
+  /* QA-only composition guides for Visuals and Motion. Not art.
+     Door zone = the configured leaf rect (shared by both door modes). */
+  const r = ENTRANCE.leaf[bp].rect;
+  const doorH = r.h;
+  const doorW = r.w;
+  const top = r.y;
+  const left = r.x;
   const sa = SAFE_AREA[bp];
   const pct = v => `${(v * 100).toFixed(2)}%`;
   return html`
     <div class="tf-guides" aria-hidden="true">
       <span class="tf-guide tf-guide--safe" style="left:${pct(sa.x[0])};right:${pct(1 - sa.x[1])};top:${pct(sa.y[0])};bottom:${pct(1 - sa.y[1])}"><i>safe area</i></span>
-      <span class="tf-guide tf-guide--door" style="left:${pct(left)};width:${pct(doorW)};top:${pct(top)};height:${pct(doorH)}"><i>door ${bp === 'desktop' ? '55–65' : '≈46'}% of frame height, centred</i></span>
+      <span class="tf-guide tf-guide--door" style="left:${pct(left)};width:${pct(doorW)};top:${pct(top)};height:${pct(doorH)}"><i>door zone (provisional) · ${Math.round(doorH * 100)}% of frame height · target 55–65% wide hero</i></span>
       ${raw(k ? html`<span class="tf-guide tf-guide--knob" style="left:${pct(k.x)};top:${pct(k.y)}"><i>KNOB overlay · right latch edge · handle height</i></span>` : '')}
       <svg class="tf-guide tf-guide--road" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M${(left * 100 + 2).toFixed(1)} ${((top + doorH) * 100).toFixed(1)} L18 100 M${((left + doorW) * 100 - 2).toFixed(1)} ${((top + doorH) * 100).toFixed(1)} L82 100 M50 ${((top + doorH) * 100).toFixed(1)} L50 100"/></svg>
       <span class="tf-guide-note">guides: road + lane markings run into the door and through it</span>
@@ -106,6 +119,39 @@ export function knobMarkup(k, bp, qa, overlay = KNOB_OVERLAY) {
   return html`<img class="tf-knob" data-knob-overlay data-knob-status="${overlay.status}" src="${overlay.src}" alt="" aria-hidden="true" decoding="async" draggable="false"
     data-knob-provisional="${k.provisional ? 'true' : 'false'}"
     style="left:${pct(k.x)};top:${pct(k.y)};width:${pct(w)};transform:${knobTransform(k)}" ${raw(qa ? `title="KNOB overlay · ${overlay.status}${k.provisional ? ' · provisional position' : ''} · original KNOB-family hardware"` : '')}>`;
+}
+
+/** Leaf mode: fixed background + one flat leaf turned about its hinge. */
+export function leafMarkup(step, bp, qa, set = ENTRANCE.leaf[bp], overlay = KNOB_OVERLAY) {
+  const st = step.leafStep;
+  const r = set.rect;
+  const pct = v => `${(v * 100).toFixed(3)}%`;
+  const bg = set.background.src
+    ? html`<img class="tf-img" src="${set.background.src}" alt="" decoding="async">`
+    : html`<div class="tf-leaf-bg-ph" aria-hidden="true"><span class="tf-leaf-doorway" style="left:${pct(r.x)};top:${pct(r.y)};width:${pct(r.w)};height:${pct(r.h)}"><i class="mono">doorway — street seen through here</i></span><p class="mono tf-ph-label">PLACEHOLDER BACKGROUND — neutral, not art</p></div>`;
+  const leaf = set.leaf.src
+    ? html`<img class="tf-leaf__img" src="${set.leaf.src}" alt="" decoding="async" draggable="false">`
+    : html`<span class="tf-leaf__ph mono">PLACEHOLDER LEAF<br>neutral, not art</span>`;
+  const k = set.knob;
+  const [aw, ah] = BREAKPOINTS[bp].aspect;
+  /* knob width as % of leaf width, from size as a fraction of leaf height */
+  const kw = k ? k.size * (r.h / r.w) * (ah / aw) : 0;
+  const knobImg = k && overlay?.src
+    ? html`<img class="tf-knob tf-knob--leaf" data-knob-overlay data-knob-provisional="${k.provisional ? 'true' : 'false'}" src="${overlay.src}" alt="" aria-hidden="true" draggable="false" style="left:${pct(k.x)};top:${pct(k.y)};width:${pct(kw)}">`
+    : '';
+  const badge = qa ? html`<p class="tf-badge mono" data-slot-status="${set.leaf.status || 'pending'}">LEAF MODE · ${st.id} · ${st.angle}° · ${set.background.status || 'pending'} bg / ${set.leaf.status || 'pending'} leaf · ${bp}</p>` : '';
+  return html`
+    <div class="tf-box tf-box--leaf${set.background.src ? '' : ' tf-box--pending'}" data-door-mode="leaf" data-leaf-step="${st.id}" data-slot-status="${set.leaf.status || 'pending'}" style="--persp:${set.perspective}">
+      ${raw(bg)}
+      <div class="tf-leafstage">
+        <div class="tf-leaf" data-leaf data-hinge="${set.hinge}" style="left:${pct(r.x)};top:${pct(r.y)};width:${pct(r.w)};height:${pct(r.h)};transform-origin:${set.hinge === 'right' ? '100%' : '0%'} 50%;transform:rotateY(${Number(st.angle).toFixed(2)}deg)">
+          ${raw(leaf)}
+          ${raw(knobImg)}
+          <span class="tf-leaf__shade" style="opacity:${Number(st.shade).toFixed(3)}" aria-hidden="true"></span>
+        </div>
+      </div>
+      ${raw(badge)}
+    </div>`;
 }
 
 function slotMarkup(step, bp, qa) {
@@ -198,6 +244,7 @@ export function layerMarkup(step, bp, qa) {
   const scene = SCENES.find(s => s.id === step.scene);
   let body;
   if (step.kind === 'fallback') body = step.scene === 'entrance' ? entranceFallback() : sceneFallback(scene);
+  else if (step.kind === 'leaf') body = leafMarkup(step, bp, qa);
   else body = slotMarkup(step, bp, qa) + caption(step);
   const label = step.scene === 'entrance' ? 'Entrance' : `${scene.number} ${scene.title}`;
   return html`
@@ -228,6 +275,8 @@ export function initThreshold({ root = document.querySelector('[data-threshold]'
   const live = root.querySelector('[data-threshold-live]');
   const hud = root.querySelector('[data-threshold-hud]');
   const qa = qaMode(win);
+  const forced = new URLSearchParams(win.location.search).get('door');
+  const doorMode = qa && DOOR_MODES.includes(forced) ? forced : ENTRANCE.mode;
   htmlEl.classList.toggle('qa-slots', qa);
   const phoneMq = win.matchMedia(PHONE_QUERY);
   const motionMq = win.matchMedia('(prefers-reduced-motion: reduce)');
@@ -242,7 +291,7 @@ export function initThreshold({ root = document.querySelector('[data-threshold]'
   }
 
   function onStep(step, i) {
-    if (hud) hud.textContent = `${i + 1}/${steps.length} · ${step.id} · ${step.slot ? (step.slot.status || 'pending') : 'fallback'}`;
+    if (hud) hud.textContent = `${i + 1}/${steps.length} · ${step.id} · ${step.kind === 'leaf' ? 'leaf mode' : step.slot ? (step.slot.status || 'pending') : 'fallback'}`;
     if (step.scene !== lastScene) {
       lastScene = step.scene;
       const scene = SCENES.find(s => s.id === step.scene);
@@ -258,8 +307,11 @@ export function initThreshold({ root = document.querySelector('[data-threshold]'
     sequence = null;
     bp = phoneMq.matches ? 'mobile' : 'desktop';
     still = htmlEl.classList.contains('reduce-motion') || motionMq.matches;
-    steps = buildSteps({ breakpoint: bp, qa, still });
+    steps = buildSteps({ breakpoint: bp, qa, still, doorMode });
     root.dataset.breakpoint = bp;
+    root.dataset.doorMode = doorMode;
+    root.style.setProperty('--frame-aw', BREAKPOINTS[bp].aspect[0]);
+    root.style.setProperty('--frame-ah', BREAKPOINTS[bp].aspect[1]);
     root.dataset.mode = still ? 'still' : 'sequence';
     htmlEl.classList.toggle('threshold-sequence', !still);
     stage.innerHTML = steps.map(s => layerMarkup(s, bp, qa)).join('');
@@ -310,6 +362,7 @@ export function initThreshold({ root = document.querySelector('[data-threshold]'
     get breakpoint() { return bp; },
     get mode() { return still ? 'still' : 'sequence'; },
     get qa() { return qa; },
+    get doorMode() { return doorMode; },
     get index() { return sequence ? sequence.index : -1; },
     goTo: i => sequence?.goTo(i),
     offsetOf: i => sequence?.offsetOf(i),

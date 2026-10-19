@@ -106,7 +106,24 @@ test.describe('threshold — QA view', () => {
     const kb = await knob.boundingBox();
     const vw = page.viewportSize().width;
     expect(kb.x + kb.width / 2).toBeGreaterThan(vw / 2);
-    await expect(page.locator('[data-step-layer="2"] [data-knob-overlay]')).toHaveCount(0);
+    await expect(page.locator('[data-step-layer="2"] [data-knob-overlay]')).toHaveCount(1);
+  });
+
+  test('?door=leaf: the leaf turns on a fixed hinge and carries the KNOB with it', async ({ page }) => {
+    await page.goto('/?journey=1&qa=1&door=leaf');
+    expect((await steps(page)).slice(0, 4)).toEqual(['door-leaf-closed', 'door-leaf-cracked', 'door-leaf-half', 'door-leaf-open']);
+    const hingeX = async i => {
+      await page.evaluate(i => window.__threshold.goTo(i), i);
+      const leaf = page.locator(`[data-step-layer="${i}"] [data-leaf]`);
+      return leaf.evaluate(n => n.getBoundingClientRect().left);
+    };
+    const x0 = await hingeX(0);
+    const x2 = await hingeX(2);
+    expect(Math.abs(x2 - x0)).toBeLessThan(40);
+    await expect(page.locator('[data-step-layer="2"] [data-leaf] [data-knob-overlay]')).toHaveCount(1);
+    const w0 = await page.locator('[data-step-layer="0"] [data-leaf]').evaluate(n => n.getBoundingClientRect().width);
+    const w3 = await page.locator('[data-step-layer="3"] [data-leaf]').evaluate(n => n.getBoundingClientRect().width);
+    expect(w3).toBeLessThan(w0 * 0.6);
   });
 });
 
