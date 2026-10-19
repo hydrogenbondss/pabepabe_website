@@ -199,3 +199,33 @@ test.describe('stock shown matches the synced Shopify snapshot', () => {
     });
   }
 });
+
+test.describe('homepage featured row: three cards, laid out on purpose', () => {
+  test('desktop: one row of three equal cards filling the width (no empty 4th column); phone: legible cards', async ({ page }) => {
+    await page.goto('/');
+    const row = page.locator('[data-home-gravity]');
+    const cards = row.locator('.card');
+    await expect(cards).toHaveCount(3);
+    const rb = await row.boundingBox();
+    const bs = await cards.evaluateAll(ns => ns.map(n => n.getBoundingClientRect().toJSON()));
+    const vw = page.viewportSize().width;
+    if (vw > 1080) {
+      expect(new Set(bs.map(b => Math.round(b.top))).size).toBe(1);
+      for (const b of bs) expect(Math.abs(b.width - rb.width / 3)).toBeLessThan(3);
+      expect(bs[2].right).toBeGreaterThan(rb.x + rb.width - 3);
+    } else if (vw <= 760) {
+      /* phone: first card full width, then two side by side, none squeezed */
+      expect(Math.abs(bs[0].width - rb.width)).toBeLessThan(3);
+      expect(Math.round(bs[1].top)).toBe(Math.round(bs[2].top));
+      for (const b of bs) expect(b.width).toBeGreaterThanOrEqual(170);
+    }
+    /* names and prices fit without clipping, at a readable size */
+    const text = await cards.evaluateAll(ns => ns.flatMap(n => [...n.querySelectorAll('*')]
+      .filter(e => e.children.length === 0 && e.textContent.trim())
+      .map(e => ({ t: e.textContent.trim(), clipped: e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== 'visible', fs: parseFloat(getComputedStyle(e).fontSize) }))));
+    for (const e of text) {
+      expect(e.clipped, e.t).toBe(false);
+      expect(e.fs, e.t).toBeGreaterThanOrEqual(11);
+    }
+  });
+});
