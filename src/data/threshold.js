@@ -162,7 +162,11 @@ const leafKnob = (x, y, size) => ({ x, y, size, depth: 0.05, shadow: { x: 1, y: 
 const LEAF = {
   /* rects estimated from the v1 closed drafts; knob from knob-positions.json */
   desktop: leafSet({ rect: { x: 0.418, y: 0.115, w: 0.127, h: 0.68 }, knob: leafKnob((1424 / 2688 - 0.418) / 0.127, (667 / 1520 - 0.115) / 0.68, (46 / 1520) / 0.68) }),
-  mobile: leafSet({ rect: { x: 0.37, y: 0.27, w: 0.185, h: 0.44 }, knob: leafKnob((823 / 1520 - 0.37) / 0.185, (1256 / 2688 - 0.27) / 0.44, (44 / 2688) / 0.44) }),
+  /* mobile: the v1-draft rect (x .37 y .27 w .185 h .44) made the door 44% of
+     the frame height. Scaled uniformly (same door proportions, same knob
+     position on the leaf) to 60% of frame height, inside the 55–65% target,
+     and centred horizontally. */
+  mobile: leafSet({ rect: { x: 0.5 - (0.185 * 0.6 / 0.44) / 2, y: 0.19, w: 0.185 * 0.6 / 0.44, h: 0.6 }, knob: leafKnob((823 / 1520 - 0.37) / 0.185, (1256 / 2688 - 0.27) / 0.44, (44 / 2688) / 0.44) }),
 };
 
 export const DOOR_MODES = Object.freeze(['frames', 'leaf']);
