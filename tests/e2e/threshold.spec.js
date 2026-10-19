@@ -166,6 +166,7 @@ test.describe('threshold — QA view', () => {
 
   test('leaf v2: every step renders the edge face and keeps the knob within the leaf; street shows through the gap', async ({ page }) => {
     await page.goto('/?qa=1&door=leaf');
+    let closedW = 0;
     for (let i = 0; i < 4; i++) {
       await page.evaluate(i => window.__threshold.goTo(i), i);
       const layer = page.locator(`[data-step-layer="${i}"]`);
@@ -179,12 +180,17 @@ test.describe('threshold — QA view', () => {
       const kb = await layer.locator('[data-leaf] [data-knob-overlay]').evaluate(n => n.getBoundingClientRect().toJSON());
       const kx = kb.left + kb.width / 2, ky = kb.top + kb.height / 2;
       expect(kx).toBeGreaterThan(leaf.left);
-      /* The KNOB stands proud of the face (translateZ). With the leaf turned
-         away by a, its centre moves out along the face normal by depth*sin(a),
-         past the FACE outline (leaf.right) but never past the door's full
-         silhouette, which includes the latch-edge thickness face (eb.right).
-         Bound by that silhouette, not by an arbitrary allowance. */
-      expect(kx).toBeLessThan(Math.max(leaf.right, eb.right) + 1);
+      /* The KNOB stands proud of the face by depth = 0.05 leaf widths
+         (translateZ). Turned away by a, its centre shifts sideways by
+         depth*sin(a) along the face normal, so near edge-on it can legitimately
+         project past the door's silhouette (face + latch-edge face): at 78°,
+         knob at 0.88w: 0.05*sin78 - 0.12*cos78 = +0.024w. Bound the overshoot by
+         exactly that physical maximum (depth*sin a, +1 px for rounding); at 0°
+         this is a 1 px bound. A wrong knob position fails this. */
+      const sil = Math.max(leaf.right, eb.right);
+      const angle = [0, 18, 48, 78][i] * Math.PI / 180;
+      if (i === 0) closedW = leaf.width;
+      expect(kx).toBeLessThanOrEqual(sil + 0.05 * closedW * Math.sin(angle) + 1);
       expect(ky).toBeGreaterThan(leaf.top);
       expect(ky).toBeLessThan(leaf.bottom);
       await expect(layer.locator('[data-leaf-shadow]')).toHaveCount(1);
