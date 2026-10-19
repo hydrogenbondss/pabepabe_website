@@ -19,20 +19,24 @@ test.describe('gate — normal visit (no query)', () => {
       await expect(page.locator('[data-step-layer], [data-entrance-fallback], [data-scene-fallback], .tf-leaf')).toHaveCount(0);
       expect(await page.locator('main').innerText()).not.toMatch(/campaign photograph in production|asset pending|skip to shop|after the gravity room|not on sale yet/i);
       if (!url.includes('#')) expect(await page.evaluate(() => window.scrollY)).toBe(0);
-      /* shop heading is on the first screen, just under the fixed header */
-      const head = await page.locator('#shop-title').boundingBox();
-      expect(head.y).toBeGreaterThan(0);
-      expect(head.y).toBeLessThan(page.viewportSize().height * 0.4);
+      /* no visible "The KNOB family" (or any) title over the featured row;
+         neutral screen-reader label; Shop all on the first screen */
+      expect(await page.locator('main').innerText()).not.toMatch(/knob family/i);
+      await expect(page.locator('#shop')).toHaveAttribute('aria-label', 'Featured products');
+      await expect(page.locator('#shop h1, #shop h2').first()).not.toHaveText(/knob family/i);
+      const shopAll = await page.locator('#shop .shop-arrival__head--link a', { hasText: 'Shop all' }).boundingBox();
+      expect(shopAll.y).toBeGreaterThan(0);
+      expect(shopAll.y).toBeLessThan(page.viewportSize().height * 0.4);
       const firstCard = await page.locator('[data-home-gravity] .card').first().boundingBox();
       expect(firstCard.y).toBeLessThan(page.viewportSize().height);
-      /* no blank band: the shop starts right under the header, and its heading
-         sits within normal section padding of it (old bug: a 56 px clearance gap) */
+      /* no blank band: the shop starts right under the header, and the first
+         card sits within normal section padding of it (old bug: 56 px gap) */
       const gap = await page.evaluate(() => {
         const header = document.querySelector('[data-header]').getBoundingClientRect().bottom;
-        return { shop: document.getElementById('shop').getBoundingClientRect().top - header, title: document.getElementById('shop-title').getBoundingClientRect().top - header };
+        return { shop: document.getElementById('shop').getBoundingClientRect().top - header, card: document.querySelector('[data-home-gravity] .card').getBoundingClientRect().top - header };
       });
       expect(Math.abs(gap.shop)).toBeLessThanOrEqual(2);
-      expect(gap.title).toBeLessThan(80);
+      expect(gap.card).toBeLessThan(90);
       expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType)).toMatch(/none/);
       expect(errors).toEqual([]);
     });
