@@ -80,7 +80,7 @@ Each breakpoint has its own composition — the phone frames are **not** crops o
 
 The box aspect comes from `BREAKPOINTS[bp].aspect` in `src/data/threshold.js` (set to Visuals' draft frame size, 19 Oct). Change it there if the final size differs; CSS follows.
 
-The box covers the stage (viewport minus header) and is centred; edges crop by screen shape. Keep the door, KNOB and anything that must read inside `SAFE_AREA` (desktop x 4–96 %, y 5–95 %; phone x 10–90 %, y 5–95 %). All frames of one breakpoint must be the same size and camera so the hinge, door edge and KNOB stay put. QA guides draw the door zone (desktop: 60 % of frame height, centred), the KNOB point, the lane-marking lines and the safe area — guides only, not art.
+The box covers the stage (viewport minus header) and is centred; edges crop by screen shape. Keep the door, KNOB and anything that must read inside `SAFE_AREA` (desktop x 4–96 %, y 5–95 %; phone x 10–90 %, y 5–95 %). All frames of one breakpoint must be the same size and camera so the hinge, door edge and KNOB stay put. QA guides draw the door zone (the leaf rect: desktop 62 %, phone 60 % of frame height, centred; see Door geometry), the KNOB point, the lane-marking lines and the safe area — guides only, not art.
 
 Wiring a delivered frame: put the files in `public/assets/campaign/` and set, e.g.
 
@@ -89,6 +89,43 @@ slot('door-01', { …, status: 'draft', src: { desktop: '/assets/campaign/door-0
 ```
 
 Draft first; switch to `'master'` only after Jeffrey approves.
+
+## Door geometry — compose all door art to this (approved 19 Oct)
+
+An ordinary full wooden door, 90 × 210 cm (width : height = 0.4286), centred
+horizontally, standing on the same floor line as the v1 drafts. It is reached
+by uniform scaling only. The leaf box has the door's real aspect, and the leaf
+image is drawn with `object-fit: contain` (bottom-aligned), so it is never
+stretched. Source: `doorRect()` and `LEAF` in `src/data/threshold.js`. Unit
+tests pin the height, centring and ratio.
+
+Values are in frame-box pixels, origin top-left, closed door.
+
+| | desktop 2688×1520 | phone 1520×2688 |
+|---|---|---|
+| door height | 62 % = 942.4 px | 60 % = 1612.8 px |
+| door rect x, y, w, h | 1142.1, 266.0, 403.9, 942.4 | 414.4, 510.7, 691.2, 1612.8 |
+| floor line (door foot) y | 1208.4 | 2123.5 |
+| hinge x (left edge) | 1142.1 | 414.4 |
+| latch edge x | 1545.9 | 1105.6 |
+| vanishing point (doorway centre at KNOB height) | 1344.0, 714.8 | 760.0, 1233.8 |
+| KNOB centre / diameter | 1497.5, 714.8 / 41.9 | 1055.0, 1233.8 / 60.0 |
+| wall reveal depth (11 cm wall) | 48.5 | 82.9 |
+| latch-edge thickness (4 cm) | 17.8 | 30.4 |
+| camera distance (`perspective` × box width) | 4300.8 | 2432.0 |
+
+Deliverables needed to this geometry:
+- **Leaf**, per breakpoint: flat and front-on, transparent, 404×942 px
+  (desktop) and 691×1613 px (phone) at frame scale, or any larger size with
+  exactly the same 0.4286 aspect. Leave the KNOB position clean.
+- **Background**, per breakpoint: the set plus the doorway view with no leaf.
+  The doorway opening is exactly the door rect above, at 2688×1520 and
+  1520×2688.
+- **Door frames 01 / 01b / 02** (frames mode, QA reference only): the same
+  camera.
+
+The existing frames and the v1 drafts were composed to the old 0.187-ratio
+rect. They stay drafts and do **not** match this geometry.
 
 ## Two door modes
 
@@ -102,26 +139,28 @@ Draft first; switch to `'master'` only after Jeffrey approves.
 {
   background: { src, status },   // fixed set + doorway view, NO leaf in it
   leaf:       { src, status },   // flat, front-on closed leaf, transparent, same pixel scale
-  edge: { src, thickness: 0.03, color: '#9E8F77', sampleEdge: true, sampleDarken: 0.78 },
+  edge: { src, thickness: 0.044, color: '#9E8F77', sampleEdge: true, sampleDarken: 0.78 },
   shadow: { band: 0.035, blur: 0.06, color: '0, 0, 0' },
   contact: { depth: 0.05, opacity: 0.6, blur: 0.4, color: '0, 0, 0' }, // steps[].contact.opacity overrides
-  rect: { x, y, w, h },          // leaf's closed position in the frame box (fractions)
+  rect: doorRect(box, heightFrac, floorY), // closed leaf in the frame box (fractions), 90×210 cm aspect
+  vanish: { x, y },              // perspective-origin: doorway centre at KNOB height
+  reveal: { depth: 0.12, color, shade }, // wall thickness, × leaf width
   hinge: 'left' | 'right',
   perspective: 1.6,              // camera distance × frame-box width
   knob: { x, y, size, depth: 0.05, shadow: { x: 1, y: 2, blur: 2.5, opacity: .45 } },
-  steps: [
-    { id: 'closed',  angle: 0,   face: { darken: 0,   gradient: .05 }, edge: { darken: .45, lighten: 0 },   shadow: { opacity: .38, spread: 1 },    still: true },
-    { id: 'cracked', angle: -18, face: { darken: .05, gradient: .09 }, edge: { darken: .28, lighten: 0 },   shadow: { opacity: .34, spread: 1.1 } },
-    { id: 'half',    angle: -48, face: { darken: .14, gradient: .14 }, edge: { darken: .08, lighten: .06 }, shadow: { opacity: .30, spread: 1.25 } },
-    { id: 'open',    angle: -78, face: { darken: .26, gradient: .18 }, edge: { darken: 0,   lighten: .16 }, shadow: { opacity: .24, spread: 1.4 },  still: true },
+  steps: [ // = LEAF_STEPS in src/data/threshold.js
+    { id: 'closed', angle: 0, still: true, face: { darken: 0, gradient: 0.05 }, edge: { darken: 0.45, lighten: 0 }, shadow: { opacity: 0.38, spread: 1 }, contact: { opacity: 0.6 } },
+    { id: 'cracked', angle: 18, face: { darken: 0.07, gradient: 0.1 }, edge: { darken: 0.22, lighten: 0 }, shadow: { opacity: 0.34, spread: 1.1 }, contact: { opacity: 0.58 } },
+    { id: 'half', angle: 48, face: { darken: 0.18, gradient: 0.16 }, edge: { darken: 0.1, lighten: 0.04 }, shadow: { opacity: 0.3, spread: 1.25 }, contact: { opacity: 0.52 } },
+    { id: 'open', angle: 78, still: true, face: { darken: 0.32, gradient: 0.2 }, edge: { darken: 0, lighten: 0.12 }, shadow: { opacity: 0.24, spread: 1.4 }, contact: { opacity: 0.45 } },
   ],
 }
 ```
 
 What each step renders (one held frame each; swaps are hard, no tween between angles):
 
-- **Leaf** — `rotateY(angle)` about the hinge edge (`transform-origin` at that edge), `perspective` on the stage, `transform-style: preserve-3d`. Negative angles swing the latch edge toward the viewer (as in the v1 drafts).
-- **Thickness face** — a child on the leaf's free edge, `rotateY(90deg)` from that edge, width `edge.thickness` × leaf width (default 3 %). Texture = `edge.src` if given; else the latch-edge column of the leaf image, averaged and darkened by `sampleDarken` (only works for same-origin images); else `edge.color`.
+- **Leaf** — `rotateY(angle)` about the hinge edge (`transform-origin` at that edge), `perspective` on the stage, `transform-style: preserve-3d`. Positive angles swing the latch edge away from the viewer, into the doorway (the leaf hangs at the back of the wall reveal, `translateZ(-reveal)`), and the stage is clipped to the doorway opening.
+- **Thickness face** — a child on the leaf's free edge, `rotateY(90deg)` from that edge, width `edge.thickness` × leaf width (default 4.4 %, a 4 cm door). Texture = `edge.src` if given; else the latch-edge column of the leaf image, averaged and darkened by `sampleDarken` (only works for same-origin images); else `edge.color`.
 - **Face light** — black overlay at `face.darken`, plus `face.gradient` extra at the hinge side fading to the latch edge.
 - **Edge light** — black at `edge.darken` and white at `edge.lighten` over the thickness face.
 - **Contact shadow** — on the floor, not rotated: a band from the hinge foot to the projected foot of the free edge (`leafFootprint()` mirrors the CSS projection), height `shadow.band` × leaf height × `step.shadow.spread`, blurred by `shadow.blur` × leaf width, opacity `step.shadow.opacity`.

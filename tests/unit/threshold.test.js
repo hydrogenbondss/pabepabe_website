@@ -117,7 +117,8 @@ describe('leaf mode: background + leaf turned on a fixed hinge', () => {
     expect(steps.slice(0, 5).map(s => s.id)).toEqual(['door-leaf-closed', 'door-leaf-cracked', 'door-leaf-half', 'door-leaf-open', 'fruit-weather-a']);
     const half = leafMarkup(steps[2], 'desktop', true);
     const leaf = half.slice(half.indexOf('data-leaf '));
-    expect(leaf).toMatch(/transform-origin:0% 50%;transform:translateZ\(calc\(var\(--box-w\) \* -0\.01524\)\) rotateY\(48\.00deg\)/);
+    const rw = ENTRANCE.leaf.desktop.rect.w, recess = ENTRANCE.leaf.desktop.reveal.depth * rw;
+    expect(leaf).toContain(`transform-origin:0% 50%;transform:translateZ(calc(var(--box-w) * ${(-recess).toFixed(5)})) rotateY(48.00deg)`);
     expect(leaf).toMatch(/data-leaf-edge style="left:100%;width:4\.400%;transform-origin:0% 50%;transform:rotateY\(90deg\)/);
     expect(leaf.indexOf('data-knob-overlay')).toBeGreaterThan(0);
     expect(half).toMatch(/PLACEHOLDER LEAF/);
@@ -176,8 +177,11 @@ describe('leaf mode v2: thickness, light, contact shadow, proud knob, overrides'
     const doc = new DOMParser().parseFromString(m, 'text/html');
     expect([...doc.querySelectorAll('[data-leaf-reveal]')].map(n => n.dataset.leafReveal)).toEqual(['jamb-l', 'jamb-r', 'head', 'sill']);
     const stage = doc.querySelector('[data-leaf-stage]').getAttribute('style');
-    expect(stage).toMatch(/clip-path:inset\(11\.500% 45\.500% 20\.500% 41\.800%\)/);
-    expect(stage).toMatch(/perspective-origin:48\.150% /);
+    const R = ENTRANCE.leaf.desktop.rect, P = v => `${(v * 100).toFixed(3)}%`;
+    expect(stage).toContain(`clip-path:inset(${P(R.y)} ${P(1 - R.x - R.w)} ${P(1 - R.y - R.h)} ${P(R.x)})`);
+    /* vanishing point: doorway centre (now the frame centre) at KNOB height */
+    const K = ENTRANCE.leaf.desktop.knob;
+    expect(stage).toContain(`perspective-origin:50.000% ${P(R.y + R.h * K.y)}`);
     const none = leafMarkup({ leafStep: set.steps[3] }, 'desktop', true, { ...set, reveal: { ...set.reveal, depth: 0 } });
     expect(none).not.toMatch(/data-leaf-reveal/);
   });
@@ -188,7 +192,7 @@ describe('leaf mode v2: thickness, light, contact shadow, proud knob, overrides'
     expect(m).toMatch(/data-leaf-shadow[^>]*opacity:0\.240/);
     expect(m).toMatch(/rgba\(0,0,0,0\.520\) 0%, rgba\(0,0,0,0\.320\) 100%/);
     expect(m).toMatch(/tf-leaf__edge-light" style="opacity:0\.120"/);
-    expect(m).toMatch(/translateZ\(calc\(var\(--box-w\) \* 0\.00635\)\)/);
+    expect(m).toContain(`translateZ(calc(var(--box-w) * ${(ENTRANCE.leaf.desktop.knob.depth * ENTRANCE.leaf.desktop.rect.w).toFixed(5)}))`);
     expect(m).toMatch(/filter:drop-shadow\(1px 2px 2\.5px rgba\(0,0,0,0\.450\)\)/);
     expect(m.indexOf('data-knob-overlay')).toBeGreaterThan(m.indexOf('data-leaf '));
   });
@@ -373,5 +377,26 @@ describe('leaf mode v3: sharp contact line on the leaf bottom edge', () => {
     const set = { ...ENTRANCE.leaf.desktop, contact: null };
     const step = leafSteps(set, { qa: true, still: false })[0];
     expect(leafMarkup(step, 'desktop', true, set)).not.toContain('data-leaf-contact');
+  });
+});
+
+describe('door composition (approved 19 Oct): ordinary 90×210 cm door, centred', () => {
+  const cases = { desktop: 0.62, mobile: 0.6 };
+  for (const [bp, hFrac] of Object.entries(cases)) {
+    it(`${bp}: ${hFrac * 100}% of frame height, centred, width:height 90/210 in box pixels`, () => {
+      const [aw, ah] = BREAKPOINTS[bp].aspect;
+      const r = ENTRANCE.leaf[bp].rect;
+      expect(r.h).toBeCloseTo(hFrac, 6);
+      expect(r.x + r.w / 2).toBeCloseTo(0.5, 6);
+      expect((r.w * aw) / (r.h * ah)).toBeCloseTo(90 / 210, 4);
+      expect(r.y + r.h).toBeLessThan(0.95); // floor line inside the safe area
+      expect(ENTRANCE.leaf[bp].vanish.x).toBeCloseTo(0.5, 6);
+    });
+  }
+  it('never stretches the leaf image non-uniformly', () => {
+    const css = readFileSync(path.resolve(__dirname, '../../src/styles/threshold.css'), 'utf8');
+    const rule = css.match(/\.tf-leaf__img\s*\{[^}]*\}/)[0];
+    expect(rule).toMatch(/object-fit:\s*contain/);
+    expect(rule).not.toMatch(/object-fit:\s*fill/);
   });
 });

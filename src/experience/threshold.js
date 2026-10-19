@@ -128,7 +128,7 @@ function doorGuides(bp, k) {
   return html`
     <div class="tf-guides" aria-hidden="true">
       <span class="tf-guide tf-guide--safe" style="left:${pct(sa.x[0])};right:${pct(1 - sa.x[1])};top:${pct(sa.y[0])};bottom:${pct(1 - sa.y[1])}"><i>safe area</i></span>
-      <span class="tf-guide tf-guide--door" style="left:${pct(left)};width:${pct(doorW)};top:${pct(top)};height:${pct(doorH)}"><i>door zone (provisional) · ${Math.round(doorH * 100)}% of frame height · target 55–65% wide hero</i></span>
+      <span class="tf-guide tf-guide--door" style="left:${pct(left)};width:${pct(doorW)};top:${pct(top)};height:${pct(doorH)}"><i>door zone · ${Math.round(doorH * 100)}% of frame height · centred · 90×210 cm (0.43)</i></span>
       ${raw(k ? html`<span class="tf-guide tf-guide--knob" style="left:${pct(k.x)};top:${pct(k.y)}"><i>KNOB overlay · right latch edge · handle height</i></span>` : '')}
       <svg class="tf-guide tf-guide--road" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M${(left * 100 + 2).toFixed(1)} ${((top + doorH) * 100).toFixed(1)} L18 100 M${((left + doorW) * 100 - 2).toFixed(1)} ${((top + doorH) * 100).toFixed(1)} L82 100 M50 ${((top + doorH) * 100).toFixed(1)} L50 100"/></svg>
       <span class="tf-guide-note">guides: road + lane markings run into the door and through it</span>

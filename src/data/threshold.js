@@ -159,14 +159,26 @@ const leafSet = ({ rect, knob: k }) => ({
    fraction of leaf width (translateZ); shadow = drop-shadow in px at 1×. */
 const leafKnob = (x, y, size) => ({ x, y, size, depth: 0.05, shadow: { x: 1, y: 2, blur: 2.5, opacity: 0.45 }, provisional: true });
 
+/* Door composition (approved 19 Oct): an ordinary full door, 90 × 210 cm
+   (width:height ≈ 0.43), centred horizontally, standing on the same floor
+   line as the v1 drafts. Desktop 62 % of the 2688×1520 box height, phone 60 %
+   of the 1520×2688 box height. Rects are derived from pixel sizes so the
+   leaf box keeps the door's real aspect; the leaf image is scaled uniformly
+   (object-fit: contain), never stretched. Knob position as fractions of the
+   leaf is unchanged from knob-positions.json. Master art must be composed to
+   this geometry (docs/THRESHOLD-RUNTIME.md, "Door geometry"). */
+export const DOOR_RATIO = 90 / 210;
+const doorRect = ([bw, bh], heightFrac, floorY) => {
+  const hPx = bh * heightFrac;
+  const wPx = hPx * DOOR_RATIO;
+  return { x: 0.5 - wPx / bw / 2, y: floorY - heightFrac, w: wPx / bw, h: heightFrac };
+};
+const DESKTOP_KNOB = leafKnob((1424 / 2688 - 0.418) / 0.127, (667 / 1520 - 0.115) / 0.68, (46 / 1520) / 0.68);
+const MOBILE_KNOB = leafKnob((823 / 1520 - 0.37) / 0.185, (1256 / 2688 - 0.27) / 0.44, (44 / 2688) / 0.44);
+
 const LEAF = {
-  /* rects estimated from the v1 closed drafts; knob from knob-positions.json */
-  desktop: leafSet({ rect: { x: 0.418, y: 0.115, w: 0.127, h: 0.68 }, knob: leafKnob((1424 / 2688 - 0.418) / 0.127, (667 / 1520 - 0.115) / 0.68, (46 / 1520) / 0.68) }),
-  /* mobile: the v1-draft rect (x .37 y .27 w .185 h .44) made the door 44% of
-     the frame height. Scaled uniformly (same door proportions, same knob
-     position on the leaf) to 60% of frame height, inside the 55–65% target,
-     and centred horizontally. */
-  mobile: leafSet({ rect: { x: 0.5 - (0.185 * 0.6 / 0.44) / 2, y: 0.19, w: 0.185 * 0.6 / 0.44, h: 0.6 }, knob: leafKnob((823 / 1520 - 0.37) / 0.185, (1256 / 2688 - 0.27) / 0.44, (44 / 2688) / 0.44) }),
+  desktop: leafSet({ rect: doorRect([2688, 1520], 0.62, 0.795), knob: DESKTOP_KNOB }),
+  mobile: leafSet({ rect: doorRect([1520, 2688], 0.6, 0.79), knob: MOBILE_KNOB }),
 };
 
 export const DOOR_MODES = Object.freeze(['frames', 'leaf']);

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { ENTRANCE } from '../../src/data/threshold.js';
 
 /* Entrance → four scenes → shop. src/experience/threshold.js */
 
@@ -167,14 +168,23 @@ test.describe('threshold — QA view', () => {
   test('leaf v2: every step renders the edge face and keeps the knob within the leaf; street shows through the gap', async ({ page }) => {
     await page.goto('/?qa=1&door=leaf');
     let closedW = 0;
+    const set0 = ENTRANCE.leaf[page.viewportSize().width <= 760 ? 'mobile' : 'desktop'];
     for (let i = 0; i < 4; i++) {
       await page.evaluate(i => window.__threshold.goTo(i), i);
       const layer = page.locator(`[data-step-layer="${i}"]`);
       const leaf = await layer.locator('[data-leaf]').evaluate(n => n.getBoundingClientRect().toJSON());
+      const angle = set0.steps[i].angle * Math.PI / 180;
       const edge = layer.locator('[data-leaf-edge]');
       await expect(edge).toHaveCount(1);
       const eb = await edge.evaluate(n => n.getBoundingClientRect().toJSON());
-      expect(eb.height).toBeGreaterThan(leaf.height * 0.8);
+      /* projective LAYOUT, both engines: the latch edge sits w·sin(a) further
+         from the camera than the hinge, so its screen height is
+         (P + recess) / (P + recess + w·sin a) of the hinge edge's (all in
+         box widths). Predicted from config, ±0.03. */
+      const set = set0;
+      const rec = set.reveal.depth * set.rect.w;
+      const predicted = (set.perspective + rec) / (set.perspective + rec + set.rect.w * Math.sin(angle));
+      expect(Math.abs(eb.height / leaf.height - predicted)).toBeLessThan(0.03);
       expect(eb.right).toBeLessThanOrEqual(leaf.right + 12);
       expect(eb.left).toBeGreaterThanOrEqual(leaf.left - 2);
       const kb = await layer.locator('[data-leaf] [data-knob-overlay]').evaluate(n => n.getBoundingClientRect().toJSON());
@@ -188,7 +198,6 @@ test.describe('threshold — QA view', () => {
          exactly that physical maximum (depth*sin a, +1 px for rounding); at 0°
          this is a 1 px bound. A wrong knob position fails this. */
       const sil = Math.max(leaf.right, eb.right);
-      const angle = [0, 18, 48, 78][i] * Math.PI / 180;
       if (i === 0) closedW = leaf.width;
       expect(kx).toBeLessThanOrEqual(sil + 0.05 * closedW * Math.sin(angle) + 1);
       expect(ky).toBeGreaterThan(leaf.top);
@@ -203,9 +212,6 @@ test.describe('threshold — QA view', () => {
          (hinge-side) bottom. Measured identical in Chromium and WebKit. */
       expect(cb.top).toBeGreaterThan(eb.bottom - 4);
       expect(cb.bottom).toBeLessThan(leaf.bottom + 4);
-      /* projective LAYOUT: once turned, the receding latch edge is shorter
-         than the hinge edge (holds in both engines; see the paint test) */
-      if (i >= 2) expect(eb.height).toBeLessThan(leaf.height * 0.97);
       if (i >= 2) {
         /* a point just inside the doorway's latch-side jamb is street, not leaf */
         const door = await layer.locator('.tf-leaf-doorway').evaluate(n => n.getBoundingClientRect().toJSON());
