@@ -1,4 +1,7 @@
 # Grok Bot — Phase 02: The Same Knob, Two Jobs
+
+> **CREATIVE LOCK — 19 OCTOBER 2026.** This file is historical/reference material, not the active source of truth. Follow the root [PABEPABE_CREATIVE_ROADMAP.md](../PABEPABE_CREATIVE_ROADMAP.md) for the approved four-scene campaign, product assignments, door direction, transitions and execution gates. It supersedes conflicting details below, including the old five-scene/On-Off plan, the flying-Mini route and “The Same Knob, Two Jobs” hard-cut entrance. Do not use this file to reopen or override those decisions.
+
 **Repository:** `hydrogenbondss/pabepabe_website`  
 **Branch:** `assistant/phase-00-creative-lock`  
 **Task:** storyboard and source-asset audit only. No final image generation, no paid credits, no application changes, no deployment.
