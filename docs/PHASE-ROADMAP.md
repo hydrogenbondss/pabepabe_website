@@ -1,5 +1,8 @@
 # PabePabe Phase Roadmap — Acceptance Gates
 
+> **CREATIVE LOCK — 19 OCTOBER 2026.** This file is historical/reference material, not the active source of truth. Follow the root [PABEPABE_CREATIVE_ROADMAP.md](../PABEPABE_CREATIVE_ROADMAP.md) for the approved four-scene campaign, product assignments, door direction, transitions and execution gates. It supersedes conflicting details below, including the old five-scene/On-Off plan, the flying-Mini route and “The Same Knob, Two Jobs” hard-cut entrance. Do not use this file to reopen or override those decisions.
+
+
 **Rule:** do not skip a gate because the code already exists. The code is a means to deliver the approved world, not a substitute for it.  
 **Audit record:** [PHASE-00-AUDIT.md](./PHASE-00-AUDIT.md)  
 **Entrance authority:** [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md)
