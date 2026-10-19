@@ -186,10 +186,13 @@ export const DOOR_MODES = Object.freeze(['frames', 'leaf']);
 export const ENTRANCE = Object.freeze({
   id: 'entrance',
   title: 'The door',
-  /* 'frames': full pre-rendered frames + per-frame KNOB overlay (default).
-     'leaf':   background + rotating leaf + KNOB child. QA can force either
-               with ?door=frames or ?door=leaf. */
-  mode: 'frames',
+  /* 'leaf':   PRIMARY. Fixed background + one flat leaf turned on its hinge
+               + KNOB child (approved 19 Oct). Visitors get it only once
+               both layers are master at both breakpoints.
+     'frames': QA / reference only: full pre-rendered draft frames + per-
+               frame KNOB overlay. Reach it with ?qa=1&door=frames.
+     ?qa=1&door=leaf|frames forces either in QA; ignored for visitors. */
+  mode: 'leaf',
   leaf: LEAF,
   frames: {
     desktop: [

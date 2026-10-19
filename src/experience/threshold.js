@@ -67,7 +67,7 @@ export function leafSteps(set, { qa, still }) {
     .map(st => ({ id: `door-leaf-${st.id}`, scene: 'entrance', kind: 'leaf', slot: null, leafStep: st }));
 }
 
-export function buildSteps({ breakpoint, qa = false, still = false, entrance = ENTRANCE, scenes = SCENES, doorMode = entrance.mode || 'frames' }) {
+export function buildSteps({ breakpoint, qa = false, still = false, entrance = ENTRANCE, scenes = SCENES, doorMode = entrance.mode || 'leaf' }) {
   const steps = [];
   const pick = frames => frames.filter(f => (!still || f.still) && (qa || visibleToVisitor(f, breakpoint)));
 

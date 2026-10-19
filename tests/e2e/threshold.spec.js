@@ -134,8 +134,15 @@ test.describe('threshold — keyboard', () => {
 });
 
 test.describe('threshold — QA view', () => {
-  test('?qa=1 shows every slot labelled, with the KNOB as a separate layer on the right latch edge', async ({ page }) => {
+  test('?qa=1 opens on the leaf door (primary mode), straight into Fruit Weather A', async ({ page }) => {
     await page.goto('/?qa=1');
+    const ids = await steps(page);
+    expect(ids.slice(0, 5)).toEqual(['door-leaf-closed', 'door-leaf-cracked', 'door-leaf-half', 'door-leaf-open', 'fruit-weather-a']);
+    await expect(page.locator('[data-step-layer="0"] [data-door-mode="leaf"]')).toHaveCount(1);
+  });
+
+  test('?qa=1&door=frames (reference) shows every slot labelled, with the KNOB as a separate layer on the right latch edge', async ({ page }) => {
+    await page.goto('/?qa=1&door=frames');
     const ids = await steps(page);
     expect(ids.slice(0, 4)).toEqual(['door-01', 'door-01b', 'door-02', 'fruit-weather-a']);
     await expect(page.locator('[data-step-layer="0"]').getByText(/asset pending/i).first()).toBeVisible();
@@ -268,7 +275,7 @@ test.describe('threshold — reduced motion', () => {
     await page.goto('/?qa=1');
     await expect(page.locator('[data-threshold]')).toHaveAttribute('data-mode', 'still');
     const ids = await steps(page);
-    expect(ids.slice(0, 2)).toEqual(['door-01', 'door-02']);
+    expect(ids.slice(0, 2)).toEqual(['door-leaf-closed', 'door-leaf-open']);
     const layers = page.locator('[data-step-layer]');
     await expect(layers).toHaveCount(ids.length);
     await expect(page.locator('[data-step-layer][data-active="false"]')).toHaveCount(0);

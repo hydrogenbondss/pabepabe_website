@@ -231,11 +231,18 @@ describe('steps: what visitors and QA see', () => {
     }
   });
 
-  it('QA sees every slot, door-02 directly followed by Fruit Weather A', () => {
+  it('leaf is the primary door mode; frames are QA / reference only', () => {
+    expect(ENTRANCE.mode).toBe('leaf');
     const ids = buildSteps({ breakpoint: 'desktop', qa: true }).map(s => s.id);
+    expect(ids.slice(0, 4)).toEqual(['closed', 'cracked', 'half', 'open'].map(id => `door-leaf-${id}`));
+    expect(ids[4]).toBe('fruit-weather-a');
+  });
+
+  it('QA sees every slot, door-02 directly followed by Fruit Weather A', () => {
+    const ids = buildSteps({ doorMode: 'frames', breakpoint: 'desktop', qa: true }).map(s => s.id);
     expect(ids.slice(0, 4)).toEqual(['door-01', 'door-01b', 'door-02', 'fruit-weather-a']);
     expect(ids).toContain('gravity-room-b');
-    const markup = buildSteps({ breakpoint: 'desktop', qa: true }).map(s => layerMarkup(s, 'desktop', true)).join('');
+    const markup = buildSteps({ doorMode: 'frames', breakpoint: 'desktop', qa: true }).map(s => layerMarkup(s, 'desktop', true)).join('');
     expect(markup).toMatch(/Asset pending/);
   });
 
@@ -243,13 +250,13 @@ describe('steps: what visitors and QA see', () => {
     const f = (id, status) => ({ id, label: id, needs: '', status, src: { desktop: `/x/${id}.webp`, mobile: null }, still: true });
     const entrance = { frames: { desktop: [f('door-01', 'master'), f('door-01b', 'draft'), f('door-02', 'master')], mobile: [] } };
     const scenes = [{ id: 's', number: '01', title: 'S', line: '', products: [], frames: [f('s-a', 'draft')] }];
-    expect(buildSteps({ breakpoint: 'desktop', entrance, scenes }).map(s => s.id)).toEqual(['door-01', 'door-02', 's-fallback']);
-    expect(buildSteps({ breakpoint: 'desktop', entrance, scenes, qa: true }).map(s => s.id)).toEqual(['door-01', 'door-01b', 'door-02', 's-a', 's-fallback']);
-    expect(buildSteps({ breakpoint: 'mobile', entrance, scenes }).map(s => s.id)).toEqual(['entrance-fallback', 's-fallback']);
+    expect(buildSteps({ doorMode: 'frames', breakpoint: 'desktop', entrance, scenes }).map(s => s.id)).toEqual(['door-01', 'door-02', 's-fallback']);
+    expect(buildSteps({ doorMode: 'frames', breakpoint: 'desktop', entrance, scenes, qa: true }).map(s => s.id)).toEqual(['door-01', 'door-01b', 'door-02', 's-a', 's-fallback']);
+    expect(buildSteps({ doorMode: 'frames', breakpoint: 'mobile', entrance, scenes }).map(s => s.id)).toEqual(['entrance-fallback', 's-fallback']);
   });
 
   it('reduced motion: frame 01 and frame 02 as stills, one still per scene', () => {
-    const ids = buildSteps({ breakpoint: 'desktop', qa: true, still: true }).map(s => s.id);
+    const ids = buildSteps({ doorMode: 'frames', breakpoint: 'desktop', qa: true, still: true }).map(s => s.id);
     expect(ids).toEqual(['door-01', 'door-02', 'fruit-weather-a', 'unfinished-post-a', 'script-garden-a', 'gravity-room-a']);
   });
 

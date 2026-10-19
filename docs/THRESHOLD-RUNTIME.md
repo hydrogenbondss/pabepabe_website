@@ -129,11 +129,9 @@ rect. They stay drafts and do **not** match this geometry.
 
 ## Two door modes
 
-`ENTRANCE.mode` in `src/data/threshold.js` — `'frames'` (default) or `'leaf'`. In QA, `?door=frames` / `?door=leaf` forces either without editing config.
+`ENTRANCE.mode` in `src/data/threshold.js` — **`'leaf'` is the primary door (approved 19 Oct)**; `'frames'` remains for QA / reference only. In QA, `?door=frames` / `?door=leaf` forces either without editing config (ignored for visitors).
 
-**(a) frames** — full pre-rendered frames per breakpoint + a separate KNOB overlay per frame (below).
-
-**(b) leaf** — `ENTRANCE.leaf.desktop` / `.mobile` (all numbers provisional; Motion Director owns final values):
+**(a) leaf — primary** — `ENTRANCE.leaf.desktop` / `.mobile` (all numbers provisional; Motion Director owns final values):
 
 ```js
 {
@@ -156,6 +154,8 @@ rect. They stay drafts and do **not** match this geometry.
   ],
 }
 ```
+
+**(b) frames — QA / reference only** — full pre-rendered draft frames per breakpoint + a separate KNOB overlay per frame (below). Not the production path; the existing frames are drafts composed to the old geometry.
 
 What each step renders (one held frame each; swaps are hard, no tween between angles):
 
