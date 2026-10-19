@@ -14,6 +14,10 @@ The campaign has **four scenes**. On-Off is not included. The flying Script Long
 
 Finish the actual door/threshold and door-to-Fruit-Weather handoff now. The door must read as a normal full wooden door, centred and not oversized, with source-accurate silver KNOB hardware at normal handle height on the right latch edge. The road markings continue through the threshold to the busy city street and fruit storm beyond. Preserve product truth, responsive composition, stop-motion pacing, reduced motion and Skip to shop.
 
+## Runtime
+
+The entrance and four-scene runtime, slot statuses, frame config, KNOB overlay and asset manifest: **[THRESHOLD-RUNTIME.md](./THRESHOLD-RUNTIME.md)**.
+
 ## Reference documents
 
 The dated master brief above governs conflicts. These older documents are retained for background/source history only and must not override the lock:

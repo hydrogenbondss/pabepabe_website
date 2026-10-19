@@ -1,10 +1,7 @@
 import '../app/main.js';
-import '../styles/journey.css';
-import '../styles/journey-type.css';
-import '../styles/storytelling-scenes.css';
-import '../styles/unified-door.css';
+import '../styles/threshold.css';
 import '../styles/home.css';
-/* Query keeps this copy in the homepage bundle after journey.css and home.css.
+/* Query keeps this copy in the homepage bundle after threshold.css and home.css.
    The shared import in main.js is deduped into the earlier chunk. */
 import '../styles/commerce-brand-overrides.css?home';
 import { PRODUCTS, getProduct, notableProducts, seriesWithProducts, collectionsWithProducts, forShopGrid } from '../lib/catalog.js';
@@ -12,9 +9,8 @@ import { renderCard } from '../components/card.js';
 import { startStars } from '../components/star.js';
 import { assetImage } from '../lib/media.js';
 import { html, raw } from '../lib/format.js';
-import { FILM } from '../data/film.js';
-import { initJourney } from '../experience/journey.js';
-import { initStorytellingScenes } from '../experience/storytelling-controller.js';
+import { SCENES } from '../data/threshold.js';
+import { initThreshold } from '../experience/threshold.js';
 
 /* ---------- shop sections ---------- */
 
@@ -24,6 +20,12 @@ const newest = forShopGrid(PRODUCTS.filter(p => p.availability.state !== 'soldou
   .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
   .filter(p => !seenSeries.has(p.series.id) && seenSeries.add(p.series.id))
   .slice(0, 4);
+/* Gravity Room resolves into the real KNOB family: the same three products,
+   as working shop cards. */
+const gravity = SCENES.find(s => s.id === 'gravity-room');
+const family = [...new Set(gravity.products.map(p => p.handle))].map(getProduct).filter(Boolean);
+document.querySelector('[data-home-gravity]').innerHTML = family.map((p, i) => renderCard(p, { index: i })).join('');
+
 document.querySelector('[data-home-new]').innerHTML = newest.map((p, i) => renderCard(p, { index: i })).join('');
 
 document.querySelector('[data-home-notable]').innerHTML = forShopGrid(notableProducts())
@@ -54,18 +56,6 @@ document.querySelector('[data-home-stories]').innerHTML = collectionsWithProduct
       <span class="story-card__line">${c.line}</span>
     </a>`;
 }).join('');
-
-/* The dock names a product only when the film exit has a catalogue handle. */
-const exitProduct = FILM.exit.productId ? getProduct(FILM.exit.productId) : null;
-const productMarkup = exitProduct
-  ? html`
-  <a class="dock-product" href="${exitProduct.href}">
-    <span class="mono">The object</span>
-    <span class="dock-product__name shop-open__product-name">${exitProduct.name}</span>
-    <span class="shop-open__price">${exitProduct.priceLabel}</span>
-    <span class="mono">${exitProduct.availability.label}</span>
-  </a>`
-  : '';
 
 startStars(document);
 initGalleryStore();
@@ -106,19 +96,7 @@ function initGalleryStore() {
   });
 }
 
-/* ---------- journey ---------- */
+/* ---------- entrance → four scenes ---------- */
 
-const journey = initJourney({
-  root: document.querySelector('[data-journey]'),
-  film: FILM,
-  product: productMarkup,
-});
-
-/* Test / QA handle: window.__journey.scrollToProgress(0.5) */
-window.__journey = journey;
-window.__storytelling = initStorytellingScenes({
-  root: document.querySelector('[data-journey]'),
-  film: document.querySelector('[data-film]'),
-  journey,
-  overlayRoot: document.querySelector('[data-story-overlays]'),
-});
+/* Test / QA handle: window.__threshold.goTo(2) */
+window.__threshold = initThreshold({ root: document.querySelector('[data-threshold]') });

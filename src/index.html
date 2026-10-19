@@ -4,8 +4,6 @@
 <!-- @include head -->
 <title>PabePabe — Functional Surrealism</title>
 <meta name="description" content="PabePabe makes everyday objects into sculptural leather bags. Door knobs, rain boots, sockets and instruments — designed in Hong Kong since 2018.">
-<link rel="preload" as="image" href="/assets/world/door-master.webp" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/cutouts/knob-mini.webp">
 <script>
   /* Returning visitors and ?journey=0 start in the shop; ?journey=1 forces the door. */
   (function () {
@@ -21,76 +19,39 @@
 <!-- @include header -->
 <main id="main">
 
-  <!-- ACT I–III: one stage, one camera. Door → dream world → campaign film. -->
-  <section class="journey" id="journey" aria-label="Entrance" data-journey data-journey-commerce data-beat="door" data-act="door">
-    <div class="journey__stage" data-stage>
-      <div class="scene" data-scene>
-        <div class="scene__sky" data-sky aria-hidden="true">
-          <picture>
-            <source media="(max-width: 760px)" srcset="/assets/world/sky-m.webp">
-            <img src="/assets/world/sky.webp" alt="" width="1536" height="1024" decoding="async">
-          </picture>
-          <img class="scene__sky-deep" data-sky-deep src="/assets/world/sky-deep.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
-        </div>
-        <div class="scene__world" data-world aria-hidden="true">
-          <div class="scene__layer" data-stars></div>
-          <div class="scene__layer" data-objects></div>
-        </div>
-        <div class="hall" data-hall aria-hidden="true">
-          <div class="hall__pier" data-hall-pier></div>
-          <div class="hall__floor"></div>
-          <div class="hall__light"></div>
-          <figure class="hall__object" data-flight-object>
-            <img src="/assets/cutouts/knob-mini.webp" alt="KNOB Mini" width="444" height="459" data-flight-cutout>
-          </figure>
-        </div>
-        <div class="scene__door unified-door" data-door data-door-state="closed" aria-label="PabePabe entrance">
-          <img class="unified-door__master" data-door-master src="/assets/world/door-master.webp" alt="" width="2752" height="1536" decoding="async" fetchpriority="high">
-          <div class="unified-door__swing" data-door-swing>
-            <img class="unified-door__leaf" data-door-leaf src="/assets/world/door-leaf.webp" alt="" width="2752" height="1536" decoding="async">
-            <img class="unified-door__hardware" data-door-hardware src="/assets/cutouts/knob-hardware-hires.png" alt="" aria-hidden="true" width="98" height="98" decoding="async" draggable="false" data-hardware-provisional="98">
-            <button class="journey__knob-hit unified-door__hit" data-enter type="button" aria-label="Turn the knob"></button>
-          </div>
-          <div class="unified-door__painted-lock" data-door-painted-lock aria-hidden="true"></div>
-          <div class="unified-door__painted-latch" data-door-painted-latch aria-hidden="true"></div>
-        </div>
-      </div>
-
-      <!-- ACT III slot stays in the page. Status is pending: it is not the sequence. -->
-      <div class="film" data-film hidden>
-        <div class="film__frame" data-film-frame>
-          <img class="film__plate film__plate--first" data-film-first alt="" decoding="async">
-          <video class="film__video" data-film-video muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="PabePabe campaign film"></video>
-          <img class="film__plate film__plate--last" data-film-last alt="" decoding="async">
-        </div>
-        <p class="film__note mono" data-film-note hidden></p>
-      </div>
-
-      <div class="journey__hint" data-hint aria-hidden="true">
-        <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width=".8" opacity=".5"/><g data-hint-turn><circle cx="14" cy="14" r="7" fill="currentColor"/><path d="M14 14V8.5" stroke="#0E1B3D" stroke-width="1.8" stroke-linecap="round"/></g></svg>
-        <span class="mono">Scroll</span>
-      </div>
-      <a class="journey__skip ui" href="#shop" data-skip>Skip to the shop</a>
-      <!-- @include storytelling-scenes -->
-      <div class="journey__grain" aria-hidden="true"></div>
+  <!-- Entrance → four scenes. Held frames, swapped by native scroll.
+       Data: src/data/threshold.js · runtime: src/experience/threshold.js
+       Interface for Visuals / Motion: docs/THRESHOLD-RUNTIME.md -->
+  <section class="threshold" id="journey" aria-label="Entrance and campaign" data-threshold data-journey>
+    <div class="threshold__skipbar">
+      <a class="threshold__skip ui" href="#shop" data-skip>Skip to shop</a>
     </div>
+    <div class="threshold__track" data-threshold-track>
+      <div class="threshold__snaps" data-threshold-snaps aria-hidden="true"></div>
+      <div class="threshold__stage" data-threshold-stage></div>
+    </div>
+    <p class="visually-hidden" data-threshold-live aria-live="polite"></p>
+    <p class="threshold__hud mono" data-threshold-hud aria-hidden="true"></p>
   </section>
 
   <!-- ACT IV: the shop. The scroll ends on the object grid. -->
-  <section class="home-section shop-arrival" id="shop" aria-label="Shop" data-shop-open data-story-section="return" tabindex="-1">
+  <section class="home-section shop-arrival" id="shop" aria-labelledby="shop-title" data-shop-open tabindex="-1">
+    <div class="section-head shop-arrival__head"><div><p class="mono">After the Gravity Room</p><h2 id="shop-title">The KNOB family</h2></div><a class="link ui" href="/collection.html">Shop all</a></div>
+    <div class="grid product-grid shop-arrival__family" data-home-gravity></div>
+    <div class="section-head shop-arrival__head"><h2 class="shop-arrival__sub">New in</h2></div>
     <div class="grid product-grid" data-home-new></div>
   </section>
 
-  <section class="home-section notable" data-story-section="commerce">
+  <section class="home-section notable">
     <div class="grid grid--3" data-home-notable></div>
   </section>
 
-  <section class="home-section series-index" aria-labelledby="series-title" data-story-section="series">
+  <section class="home-section series-index" aria-labelledby="series-title">
     <div class="section-head"><div><p class="mono">Families of objects</p><h2 id="series-title">The series</h2></div><a class="link ui" href="/series.html">All series</a></div>
     <ol class="series-index__list" data-home-series></ol>
   </section>
 
-  <section class="gallery-store" data-gallery-store data-gallery-state="closed" data-reduced-motion="false" data-story-section="gallery" aria-labelledby="gallery-title">
+  <section class="gallery-store" data-gallery-store data-gallery-state="closed" data-reduced-motion="false" aria-labelledby="gallery-title">
     <picture class="gallery-store__img">
       <img src="/assets/editorial/story-store-1600.webp" srcset="/assets/editorial/story-store-800.webp 800w, /assets/editorial/story-store-1600.webp 1400w" sizes="(max-width: 860px) 100vw, 50vw" width="1400" height="1092" alt="A KNOB bag resting in a yellow bowl at the Gallery+Store" loading="lazy" decoding="async">
     </picture>
@@ -107,7 +68,7 @@
     </div>
   </section>
 
-  <section class="home-section stories-teaser" aria-labelledby="stories-title" data-story-section="stories">
+  <section class="home-section stories-teaser" aria-labelledby="stories-title">
     <div class="section-head"><h2 id="stories-title">Art Stories</h2><a class="link ui" href="/art-stories.html">The exhibition archive</a></div>
     <div class="stories-teaser__list" data-home-stories></div>
   </section>
