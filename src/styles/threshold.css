@@ -52,10 +52,16 @@ html.threshold-sequence { scroll-snap-type: y proximity; }
   position: absolute; inset: 0; z-index: 1;
   perspective: calc(var(--box-w) * var(--persp, 1.6)); perspective-origin: 50% 50%;
 }
-.tf-leaf { position: absolute; transform-style: flat; backface-visibility: hidden; }
+.tf-leaf { position: absolute; z-index: 2; transform-style: preserve-3d; }
 .tf-leaf__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
-.tf-leaf__shade { position: absolute; inset: 0; background: #000; pointer-events: none; z-index: 3; }
-.tf-knob--leaf { z-index: 2; transform: translate(-50%, -50%); }
+.tf-leaf__light { position: absolute; inset: 0; pointer-events: none; }
+.tf-leaf__edge { position: absolute; top: 0; height: 100%; overflow: hidden; }
+.tf-leaf__edge-dark, .tf-leaf__edge-light { position: absolute; inset: 0; }
+.tf-leaf__edge-dark { background: #000; }
+.tf-leaf__edge-light { background: #fff; }
+.tf-knob--leaf { z-index: 2; }
+.tf-leaf-shadow { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.tf-leaf-shadow > span { position: absolute; inset: 0; }
 .tf-leaf__ph {
   position: absolute; inset: 0; display: grid; place-items: start center; padding-top: 12%; text-align: center;
   background: #CDBFA8; border: 1px solid rgba(0, 0, 0, .35); color: rgba(0, 0, 0, .55); font-size: 9.5px; line-height: 1.4;

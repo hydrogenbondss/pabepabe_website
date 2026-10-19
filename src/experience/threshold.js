@@ -121,37 +121,161 @@ export function knobMarkup(k, bp, qa, overlay = KNOB_OVERLAY) {
     style="left:${pct(k.x)};top:${pct(k.y)};width:${pct(w)};transform:${knobTransform(k)}" ${raw(qa ? `title="KNOB overlay · ${overlay.status}${k.provisional ? ' · provisional position' : ''} · original KNOB-family hardware"` : '')}>`;
 }
 
+/**
+ * Where the leaf's bottom free corner lands on screen at `angle`, as box
+ * fractions (x of width, y of height). Mirrors the CSS: rotateY about the
+ * hinge edge, perspective = `perspective` × box width, origin at box centre.
+ */
+export function leafFootprint(rect, angle, { perspective = 1.6, aspect = [16, 9], hinge = 'left' } = {}) {
+  const H = aspect[1] / aspect[0];
+  const P = perspective;
+  const cx = 0.5, cy = H / 2;
+  const hx = hinge === 'right' ? rect.x + rect.w : rect.x;
+  const lx = (hinge === 'right' ? -1 : 1) * rect.w;
+  const a = (angle * Math.PI) / 180;
+  const x = lx * Math.cos(a);
+  const z = -lx * Math.sin(a);
+  const sc = P / (P - z);
+  const yb = (rect.y + rect.h) * H;
+  return {
+    hinge: { x: hx, y: rect.y + rect.h },
+    free: { x: cx + (hx + x - cx) * sc, y: (cy + (yb - cy) * sc) / H },
+    scale: sc,
+  };
+}
+
+/** Floor contact shadow polygon (box %) for one step. */
+export function contactShadowPolygon(set, st, aspect) {
+  const fp = leafFootprint(set.rect, st.angle, { perspective: set.perspective, aspect, hinge: set.hinge });
+  const band = set.shadow.band * set.rect.h * (st.shadow?.spread ?? 1);
+  const pts = [
+    [fp.hinge.x, fp.hinge.y - band * 0.25],
+    [fp.free.x, fp.free.y - band * 0.25 * fp.scale],
+    [fp.free.x, fp.free.y + band * fp.scale],
+    [fp.hinge.x, fp.hinge.y + band],
+  ];
+  return pts.map(([x, y]) => `${(x * 100).toFixed(3)}% ${(y * 100).toFixed(3)}%`).join(', ');
+}
+
 /** Leaf mode: fixed background + one flat leaf turned about its hinge. */
 export function leafMarkup(step, bp, qa, set = ENTRANCE.leaf[bp], overlay = KNOB_OVERLAY) {
   const st = step.leafStep;
   const r = set.rect;
+  const aspect = BREAKPOINTS[bp].aspect;
+  const [aw, ah] = aspect;
   const pct = v => `${(v * 100).toFixed(3)}%`;
+  const n = (v, d = 3) => Number(v || 0).toFixed(d);
+  const right = set.hinge === 'right';
   const bg = set.background.src
     ? html`<img class="tf-img" src="${set.background.src}" alt="" decoding="async">`
     : html`<div class="tf-leaf-bg-ph" aria-hidden="true"><span class="tf-leaf-doorway" style="left:${pct(r.x)};top:${pct(r.y)};width:${pct(r.w)};height:${pct(r.h)}"><i class="mono">doorway — street seen through here</i></span><p class="mono tf-ph-label">PLACEHOLDER BACKGROUND — neutral, not art</p></div>`;
-  const leaf = set.leaf.src
-    ? html`<img class="tf-leaf__img" src="${set.leaf.src}" alt="" decoding="async" draggable="false">`
+  const face = set.leaf.src
+    ? html`<img class="tf-leaf__img" src="${set.leaf.src}" alt="" decoding="async" draggable="false" ${raw(set.edge.sampleEdge && !set.edge.src ? 'data-sample-edge' : '')}>`
     : html`<span class="tf-leaf__ph mono">PLACEHOLDER LEAF<br>neutral, not art</span>`;
+
+  /* lighting: flat darken + extra at the hinge side */
+  const fd = st.face?.darken ?? 0;
+  const fg = st.face?.gradient ?? 0;
+  const faceLight = `linear-gradient(to ${right ? 'left' : 'right'}, rgba(0,0,0,${n(fd + fg)}) 0%, rgba(0,0,0,${n(fd)}) 100%)`;
+
+  /* latch-edge thickness face, turned 90° off the free edge */
+  const e = set.edge;
+  const edgeBg = e.src ? `url("${e.src}") center / 100% 100%` : `var(--edge-color, ${e.color})`;
+  const edgeStyle = `${right ? 'right' : 'left'}:100%;width:${pct(e.thickness)};transform-origin:${right ? '100%' : '0%'} 50%;transform:rotateY(${right ? -90 : 90}deg);background:${edgeBg}`;
+
+  /* knob: child of the leaf, standing proud by translateZ, with drop-shadow */
   const k = set.knob;
-  const [aw, ah] = BREAKPOINTS[bp].aspect;
-  /* knob width as % of leaf width, from size as a fraction of leaf height */
   const kw = k ? k.size * (r.h / r.w) * (ah / aw) : 0;
+  const depth = `calc(var(--box-w) * ${n(r.w * (k?.depth ?? 0), 5)})`;
+  const ks = k?.shadow;
   const knobImg = k && overlay?.src
-    ? html`<img class="tf-knob tf-knob--leaf" data-knob-overlay data-knob-provisional="${k.provisional ? 'true' : 'false'}" src="${overlay.src}" alt="" aria-hidden="true" draggable="false" style="left:${pct(k.x)};top:${pct(k.y)};width:${pct(kw)}">`
+    ? html`<img class="tf-knob tf-knob--leaf" data-knob-overlay data-knob-provisional="${k.provisional ? 'true' : 'false'}" src="${overlay.src}" alt="" aria-hidden="true" draggable="false" style="left:${pct(k.x)};top:${pct(k.y)};width:${pct(kw)};transform:translate(-50%, -50%) translateZ(${depth});filter:${ks ? `drop-shadow(${ks.x}px ${ks.y}px ${ks.blur}px rgba(0,0,0,${n(ks.opacity)}))` : 'none'}">`
     : '';
-  const badge = qa ? html`<p class="tf-badge mono" data-slot-status="${set.leaf.status || 'pending'}">LEAF MODE · ${st.id} · ${st.angle}° · ${set.background.status || 'pending'} bg / ${set.leaf.status || 'pending'} leaf · ${bp}</p>` : '';
+
+  const sh = set.shadow;
+  const shadow = html`<div class="tf-leaf-shadow" data-leaf-shadow aria-hidden="true" style="filter:blur(calc(var(--box-w) * ${n(r.w * sh.blur, 5)}));opacity:${n(st.shadow?.opacity ?? 0.3)}"><span style="clip-path:polygon(${contactShadowPolygon(set, st, aspect)});background:rgb(${sh.color})"></span></div>`;
+
+  const src = layer => (layer.src ? (layer.status || 'local') : 'pending');
+  const badge = qa ? html`<p class="tf-badge mono" data-slot-status="${set.leaf.status || 'pending'}">LEAF MODE · ${st.id} · ${st.angle}° · bg ${src(set.background)} / leaf ${src(set.leaf)} / edge ${e.src ? src(e) : 'colour'} · ${bp}</p>` : '';
   return html`
     <div class="tf-box tf-box--leaf${set.background.src ? '' : ' tf-box--pending'}" data-door-mode="leaf" data-leaf-step="${st.id}" data-slot-status="${set.leaf.status || 'pending'}" style="--persp:${set.perspective}">
       ${raw(bg)}
       <div class="tf-leafstage">
-        <div class="tf-leaf" data-leaf data-hinge="${set.hinge}" style="left:${pct(r.x)};top:${pct(r.y)};width:${pct(r.w)};height:${pct(r.h)};transform-origin:${set.hinge === 'right' ? '100%' : '0%'} 50%;transform:rotateY(${Number(st.angle).toFixed(2)}deg)">
-          ${raw(leaf)}
+        ${raw(shadow)}
+        <div class="tf-leaf" data-leaf data-hinge="${set.hinge}" style="left:${pct(r.x)};top:${pct(r.y)};width:${pct(r.w)};height:${pct(r.h)};transform-origin:${right ? '100%' : '0%'} 50%;transform:rotateY(${n(st.angle, 2)}deg)">
+          ${raw(face)}
+          <span class="tf-leaf__light" data-leaf-light style="background:${faceLight}" aria-hidden="true"></span>
+          <span class="tf-leaf__edge" data-leaf-edge style="${edgeStyle}" aria-hidden="true">
+            <span class="tf-leaf__edge-dark" style="opacity:${n(st.edge?.darken)}"></span>
+            <span class="tf-leaf__edge-light" style="opacity:${n(st.edge?.lighten)}"></span>
+          </span>
           ${raw(knobImg)}
-          <span class="tf-leaf__shade" style="opacity:${Number(st.shade).toFixed(3)}" aria-hidden="true"></span>
         </div>
       </div>
       ${raw(badge)}
     </div>`;
+}
+
+/* ---------- local / QA overrides for leaf mode ----------
+   1) src/data/threshold.local.js (gitignored, dev server only), default
+      export deep-merged over ENTRANCE.leaf, e.g.
+        export default { desktop: { leaf: { src: '/_local/leaf.png' } } }
+   2) QA URL params (only with ?qa=1): leafSrc, bgSrc, edgeSrc (same-origin
+      paths starting with "/"), applied to the current breakpoint.
+   Overridden layers are status 'local': QA only, never visitors. */
+const LOCAL_LEAF = import.meta.env?.DEV ? import.meta.glob('../data/threshold.local.js') : {};
+
+function merge(base, extra) {
+  if (!extra || typeof extra !== 'object') return base;
+  const out = Array.isArray(base) ? [...base] : { ...base };
+  for (const [k, v] of Object.entries(extra)) {
+    out[k] = v && typeof v === 'object' && !Array.isArray(v) && base?.[k] && typeof base[k] === 'object' ? merge(base[k], v) : v;
+  }
+  return out;
+}
+
+export const safeLocalPath = v => (typeof v === 'string' && /^\/(?!\/)[\w\-./%]+$/.test(v) && !v.includes('..') ? v : null);
+
+export function applyLeafOverrides(leaf, { params, local } = {}) {
+  let out = { desktop: leaf.desktop, mobile: leaf.mobile };
+  if (local) out = { desktop: merge(out.desktop, local.desktop), mobile: merge(out.mobile, local.mobile) };
+  const mark = set => {
+    for (const key of ['background', 'leaf', 'edge']) {
+      if (set[key]?.src && set[key].status == null) set[key] = { ...set[key], status: 'local' };
+    }
+    return set;
+  };
+  if (params) {
+    const map = { leafSrc: 'leaf', bgSrc: 'background', edgeSrc: 'edge' };
+    for (const bp of ['desktop', 'mobile']) {
+      let set = out[bp];
+      for (const [q, key] of Object.entries(map)) {
+        const v = safeLocalPath(params.get(q));
+        if (v) set = { ...set, [key]: { ...set[key], src: v, status: 'local' } };
+      }
+      out[bp] = set;
+    }
+  }
+  return { desktop: mark({ ...out.desktop }), mobile: mark({ ...out.mobile }) };
+}
+
+/** Average colour of the leaf image's free-edge column, darkened. */
+function sampleEdgeColour(img, hinge, darken) {
+  try {
+    const w = 8, h = 64;
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    const sw = Math.max(1, Math.round(img.naturalWidth * 0.02));
+    const sx = hinge === 'right' ? 0 : img.naturalWidth - sw;
+    ctx.drawImage(img, sx, 0, sw, img.naturalHeight, 0, 0, w, h);
+    const d = ctx.getImageData(0, 0, w, h).data;
+    let r = 0, g = 0, b = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+    if (!n) return null;
+    const f = darken ?? 0.78;
+    return `rgb(${Math.round((r / n) * f)}, ${Math.round((g / n) * f)}, ${Math.round((b / n) * f)})`;
+  } catch { return null; }
 }
 
 function slotMarkup(step, bp, qa) {
@@ -240,11 +364,11 @@ function caption(step) {
     </p>`;
 }
 
-export function layerMarkup(step, bp, qa) {
+export function layerMarkup(step, bp, qa, leafConfig = ENTRANCE.leaf) {
   const scene = SCENES.find(s => s.id === step.scene);
   let body;
   if (step.kind === 'fallback') body = step.scene === 'entrance' ? entranceFallback() : sceneFallback(scene);
-  else if (step.kind === 'leaf') body = leafMarkup(step, bp, qa);
+  else if (step.kind === 'leaf') body = leafMarkup(step, bp, qa, leafConfig?.[bp]);
   else body = slotMarkup(step, bp, qa) + caption(step);
   const label = step.scene === 'entrance' ? 'Entrance' : `${scene.number} ${scene.title}`;
   return html`
@@ -275,8 +399,17 @@ export function initThreshold({ root = document.querySelector('[data-threshold]'
   const live = root.querySelector('[data-threshold-live]');
   const hud = root.querySelector('[data-threshold-hud]');
   const qa = qaMode(win);
-  const forced = new URLSearchParams(win.location.search).get('door');
+  const params = new URLSearchParams(win.location.search);
+  const forced = params.get('door');
   const doorMode = qa && DOOR_MODES.includes(forced) ? forced : ENTRANCE.mode;
+  let leafConfig = applyLeafOverrides(ENTRANCE.leaf, { params: qa ? params : null });
+  const loader = Object.values(LOCAL_LEAF)[0];
+  if (loader) {
+    loader().then(mod => {
+      leafConfig = applyLeafOverrides(ENTRANCE.leaf, { params: qa ? params : null, local: mod.default });
+      render();
+    }).catch(() => {});
+  }
   htmlEl.classList.toggle('qa-slots', qa);
   const phoneMq = win.matchMedia(PHONE_QUERY);
   const motionMq = win.matchMedia('(prefers-reduced-motion: reduce)');
@@ -307,14 +440,22 @@ export function initThreshold({ root = document.querySelector('[data-threshold]'
     sequence = null;
     bp = phoneMq.matches ? 'mobile' : 'desktop';
     still = htmlEl.classList.contains('reduce-motion') || motionMq.matches;
-    steps = buildSteps({ breakpoint: bp, qa, still, doorMode });
+    steps = buildSteps({ breakpoint: bp, qa, still, doorMode, entrance: { ...ENTRANCE, leaf: leafConfig } });
     root.dataset.breakpoint = bp;
     root.dataset.doorMode = doorMode;
     root.style.setProperty('--frame-aw', BREAKPOINTS[bp].aspect[0]);
     root.style.setProperty('--frame-ah', BREAKPOINTS[bp].aspect[1]);
     root.dataset.mode = still ? 'still' : 'sequence';
     htmlEl.classList.toggle('threshold-sequence', !still);
-    stage.innerHTML = steps.map(s => layerMarkup(s, bp, qa)).join('');
+    stage.innerHTML = steps.map(s => layerMarkup(s, bp, qa, leafConfig)).join('');
+    for (const img of stage.querySelectorAll('img[data-sample-edge]')) {
+      const set = leafConfig[bp];
+      const apply = () => {
+        const colour = sampleEdgeColour(img, set.hinge, set.edge.sampleDarken);
+        if (colour) for (const leaf of stage.querySelectorAll('[data-leaf]')) leaf.style.setProperty('--edge-color', colour);
+      };
+      if (img.complete && img.naturalWidth) apply(); else img.addEventListener('load', apply, { once: true });
+    }
     lastScene = null;
     if (still) {
       track.style.height = '';
@@ -363,6 +504,7 @@ export function initThreshold({ root = document.querySelector('[data-threshold]'
     get mode() { return still ? 'still' : 'sequence'; },
     get qa() { return qa; },
     get doorMode() { return doorMode; },
+    get leafConfig() { return leafConfig; },
     get index() { return sequence ? sequence.index : -1; },
     goTo: i => sequence?.goTo(i),
     offsetOf: i => sequence?.offsetOf(i),

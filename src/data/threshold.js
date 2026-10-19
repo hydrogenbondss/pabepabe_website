@@ -95,16 +95,31 @@ const DOOR_NEEDS = 'Ordinary full wooden door, centred, 55–65% of frame height
    perspective: camera distance as a multiple of the frame box width.
    knob: centre + size as fractions of the LEAF (x of leaf width, y of leaf
    height, size of leaf height). All numbers provisional. */
+/* Per-step lighting, all provisional (Motion Director owns final values):
+   face.darken    flat black over the leaf face (0–1)
+   face.gradient  extra black at the HINGE side, fading to 0 at the latch edge
+   edge.darken / edge.lighten  black / white over the thickness face; the
+                  edge gets lighter as it turns toward the light
+   shadow.opacity / shadow.spread  floor contact shadow under the leaf */
 const LEAF_STEPS = [
-  { id: 'closed', angle: 0, shade: 0, still: true },
-  { id: 'cracked', angle: -16, shade: 0.06 },
-  { id: 'half', angle: -48, shade: 0.16 },
-  { id: 'open', angle: -78, shade: 0.28, still: true },
+  { id: 'closed', angle: 0, still: true, face: { darken: 0, gradient: 0.05 }, edge: { darken: 0.45, lighten: 0 }, shadow: { opacity: 0.38, spread: 1 } },
+  { id: 'cracked', angle: -18, face: { darken: 0.05, gradient: 0.09 }, edge: { darken: 0.28, lighten: 0 }, shadow: { opacity: 0.34, spread: 1.1 } },
+  { id: 'half', angle: -48, face: { darken: 0.14, gradient: 0.14 }, edge: { darken: 0.08, lighten: 0.06 }, shadow: { opacity: 0.3, spread: 1.25 } },
+  { id: 'open', angle: -78, still: true, face: { darken: 0.26, gradient: 0.18 }, edge: { darken: 0, lighten: 0.16 }, shadow: { opacity: 0.24, spread: 1.4 } },
 ];
 
 const leafSet = ({ rect, knob: k }) => ({
   background: { src: null, status: null, needs: 'Fixed set/background: street set, door frame (jambs, head, threshold) and the doorway view of the fruit-rain street, with NO leaf in it.' },
   leaf: { src: null, status: null, needs: 'Flat, front-on door leaf (closed), same pixel scale as the background, cut out on transparency, KNOB position left clean.' },
+  /* latch-edge thickness face. thickness: fraction of leaf width (a 4 cm
+     door on a 90 cm leaf ≈ 0.044; default thinner for a set-built door).
+     src: optional edge texture (tall, thin). color: fallback when there is
+     no texture; when a leaf image loads, the runtime samples its latch-edge
+     column and darkens it instead (sampleEdge). */
+  edge: { src: null, status: null, thickness: 0.022, color: '#9E8F77', sampleEdge: true, sampleDarken: 0.78 },
+  /* floor contact shadow: band height as a fraction of leaf height, blur
+     as a fraction of leaf width */
+  shadow: { band: 0.035, blur: 0.06, color: '0, 0, 0' },
   rect,
   hinge: 'left',
   perspective: 1.6,
@@ -112,10 +127,14 @@ const leafSet = ({ rect, knob: k }) => ({
   steps: LEAF_STEPS,
 });
 
+/* knob (leaf mode): depth = how far it stands proud of the leaf, as a
+   fraction of leaf width (translateZ); shadow = drop-shadow in px at 1×. */
+const leafKnob = (x, y, size) => ({ x, y, size, depth: 0.05, shadow: { x: 1, y: 2, blur: 2.5, opacity: 0.45 }, provisional: true });
+
 const LEAF = {
   /* rects estimated from the v1 closed drafts; knob from knob-positions.json */
-  desktop: leafSet({ rect: { x: 0.418, y: 0.115, w: 0.127, h: 0.68 }, knob: { x: (1424 / 2688 - 0.418) / 0.127, y: (667 / 1520 - 0.115) / 0.68, size: (46 / 1520) / 0.68, provisional: true } }),
-  mobile: leafSet({ rect: { x: 0.37, y: 0.27, w: 0.185, h: 0.44 }, knob: { x: (823 / 1520 - 0.37) / 0.185, y: (1256 / 2688 - 0.27) / 0.44, size: (44 / 2688) / 0.44, provisional: true } }),
+  desktop: leafSet({ rect: { x: 0.418, y: 0.115, w: 0.127, h: 0.68 }, knob: leafKnob((1424 / 2688 - 0.418) / 0.127, (667 / 1520 - 0.115) / 0.68, (46 / 1520) / 0.68) }),
+  mobile: leafSet({ rect: { x: 0.37, y: 0.27, w: 0.185, h: 0.44 }, knob: leafKnob((823 / 1520 - 0.37) / 0.185, (1256 / 2688 - 0.27) / 0.44, (44 / 2688) / 0.44) }),
 };
 
 export const DOOR_MODES = Object.freeze(['frames', 'leaf']);

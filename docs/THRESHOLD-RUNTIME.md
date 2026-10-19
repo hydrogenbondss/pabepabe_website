@@ -72,24 +72,54 @@ Draft first; switch to `'master'` only after Jeffrey approves.
 
 **(a) frames** — full pre-rendered frames per breakpoint + a separate KNOB overlay per frame (below).
 
-**(b) leaf** — `ENTRANCE.leaf.desktop` / `.mobile`:
+**(b) leaf** — `ENTRANCE.leaf.desktop` / `.mobile` (all numbers provisional; Motion Director owns final values):
 
 ```js
 {
   background: { src, status },   // fixed set + doorway view, NO leaf in it
   leaf:       { src, status },   // flat, front-on closed leaf, transparent, same pixel scale
+  edge: { src, thickness: 0.022, color: '#9E8F77', sampleEdge: true, sampleDarken: 0.78 },
+  shadow: { band: 0.035, blur: 0.06, color: '0, 0, 0' },
   rect: { x, y, w, h },          // leaf's closed position in the frame box (fractions)
   hinge: 'left' | 'right',
   perspective: 1.6,              // camera distance × frame-box width
-  knob: { x, y, size },          // in LEAF fractions (size = fraction of leaf height); child of the leaf
-  steps: [ { id: 'closed', angle: 0, shade: 0, still: true },
-           { id: 'cracked', angle: -16, shade: .06 },
-           { id: 'half', angle: -48, shade: .16 },
-           { id: 'open', angle: -78, shade: .28, still: true } ],
+  knob: { x, y, size, depth: 0.05, shadow: { x: 1, y: 2, blur: 2.5, opacity: .45 } },
+  steps: [
+    { id: 'closed',  angle: 0,   face: { darken: 0,   gradient: .05 }, edge: { darken: .45, lighten: 0 },   shadow: { opacity: .38, spread: 1 },    still: true },
+    { id: 'cracked', angle: -18, face: { darken: .05, gradient: .09 }, edge: { darken: .28, lighten: 0 },   shadow: { opacity: .34, spread: 1.1 } },
+    { id: 'half',    angle: -48, face: { darken: .14, gradient: .14 }, edge: { darken: .08, lighten: .06 }, shadow: { opacity: .30, spread: 1.25 } },
+    { id: 'open',    angle: -78, face: { darken: .26, gradient: .18 }, edge: { darken: 0,   lighten: .16 }, shadow: { opacity: .24, spread: 1.4 },  still: true },
+  ],
 }
 ```
 
-Each step is one held frame: the leaf is drawn at that angle with `perspective` on the stage and `transform-origin` at the hinge edge, a black shade layer at `shade` opacity, and the KNOB inside the leaf so it turns with it. Negative angles swing the latch edge toward the viewer (as in the v1 drafts); positive away. Swaps are still hard — no tween between angles. Visitors only get leaf steps when **both** background and leaf are `master`; until then they get the fallback. With no files, QA draws a neutral placeholder background (doorway in grey) and a neutral placeholder leaf, both labelled "not art". Rect and knob numbers are **provisional**, estimated from the v1 drafts.
+What each step renders (one held frame each; swaps are hard, no tween between angles):
+
+- **Leaf** — `rotateY(angle)` about the hinge edge (`transform-origin` at that edge), `perspective` on the stage, `transform-style: preserve-3d`. Negative angles swing the latch edge toward the viewer (as in the v1 drafts).
+- **Thickness face** — a child on the leaf's free edge, `rotateY(90deg)` from that edge, width `edge.thickness` × leaf width (default 2.2 %). Texture = `edge.src` if given; else the latch-edge column of the leaf image, averaged and darkened by `sampleDarken` (only works for same-origin images); else `edge.color`.
+- **Face light** — black overlay at `face.darken`, plus `face.gradient` extra at the hinge side fading to the latch edge.
+- **Edge light** — black at `edge.darken` and white at `edge.lighten` over the thickness face.
+- **Contact shadow** — on the floor, not rotated: a band from the hinge foot to the projected foot of the free edge (`leafFootprint()` mirrors the CSS projection), height `shadow.band` × leaf height × `step.shadow.spread`, blurred by `shadow.blur` × leaf width, opacity `step.shadow.opacity`.
+- **Knob** — child of the leaf, so it turns with it; `translateZ(depth × leaf width)` so it stands proud of the face, plus a `drop-shadow`.
+- **Gap** — nothing covers the doorway except the leaf, so the background's street shows through at every open step (browser test checks a point just inside the latch-side jamb at half and open).
+
+Visitors only get leaf steps when **both** background and leaf are `master`. Without files, QA draws a neutral placeholder background (doorway in grey) and a neutral placeholder leaf, both labelled "not art".
+
+### Loading a test leaf without committing it (Motion Director)
+
+Either way, the layers are marked `local`: QA only, never shown to visitors.
+
+1. **URL (any build, QA only).** Put the file under `public/_local/` (gitignored) and run `npm run dev` (or `npm run build && npm run preview`), then open
+   `/?journey=1&qa=1&door=leaf&leafSrc=/_local/my-leaf.png`
+   Also `bgSrc=` (background) and `edgeSrc=` (edge texture). Paths must be same-origin and start with `/` (no `//`, no `..`, no other site); anything else is ignored. Applies to both breakpoints.
+2. **Local config file (dev server only).** Create `src/data/threshold.local.js` (gitignored):
+   ```js
+   export default {
+     desktop: { leaf: { src: '/_local/leaf-16x9.png' }, background: { src: '/_local/bg-16x9.png' }, rect: { x: .42, y: .12, w: .13, h: .68 } },
+     mobile:  { leaf: { src: '/_local/leaf-9x16.png' } },
+   };
+   ```
+   It is deep-merged over `ENTRANCE.leaf`, so you can also try `rect`, `knob`, `perspective`, `edge`, `shadow` or `steps` numbers. It is loaded only by `npm run dev` and is not in production builds (checked: a marker in the file did not appear in `dist/`). Note `public/_local/` files are copied into a local `dist/` by `npm run build` but are never committed, so they never reach Vercel.
 
 ## Door frames (for Motion Director)
 

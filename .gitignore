@@ -16,3 +16,7 @@ playwright-report/
 .vercel/
 .DS_Store
 *.log
+
+# Local-only leaf-mode test assets / config (docs/THRESHOLD-RUNTIME.md)
+src/data/threshold.local.js
+public/_local/

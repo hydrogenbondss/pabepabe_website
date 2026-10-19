@@ -125,6 +125,44 @@ test.describe('threshold — QA view', () => {
     const w3 = await page.locator('[data-step-layer="3"] [data-leaf]').evaluate(n => n.getBoundingClientRect().width);
     expect(w3).toBeLessThan(w0 * 0.6);
   });
+
+  test('leaf v2: every step renders the edge face and keeps the knob within the leaf; street shows through the gap', async ({ page }) => {
+    await page.goto('/?journey=1&qa=1&door=leaf');
+    for (let i = 0; i < 4; i++) {
+      await page.evaluate(i => window.__threshold.goTo(i), i);
+      const layer = page.locator(`[data-step-layer="${i}"]`);
+      const leaf = await layer.locator('[data-leaf]').evaluate(n => n.getBoundingClientRect().toJSON());
+      const edge = layer.locator('[data-leaf-edge]');
+      await expect(edge).toHaveCount(1);
+      const eb = await edge.evaluate(n => n.getBoundingClientRect().toJSON());
+      expect(eb.height).toBeGreaterThan(leaf.height * 0.8);
+      expect(eb.right).toBeLessThanOrEqual(leaf.right + 12);
+      expect(eb.left).toBeGreaterThanOrEqual(leaf.left - 2);
+      const kb = await layer.locator('[data-leaf] [data-knob-overlay]').evaluate(n => n.getBoundingClientRect().toJSON());
+      const kx = kb.left + kb.width / 2, ky = kb.top + kb.height / 2;
+      expect(kx).toBeGreaterThan(leaf.left);
+      expect(kx).toBeLessThan(leaf.right + 2);
+      expect(ky).toBeGreaterThan(leaf.top);
+      expect(ky).toBeLessThan(leaf.bottom);
+      await expect(layer.locator('[data-leaf-shadow]')).toHaveCount(1);
+      if (i >= 2) {
+        /* a point just inside the doorway's latch-side jamb is street, not leaf */
+        const door = await layer.locator('.tf-leaf-doorway').evaluate(n => n.getBoundingClientRect().toJSON());
+        const hit = await page.evaluate(([x, y]) => {
+          const el = document.elementFromPoint(x, y);
+          return el ? Boolean(el.closest('[data-leaf]')) : null;
+        }, [door.right - 6, door.top + door.height / 2]);
+        expect(hit).toBe(false);
+      }
+    }
+  });
+
+  test('leaf v2: ?leafSrc= loads a test leaf in QA only', async ({ page }) => {
+    await page.goto('/?journey=1&qa=1&door=leaf&leafSrc=/pabepabe-favicon.png');
+    await expect(page.locator('[data-step-layer="0"] .tf-leaf__img')).toHaveAttribute('src', '/pabepabe-favicon.png');
+    await page.goto('/?journey=1&qa=0&door=leaf&leafSrc=/pabepabe-favicon.png');
+    await expect(page.locator('.tf-leaf__img')).toHaveCount(0);
+  });
 });
 
 test.describe('threshold — reduced motion', () => {

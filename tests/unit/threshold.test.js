@@ -3,7 +3,8 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { ENTRANCE, SCENES, SCENE_IDS, KNOB_OVERLAY, SAFE_AREA, SLOT_STATUS } from '../../src/data/threshold.js';
-import { buildSteps, resolveProduct, layerMarkup, knobTransform, knobMarkup, leafSteps, leafMarkup } from '../../src/experience/threshold.js';
+import { buildSteps, resolveProduct, layerMarkup, knobTransform, knobMarkup, leafSteps, leafMarkup, leafFootprint, contactShadowPolygon, applyLeafOverrides, safeLocalPath } from '../../src/experience/threshold.js';
+import { BREAKPOINTS } from '../../src/data/threshold.js';
 import { stepIndexAt, trackHeight, keyDirection } from '../../src/experience/frame-sequence.js';
 import { getProduct } from '../../src/lib/catalog.js';
 
@@ -117,8 +118,74 @@ describe('leaf mode: background + leaf turned on a fixed hinge', () => {
     const half = leafMarkup(steps[2], 'desktop', true);
     const leaf = half.slice(half.indexOf('data-leaf '));
     expect(leaf).toMatch(/transform-origin:0% 50%;transform:rotateY\(-48\.00deg\)/);
+    expect(leaf).toMatch(/data-leaf-edge style="left:100%;width:2\.200%;transform-origin:0% 50%;transform:rotateY\(90deg\)/);
     expect(leaf.indexOf('data-knob-overlay')).toBeGreaterThan(0);
     expect(half).toMatch(/PLACEHOLDER LEAF/);
+  });
+});
+
+describe('leaf mode v2: thickness, light, contact shadow, proud knob, overrides', () => {
+  const set = ENTRANCE.leaf.desktop;
+  const aspect = BREAKPOINTS.desktop.aspect;
+
+  it('every step has face, edge and shadow lighting; face darkens and edge lightens as it opens', () => {
+    const st = set.steps;
+    for (const s of st) {
+      expect(s.face).toBeTruthy();
+      expect(s.edge).toBeTruthy();
+      expect(s.shadow).toBeTruthy();
+    }
+    const face = st.map(s => s.face.darken);
+    expect([...face].sort((a, b) => a - b)).toEqual(face);
+    const lift = st.map(s => s.edge.lighten - s.edge.darken);
+    expect([...lift].sort((a, b) => a - b)).toEqual(lift);
+    expect(set.edge.thickness).toBeCloseTo(0.022, 3);
+  });
+
+  it('projects the free corner: closed sits on the rect, opening toward the viewer moves it in and enlarges it', () => {
+    const closed = leafFootprint(set.rect, 0, { perspective: set.perspective, aspect, hinge: 'left' });
+    expect(closed.free.x).toBeCloseTo(set.rect.x + set.rect.w, 6);
+    expect(closed.free.y).toBeCloseTo(set.rect.y + set.rect.h, 6);
+    const half = leafFootprint(set.rect, -48, { perspective: set.perspective, aspect, hinge: 'left' });
+    expect(half.scale).toBeGreaterThan(1);
+    expect(half.free.x).toBeLessThan(closed.free.x);
+    expect(half.free.y).toBeGreaterThan(closed.free.y);
+    expect(contactShadowPolygon(set, set.steps[2], aspect).split(',')).toHaveLength(4);
+  });
+
+  it('renders per-step face/edge light, a contact shadow, and a knob standing proud with a drop-shadow', () => {
+    const step = { leafStep: set.steps[3] };
+    const m = leafMarkup(step, 'desktop', false, set);
+    expect(m).toMatch(/data-leaf-shadow[^>]*opacity:0\.240/);
+    expect(m).toMatch(/rgba\(0,0,0,0\.440\) 0%, rgba\(0,0,0,0\.260\) 100%/);
+    expect(m).toMatch(/tf-leaf__edge-light" style="opacity:0\.160"/);
+    expect(m).toMatch(/translateZ\(calc\(var\(--box-w\) \* 0\.00635\)\)/);
+    expect(m).toMatch(/filter:drop-shadow\(1px 2px 2\.5px rgba\(0,0,0,0\.450\)\)/);
+    expect(m.indexOf('data-knob-overlay')).toBeGreaterThan(m.indexOf('data-leaf '));
+  });
+
+  it('uses an edge texture when given, else the configured / sampled edge colour', () => {
+    const plain = leafMarkup({ leafStep: set.steps[2] }, 'desktop', true, set);
+    expect(plain).toMatch(/background:var\(--edge-color, #9E8F77\)/);
+    const tex = leafMarkup({ leafStep: set.steps[2] }, 'desktop', true, { ...set, edge: { ...set.edge, src: '/e.webp' } });
+    expect(tex).toMatch(/url\(&quot;\/e\.webp&quot;\)|url\("\/e\.webp"\)/);
+    const withLeaf = leafMarkup({ leafStep: set.steps[2] }, 'desktop', true, { ...set, leaf: { src: '/l.png', status: 'local' } });
+    expect(withLeaf).toMatch(/data-sample-edge/);
+  });
+
+  it('QA overrides: only same-origin paths, marked local, never visitor-visible', () => {
+    expect(safeLocalPath('/_local/leaf.png')).toBe('/_local/leaf.png');
+    for (const bad of ['//evil.com/x.png', 'https://x.com/a.png', 'javascript:alert(1)', '/a/../b.png', '/a b.png', null]) expect(safeLocalPath(bad)).toBeNull();
+    const params = new URLSearchParams('leafSrc=/_local/leaf.png&bgSrc=//evil.com/x.png');
+    const out = applyLeafOverrides(ENTRANCE.leaf, { params });
+    expect(out.desktop.leaf).toMatchObject({ src: '/_local/leaf.png', status: 'local' });
+    expect(out.mobile.leaf.src).toBe('/_local/leaf.png');
+    expect(out.desktop.background.src).toBeNull();
+    const local = applyLeafOverrides(ENTRANCE.leaf, { local: { desktop: { background: { src: '/_local/bg.png' }, leaf: { src: '/_local/l.png' } } } });
+    expect(local.desktop.background.status).toBe('local');
+    expect(local.desktop.rect).toEqual(ENTRANCE.leaf.desktop.rect);
+    const visitor = buildSteps({ breakpoint: 'desktop', doorMode: 'leaf', entrance: { ...ENTRANCE, leaf: local } });
+    expect(visitor[0].id).toBe('entrance-fallback');
   });
 });
 
