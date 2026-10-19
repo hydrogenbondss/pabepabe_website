@@ -33,6 +33,24 @@ src/data/series.js · collections.js · merchandising.js · film.js · site.js
 - `validateCatalog()` (run by the unit tests) fails if a Shopify product has no editorial entry, an image reference is missing, a related product does not exist, or the notable list outgrows its scarcity cap.
 - **Sync**: `npm run sync:catalog` locally, or the nightly GitHub Action, which opens a PR when anything changed. The sync pins the Hong Kong market — Shopify geo-prices by IP and returned EUR from a European runner during development — and aborts if the store returns another currency.
 
+  **Known gap (19 Oct 2026).** The nightly action has never run for this site.
+  `catalog-sync.yml` is triggered by `schedule`, and GitHub only runs scheduled
+  workflows from the **default branch**. The default branch is `main`, which
+  holds only a README. As a result the snapshot stayed at 24 Sep while Shopify
+  stock changed (for example Flute SOFT Brown, KNOB bag SMALL Black and KNOB
+  mini Black were shown sold out). It was re-synced by hand on 19 Oct.
+
+  Fix, not done here: put the site, and therefore the workflow, on the default
+  branch, or make the site branch the default. A manual `workflow_dispatch`
+  run is a stopgap. The Actions billing block on this account also stops any
+  run until it is resolved.
+
+  Guard: `tests/unit/catalog-sync.test.js` fails when `syncedAt` is more than
+  7 days old (`CATALOG_MAX_AGE_DAYS`). It also checks, with a fixture, that the
+  sync copies Shopify availability verbatim, and that the site model keeps
+  every variant's snapshot availability. `tests/e2e/commerce.spec.js`, "stock
+  shown matches the synced Shopify snapshot", checks the same on the PDPs.
+
 ## Photography: OBJECT → BODY → WORLD
 
 | State | Source | Treatment |

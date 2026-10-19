@@ -162,3 +162,40 @@ test.describe('search and navigation', () => {
     }
   });
 });
+
+test.describe('stock shown matches the synced Shopify snapshot', () => {
+  /* Data-driven, so it stays true across syncs: whatever the snapshot says for
+     each variant is what the PDP must show. Covers the products whose stock
+     was stale before the 19 Oct re-sync. */
+  for (const handle of ['flute-soft-bag', 'knob-bag-small', 'knob-mini', 'knob-bag-large']) {
+    test(`PDP availability = snapshot: ${handle}`, async ({ page }) => {
+      const snap = snapshot.products.find(p => p.handle === handle);
+      expect(snap, handle).toBeTruthy();
+      await page.goto(`/product.html?id=${handle}`);
+      const inputs = page.locator('input[name=variant]');
+      const n = await inputs.count();
+      expect(n).toBeGreaterThan(0);
+      for (let i = 0; i < n; i++) {
+        const id = Number(await inputs.nth(i).getAttribute('value'));
+        const label = await inputs.nth(i).getAttribute('aria-label');
+        const sv = snap.variants.find(v => v.id === id);
+        expect(sv, `${handle} variant ${id}`).toBeTruthy();
+        expect(label.endsWith(', sold out'), `${handle} "${sv.title}" (${label})`).toBe(!sv.available);
+      }
+      for (const want of [true, false]) {
+        const ids = await inputs.evaluateAll(ns => ns.map(n => Number(n.value)));
+        const sv = snap.variants.find(v => v.available === want && ids.includes(v.id));
+        if (!sv) continue;
+        await page.goto(`/product.html?id=${handle}&variant=${sv.id}`);
+        await expect(page.locator(`input[name=variant][value="${sv.id}"]`)).toBeChecked();
+        if (want) {
+          await expect(page.locator('[data-stock]')).not.toHaveText(/sold out/i);
+          await expect(page.locator('[data-buy] [data-add]')).toBeEnabled();
+        } else {
+          await expect(page.locator('[data-stock]')).toHaveText(/sold out/i);
+          await expect(page.locator('[data-buy] [data-add]')).toBeDisabled();
+        }
+      }
+    });
+  }
+});
