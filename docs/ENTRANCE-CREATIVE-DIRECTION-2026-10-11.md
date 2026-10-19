@@ -1,5 +1,8 @@
 # PabePabe Entrance — Creative Direction, 11 October 2026
 
+> **CREATIVE LOCK — 19 OCTOBER 2026.** This file is historical/reference material, not the active source of truth. Follow the root [PABEPABE_CREATIVE_ROADMAP.md](../PABEPABE_CREATIVE_ROADMAP.md) for the approved four-scene campaign, product assignments, door direction, transitions and execution gates. It supersedes conflicting details below, including the old five-scene/On-Off plan, the flying-Mini route and “The Same Knob, Two Jobs” hard-cut entrance. Do not use this file to reopen or override those decisions.
+
+
 **Status:** Current lead direction for storyboard development. Not a final artwork or implementation approval.  
 **Supersedes for the entrance:** the failed perspective-junction family documented in the 10 October concept brief.  
 **Repository:** `hydrogenbondss/pabepabe_website`
