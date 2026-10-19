@@ -2,8 +2,8 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { ENTRANCE, SCENES, SCENE_IDS, KNOB_OVERLAY, SAFE_AREA, SLOT_STATUS } from '../../src/data/threshold.js';
-import { buildSteps, resolveProduct, layerMarkup, knobTransform, knobMarkup, leafSteps, leafMarkup, leafFootprint, contactShadowPolygon, applyLeafOverrides, safeLocalPath } from '../../src/experience/threshold.js';
+import { ENTRANCE, SCENES, SCENE_IDS, KNOB_OVERLAY, SAFE_AREA, SLOT_STATUS, THRESHOLD_PUBLIC } from '../../src/data/threshold.js';
+import { buildSteps, resolveProduct, layerMarkup, knobTransform, knobMarkup, leafSteps, leafMarkup, leafFootprint, contactShadowPolygon, applyLeafOverrides, safeLocalPath, thresholdGate, doorReady, RETURN_WINDOW_MS } from '../../src/experience/threshold.js';
 import { BREAKPOINTS } from '../../src/data/threshold.js';
 import { stepIndexAt, trackHeight, keyDirection } from '../../src/experience/frame-sequence.js';
 import { getProduct } from '../../src/lib/catalog.js';
@@ -254,5 +254,71 @@ describe('superseded entrances are gone from the homepage', () => {
     expect(index).not.toMatch(/data-flight|data-film|knob-cut|same-knob|data-hall/i);
     expect(index).toMatch(/data-threshold/);
     expect(index).toMatch(/href="#shop" data-skip/);
+  });
+});
+
+describe('gate: visitors land on the shop until it is switched on and the door is master', () => {
+  const masterEntrance = {
+    ...ENTRANCE,
+    mode: 'frames',
+    frames: Object.fromEntries(BPS.map(bp => [bp, ENTRANCE.frames[bp].map(f => ({ ...f, status: 'master', src: { [bp]: `/x/${f.id}.webp` } }))])),
+  };
+
+  it('ships switched off', () => {
+    expect(THRESHOLD_PUBLIC).toBe(false);
+    expect(thresholdGate({})).toEqual({ open: false, reason: 'not-public' });
+  });
+
+  it('?qa=1 always opens it', () => {
+    expect(thresholdGate({ qa: true })).toEqual({ open: true, reason: 'qa' });
+    expect(thresholdGate({ qa: true, publicFlag: false, hash: '#shop', seenAt: Date.now() }).open).toBe(true);
+  });
+
+  it('switching it on is not enough without master door art (today: no master door)', () => {
+    expect(doorReady(ENTRANCE, 'frames')).toBe(false);
+    expect(doorReady(ENTRANCE, 'leaf')).toBe(false);
+    expect(thresholdGate({ publicFlag: true })).toEqual({ open: false, reason: 'door-not-master' });
+  });
+
+  it('opens for visitors only when public AND every door slot at both breakpoints is master', () => {
+    expect(doorReady(masterEntrance, 'frames')).toBe(true);
+    expect(thresholdGate({ publicFlag: true, entrance: masterEntrance })).toEqual({ open: true, reason: 'public' });
+    const oneDraft = { ...masterEntrance, frames: { ...masterEntrance.frames, mobile: masterEntrance.frames.mobile.map((f, i) => (i ? f : { ...f, status: 'draft' })) } };
+    expect(thresholdGate({ publicFlag: true, entrance: oneDraft }).reason).toBe('door-not-master');
+    const leafOnly = { ...ENTRANCE, leaf: Object.fromEntries(BPS.map(bp => [bp, { ...ENTRANCE.leaf[bp], background: { src: '/b.webp', status: 'master' }, leaf: { src: '/l.webp', status: 'master' } }])) };
+    expect(thresholdGate({ publicFlag: true, entrance: leafOnly, mode: 'leaf' }).open).toBe(true);
+    expect(thresholdGate({ publicFlag: true, entrance: leafOnly, mode: 'frames' }).open).toBe(false);
+  });
+
+  it('even when open, deep links and returning visitors go straight to the shop', () => {
+    const now = 1e12;
+    expect(thresholdGate({ publicFlag: true, entrance: masterEntrance, hash: '#shop' }).reason).toBe('deep-link');
+    expect(thresholdGate({ publicFlag: true, entrance: masterEntrance, seenAt: now - 1000, now }).reason).toBe('returning');
+    expect(thresholdGate({ publicFlag: true, entrance: masterEntrance, seenAt: now - RETURN_WINDOW_MS - 1, now }).open).toBe(true);
+  });
+
+  it('homepage HTML: threshold hidden by default, no ?journey= leftovers', () => {
+    const htmlSrc = readFileSync(path.join(root, 'src/index.html'), 'utf8');
+    expect(htmlSrc).toMatch(/<section class="threshold"[^>]*\bhidden>/);
+    expect(htmlSrc).not.toMatch(/journey/);
+  });
+});
+
+describe('scene product cards: no stock claims from the dated snapshot', () => {
+  it('resolveProduct carries price but no availability', () => {
+    for (const scene of SCENES) for (const entry of scene.products) {
+      if (!entry.handle) continue;
+      const r = resolveProduct(entry);
+      expect(r.available).toBeNull();
+      expect(r.stockSource).toBe('none');
+      expect(r.priceLabel).toMatch(/HK\$|\d/);
+    }
+  });
+
+  it('scene markup never says sold out / in stock, even for a product the snapshot marks sold out', () => {
+    for (const bp of BPS) for (const qa of [false, true]) {
+      const markup = buildSteps({ breakpoint: bp, qa }).map(s => layerMarkup(s, bp, qa)).join('');
+      expect(markup).not.toMatch(/sold out|in stock|available now|out of stock|low stock/i);
+    }
   });
 });

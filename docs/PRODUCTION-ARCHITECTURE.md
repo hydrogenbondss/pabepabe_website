@@ -50,7 +50,8 @@ The sync classifies each Shopify image as OBJECT or scene by its border; the ove
 - **Segments** (`COMPOSITIONS` in `config.js`, in vh of scroll): door, world, film entry, film, exit. Separate desktop and mobile compositions — mobile has fewer, larger, more central objects and a shorter trip.
 - **The painted knob** turns with the first scroll and on hover; clicking it enters.
 - **Act III** is the `FilmSlot` (`film-slot.js`), configured by `src/data/film.js`. Entry mechanism `push` or `object` (switchable per visit with `?entry=`), playback `scrub` or `play`, exit `dock`: the final frame pulls back into the first shop frame while the navy ground ends at the rising edge of the shop floor.
-- **States**: first visit starts at the door. Returning visitors (30 days), `?journey=0`, a hash, or *Skip to the shop* start in the shop with the journey still above. `?journey=1` forces the door. `prefers-reduced-motion` renders a static door, a poster with a user-started film, then the shop. Without JavaScript the same static version renders.
+- **Superseded (19 Oct 2026):** the homepage threshold is gated. See docs/THRESHOLD-RUNTIME.md § Gate; `?journey=` no longer exists.
+- **States (old journey, historical)**: first visit starts at the door. Returning visitors (30 days), `?journey=0`, a hash, or *Skip to the shop* start in the shop with the journey still above. `?journey=1` forces the door. `prefers-reduced-motion` renders a static door, a poster with a user-started film, then the shop. Without JavaScript the same static version renders.
 - **QA handle**: `window.__journey.scrollToProgress(p)`.
 
 ## Surreal star (`src/components/star.js`)

@@ -5,17 +5,47 @@
  * breakpoint, renders one layer per step into the sticky stage, and hands
  * scrolling to frame-sequence.js. Nothing here animates: frames swap.
  *
- * Visitors only ever see `master` slots as campaign art. Anything else is
- * an honest fallback (contents page for the door, product photographs for a
- * scene). QA mode (?qa=1, or the dev server) shows every slot, labelled.
+ * GATE (thresholdGate): visitors get none of this and land on the shop
+ * unless THRESHOLD_PUBLIC is true AND every door slot is master. ?qa=1
+ * always opens it. Once open for visitors, they only ever see `master`
+ * slots as campaign art; anything else is an honest fallback. QA mode
+ * shows every slot, labelled.
  */
-import { ENTRANCE, SCENES, BREAKPOINTS, SAFE_AREA, HARDWARE, KNOB_OVERLAY, DOOR_MODES } from '../data/threshold.js';
+import { THRESHOLD_PUBLIC, ENTRANCE, SCENES, BREAKPOINTS, SAFE_AREA, HARDWARE, KNOB_OVERLAY, DOOR_MODES } from '../data/threshold.js';
 import { getProduct } from '../lib/catalog.js';
 import { html, raw, formatPrice } from '../lib/format.js';
 import { createFrameSequence } from './frame-sequence.js';
 
-export const SEEN_KEY = 'pabe:journey:seen';
+export const SEEN_KEY = 'pabe:threshold:seen';
 export const PHONE_QUERY = '(max-width: 760px), (max-width: 1099px) and (orientation: portrait)';
+
+/* ---------- pure: is the threshold shown at all ---------- */
+
+export const RETURN_WINDOW_MS = 30 * 24 * 3600 * 1000;
+
+/** Every door slot of `mode`, at both breakpoints, is master with a file. */
+export function doorReady(entrance = ENTRANCE, mode = entrance.mode) {
+  return Object.keys(BREAKPOINTS).every(bp => {
+    if (mode === 'leaf') {
+      const set = entrance.leaf?.[bp];
+      return Boolean(set) && layerReady(set.background) && layerReady(set.leaf);
+    }
+    const frames = entrance.frames?.[bp] || [];
+    return frames.length > 0 && frames.every(f => visibleToVisitor(f, bp));
+  });
+}
+
+/**
+ * @returns {{ open: boolean, reason: 'qa'|'not-public'|'door-not-master'|'deep-link'|'returning'|'public' }}
+ */
+export function thresholdGate({ qa = false, publicFlag = THRESHOLD_PUBLIC, entrance = ENTRANCE, mode = entrance.mode, hash = '', seenAt = 0, now = Date.now() } = {}) {
+  if (qa) return { open: true, reason: 'qa' };
+  if (publicFlag !== true) return { open: false, reason: 'not-public' };
+  if (!doorReady(entrance, mode)) return { open: false, reason: 'door-not-master' };
+  if (hash) return { open: false, reason: 'deep-link' };
+  if (seenAt && now - seenAt < RETURN_WINDOW_MS) return { open: false, reason: 'returning' };
+  return { open: true, reason: 'public' };
+}
 
 /* ---------- pure: which steps exist ---------- */
 
@@ -68,7 +98,11 @@ export function resolveProduct(entry) {
     name: product.name,
     product,
     variantName: variant?.name ?? null,
-    available: variant ? variant.available : product.availability.state !== 'soldout',
+    /* Stock is NOT shown in scenes. The repo has no runtime live stock
+       source (the shop builds from catalog.snapshot.json); a dated snapshot
+       must never claim "in stock" or "sold out". Price only. */
+    available: null,
+    stockSource: 'none',
     priceLabel: variant?.priceCents != null ? formatPrice(variant.priceCents) : product.priceLabel,
     image: variant?.image ?? product.images.card[0] ?? null,
     href: product.href,
@@ -321,7 +355,7 @@ function productTile(p, { compact = false } = {}) {
       <a class="tf-prod__link" href="${p.href}">
         ${raw(img ? html`<img class="tf-prod__img" src="${img.src.replace('-1200', '-600')}" width="${img.w}" height="${img.h}" alt="${p.name}${p.variantName ? `, ${p.variantName}` : ''} — product photograph" loading="lazy" decoding="async">` : '')}
         <span class="tf-prod__name">${p.name}${raw(p.variantName ? html`<span class="tf-prod__variant">, ${p.variantName}</span>` : '')}</span>
-        <span class="mono tf-prod__meta">${compact ? '' : `${p.role} · `}${p.priceLabel}${p.available ? '' : ' · sold out'}</span>
+        <span class="mono tf-prod__meta">${compact ? '' : `${p.role} · `}${p.priceLabel}</span>
       </a>
     </li>`;
 }
@@ -386,7 +420,7 @@ function qaMode(win) {
     if (q === '0') win.sessionStorage.removeItem('pabe:qa');
     if (win.sessionStorage.getItem('pabe:qa') === '1') return true;
   } catch { /* private mode */ }
-  return q === '1' || Boolean(import.meta.env?.DEV && q !== '0');
+  return q === '1';
 }
 
 export function initThreshold({ root = document.querySelector('[data-threshold]'), win = window } = {}) {
@@ -402,6 +436,21 @@ export function initThreshold({ root = document.querySelector('[data-threshold]'
   const params = new URLSearchParams(win.location.search);
   const forced = params.get('door');
   const doorMode = qa && DOOR_MODES.includes(forced) ? forced : ENTRANCE.mode;
+  let seenAt = 0;
+  try { seenAt = +win.localStorage.getItem(SEEN_KEY) || 0; } catch { /* private mode */ }
+  const gate = thresholdGate({ qa, mode: doorMode, hash: win.location.hash, seenAt });
+  root.dataset.gate = gate.reason;
+  if (!gate.open) {
+    /* Section stays [hidden] (set in the HTML), so the page is the shop from
+       the first paint: no stage, no snap, no scroll offset. */
+    root.hidden = true;
+    root.replaceChildren();
+    return { open: false, reason: gate.reason, qa, steps: [], index: -1, goTo() {}, offsetOf() { return undefined; }, hardware: HARDWARE };
+  }
+  root.hidden = false;
+  doc.querySelectorAll('[data-threshold-only]').forEach(n => { n.hidden = false; });
+  /* QA can preview exactly what visitors would get once public: ?qa=1&as=visitor */
+  const showSlots = qa && params.get('as') !== 'visitor';
   let leafConfig = applyLeafOverrides(ENTRANCE.leaf, { params: qa ? params : null });
   const loader = Object.values(LOCAL_LEAF)[0];
   if (loader) {
@@ -410,7 +459,7 @@ export function initThreshold({ root = document.querySelector('[data-threshold]'
       render();
     }).catch(() => {});
   }
-  htmlEl.classList.toggle('qa-slots', qa);
+  htmlEl.classList.toggle('qa-slots', showSlots);
   const phoneMq = win.matchMedia(PHONE_QUERY);
   const motionMq = win.matchMedia('(prefers-reduced-motion: reduce)');
   let sequence = null;
@@ -440,14 +489,14 @@ export function initThreshold({ root = document.querySelector('[data-threshold]'
     sequence = null;
     bp = phoneMq.matches ? 'mobile' : 'desktop';
     still = htmlEl.classList.contains('reduce-motion') || motionMq.matches;
-    steps = buildSteps({ breakpoint: bp, qa, still, doorMode, entrance: { ...ENTRANCE, leaf: leafConfig } });
+    steps = buildSteps({ breakpoint: bp, qa: showSlots, still, doorMode, entrance: { ...ENTRANCE, leaf: leafConfig } });
     root.dataset.breakpoint = bp;
     root.dataset.doorMode = doorMode;
     root.style.setProperty('--frame-aw', BREAKPOINTS[bp].aspect[0]);
     root.style.setProperty('--frame-ah', BREAKPOINTS[bp].aspect[1]);
     root.dataset.mode = still ? 'still' : 'sequence';
     htmlEl.classList.toggle('threshold-sequence', !still);
-    stage.innerHTML = steps.map(s => layerMarkup(s, bp, qa, leafConfig)).join('');
+    stage.innerHTML = steps.map(s => layerMarkup(s, bp, showSlots, leafConfig)).join('');
     for (const img of stage.querySelectorAll('img[data-sample-edge]')) {
       const set = leafConfig[bp];
       const apply = () => {
@@ -493,12 +542,15 @@ export function initThreshold({ root = document.querySelector('[data-threshold]'
     queueMicrotask(() => doc.getElementById('shop')?.focus({ preventScroll: true }));
   });
 
-  if (htmlEl.classList.contains('journey-skip')) {
-    const target = win.location.hash ? doc.querySelector(win.location.hash) : doc.getElementById('shop');
-    (target || doc.getElementById('shop'))?.scrollIntoView({ block: 'start' });
+  if (win.location.hash) {
+    let target = null;
+    try { target = doc.querySelector(win.location.hash); } catch { /* not a selector */ }
+    target?.scrollIntoView({ block: 'start' });
   }
 
   const api = {
+    open: true,
+    reason: gate.reason,
     get steps() { return steps; },
     get breakpoint() { return bp; },
     get mode() { return still ? 'still' : 'sequence'; },

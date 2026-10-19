@@ -12,6 +12,30 @@
 
 Removed from the active path (deleted, still in git history): `journey.js`, `unified-door.js`, `architecture.js`, `film-slot.js`, `config.js`, `storytelling-controller.js` and their CSS/tests — the night door → KNOB Mini flight → match → film → commerce route. Nothing from PR #11 ("Same Knob, Two Jobs") is used.
 
+## Gate — who sees it (read first)
+
+**Today, normal visitors never see the threshold.** `/` with no query is the shop: the `<section data-threshold>` ships with `hidden` in the HTML, so the first paint is the header and then "The KNOB family" cards at `scrollY = 0`. There's no door page, no contents page and no "Campaign photograph in production" screen. The runtime decides with `thresholdGate()` in `src/experience/threshold.js`:
+
+| Condition | Result |
+|---|---|
+| `?qa=1` (sticky for the tab via sessionStorage; `?qa=0` clears it) | **open**: full threshold + four scenes, slots labelled |
+| `THRESHOLD_PUBLIC` in `src/data/threshold.js` is not `true` (ships `false`) | closed → shop |
+| `THRESHOLD_PUBLIC = true` but any door slot of the active door mode, at either breakpoint, is not `master` with a file | closed → shop (automatic; no one has to remember) |
+| public + master door, but the URL has a hash (`/#shop`) or the visitor saw it in the last 30 days | closed → shop |
+| otherwise | open for visitors (visitors still only see `master` art; scenes without master show the product-photo fallback) |
+
+- `?door=leaf`, `leafSrc=`, `bgSrc=` and `edgeSrc=` only take effect together with `?qa=1`. Without it they're ignored and the shop shows.
+- `?qa=1&as=visitor` opens the gate but renders exactly what visitors would get once public (no pending slots, honest fallbacks). The visitor e2e tests use it.
+- The dev server is **no longer** QA by default. Use `?qa=1` there too.
+- When closed, the shop has no header-clearance padding (the header is sticky and in flow), so there's no blank band. That was the old journey-section offset bug.
+- **`?journey=` is gone.** It was a leftover from the deleted night-journey runtime (`?journey=1` forced the door for returning visitors, `?journey=0` skipped it). It now does nothing; a test checks that `/?journey=1` lands on the shop.
+
+## Scene product cards — price and stock
+
+- **There is no runtime live product source in this repo.** I checked `src/lib/catalog.js`, `cart.js`, `checkout.js`, `vercel.json` and `src/` for any fetch or Storefront call. The shop, the cart and the scene cards all build from `src/data/catalog.snapshot.json`. That file is written by `scripts/sync-catalog.mjs` (public `products.json`, nightly `catalog-sync.yml`, which only runs once it's on the default branch). Checkout is a Shopify cart permalink, and Shopify re-checks stock and price there.
+- Scene cards therefore show **price only** and never a stock label. `resolveProduct()` returns `available: null, stockSource: 'none'`. Tests check that no scene markup says sold out / in stock.
+- If a live source is added later (e.g. Storefront API with a public token), it would plug into `resolveProduct()`. That isn't built.
+
 ## Order
 
 `door-01` closed → `door-01b` half open → `door-02` open → **01 Fruit Weather** (A street, same axis as the open door; B shelter; C catch; transition fruit → envelope) → **02 Unfinished Post** → **03 Script Garden** → **04 Gravity Room** → the real shop (`#shop`, first row = KNOB Mini, Small, Large cards). Exactly four scenes.
@@ -23,7 +47,7 @@ Removed from the active path (deleted, still in git history): `journey.js`, `uni
 - Touch: native scroll + `scroll-snap-type: y proximity` markers at each step (proximity, so scrolling is never forced).
 - Keyboard: ArrowDown / PageDown / Space = next step, ArrowUp / PageUp / Shift+Space = previous, via `window.scrollTo(stepOffset)`. At the last step the key falls through to the browser, so the page carries on into the shop. Keys are ignored in form fields, dialogs, and Space on links/buttons.
 - **Skip to shop** is a real `<a href="#shop">` in the HTML, sticky top-right under the header, visible from the first frame.
-- `?journey=0` or a visit in the last 30 days starts at `#shop`; `?journey=1` forces the entrance.
+- Who sees the threshold at all: see **Gate** above.
 - No audio, no video autoplay.
 
 ## Reduced motion / no JS
@@ -34,7 +58,7 @@ Removed from the active path (deleted, still in git history): `journey.js`, `uni
 
 Every image is a slot `{ id, label, needs, status, src: { desktop, mobile }, still, knob }`.
 
-| status | QA (`?qa=1` or dev server) | Visitors |
+| status | QA (`?qa=1`) | Visitors (only once the gate is public) |
 |---|---|---|
 | `null` (pending) | striped "Asset pending" panel + guides | never shown |
 | `'reference'` | shown, badged | never as campaign art |
@@ -110,9 +134,9 @@ Visitors only get leaf steps when **both** background and leaf are `master`. Wit
 Either way, the layers are marked `local`: QA only, never shown to visitors.
 
 1. **URL (any build, QA only).** Put the file under `public/_local/` (gitignored) and run `npm run dev` (or `npm run build && npm run preview`), then open
-   `/?journey=1&qa=1&door=leaf&leafSrc=/_local/my-leaf.png`
+   `/?qa=1&door=leaf&leafSrc=/_local/my-leaf.png`
    Also `bgSrc=` (background) and `edgeSrc=` (edge texture). Paths must be same-origin and start with `/` (no `//`, no `..`, no other site); anything else is ignored. Applies to both breakpoints.
-2. **Local config file (dev server only).** Create `src/data/threshold.local.js` (gitignored):
+2. **Local config file (dev server only, still needs `?qa=1`).** Create `src/data/threshold.local.js` (gitignored):
    ```js
    export default {
      desktop: { leaf: { src: '/_local/leaf-16x9.png' }, background: { src: '/_local/bg-16x9.png' }, rect: { x: .42, y: .12, w: .13, h: .68 } },

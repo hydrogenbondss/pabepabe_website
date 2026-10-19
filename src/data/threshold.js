@@ -11,7 +11,7 @@
  * Every image is a SLOT. A slot has one status:
  *   null        nothing delivered yet ("asset pending")
  *   'reference' a real product/hardware photo; never presented as campaign art
- *   'draft'     a blocking draft; shown in QA only (?qa=1 or dev), never to visitors
+ *   'draft'     a blocking draft; shown in QA only (?qa=1), never to visitors
  *   'master'    approved final; the only status visitors see as campaign art
  * Visitors never see a pending or draft slot. They see an honest fallback.
  *
@@ -22,6 +22,13 @@
  */
 
 export const SLOT_STATUS = Object.freeze(['reference', 'draft', 'master']);
+
+/* GATE. false = visitors land straight on the shop; the whole entrance and
+   the four scenes exist only behind ?qa=1. Turning this to true is not
+   enough on its own: the runtime also requires every door slot of the
+   active door mode, at both breakpoints, to be 'master' with a file
+   (thresholdGate() in src/experience/threshold.js). */
+export const THRESHOLD_PUBLIC = false;
 
 /* Frame box per breakpoint. Aspect follows the draft door frames from
    Visuals (2688×1520 desktop ≈16:9, 1520×2688 phone ≈9:16). Every frame

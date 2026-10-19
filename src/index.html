@@ -4,25 +4,18 @@
 <!-- @include head -->
 <title>PabePabe — Functional Surrealism</title>
 <meta name="description" content="PabePabe makes everyday objects into sculptural leather bags. Door knobs, rain boots, sockets and instruments — designed in Hong Kong since 2018.">
-<script>
-  /* Returning visitors and ?journey=0 start in the shop; ?journey=1 forces the door. */
-  (function () {
-    var q = new URLSearchParams(location.search), d = document.documentElement, seen = 0;
-    try { seen = +localStorage.getItem('pabe:journey:seen') || 0; } catch (e) {}
-    var returning = seen && Date.now() - seen < 2592e6;
-    if (q.get('journey') === '0' || (returning && q.get('journey') !== '1') || location.hash) d.classList.add('journey-skip');
-  })();
-</script>
 <script type="module" src="/pages/home.js"></script>
 </head>
 <body>
 <!-- @include header -->
 <main id="main">
 
-  <!-- Entrance → four scenes. Held frames, swapped by native scroll.
+  <!-- Entrance → four scenes. Hidden by default: visitors land on the shop.
+       Shown only when thresholdGate() opens it (?qa=1, or THRESHOLD_PUBLIC
+       plus master door art). Held frames, swapped by native scroll.
        Data: src/data/threshold.js · runtime: src/experience/threshold.js
        Interface for Visuals / Motion: docs/THRESHOLD-RUNTIME.md -->
-  <section class="threshold" id="journey" aria-label="Entrance and campaign" data-threshold data-journey>
+  <section class="threshold" id="entrance" aria-label="Entrance and campaign" data-threshold hidden>
     <div class="threshold__skipbar">
       <a class="threshold__skip ui" href="#shop" data-skip>Skip to shop</a>
     </div>
@@ -36,7 +29,7 @@
 
   <!-- ACT IV: the shop. The scroll ends on the object grid. -->
   <section class="home-section shop-arrival" id="shop" aria-labelledby="shop-title" data-shop-open tabindex="-1">
-    <div class="section-head shop-arrival__head"><div><p class="mono">After the Gravity Room</p><h2 id="shop-title">The KNOB family</h2></div><a class="link ui" href="/collection.html">Shop all</a></div>
+    <div class="section-head shop-arrival__head"><div><p class="mono" data-threshold-only hidden>After the Gravity Room</p><h2 id="shop-title">The KNOB family</h2></div><a class="link ui" href="/collection.html">Shop all</a></div>
     <div class="grid product-grid shop-arrival__family" data-home-gravity></div>
     <div class="section-head shop-arrival__head"><h2 class="shop-arrival__sub">New in</h2></div>
     <div class="grid product-grid" data-home-new></div>
