@@ -1,5 +1,8 @@
 # Homepage Sequence — Current Creative Direction
 
+> **CREATIVE LOCK — 19 OCTOBER 2026.** This file is historical/reference material, not the active source of truth. Follow the root [PABEPABE_CREATIVE_ROADMAP.md](../PABEPABE_CREATIVE_ROADMAP.md) for the approved four-scene campaign, product assignments, door direction, transitions and execution gates. It supersedes conflicting details below, including the old five-scene/On-Off plan, the flying-Mini route and “The Same Knob, Two Jobs” hard-cut entrance. Do not use this file to reopen or override those decisions.
+
+
 **Overall authority:** [MASTER-CREATIVE-DIRECTION.md](./MASTER-CREATIVE-DIRECTION.md)  
 **Entrance authority:** [ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md](./ENTRANCE-CREATIVE-DIRECTION-2026-10-11.md)  
 **Status:** Current entrance story selected for storyboard and asset planning only. No new creative assets are approved.
