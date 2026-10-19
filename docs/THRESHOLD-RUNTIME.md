@@ -102,8 +102,9 @@ Draft first; switch to `'master'` only after Jeffrey approves.
 {
   background: { src, status },   // fixed set + doorway view, NO leaf in it
   leaf:       { src, status },   // flat, front-on closed leaf, transparent, same pixel scale
-  edge: { src, thickness: 0.022, color: '#9E8F77', sampleEdge: true, sampleDarken: 0.78 },
+  edge: { src, thickness: 0.03, color: '#9E8F77', sampleEdge: true, sampleDarken: 0.78 },
   shadow: { band: 0.035, blur: 0.06, color: '0, 0, 0' },
+  contact: { depth: 0.05, opacity: 0.6, blur: 0.4, color: '0, 0, 0' }, // steps[].contact.opacity overrides
   rect: { x, y, w, h },          // leaf's closed position in the frame box (fractions)
   hinge: 'left' | 'right',
   perspective: 1.6,              // camera distance × frame-box width
@@ -120,10 +121,11 @@ Draft first; switch to `'master'` only after Jeffrey approves.
 What each step renders (one held frame each; swaps are hard, no tween between angles):
 
 - **Leaf** — `rotateY(angle)` about the hinge edge (`transform-origin` at that edge), `perspective` on the stage, `transform-style: preserve-3d`. Negative angles swing the latch edge toward the viewer (as in the v1 drafts).
-- **Thickness face** — a child on the leaf's free edge, `rotateY(90deg)` from that edge, width `edge.thickness` × leaf width (default 2.2 %). Texture = `edge.src` if given; else the latch-edge column of the leaf image, averaged and darkened by `sampleDarken` (only works for same-origin images); else `edge.color`.
+- **Thickness face** — a child on the leaf's free edge, `rotateY(90deg)` from that edge, width `edge.thickness` × leaf width (default 3 %). Texture = `edge.src` if given; else the latch-edge column of the leaf image, averaged and darkened by `sampleDarken` (only works for same-origin images); else `edge.color`.
 - **Face light** — black overlay at `face.darken`, plus `face.gradient` extra at the hinge side fading to the latch edge.
 - **Edge light** — black at `edge.darken` and white at `edge.lighten` over the thickness face.
 - **Contact shadow** — on the floor, not rotated: a band from the hinge foot to the projected foot of the free edge (`leafFootprint()` mirrors the CSS projection), height `shadow.band` × leaf height × `step.shadow.spread`, blurred by `shadow.blur` × leaf width, opacity `step.shadow.opacity`.
+- **Contact line** — a sharp, thin dark strip lying in the floor plane (`rotateX(90deg)`) as a child of the leaf, centred on its bottom edge and spanning leaf + edge face, so it turns with the leaf. Depth `contact.depth` × leaf width, blur `contact.blur` px, darkness `steps[].contact.opacity` (0.6 → 0.45 as it opens). The half behind the leaf is hidden by the leaf. It adds to the soft floor shadow.
 - **Knob** — child of the leaf, so it turns with it; `translateZ(depth × leaf width)` so it stands proud of the face, plus a `drop-shadow`.
 - **Gap** — nothing covers the doorway except the leaf, so the background's street shows through at every open step (browser test checks a point just inside the latch-side jamb at half and open).
 

@@ -183,6 +183,12 @@ test.describe('threshold — QA view', () => {
       expect(ky).toBeGreaterThan(leaf.top);
       expect(ky).toBeLessThan(leaf.bottom);
       await expect(layer.locator('[data-leaf-shadow]')).toHaveCount(1);
+      /* sharp contact line hugs the leaf's bottom edge */
+      const cb = await layer.locator('[data-leaf] [data-leaf-contact]').evaluate(n => n.getBoundingClientRect().toJSON());
+      expect(cb.width).toBeGreaterThan(leaf.width * 0.8);
+      expect(Math.abs(cb.left - leaf.left)).toBeLessThan(8);
+      expect(cb.top).toBeGreaterThan(leaf.bottom - 30);
+      expect(cb.bottom).toBeLessThan(leaf.bottom + 30);
       if (i >= 2) {
         /* a point just inside the doorway's latch-side jamb is street, not leaf */
         const door = await layer.locator('.tf-leaf-doorway').evaluate(n => n.getBoundingClientRect().toJSON());

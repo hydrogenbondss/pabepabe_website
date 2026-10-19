@@ -226,6 +226,14 @@ export function leafMarkup(step, bp, qa, set = ENTRANCE.leaf[bp], overlay = KNOB
     ? html`<img class="tf-knob tf-knob--leaf" data-knob-overlay data-knob-provisional="${k.provisional ? 'true' : 'false'}" src="${overlay.src}" alt="" aria-hidden="true" draggable="false" style="left:${pct(k.x)};top:${pct(k.y)};width:${pct(kw)};transform:translate(-50%, -50%) translateZ(${depth});filter:${ks ? `drop-shadow(${ks.x}px ${ks.y}px ${ks.blur}px rgba(0,0,0,${n(ks.opacity)}))` : 'none'}">`
     : '';
 
+  /* sharp contact line: floor-plane strip on the leaf's bottom edge, a child
+     of the leaf so it rotates with it. Spans the leaf plus the edge face. */
+  const c = set.contact;
+  const ca = st.contact?.opacity ?? c?.opacity ?? 0;
+  const contact = c && ca > 0
+    ? html`<span class="tf-leaf__contact" data-leaf-contact aria-hidden="true" style="${right ? 'right' : 'left'}:0;width:${pct(1 + e.thickness)};top:calc(100% - var(--box-w) * ${n(r.w * c.depth / 2, 5)});height:calc(var(--box-w) * ${n(r.w * c.depth, 5)});background:linear-gradient(to bottom, rgba(${c.color},0) 0%, rgba(${c.color},${n(ca)}) 46%, rgba(${c.color},${n(ca)}) 54%, rgba(${c.color},0) 100%);filter:blur(${n(c.blur, 2)}px)"></span>`
+    : '';
+
   const sh = set.shadow;
   const shadow = html`<div class="tf-leaf-shadow" data-leaf-shadow aria-hidden="true" style="filter:blur(calc(var(--box-w) * ${n(r.w * sh.blur, 5)}));opacity:${n(st.shadow?.opacity ?? 0.3)}"><span style="clip-path:polygon(${contactShadowPolygon(set, st, aspect)});background:rgb(${sh.color})"></span></div>`;
 
@@ -243,6 +251,7 @@ export function leafMarkup(step, bp, qa, set = ENTRANCE.leaf[bp], overlay = KNOB
             <span class="tf-leaf__edge-dark" style="opacity:${n(st.edge?.darken)}"></span>
             <span class="tf-leaf__edge-light" style="opacity:${n(st.edge?.lighten)}"></span>
           </span>
+          ${raw(contact)}
           ${raw(knobImg)}
         </div>
       </div>

@@ -118,7 +118,7 @@ describe('leaf mode: background + leaf turned on a fixed hinge', () => {
     const half = leafMarkup(steps[2], 'desktop', true);
     const leaf = half.slice(half.indexOf('data-leaf '));
     expect(leaf).toMatch(/transform-origin:0% 50%;transform:rotateY\(-48\.00deg\)/);
-    expect(leaf).toMatch(/data-leaf-edge style="left:100%;width:2\.200%;transform-origin:0% 50%;transform:rotateY\(90deg\)/);
+    expect(leaf).toMatch(/data-leaf-edge style="left:100%;width:3\.000%;transform-origin:0% 50%;transform:rotateY\(90deg\)/);
     expect(leaf.indexOf('data-knob-overlay')).toBeGreaterThan(0);
     expect(half).toMatch(/PLACEHOLDER LEAF/);
   });
@@ -139,7 +139,7 @@ describe('leaf mode v2: thickness, light, contact shadow, proud knob, overrides'
     expect([...face].sort((a, b) => a - b)).toEqual(face);
     const lift = st.map(s => s.edge.lighten - s.edge.darken);
     expect([...lift].sort((a, b) => a - b)).toEqual(lift);
-    expect(set.edge.thickness).toBeCloseTo(0.022, 3);
+    expect(set.edge.thickness).toBeCloseTo(0.03, 3);
   });
 
   it('projects the free corner: closed sits on the rect, opening toward the viewer moves it in and enlarges it', () => {
@@ -320,5 +320,29 @@ describe('scene product cards: no stock claims from the dated snapshot', () => {
       const markup = buildSteps({ breakpoint: bp, qa }).map(s => layerMarkup(s, bp, qa)).join('');
       expect(markup).not.toMatch(/sold out|in stock|available now|out of stock|low stock/i);
     }
+  });
+});
+
+describe('leaf mode v3: sharp contact line on the leaf bottom edge', () => {
+  it('every step renders one floor-plane contact strip inside the leaf, subtle and config-driven', () => {
+    for (const bp of BPS) {
+      const set = ENTRANCE.leaf[bp];
+      expect(set.contact.depth).toBeGreaterThan(0);
+      for (const step of leafSteps(set, { qa: true, still: false })) {
+        const m = leafMarkup(step, bp, true, set);
+        const doc = new DOMParser().parseFromString(m, 'text/html');
+        const strips = doc.querySelectorAll('[data-leaf] [data-leaf-contact]');
+        expect(strips.length).toBe(1);
+        const a = step.leafStep.contact.opacity;
+        expect(a).toBeGreaterThan(0.2);
+        expect(a).toBeLessThanOrEqual(0.7);
+        expect(strips[0].getAttribute('style')).toContain(`rgba(0, 0, 0,${a.toFixed(3)})`);
+      }
+    }
+  });
+  it('no contact config → no strip', () => {
+    const set = { ...ENTRANCE.leaf.desktop, contact: null };
+    const step = leafSteps(set, { qa: true, still: false })[0];
+    expect(leafMarkup(step, 'desktop', true, set)).not.toContain('data-leaf-contact');
   });
 });

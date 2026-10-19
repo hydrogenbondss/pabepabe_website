@@ -107,12 +107,13 @@ const DOOR_NEEDS = 'Ordinary full wooden door, centred, 55–65% of frame height
    face.gradient  extra black at the HINGE side, fading to 0 at the latch edge
    edge.darken / edge.lighten  black / white over the thickness face; the
                   edge gets lighter as it turns toward the light
-   shadow.opacity / shadow.spread  floor contact shadow under the leaf */
+   shadow.opacity / shadow.spread  soft floor shadow under the leaf
+   contact.opacity  sharp contact line at the leaf's bottom edge */
 const LEAF_STEPS = [
-  { id: 'closed', angle: 0, still: true, face: { darken: 0, gradient: 0.05 }, edge: { darken: 0.45, lighten: 0 }, shadow: { opacity: 0.38, spread: 1 } },
-  { id: 'cracked', angle: -18, face: { darken: 0.05, gradient: 0.09 }, edge: { darken: 0.28, lighten: 0 }, shadow: { opacity: 0.34, spread: 1.1 } },
-  { id: 'half', angle: -48, face: { darken: 0.14, gradient: 0.14 }, edge: { darken: 0.08, lighten: 0.06 }, shadow: { opacity: 0.3, spread: 1.25 } },
-  { id: 'open', angle: -78, still: true, face: { darken: 0.26, gradient: 0.18 }, edge: { darken: 0, lighten: 0.16 }, shadow: { opacity: 0.24, spread: 1.4 } },
+  { id: 'closed', angle: 0, still: true, face: { darken: 0, gradient: 0.05 }, edge: { darken: 0.45, lighten: 0 }, shadow: { opacity: 0.38, spread: 1 }, contact: { opacity: 0.6 } },
+  { id: 'cracked', angle: -18, face: { darken: 0.05, gradient: 0.09 }, edge: { darken: 0.28, lighten: 0 }, shadow: { opacity: 0.34, spread: 1.1 }, contact: { opacity: 0.58 } },
+  { id: 'half', angle: -48, face: { darken: 0.14, gradient: 0.14 }, edge: { darken: 0.08, lighten: 0.06 }, shadow: { opacity: 0.3, spread: 1.25 }, contact: { opacity: 0.52 } },
+  { id: 'open', angle: -78, still: true, face: { darken: 0.26, gradient: 0.18 }, edge: { darken: 0, lighten: 0.16 }, shadow: { opacity: 0.24, spread: 1.4 }, contact: { opacity: 0.45 } },
 ];
 
 const leafSet = ({ rect, knob: k }) => ({
@@ -123,10 +124,17 @@ const leafSet = ({ rect, knob: k }) => ({
      src: optional edge texture (tall, thin). color: fallback when there is
      no texture; when a leaf image loads, the runtime samples its latch-edge
      column and darkens it instead (sampleEdge). */
-  edge: { src: null, status: null, thickness: 0.022, color: '#9E8F77', sampleEdge: true, sampleDarken: 0.78 },
+  edge: { src: null, status: null, thickness: 0.03, color: '#9E8F77', sampleEdge: true, sampleDarken: 0.78 },
   /* floor contact shadow: band height as a fraction of leaf height, blur
      as a fraction of leaf width */
   shadow: { band: 0.035, blur: 0.06, color: '0, 0, 0' },
+  /* sharp contact line where the leaf's bottom edge meets the floor. It is a
+     strip lying in the floor plane (rotateX 90°) as a child of the leaf, so it
+     turns with the leaf and stays on its bottom edge. depth: total floor
+     depth of the strip as a fraction of leaf width, centred on the bottom
+     edge (the half behind the leaf is hidden by it). opacity: darkest point;
+     per step, steps[].contact.opacity overrides. blur in px at 1×. */
+  contact: { depth: 0.05, opacity: 0.6, blur: 0.4, color: '0, 0, 0' },
   rect,
   hinge: 'left',
   perspective: 1.6,

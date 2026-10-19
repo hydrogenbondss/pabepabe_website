@@ -56,6 +56,7 @@ html.threshold-sequence { scroll-snap-type: y proximity; }
 .tf-leaf__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
 .tf-leaf__light { position: absolute; inset: 0; pointer-events: none; }
 .tf-leaf__edge { position: absolute; top: 0; height: 100%; overflow: hidden; }
+.tf-leaf__contact { position: absolute; pointer-events: none; transform-origin: 50% 50%; transform: rotateX(90deg); }
 .tf-leaf__edge-dark, .tf-leaf__edge-light { position: absolute; inset: 0; }
 .tf-leaf__edge-dark { background: #000; }
 .tf-leaf__edge-light { background: #fff; }
