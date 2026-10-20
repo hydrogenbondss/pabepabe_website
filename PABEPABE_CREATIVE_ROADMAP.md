@@ -54,7 +54,7 @@ Many people float in the sky, holding on to differently coloured KNOB bags as if
 
 ## Locked sequence and transitions
 
-1. **Door → Fruit Weather:** opening the door reveals the actual city-road fruit storm beyond it. The road's perspective and lane markings continue through the threshold. Match camera axis and light; do not cut to an unrelated video/player or an invented indoor fruit room.
+1. **(SUSPENDED: depended on the withdrawn road-and-door concept; re-derive after Gate 1)** **Door → Fruit Weather:** opening the door reveals the actual city-road fruit storm beyond it. The road's perspective and lane markings continue through the threshold. Match camera axis and light; do not cut to an unrelated video/player or an invented indoor fruit room.
 2. **Fruit Weather → Unfinished Post:** a fruit passing close to camera gives way to an envelope/sheet of paper. Use a controlled stop-motion/match cut; do not literally morph the bag or force a VFX trick.
 3. **Unfinished Post → Script Garden:** a sheet of correspondence sweeps across the frame and resolves into the picnic plane/blanket, opening onto the sunflower.
 4. **Script Garden → Gravity Room:** a sunflower petal moves up through frame and reveals the sky and floating people, expanding from intimate picnic scale to the collection tableau.
@@ -62,35 +62,21 @@ Many people float in the sky, holding on to differently coloured KNOB bags as if
 
 Transitions are intentionally brief, discrete and photographic. Simplify any transition that harms product clarity or pacing.
 
-## Door and wall — locked concept, staged art approval
+## Entrance — the painted door carried as an artwork (supersedes "Weather at the Threshold" door, wall, road and shadow concept)
 
-**Locked overall concept:** Weather at the Threshold. A public road and its lane markings lead straight into an ordinary door; opening it eventually reveals a busy city street where fruit is raining. The door is the literal threshold into the first campaign scene, not an independent art object or a detour. Do not reopen the route debate.
+**Established premise (Jeffrey, 20 Oct 2026).** A large physical canvas painting of an enormous door is carried by performers as an artwork. The door exists only inside the painting; no real architectural door is shown or carried. The doorknob on the painted door is a real, physical silver fitting inspired by the actual hardware on PabePabe's KNOB bags. The bag is not the door, and the fitting is not restricted to one product model. The image must read as an exceptional theatrical fashion photograph made with Tim Walker's principles (theatrical staging, eccentric purposeful costume, physical set construction, extraordinary scale, an impossible event photographed as if real), not a generic surreal illustration or an architectural scene. The closed timber door, cream exterior wall, asphalt road, lane markings and impossible open-door shadow are withdrawn and must not be combined with this premise.
 
-### Gate 1 — the door-and-wall composition (the active task)
+### Gate 1 — the opening composition (the active task)
 
-**The first artwork is one standalone desktop still of the door, wall and road. It must already contain one legible surreal contradiction without showing the next campaign scene.** The door is physically closed, but the wall carries the unmistakable shadow of that same door already standing open. The real door and its shadow disagree. That single impossible event is the story in the first still; it foreshadows the opening without prematurely showing Fruit Weather. Treat this as the current proposed art direction for Gate 1, not approved artwork until Jeffrey reviews it.
+- **Status:** one composition proposal is with Jeffrey for review. It is NOT approved artwork. Blocking diagrams v4 and v5 on `docs/canvas-door-diagram` are schematics, not art.
+- **Reference roles:** `docs/entrance/references/` on `reference-assets/entrance-originals`. The Tim Walker CNN article image informs photographic ambition and constructed surrealism only; never copy its composition. Jeffrey's colour carrying photo informs physical handling only (frame, weight, grip), not wardrobe, staging or style. The client-approved black-and-white Door Rehearsal image is MISSING (not received); do not describe or analyse it until it is supplied.
+- **Carrying physics:** hands hold the side rails and palms go under the bottom rail; nobody presses the painted face. The canvas tips forward/back, not sideways; a slight tilt, bent knees and a lean toward the frame show weight. Every performer beyond those needed to carry must have a deliberate staged purpose.
+- **Hardware:** the fitting is composited from genuine source pixels of real KNOB hardware, never redrawn by an image model. Current status: `IMG_3662.JPG` (black Script/Baguette Mini, 800 px) is a provisional layout reference only; `IMG_7506` / the `knob-original-7506-front-472.webp` cut-out used in `src/data/threshold.js` shows the regular KNOB mini fitting and is not verified as correct for the Script fitting. No verified production-resolution hardware source exists yet; a full-size master or macro photo is required before final art.
+- **Gate 1 review:** Jeffrey approves the composition in words first. Then an itemised generation quote and retry cap; spend no credits until that exact quote is approved.
 
-**No next-scene content in Gate 1:** no falling fruit, people, cars beyond the doorway, Script Large, other bags or view through a gap. Do not generate an open-door state or motion at this stage.
+### Gate 2 — later (blocked until Gate 1 passes)
 
-- **Canvas and composition:** landscape 16:9 proof, target 2688 × 1520. One ordinary, full, upright timber door, centred horizontally and fully visible, occupying about 62% of the image height (acceptable range 55–65%, never 80%+). The door stays normal and functional, approximately 90:210 proportions. Keep a substantial asphalt foreground so the approach and road markings read; allow the wall to frame the door with deliberate negative space instead of filling the image with an empty backdrop.
-- **Wall and colour:** use a finished, matte warm-cream exterior surface drawn from PabePabe's established palette, not a warm-stone/putty texture, construction-site wall, blank studio backdrop or generic hotel façade. The wall must function as the screen for the surreal door-shadow event. Avoid arbitrary masonry, fake cracks, grime, graffiti, ornamental panels, repeated knob motifs, signs, windows or decorative props. The wall's design is carried by its colour, proportion, doorway depth and the impossible shadow—not by visual clutter.
-- **Door:** plain, ordinary, medium-warm natural timber with believable grain, a real jamb and visible depth. No ornate panels, monumental proportions, fake rustic distress or luxury-hotel styling. It should feel familiar enough that the shadow contradiction registers instantly.
-- **The surreal device — the shadow:** while the physical door is fully closed, a clearly recognisable shadow of that exact door leaf appears on the adjoining wall and/or ground in the position it would occupy if it had swung open from the left hinge. It must be simple and legible at a glance, with believable scale, hinge origin and direction—not a random abstract shape, a second visible door, a portal, a silhouette of a person, or a horror-like looming shadow. Stage it as a controlled physical-light/set effect (a hidden duplicate panel/flag or equivalent) and composite/refine only if necessary. The contradiction should feel meticulously made and photographable, not like an AI rendering mistake. Bright daylight keeps it playful and deadpan rather than ominous.
-- **Street plane:** charcoal asphalt occupies the foreground and meets the threshold cleanly. Restrained off-white lane markings lead directly to the closed door. No zebra crossing, arrows, traffic furniture or unrelated props. The lane markings reinforce the same premise: the public road arrives at a domestic door and stops.
-- **Hardware:** a real silver fitting at normal handle height on the door's right-hand latch edge, never centred on the panel. Use genuine source pixels when compositing it; do not let the image model redraw the hardware. The 4960 px IMG_7506 source is a candidate only: do not claim it is identical to the Script hardware, and do not upscale the existing 472 px crop into a final asset.
-- **Camera and light:** near-frontal at human eye height, straight verticals, natural perspective and visible jamb depth. Bright, soft daylight reveals timber grain and the matte wall. The surrealism comes from the door-shadow contradiction and road placement—not dark grading, fog, glowing edges, excessive depth effects or random fantasy props.
-- **Reference fit:** use Tim Walker's principles of a carefully staged, story-led physical illusion and meticulous prop logic, not a copied photograph. PabePabe's functional-surrealism point of view appears in the everyday door behaving against logic. Keep the humour matter-of-fact and peculiar; do not make the set grim, lavishly decorative or generically “dreamlike.”
-
-**Gate 1 review:** show Jeffrey one closed-door/wall/road image with the impossible open-door shadow. Do not call it approved until he approves it. Confirm the current itemised price for one image and the retry cap; spend no credits until that exact quote is explicitly approved.
-
-### Gate 2 — the reveal (blocked until Gate 1 passes)
-
-Only after the door-and-wall artwork is approved, create the matching open-door state on the same camera axis and set. The door opens onto the city street and fruit rain. The genuine Script Large may be visible as part of that reveal, composited from its actual source image rather than invented by the generator; the available 800–966 px source is only suitable for a small glimpse, not a campaign hero. The road perspective and lane markings continue through the threshold. Review this reveal separately before testing any movement.
-
-The final website sequence may use matched held images, but frames are delivery assets—not the creative goal. Do not resume the CSS turning-door route by default. Any later movement should preserve the approved door, wall, lighting, hardware and camera rather than redesigning them.
-
-- The entrance must ultimately have a useful static/reduced-motion state, native scroll, keyboard/touch accessibility, an explicit Skip to shop path and no autoplay audio. Shopping must never require someone to watch the campaign.
-- Do not use rejected entrance stills as production art. Do not revive the night-sky route, floating Mini guide, Folded Stage, monumental latch mechanism, or archive-wall detour.
+What follows the opening still, and how it connects to the campaign, is to be re-derived from the approved Gate 1 artwork. The earlier "door opens onto the city road" transition (Locked sequence item 1) depended on the withdrawn road concept and is suspended pending Jeffrey's direction.
 
 ## Instagram and campaign deliverables
 
@@ -117,9 +103,9 @@ Do not bake copy into the photos. Each scene must read without the homepage cont
 ## Definition of done for the door
 
 **Gate 1 — current acceptance target**
-1. One standalone, closed-door desktop still shows the complete wall/facade, door, threshold, road foreground and source-accurate silver fitting.
-2. The ordinary centred door, visible jamb depth, road markings, material surfaces, daylight and composition pass founder art-direction review.
-3. This proof contains no opening reveal, city beyond the door, fruit rain, people, cars beyond the threshold, Script Large, other bags or motion.
+1. One standalone opening still shows performers carrying a large physical canvas of an enormous painted door, with the real KNOB-inspired silver fitting as its doorknob, composited from a verified source.
+2. The composition, performers, wardrobe, staging, palette and carrying physics pass founder art-direction review.
+3. Nothing from the withdrawn concept appears (closed real timber door, cream exterior wall, asphalt road, lane markings, open-door shadow).
 4. The current itemised price and retry cap are approved before any paid generation.
 
 **Gate 2 — later, only after Gate 1 passes**
