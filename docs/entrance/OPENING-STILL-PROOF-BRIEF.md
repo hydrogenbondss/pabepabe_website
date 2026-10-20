@@ -11,11 +11,11 @@ The leaf stays part of the carried artwork: it's the same painted linen, cut fro
 Fitting (fixed): cut fresh from the 4960 px IMG_7506 original, transparent background, keeping the silver dome, the plate and the sideways keyhole, with no strap. Composited after generation with a contact shadow, never regenerated or repainted. The generation leaves a plain grey disc at this spot. It sits on the open leaf's free right edge at handle height (about 1 m up) sits the real regular KNOB mini fitting, composited from IMG_7506: a polished-silver dome on a wide flat plate with a sideways keyhole, about 10 cm across, unobstructed, catching the key light.
 
 Performers (6):
-- 4 carriers, two at each side, all in matching cream cotton-canvas work suits splashed with the same ochre, putty and olive paint as the painting (they're the painters), cut with sculpted wide shoulders and wide cropped trousers, plus white cotton art-handling gloves. Front-left and front-right each hold a side rail at shoulder height. Rear-left and rear-right crouch, palms under the bottom rail at the corners. Knees are bent, they lean into the frame, and they're mid-step.
+- 4 carriers, two at each side, all in matching cream cotton-canvas work suits splashed with the same ochre, putty and olive paint as the painting (they're the painters), cut with sculpted wide shoulders and wide cropped trousers, plus white cotton art-handling gloves. Front-left and front-right each hold a side rail at shoulder height. The other two, one at each side, stand beside the frame (not behind it), lower, with a palm under the bottom corner. All four carriers stand beside the frame, so none of their feet or legs show in the gap under the canvas. Knees are bent, they lean into the frame, and they're mid-step.
 - The guide, at the leaf: a tall figure in a long, sharply tailored black coat and white gloves, holding the leaf's raw top edge so it stays open. They don't touch the fitting or the painted surface.
 - The woman stepping out: real and photographic, in a fluid floor-length dress the exact olive green of the painted door. Her front foot is lifted over the bottom rail, her back foot is still inside the painted interior, and one hand rests on the doorframe's raw cut edge.
 
-Nobody stands behind the canvas. The 30 cm gap under it shows empty studio floor.
+Nobody stands behind the canvas. The guide stands in front, beside the open leaf. The 30 cm gap under it shows empty studio floor.
 
 Palette: putty, ochre, umber, olive, cream, black, with polished silver only on the fitting. No croc-red and no Night Navy.
 
