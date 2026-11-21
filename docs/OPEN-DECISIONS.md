@@ -23,8 +23,8 @@ Items below are not approvals. The phase roadmap determines when each decision m
 11. Verify source quality and licensing for all product/body photography; reshoot if the only available image is reseller imagery.
 12. Confirm Instagram and Xiaohongshu handles before linking them.
 13. Confirm returns window, dispatch times and shipping policy against current business facts.
-14. **Canonical domain** — repository docs currently refer to pabepabe.com while Shopify is on pabepabeofficial.com. Verify the canonical storefront, redirects, canonical/SEO URLs and checkout handoff.
-15. **Release branch** — reconcile the candidate branch with the six commits present on cursor/pabepabe-production-2ab4 but absent from cursor/s-tier-pabepabe before production deployment.
+14. **Canonical domain** — repository docs currently refer to pabepabe.com while Shopify is on pabepabeofficial.com. Verify the canonical storefront, redirects, canonical/SEO URLs and checkout handoff. → Site side resolved 2026-11-21: `SITE.url` is the single source every canonical/OG URL derives from; the decision itself is with the client — see [CLIENT-HANDOFF.md](CLIENT-HANDOFF.md) 1.2.
+15. **Release branch** — reconcile the candidate branch with the six commits present on cursor/pabepabe-production-2ab4 but absent from cursor/s-tier-pabepabe before production deployment. → Reconciled 2026-11-21 in [BRANCH-RECONCILIATION.md](BRANCH-RECONCILIATION.md): all six are docs-only; cherry-pick the two added files at merge time, the four edits are superseded by the 19 Oct lock.
 
 ## Technical decisions already made
 
