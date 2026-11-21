@@ -3,6 +3,7 @@ import { getProduct, related, catalogMeta, galleryForVariant, seriesShownInShop,
 import { renderCard, stateLabel } from '../components/card.js';
 import { startStars } from '../components/star.js';
 import { addAndOpen } from '../app/cart-drawer.js';
+import { initNewsletter } from '../app/newsletter.js';
 import { formatPrice, html, raw } from '../lib/format.js';
 import { SITE } from '../data/site.js';
 
@@ -26,7 +27,7 @@ function buyLabel(v) {
 function buyNote(available) {
   return available
     ? 'Checkout on pabepabeofficial.com. Duties may apply outside Hong Kong.'
-    : 'This object has left the room. Restocks are announced on the mailing list.';
+    : 'This object has left the room. The list hears first when it returns.';
 }
 
 function defaultVariant(p) {
@@ -36,7 +37,10 @@ function defaultVariant(p) {
 
 function framesFor(p, variant) {
   const shots = galleryForVariant(p, variant);
-  return shots.length > 7 ? shots.slice(0, 7) : shots;
+  /* A variant whose colour no frame can confirm would paint an empty gallery.
+     Fall back to the full set: every photo is at least this object. */
+  const list = shots.length ? shots : p.images.gallery;
+  return list.length > 7 ? list.slice(0, 7) : list;
 }
 
 function frame(img, i, p, count) {
@@ -115,6 +119,15 @@ function render(p) {
         <div class="pdp__buy" data-buy>
           <button class="btn btn--full" type="button" data-add ${raw(v.available ? '' : 'disabled')}>${buyLabel(v)}</button>
         </div>
+        <div class="pdp__restock" data-restock ${raw(v.available ? 'hidden' : '')}>
+          <p class="mono">Sold out — leave an email and the list will reach you when this object returns.</p>
+          <form class="restock" data-newsletter data-tags="newsletter, restock-${p.handle}" novalidate>
+            <label class="visually-hidden" for="restock-email">Email address for the restock notice</label>
+            <input id="restock-email" type="email" name="email" placeholder="Email address" autocomplete="email" required>
+            <button class="ui" type="submit">Notify me</button>
+          </form>
+          <p class="mono restock__msg" data-newsletter-msg role="status"></p>
+        </div>
         <p class="pdp__desc pdp__description body-copy">${p.description}</p>
         <div>
           <details class="acc" open>
@@ -171,6 +184,7 @@ function render(p) {
       b.textContent = buyLabel(variant);
     });
     document.querySelector('[data-buy-note]').textContent = buyNote(variant.available);
+    main.querySelector('[data-restock]').hidden = variant.available;
     main.querySelector('[data-buybar-meta]').textContent = `${variant.name} · ${formatPrice(variant.priceCents)}`;
     paintGallery(variant);
     const q = new URLSearchParams(location.search);
@@ -252,6 +266,7 @@ if (product) {
   render(product);
   renderRelated(product);
   renderMeta(product);
+  initNewsletter(); // the PDP form renders after the first pass in main.js
 } else {
   renderMissing();
 }
