@@ -21,7 +21,9 @@ export const SITE = {
   },
   stockists: ['Selfridges', 'CLUB21', 'HBX', 'SocietyA', 'Communite Turkey', 'Empty Seoul', 'Antonia Milan', 'Harvey Nichols Hong Kong'],
   social: {
-    instagram: null, // confirm handle
+    /* confirmed from the live storefront footer, 2026-11-21 */
+    instagram: 'https://www.instagram.com/pabepabeofficial/',
+    facebook: 'https://www.facebook.com/pabepabeofficial',
     xiaohongshu: null, // confirm
   },
 };
