@@ -20,7 +20,7 @@ const newest = forShopGrid(PRODUCTS.filter(p => p.availability.state !== 'soldou
   .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
   .filter(p => !seenSeries.has(p.series.id) && seenSeries.add(p.series.id))
   .slice(0, 4);
-/* Gravity Room resolves into the real KNOB family: the same three products,
+/* Gravity Room resolves into the real KNOB series: the same three products,
    as working shop cards. */
 const gravity = SCENES.find(s => s.id === 'gravity-room');
 const family = [...new Set(gravity.products.map(p => p.handle))].map(getProduct).filter(Boolean);

@@ -1,0 +1,7 @@
+# PabePabe — every crawler is welcome in the room.
+User-agent: *
+Allow: /
+
+# TODO: add the Sitemap line once the canonical domain is decided
+# (docs/OPEN-DECISIONS.md #14), e.g.:
+# Sitemap: https://pabepabe.com/sitemap.xml

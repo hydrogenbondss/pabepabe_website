@@ -4,6 +4,9 @@
  *
  * `confirm: true` marks mappings made during the rebuild that the brand has
  * not yet signed off. See docs/OPEN-DECISIONS.md.
+ * (2026-11-21: furniture + scenario resolved against live store copy —
+ * "Collection 10 : Living/Room - Furniture Print Net bag" on the store PDP,
+ * and "Scenario Tote" is the brand's own product name.)
  */
 export const SERIES = [
   {
@@ -47,7 +50,6 @@ export const SERIES = [
     line: 'A chair and a table, flattened for travel.',
     subline: 'From the current exhibition.',
     world: null,
-    confirm: true,
   },
   {
     id: 'scenario',
@@ -55,7 +57,6 @@ export const SERIES = [
     line: 'A tote, currently on fire.',
     subline: 'Five hours of hand-stitching per flame.',
     world: null,
-    confirm: true,
   },
 ];
 

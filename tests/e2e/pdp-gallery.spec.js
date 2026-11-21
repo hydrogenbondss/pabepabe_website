@@ -1,4 +1,13 @@
 import { test, expect } from '@playwright/test';
+import { readCatalogSnapshot } from './helpers/catalog-fixture.js';
+
+const snapshot = readCatalogSnapshot();
+
+/* Any available preorder variant works — pick it from the snapshot so the test
+   survives the merchant editing or closing preorders in the live store. */
+const PREORDER = snapshot.products
+  .flatMap(sp => sp.variants.map(v => ({ sp, v })))
+  .find(x => x.v.available && /pre-?order|delivery after/i.test(x.v.title));
 
 async function installSeven(page) {
   await page.evaluate(() => {
@@ -48,7 +57,8 @@ test.describe('PDP gallery of seven', () => {
   });
 
   test('keeps the contract after a variant change', async ({ page }) => {
-    await page.goto('/product.html?id=knob-bag-large&variant=48850334580888');
+    expect(PREORDER, 'an available preorder variant in the snapshot').toBeTruthy();
+    await page.goto(`/product.html?id=${PREORDER.sp.handle}&variant=${PREORDER.v.id}`);
     await expect(page.locator('[data-stock]')).toContainText(/preorder/i);
     const before = await page.locator('[data-gallery]').getAttribute('data-frame-count');
     const radio = page.locator('input[name=variant]:not(:checked)').first();

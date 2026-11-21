@@ -1,13 +1,8 @@
 /**
- * Kept off the default shop and series grids until View all / Shop all.
- * Still in the catalog and on direct product URLs.
+ * Objects held back from the default shop and series grids.
+ * Empty since 2026-11-21: the shop showcases every object in the catalogue,
+ * sold-out ones included — they carry a Sold out state on the card and a
+ * restock signup on the product page. Add ids here to hold future objects
+ * back again; direct product URLs always work regardless.
  */
-export const GRID_LATER_IDS = [
-  'scenario-tote',
-  'single-rainboot',
-  'ninja-rainboot-phone-bag',
-  'rainboot-earpod-mini-bag-exclusive-pink',
-  'socket-bag',
-  'socket-boston-large',
-  'socket-boston-small',
-];
+export const GRID_LATER_IDS = [];

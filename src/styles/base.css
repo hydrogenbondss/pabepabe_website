@@ -74,6 +74,7 @@ h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; }
   font-size: 16px;
   font-weight: 400;
   line-height: 1.55;
+  text-wrap: pretty;
 }
 .muted { color: var(--ink-soft); }
 
@@ -102,7 +103,8 @@ h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; }
 .btn--cream { background: var(--cream); color: var(--navy); border-color: var(--cream); }
 .btn--cream:hover { background: transparent; color: var(--cream); }
 
-.icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; }
+/* 44×44: Apple HIG minimum touch target */
+.icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; }
 .icon-btn svg { width: 14px; height: 14px; }
 
 @media (max-width: 760px) {

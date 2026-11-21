@@ -35,6 +35,12 @@ let state = readState();
 const $ = sel => document.querySelector(sel);
 const grid = $('[data-grid]');
 
+/* Every object is on the default grid, so the View all toggle has nothing to
+   expand to — retire it rather than leave a dead control. It returns on its
+   own if data/grid-later.js ever holds objects back again. */
+const viewAll = $('[data-view-all]');
+if (viewAll && forShopGrid(PRODUCTS).length === PRODUCTS.length) viewAll.hidden = true;
+
 function renderHead() {
   const head = $('[data-collection-head]');
   let eyebrow = ['Objects'];

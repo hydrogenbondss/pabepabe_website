@@ -296,7 +296,8 @@ export const PRICE_BANDS = [
   { id: 'over-2500', label: 'Over HK$2,500', test: c => c > 250000 },
 ];
 
-/** Kept off the default shop grids until View all / Shop all. Direct product URLs stay. */
+/** Held-back objects (data/grid-later.js). Currently empty: the shop showcases
+    every object, sold-out ones included. Direct product URLs always work. */
 export const GRID_LATER = new Set(GRID_LATER_IDS);
 
 export function forShopGrid(list, { all = false } = {}) {

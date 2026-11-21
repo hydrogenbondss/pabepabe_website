@@ -50,7 +50,10 @@ export function renderCart() {
   const count = cart.count();
   const subtotal = cart.subtotalCents();
 
-  document.querySelectorAll('[data-cart-count]').forEach(n => { n.textContent = String(count); });
+  document.querySelectorAll('[data-cart-count]').forEach(n => {
+    n.textContent = String(count);
+    n.setAttribute('aria-label', count === 1 ? '1 item in cart' : `${count} items in cart`);
+  });
   if (!root) return;
   root.querySelector('[data-cart-count-label]').textContent = `(${count})`;
   root.querySelector('[data-cart-ship]').innerHTML = shipMessage(subtotal);

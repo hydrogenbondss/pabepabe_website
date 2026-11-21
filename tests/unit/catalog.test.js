@@ -78,11 +78,12 @@ describe('variant title normalisation', () => {
     expect(parseVariantTitle(title)).toEqual(expected);
   });
 
-  it('hides a sold-out variant that a preorder variant replaces', () => {
+  it('keeps one Black option after the store closed the preorder twin', () => {
     const large = getProduct('knob-bag-large');
     const blacks = large.variants.filter(v => v.name === 'Black');
     expect(blacks).toHaveLength(1);
-    expect(blacks[0].preorder).toBe(true);
+    expect(blacks[0].available).toBe(true);
+    expect(blacks[0].preorder).toBe(false);
   });
 });
 
@@ -102,14 +103,14 @@ describe('queries', () => {
     expect(queryProducts({ available: true }).some(p => p.availability.state === 'soldout')).toBe(false);
   });
 
-  it('searches names and leaves hidden objects out', () => {
+  it('searches names across the whole catalogue', () => {
     expect(searchProducts('knob')[0].name).toMatch(/KNOB/);
-    expect(searchProducts('rainboot')).toEqual([]);
-    expect(searchProducts('boot')).toEqual([]);
+    expect(searchProducts('rainboot').some(p => p.id === 'single-rainboot')).toBe(true);
+    expect(searchProducts('boot').some(p => p.id === 'ninja-rainboot-phone-bag')).toBe(true);
     expect(searchProducts('A large bag for unfinished things')).toEqual([]);
     expect(searchProducts('zzzz')).toEqual([]);
     expect(searchProducts('socket').some(p => p.id === 'on-off')).toBe(true);
-    expect(searchProducts('socket').some(p => p.id === 'socket-bag')).toBe(false);
+    expect(searchProducts('socket').some(p => p.id === 'socket-bag')).toBe(true);
   });
 
   it('drops ship windows that have already passed', () => {
@@ -148,8 +149,8 @@ describe('colour galleries', () => {
     const p = getProduct('knob-bag-large');
     const shots = name => galleryForVariant(p, p.variants.find(v => v.name === name)).map(img => img.ref);
     const black = shots('Black');
-    const brown = shots('Aged Brown');
-    expect(black).toEqual(['3', '0']);
+    const brown = shots('Dark Chocolate');
+    expect(black).toEqual(['0']);
     expect(brown).toEqual(['8']);
     expect(shots('Suede Brown')).toEqual(['10']);
     expect(shots('Black + Canvas')).toEqual(['9']);

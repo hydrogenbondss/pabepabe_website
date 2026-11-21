@@ -255,3 +255,13 @@
 .buybar.is-on { transform: none; }
 @media (max-width: 900px) { .buybar { display: grid; } }
 .buybar__name { font-family: var(--sans); font-weight: 500; font-size: 16px; letter-spacing: -.008em; line-height: 1.15; }
+
+/* ---------- sold-out restock signup (PDP) ---------- */
+.pdp__restock { display: grid; gap: 8px; }
+.pdp__restock > .mono { color: var(--ink-soft); }
+.restock { display: flex; border-bottom: 1px solid var(--rule-strong); }
+.restock input { flex: 1; min-width: 0; border: 0; background: none; padding: 12px 0; }
+.restock input:focus { outline: none; }
+.restock:focus-within { border-bottom-color: var(--ink); }
+.restock button { padding: 0 4px 0 16px; }
+.restock__msg { min-height: 1.5em; color: var(--ink-soft); }

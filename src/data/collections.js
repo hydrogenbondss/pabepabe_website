@@ -5,9 +5,10 @@
 export const COLLECTIONS = [
   {
     id: 'living-room',
-    /* the current collection has no public name: number/title are internal
-       until it does, and are not shown where it is presented as current */
-    named: false,
+    /* public name confirmed 2026-11-21: the store's own PDP copy reads
+       "Collection 10 : Living/Room - KNOB" (knob-bag-small/large) and
+       "Collection 10 : Living/Room - Furniture Print Net bag" */
+    named: true,
     number: 'Collection 10',
     title: 'Living/Room',
     status: 'Now showing',
@@ -60,6 +61,8 @@ export const COLLECTIONS = [
     line: 'Objects made outside a numbered room.',
     text: ['Pieces that arrived between exhibitions and stayed.'],
     image: null,
+    /* editorial construct with no store equivalent (2026-11-21: no Scenario
+       collection exists in the store); kept pending brand sign-off */
     confirm: true,
   },
 ];

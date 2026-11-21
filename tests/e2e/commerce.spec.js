@@ -104,9 +104,14 @@ test.describe('cart and checkout handoff', () => {
   });
 
   test('variant selection deep-links and updates price', async ({ page }) => {
-    await page.goto('/product.html?id=knob-bag-large');
-    const pre = page.locator('.option', { hasText: 'Black' }).filter({ has: page.locator('input[aria-label*="preorder"]') });
-    await pre.click();
+    /* Any available preorder variant works — pick it from the snapshot so the
+       test survives the merchant editing or closing preorders in the live store. */
+    const target = snapshot.products
+      .flatMap(sp => sp.variants.map(v => ({ sp, v })))
+      .find(x => x.v.available && /pre-?order|delivery after/i.test(x.v.title));
+    expect(target, 'an available preorder variant in the snapshot').toBeTruthy();
+    await page.goto(`/product.html?id=${target.sp.handle}`);
+    await page.locator('.option', { has: page.locator(`input[value="${target.v.id}"]`) }).click();
     await expect(page.locator('[data-stock]')).toHaveText(/Preorder/);
     await expect(page.locator('.pdp__buy [data-add]')).toHaveText('Preorder');
     const url = page.url();
@@ -123,9 +128,10 @@ test.describe('search and navigation', () => {
     const input = page.getByLabel('Search the objects');
     await expect(input).toBeFocused();
     await input.fill('rainboot');
-    await expect(page.locator('[data-search-results] .card')).toHaveCount(0);
-    await expect(page.locator('[data-search-meta]')).toHaveText(/Nothing matches/);
-    await expect(page.locator('[data-search-meta]')).not.toContainText(/boot|socket/i);
+    const rainbootCards = page.locator('[data-search-results] .card');
+    await expect(rainbootCards.first()).toBeVisible();
+    expect(await rainbootCards.count()).toBeGreaterThanOrEqual(3);
+    await expect(page.locator('[data-search-meta]')).toHaveText(/objects/);
     await input.fill('knob');
     await expect(page.locator('[data-search-results] .card').first()).toBeVisible();
     await input.fill('zzzz');

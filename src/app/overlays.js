@@ -36,6 +36,9 @@ export function close() {
   if (!current) return;
   const el = current;
   current = null;
+  /* clear any swipe-drag inline styles so the close transition always runs */
+  el.style.transition = '';
+  el.style.transform = '';
   el.classList.remove('is-open');
   const s = scrim();
   s?.classList.remove('is-on');
@@ -50,6 +53,51 @@ export function close() {
 
 export function isOpen(id) {
   return current?.id === id;
+}
+
+/**
+ * Swipe-to-dismiss for side drawers (touch only). The drawer follows a
+ * horizontal drag; a vertical flick always scrolls instead (the drawer has
+ * `touch-action: pan-y`). Releasing past the threshold closes, otherwise
+ * the drawer springs back. Reduced motion keeps the logic — transitions
+ * are already near-zero via the global reduce rule.
+ */
+function initSwipeDismiss() {
+  const DECIDE_PX = 10;
+  let drag = null;
+
+  document.addEventListener('pointerdown', e => {
+    if (!current || !current.classList.contains('drawer')) return;
+    if (e.pointerType !== 'touch' || !e.isPrimary) return;
+    drag = { x: e.clientX, y: e.clientY, dx: 0, active: false };
+  }, { passive: true });
+
+  document.addEventListener('pointermove', e => {
+    if (!drag || !current) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (!drag.active) {
+      if (Math.abs(dx) < DECIDE_PX && Math.abs(dy) < DECIDE_PX) return;
+      if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+      drag.active = true;
+      current.style.transition = 'none';
+    }
+    drag.dx = Math.max(0, dx);
+    current.style.transform = `translateX(${drag.dx}px)`;
+  }, { passive: true });
+
+  const end = () => {
+    if (!drag) return;
+    const { active, dx } = drag;
+    drag = null;
+    if (!current || !active) return;
+    const el = current;
+    el.style.transition = '';
+    el.style.transform = '';
+    if (dx > Math.min(80, el.offsetWidth * 0.25)) close();
+  };
+  document.addEventListener('pointerup', end, { passive: true });
+  document.addEventListener('pointercancel', end, { passive: true });
 }
 
 export function initOverlays() {
@@ -79,4 +127,6 @@ export function initOverlays() {
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
+
+  initSwipeDismiss();
 }

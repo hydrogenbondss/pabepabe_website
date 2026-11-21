@@ -35,6 +35,7 @@ export const renderers = {
   social: () =>
     [
       SITE.social.instagram && `<li><a href="${e(SITE.social.instagram)}" rel="noopener">Instagram</a></li>`,
+      SITE.social.facebook && `<li><a href="${e(SITE.social.facebook)}" rel="noopener">Facebook</a></li>`,
       SITE.social.xiaohongshu && `<li><a href="${e(SITE.social.xiaohongshu)}" rel="noopener">Xiaohongshu</a></li>`,
     ].filter(Boolean).join(''),
 

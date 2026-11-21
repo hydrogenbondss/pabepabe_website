@@ -217,7 +217,11 @@ export const PRODUCTS = [
     id: 'flute-soft-bag',
     name: 'Flute SOFT Bag',
     series: 'sound',
-    collection: 'sound-practice',
+    /* Remapped 2026-11-21: not in the store's Collection 07 Sound Practice
+       (exactly 7 members, all accounted for) nor in ss25-is-here (8/8 KNOB).
+       Created 2026-01-15 in the same drop as knob-tote — current-exhibition
+       era. Marker kept until the brand signs off. See OPEN-DECISIONS.md. */
+    collection: 'living-room',
     line: 'The flute, laid across a softer bag.',
     description: 'A working flute laid along a soft leather body, as a handle and as an instrument. The structure relaxed; the flute did not.',
     details: { dimensions: 'L34 × W15.5 × H13 cm', materials: 'Ox leather, flute hardware', handle: '25 cm' },
@@ -361,6 +365,6 @@ export const PRODUCTS = [
       gallery: ['0', '1', '2', '3', '5', '6', '7'],
     },
     related: ['knob-tote', 'furniture-print-net-bag', 'on-off'],
-    confirm: ['series', 'collection'],
+    confirm: ['collection'],
   },
 ];

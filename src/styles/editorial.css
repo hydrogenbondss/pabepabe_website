@@ -49,3 +49,9 @@
 .about__img img { width: 100%; }
 .about section { scroll-margin-top: calc(var(--head-h) + 12px); }
 @media (max-width: 860px) { .about { grid-template-columns: 1fr; } .about__img { position: static; } }
+
+/* Legal (privacy, terms): the same literature, single column */
+.legal { padding: 0 var(--pad) 80px; }
+.legal .prose { max-width: 68ch; }
+.legal .prose h2:first-child { margin-top: 0; }
+.legal .prose section { scroll-margin-top: calc(var(--head-h) + 12px); }
