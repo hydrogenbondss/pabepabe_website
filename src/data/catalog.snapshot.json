@@ -20,7 +20,7 @@
           ],
           "priceCents": 248000,
           "compareAtCents": null,
-          "available": true,
+          "available": false,
           "image": "0"
         },
         {
@@ -379,19 +379,19 @@
           ],
           "priceCents": 352000,
           "compareAtCents": null,
-          "available": false,
+          "available": true,
           "image": "0"
         },
         {
           "id": 46348304547992,
-          "title": "Aged Brown",
+          "title": "Dark chocolate",
           "options": [
-            "Aged Brown"
+            "Dark chocolate"
           ],
           "priceCents": 352000,
           "compareAtCents": null,
-          "available": false,
-          "image": "8"
+          "available": true,
+          "image": null
         },
         {
           "id": 46348304580760,
@@ -423,7 +423,7 @@
           ],
           "priceCents": 352000,
           "compareAtCents": null,
-          "available": true,
+          "available": false,
           "image": "3"
         }
       ],
@@ -490,9 +490,7 @@
         },
         {
           "file": "8",
-          "variantIds": [
-            46348304547992
-          ],
+          "variantIds": [],
           "kind": "object",
           "w": 800,
           "h": 800
@@ -605,13 +603,13 @@
         },
         {
           "id": 49859809509528,
-          "title": "Black leather ( Delivery after 28 Sept, 2026)",
+          "title": "Black leather ( Delivery after 30 th NOV, 2026)",
           "options": [
-            "Black leather ( Delivery after 28 Sept, 2026)"
+            "Black leather ( Delivery after 30 th NOV, 2026)"
           ],
           "priceCents": 242000,
           "compareAtCents": null,
-          "available": false,
+          "available": true,
           "image": "0"
         }
       ],
@@ -741,7 +739,7 @@
       ],
       "variants": [
         {
-          "id": 46892938100888,
+          "id": 68024293032088,
           "title": "Black",
           "options": [
             "Black"
@@ -836,7 +834,7 @@
           ],
           "priceCents": 165000,
           "compareAtCents": null,
-          "available": true,
+          "available": false,
           "image": "8"
         }
       ],
@@ -844,7 +842,7 @@
         {
           "file": "0",
           "variantIds": [
-            46892938100888
+            68024293032088
           ],
           "kind": "object",
           "w": 800,
@@ -1460,7 +1458,7 @@
           ],
           "priceCents": 299000,
           "compareAtCents": null,
-          "available": false,
+          "available": true,
           "image": "0"
         },
         {
@@ -1482,7 +1480,7 @@
           ],
           "priceCents": 165000,
           "compareAtCents": null,
-          "available": false,
+          "available": true,
           "image": "2"
         }
       ],
@@ -1765,7 +1763,7 @@
           ],
           "priceCents": 98000,
           "compareAtCents": null,
-          "available": true,
+          "available": false,
           "image": "0"
         },
         {
