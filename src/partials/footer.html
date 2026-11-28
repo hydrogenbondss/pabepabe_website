@@ -1,0 +1,44 @@
+<section class="stockists" aria-labelledby="stockists-title">
+  <h2 class="ui stockists__title" id="stockists-title">In good company</h2>
+  <ul class="stockists__list"><!-- @render stockists --></ul>
+</section>
+<footer class="footer">
+  <div class="footer__grid wrap">
+    <div class="footer__col">
+      <h2 class="ui">Objects</h2>
+      <ul>
+        <li><a href="/collection.html">All objects</a></li>
+        <!-- @render seriesNav -->
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h2 class="ui">Exhibitions</h2>
+      <ul><!-- @render collectionsNav --></ul>
+    </div>
+    <div class="footer__col">
+      <h2 class="ui">Visit</h2>
+      <p class="footer__visit"><strong>Gallery+Store</strong><!-- @render gallery --></p>
+      <ul class="footer__links">
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/art-stories.html">Art Stories</a></li>
+        <li><a href="/about.html#shipping">Shipping &amp; returns</a></li>
+        <!-- @render social -->
+      </ul>
+    </div>
+    <div class="footer__col footer__news">
+      <h2 class="ui">The mailing list</h2>
+      <p>New objects, restocks and gallery shows — the list hears first. One email when it matters, none when it doesn't.</p>
+      <form class="news" data-newsletter novalidate>
+        <label class="visually-hidden" for="news-email">Email address</label>
+        <input id="news-email" type="email" name="email" placeholder="Email address" autocomplete="email" required>
+        <button class="ui" type="submit">Join</button>
+      </form>
+      <p class="news__msg mono" data-newsletter-msg role="status"></p>
+    </div>
+  </div>
+  <div class="footer__base wrap">
+    <span class="mono">© <!-- @render year --> PabePabe</span>
+    <span class="ui">Making strange things since 2018.</span>
+    <span class="mono">Hong Kong · HKD</span>
+  </div>
+</footer>

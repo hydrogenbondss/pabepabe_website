@@ -1,0 +1,56 @@
+<!-- One master star path for the whole site (docs/STAR-SYSTEM.md). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="pabe-star" viewBox="0 0 24 24"><path d="M13.6.3 15.4 7.2 23.7 5.8 17.1 12.4 21.2 23.1 12.6 16.2 7.1 21.4 8.6 13.1.4 11.6 8.9 6.8Z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="scrim" data-scrim hidden></div>
+
+<aside class="drawer cart" id="cart" aria-label="Cart" aria-modal="true" role="dialog" hidden>
+  <div class="drawer__head">
+    <h2 class="ui">Cart <span class="mono" data-cart-count-label></span></h2>
+    <button class="icon-btn" type="button" data-close aria-label="Close cart">
+      <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.2"/></svg>
+    </button>
+  </div>
+  <div class="cart__empty" data-cart-empty>
+    <p>Your cart is empty.</p>
+    <a class="link ui" href="/collection.html">Browse the collection</a>
+  </div>
+  <div class="cart__ship mono" data-cart-ship></div>
+  <div class="cart__body" data-cart-lines></div>
+  <div class="cart__foot" data-cart-foot>
+    <div class="cart__row ui"><span>Subtotal</span><span data-cart-subtotal></span></div>
+    <p class="body-copy">Dispatched from China. Import duties may apply. Shipping is calculated at checkout.</p>
+    <a class="btn btn--full" data-checkout href="#">Check out</a>
+    <button class="link ui cart__continue" type="button" data-close>Continue browsing</button>
+  </div>
+</aside>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="search__bar wrap">
+    <label class="visually-hidden" for="search-input">Search the objects</label>
+    <input id="search-input" class="search__input" type="search" placeholder="Search the objects" autocomplete="off" data-search-input>
+    <button class="ui" type="button" data-close>Close</button>
+  </div>
+  <p class="search__meta mono wrap" data-search-meta role="status"></p>
+  <div class="search__results wrap" data-search-results></div>
+</div>
+
+<nav class="menu" id="menu" aria-label="Menu" hidden>
+  <div class="menu__head wrap">
+    <img src="/assets/brand/logo-night.webp" alt="PabePabe" width="348" height="89">
+    <button class="icon-btn" type="button" data-close aria-label="Close menu">
+      <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.2"/></svg>
+    </button>
+  </div>
+  <ul class="menu__main wrap">
+    <li><a href="/collection.html">Shop</a></li>
+    <li><a href="/series.html">Series</a></li>
+    <li><a href="/art-stories.html">Art Stories</a></li>
+    <li><a href="/about.html">About</a></li>
+  </ul>
+  <ul class="menu__series wrap"><!-- @render seriesNav --></ul>
+  <div class="menu__foot wrap mono"><!-- @render gallery --></div>
+</nav>
+
+<div class="toast mono" data-toast role="status" aria-live="polite"></div>

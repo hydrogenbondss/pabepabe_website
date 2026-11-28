@@ -1,0 +1,61 @@
+/* PabePabe design tokens — docs/VISUAL-SYSTEM.md is the source.
+   Products supply the colour. The interface frames them. */
+:root {
+  /* core palette */
+  --navy: #0E1B3D;
+  --cream: #F5EFDD;
+  --ink: #1A1A1A;               /* ink: commerce reading */
+
+  /* derived only by opacity/mix — no new hues */
+  --cream-deep: #ECE4CD;        /* product tile ground */
+  --ink-soft: rgba(26, 26, 26, .62);
+  --rule: rgba(26, 26, 26, .16);
+  --rule-strong: rgba(26, 26, 26, .5);
+  --cream-soft: rgba(245, 239, 221, .66);
+  --cream-rule: rgba(245, 239, 221, .22);
+
+  /* the one extra hue: the star, yellow like a real one */
+  --star: #F2CD5C;              /* on the navy night */
+  --star-deep: #CC9412;         /* on cream, where pale yellow would vanish */
+
+  /* type */
+  --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --serif: 'Instrument Serif', 'Times New Roman', serif;
+
+  --t-micro: 10.5px;            /* metadata, labels */
+  --t-ui: 12px;                 /* nav, buttons, filters */
+  --t-body: 16px;
+  --t-lede: clamp(17px, 1.55vw, 21px);
+  --t-title: clamp(64px, 9vw, 128px);      /* serif exhibition titles */
+  --t-title-s: clamp(40px, 5vw, 64px);
+  --lh-body: 1.55;
+  --lh-ui: 1.08;
+  --lh-serif: .9;
+
+  /* space */
+  --pad: clamp(16px, 2.2vw, 32px);
+  --gap: clamp(12px, 1.4vw, 20px);
+  --head-h: 56px;
+  --announce-h: 0px;
+
+  /* motion: physical, slow, intentional */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --dur-ui: .22s;
+  --dur-slow: .7s;
+
+  --z-header: 50;
+  --z-overlay: 80;
+  --z-drawer: 90;
+  --z-toast: 100;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --head-h: 52px;
+    --t-body: 15.5px;
+    --t-ui: 11px;
+    --t-title: clamp(52px, 15vw, 72px);
+  }
+}

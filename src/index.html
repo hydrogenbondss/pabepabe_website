@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-page="home">
+<head>
+<!-- @include head -->
+<title>PabePabe — Functional Surrealism</title>
+<meta name="description" content="PabePabe makes everyday objects into sculptural leather bags. Door knobs, rain boots, sockets and instruments — designed in Hong Kong since 2018.">
+<script type="module" src="/pages/home.js"></script>
+</head>
+<body>
+<!-- @include header -->
+<main id="main">
+
+  <!-- Entrance → four scenes. Hidden by default: visitors land on the shop.
+       Shown only when thresholdGate() opens it (?qa=1, or THRESHOLD_PUBLIC
+       plus master door art). Held frames, swapped by native scroll.
+       Data: src/data/threshold.js · runtime: src/experience/threshold.js
+       Interface for Visuals / Motion: docs/THRESHOLD-RUNTIME.md -->
+  <section class="threshold" id="entrance" aria-label="Entrance and campaign" data-threshold hidden>
+    <div class="threshold__skipbar">
+      <a class="threshold__skip ui" href="#shop" data-skip>Skip to shop</a>
+    </div>
+    <div class="threshold__track" data-threshold-track>
+      <div class="threshold__snaps" data-threshold-snaps aria-hidden="true"></div>
+      <div class="threshold__stage" data-threshold-stage></div>
+    </div>
+    <p class="visually-hidden" data-threshold-live aria-live="polite"></p>
+    <p class="threshold__hud mono" data-threshold-hud aria-hidden="true"></p>
+  </section>
+
+  <!-- ACT IV: the shop. The scroll ends on the object grid. -->
+  <section class="home-section shop-arrival" id="shop" aria-labelledby="shop-title" data-shop-open tabindex="-1">
+    <div class="section-head shop-arrival__head"><div><p class="mono" data-threshold-only hidden>After the Gravity Room</p><h2 id="shop-title">The KNOB family</h2></div><a class="link ui" href="/collection.html">Shop all</a></div>
+    <div class="grid product-grid shop-arrival__family" data-home-gravity></div>
+    <div class="section-head shop-arrival__head"><h2 class="shop-arrival__sub">New in</h2></div>
+    <div class="grid product-grid" data-home-new></div>
+  </section>
+
+  <section class="home-section notable">
+    <div class="grid grid--3" data-home-notable></div>
+  </section>
+
+  <section class="home-section series-index" aria-labelledby="series-title">
+    <div class="section-head"><div><p class="mono">Families of objects</p><h2 id="series-title">The series</h2></div><a class="link ui" href="/series.html">All series</a></div>
+    <ol class="series-index__list" data-home-series></ol>
+  </section>
+
+  <section class="gallery-store" data-gallery-store data-gallery-state="closed" data-reduced-motion="false" aria-labelledby="gallery-title">
+    <picture class="gallery-store__img">
+      <img src="/assets/editorial/story-store-1600.webp" srcset="/assets/editorial/story-store-800.webp 800w, /assets/editorial/story-store-1600.webp 1400w" sizes="(max-width: 860px) 100vw, 50vw" width="1400" height="1092" alt="A KNOB bag resting in a yellow bowl at the Gallery+Store" loading="lazy" decoding="async">
+    </picture>
+    <div class="gallery-store__text">
+      <p class="mono">Gallery + Store / Central, Hong Kong</p>
+      <h2 class="serif" id="gallery-title">Part exhibition space, part shop.</h2>
+      <p class="body-copy">The room changes often. The objects stay close enough to take home.</p>
+      <button type="button" class="link ui gallery-store__toggle" data-gallery-toggle aria-expanded="false" aria-controls="gallery-details">Visit details</button>
+      <div id="gallery-details" class="gallery-store__details" data-gallery-details hidden tabindex="-1">
+        <p class="body-copy">Tuesday to Sunday, 14:00–19:00. Only by appointment.</p>
+        <a class="link ui" href="/about.html#visit">Visit</a>
+        <button type="button" class="link ui gallery-store__close" data-gallery-close>Close details</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section stories-teaser" aria-labelledby="stories-title">
+    <div class="section-head"><h2 id="stories-title">Art Stories</h2><a class="link ui" href="/art-stories.html">The exhibition archive</a></div>
+    <div class="stories-teaser__list" data-home-stories></div>
+  </section>
+</main>
+<!-- @include footer -->
+<!-- @include overlays -->
+</body>
+</html>

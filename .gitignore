@@ -1,0 +1,22 @@
+node_modules/
+.env
+.env.local
+.env.development
+.env.production
+artifacts/
+dist/
+build/
+# Large Runway review assets. They are history in 7ce2b5d.
+# Do not force-add them or copy them into public/.
+# Verdicts live in docs/ASSET-APPROVAL.md.
+build/runway-image-review/
+scripts/__pycache__/
+test-results/
+playwright-report/
+.vercel/
+.DS_Store
+*.log
+
+# Local-only leaf-mode test assets / config (docs/THRESHOLD-RUNTIME.md)
+src/data/threshold.local.js
+public/_local/
