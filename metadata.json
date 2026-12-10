@@ -1,0 +1,6 @@
+{
+  "name": "PabePabe® — Functional Surrealism & Sculptural Bags",
+  "description": "Official PabePabe® flagship revamp in gallery white and midnight blue, featuring all 28 real sculptural objects, a draggable Hero Bag Rail, and calibrated PDP Try-On.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

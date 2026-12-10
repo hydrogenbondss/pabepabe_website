@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pabepabeofficial.com/sitemap.xml
