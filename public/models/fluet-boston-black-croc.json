@@ -1,0 +1,44 @@
+{
+  "asset": "Flute Boston — Black Croc",
+  "version": "photo-guided-reconstruction-v1",
+  "file": "fluet-boston-black-croc.glb",
+  "format": "glTF 2.0 binary",
+  "approximateBodyDimensionsMm": {
+    "width": 240,
+    "depth": 91.2,
+    "height": 180
+  },
+  "compression": [
+    "KHR_draco_mesh_compression",
+    "EXT_texture_webp"
+  ],
+  "sourcePhotos": [
+    "public/catalog/fluet-boston-1.jpg",
+    "public/catalog/fluet-boston-2.jpg",
+    "public/catalog/fluet-boston-color-black-croc-4472.jpg",
+    "public/catalog/fluet-boston-model.jpg"
+  ],
+  "arNodes": [
+    "BAG_ROOT",
+    "bag_body_outer",
+    "strap_front",
+    "strap_rear",
+    "flute_hardware_bar",
+    "anchor_shoulder_apex",
+    "anchor_hand_grip",
+    "anchor_torso_contact",
+    "bounds_body_ref"
+  ],
+  "materials": [
+    "MAT_Black_Croc_Leather",
+    "MAT_Black_Croc_Straps",
+    "MAT_Brushed_Chrome",
+    "MAT_Interior_Lining"
+  ],
+  "textures": [
+    "TEX_Croc_BaseColor",
+    "TEX_Croc_Roughness",
+    "TEX_Croc_Normal_OpenGL"
+  ],
+  "notes": "Photo-guided reconstruction; verify unseen geometry and exact dimensions against the physical bag before production use."
+}
