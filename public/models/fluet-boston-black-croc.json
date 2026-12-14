@@ -1,44 +1,59 @@
 {
-  "asset": "Flute Boston — Black Croc",
-  "version": "photo-guided-reconstruction-v1",
+  "asset": "PabePabe Flute Boston — Black Croc",
+  "version": "photo-derived-reconstruction-v3",
   "file": "fluet-boston-black-croc.glb",
   "format": "glTF 2.0 binary",
-  "approximateBodyDimensionsMm": {
-    "width": 240,
-    "depth": 91.2,
-    "height": 180
+  "bytes": 181968,
+  "approximateBodyMeters": {
+    "width": 0.24,
+    "depth": 0.09,
+    "visualFrontHeight": 0.142
   },
-  "compression": [
-    "KHR_draco_mesh_compression",
-    "EXT_texture_webp"
-  ],
-  "sourcePhotos": [
-    "public/catalog/fluet-boston-1.jpg",
-    "public/catalog/fluet-boston-2.jpg",
-    "public/catalog/fluet-boston-color-black-croc-4472.jpg",
-    "public/catalog/fluet-boston-model.jpg"
+  "catalogueDimensionsCm": {
+    "width": 24,
+    "height": 18,
+    "depth": 9
+  },
+  "dimensionNote": "Front-view silhouette estimated at 14.2 cm when scaled to the 24 cm catalogue width; catalogue lists 18 cm height. Physical measurement required before production use.",
+  "textureSources": {
+    "front": "public/catalog/fluet-boston-1.jpg",
+    "side": "public/catalog/fluet-boston-color-black-croc-4472.jpg",
+    "wornReference": "public/catalog/fluet-boston-model.jpg"
+  },
+  "components": [
+    "curved photo-derived body shell",
+    "3D rear surface and depth",
+    "photo-derived side gusset texture",
+    "separate flute bar, six tone holes, flared left mouthpiece and stepped right end",
+    "keeper loops and shoulder strap loop",
+    "edge piping and interior construction details"
   ],
   "arNodes": [
     "BAG_ROOT",
-    "bag_body_outer",
-    "strap_front",
-    "strap_rear",
+    "FluteBoston_Body_Shell",
     "flute_hardware_bar",
+    "strap_main_loop",
     "anchor_shoulder_apex",
     "anchor_hand_grip",
     "anchor_torso_contact",
     "bounds_body_ref"
   ],
   "materials": [
-    "MAT_Black_Croc_Leather",
-    "MAT_Black_Croc_Straps",
-    "MAT_Brushed_Chrome",
-    "MAT_Interior_Lining"
+    "MAT_Flute_Brushed_Chrome",
+    "MAT_Black_Edge_Painted_Leather",
+    "MAT_Tonal_Stitching",
+    "MAT_Flute_Recessed_Holes",
+    "MAT_Flute_Boston_Actual_Front_Photo",
+    "MAT_Flute_Boston_Rear_Leather",
+    "MAT_Flute_Boston_Actual_Side_Gusset",
+    "MAT_Interior_Black_Calfskin",
+    "MAT_Black_Smooth_Handle_Leather",
+    "MAT_Black_Enamel_Snap"
   ],
-  "textures": [
-    "TEX_Croc_BaseColor",
-    "TEX_Croc_Roughness",
-    "TEX_Croc_Normal_OpenGL"
+  "extensions": [
+    "EXT_texture_webp",
+    "KHR_draco_mesh_compression",
+    "KHR_materials_clearcoat"
   ],
-  "notes": "Photo-guided reconstruction; verify unseen geometry and exact dimensions against the physical bag before production use."
+  "limitations": "Photo-derived, not scanned. Unknown rear, underside, exact metal measurements, and actual strap attachment construction remain approximate."
 }
