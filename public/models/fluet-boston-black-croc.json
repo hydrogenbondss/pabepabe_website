@@ -33,5 +33,102 @@
     "Only one side gusset is photo-backed.",
     "Interior is reconstructed from one overhead photo; unseen details remain approximate.",
     "Physical measurements and carry anchors must be verified before AR calibration."
-  ]
+  ],
+  "independentInspection": {
+    "inspectedAt": "2026-12-15",
+    "method": "Downloaded hosted GLB; parsed glTF JSON/BIN; checked with Khronos gltf-validator; compared embedded image and mesh structure with the archived PB14 source photographs.",
+    "validator": {
+      "tool": "gltf-validator",
+      "version": "current npm package in isolated inspection sandbox",
+      "errors": 0,
+      "warnings": 0,
+      "infos": 0
+    },
+    "assetStructure": {
+      "format": "glTF 2.0",
+      "meshes": 14,
+      "materials": 8,
+      "embeddedImages": 4,
+      "totalVertices": 304007,
+      "totalTriangles": 534511
+    },
+    "meshes": {
+      "generatedShellAndStrap": {
+        "name": "node_0",
+        "vertices": 271073,
+        "triangles": 479363,
+        "localBoundsMetres": [
+          0.615,
+          0.3115,
+          1.0284
+        ],
+        "nodeRotationQuaternion": [
+          0.7071068,
+          0,
+          0,
+          0.7071068
+        ],
+        "worldBoundsMetres": [
+          0.615,
+          1.0284,
+          0.3115
+        ],
+        "segmentedIntoIndependentBodyAndStrap": false
+      },
+      "frontPhotoSurface": {
+        "vertices": 8349,
+        "triangles": 16320,
+        "boundsMetres": [
+          0.7,
+          0.325,
+          0.125378
+        ]
+      },
+      "rearPhotoSurface": {
+        "vertices": 8349,
+        "triangles": 16320,
+        "boundsMetres": [
+          0.7,
+          0.325,
+          0.140465
+        ]
+      },
+      "rightGussetPhotoSurface": {
+        "vertices": 10201,
+        "triangles": 20000,
+        "boundsMetres": [
+          0.151649,
+          0.325,
+          0.3
+        ]
+      },
+      "interiorParts": 10,
+      "leftGussetPhotoSurface": false
+    },
+    "embeddedImages": [
+      {
+        "role": "base texture",
+        "width": 4096,
+        "height": 4096
+      },
+      {
+        "role": "front photograph",
+        "width": 512,
+        "height": 256
+      },
+      {
+        "role": "rear photograph",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "role": "right gusset photograph",
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "dimensionalAccuracy": "not calibrated to physical PB14; model-coordinate bounds only",
+    "visualAccuracy": "photo-backed front, rear and right gusset; generated base shell and strap; no dedicated left gusset surface",
+    "arApproval": false
+  }
 }
