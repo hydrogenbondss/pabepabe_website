@@ -42,3 +42,8 @@ Do not use the full model envelope as bag-body width. Do not use the generated d
 On the feature branch, add the query flag modelReview=1 to the preview URL, open Virtual Try-On for Flute Boston in Black Croc, and select Inspect 3D model. This opens an isolated orbit viewer which preserves the candidate geometry and reports the raw bounds. It does not change the live mirror asset or apply fitting transforms.
 
 The review UI can fail to load if the model host blocks browser cross-origin requests; that is a transport issue, not proof that the GLB is malformed.
+
+
+## Preview build configuration
+
+This repository uses the Bun 1.4 lockfile (`bun.lock`). The linked Vercel preview projects must install with `bun install --frozen-lockfile`; `npm ci` is incompatible because the repository does not contain an npm `package-lock.json`.
