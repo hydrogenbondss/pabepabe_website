@@ -29,6 +29,7 @@ import {
   TryOn3DBagAsset,
 } from '../utils/tryOn3DBagLoader';
 import { getAllowedCarryModes, MannequinCarryPreset } from '../utils/proportionGuide';
+import { GlbReviewViewer } from './GlbReviewViewer';
 
 interface VirtualTryOnPanelProps {
   product: ProductItem;
@@ -191,6 +192,18 @@ export function VirtualTryOnPanel({
   const [assetIsDiagnostic, setAssetIsDiagnostic] = useState<boolean>(
     productSupport.isDiagnosticPlaceholder
   );
+
+  // Deliberately gated: this review utility is not a customer-facing control.
+  const [modelReviewMode] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      new URLSearchParams(window.location.search).get('modelReview') === '1'
+  );
+  const [modelReviewOpen, setModelReviewOpen] = useState(false);
+  const isFluteBostonBlackCroc =
+    product.handle === 'fluet-boston' &&
+    selectedVariant.colorName.trim().toLowerCase() === 'black croc';
+  const closeModelReview = useCallback(() => setModelReviewOpen(false), []);
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -816,6 +829,18 @@ export function VirtualTryOnPanel({
                   Phase 1 3D Diagnostic Model
                 </p>
               )}
+
+              {modelReviewMode && isFluteBostonBlackCroc && (
+                <button
+                  type="button"
+                  data-testid="open-flute-boston-model-review"
+                  onClick={() => setModelReviewOpen(true)}
+                  className="mt-2 inline-flex items-center gap-1.5 border border-[var(--pb-border)] px-2.5 py-1.5 text-[10px] uppercase tracking-[0.07em] text-[var(--pb-text-secondary)] hover:text-[var(--pb-accent)] hover:border-[var(--pb-accent)]"
+                >
+                  <Box className="h-3 w-3" aria-hidden="true" />
+                  Inspect 3D model
+                </button>
+              )}
             </div>
           </div>
 
@@ -1060,6 +1085,10 @@ export function VirtualTryOnPanel({
           </p>
         </div>
       </aside>
+
+      {modelReviewOpen && isFluteBostonBlackCroc && (
+        <GlbReviewViewer onClose={closeModelReview} />
+      )}
     </div>
   );
 }
