@@ -202,12 +202,21 @@ export function PhotoTryOnPanel({
     setState('starting');
     setProgressCopy('Sending your photo securely for processing…');
     try {
+      let productImageInput = productImageUrl;
+      if (new URL(productImageUrl).origin === window.location.origin) {
+        const productResponse = await fetch(productImageUrl, { credentials: 'same-origin' });
+        if (!productResponse.ok) {
+          throw new Error('The product photo could not be loaded. Please try again.');
+        }
+        productImageInput = await preparePhoto(await productResponse.blob());
+      }
+
       const startResponse = await fetch('/api/try-on', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           modelImage: photo,
-          productImage: productImageUrl,
+          productImage: productImageInput,
           consent: true,
         }),
       });
