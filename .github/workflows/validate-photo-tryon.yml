@@ -1,0 +1,38 @@
+name: Validate storefront and Shopify photo try-on
+
+on:
+  push:
+    branches:
+      - main
+      - feat/pabepabe-live-mirror
+  pull_request:
+    branches:
+      - main
+      - feat/pabepabe-live-mirror
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Type-check storefront and serverless API
+        run: bun run lint
+
+      - name: Build storefront
+        run: bun run build
+
+      - name: Check Shopify extension JavaScript syntax
+        run: node --check shopify-app/extensions/pabepabe-photo-tryon/assets/photo-try-on.js
