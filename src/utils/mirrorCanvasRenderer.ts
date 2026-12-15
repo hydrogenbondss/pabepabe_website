@@ -40,8 +40,8 @@ export interface PreparedTryOnSprite {
 }
 
 /**
- * Computes where a media element (`object-cover` for live camera or `object-contain` for uploads)
- * actually draws inside the stage rectangle so pose landmarks map 1:1 to screen coordinates.
+ * Computes where the live camera preview (`object-cover`) draws inside the stage
+ * so on-device pose landmarks map 1:1 to screen coordinates.
  */
 export function computeMediaStageRect(
   sourceW: number,
