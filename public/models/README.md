@@ -52,3 +52,24 @@ This repository uses the Bun 1.4 lockfile (`bun.lock`). The linked Vercel previe
 ## Expanded browser inspection
 
 The isolated review viewer now provides a per-mesh visibility inventory. Hide or show individual meshes to isolate likely body, lining, hardware and strap geometry. The visible-envelope readout recalculates from the remaining visible meshes. This is a diagnostic inspection aid: mesh names and visibility do not establish which components are dimensionally authoritative.
+
+
+## Independent structural inspection (2026-12-15)
+
+The hosted 31,029,904-byte GLB was downloaded directly and parsed independently. The gltf-validator reported **0 errors, 0 warnings and 0 informational notices**. This confirms file structure, not visual or dimensional accuracy.
+
+- glTF 2.0; 14 mesh nodes, 8 materials and 4 embedded images.
+- One unlabelled generated shell/strap mesh (node_0): 271,073 vertices and 479,363 triangles. Its node has a 90-degree X-axis rotation. Its world-axis envelope is approximately 61.5 × 102.8 × 31.2 cm, including the handle/strap geometry. It is one mesh, so the review UI cannot independently toggle body and strap.
+- Front photograph surface: 8,349 vertices, 16,320 triangles; model-coordinate envelope approximately 70.0 × 32.5 × 12.5 cm.
+- Rear photograph surface: 8,349 vertices, 16,320 triangles; envelope approximately 70.0 × 32.5 × 14.0 cm.
+- Right gusset photograph surface: 10,201 vertices, 20,000 triangles; envelope approximately 15.2 × 32.5 × 30.0 cm.
+- Ten additional small meshes represent interior lining, divider, zipper details, rear pocket and label.
+- Four embedded images: one 4096 × 4096 base texture, one 512 × 256 front photograph texture, one 512 × 512 rear photograph texture and one 512 × 512 side photograph texture.
+
+The scene contains no separately named left-gusset photograph surface. The source set does include a left/right profile photograph, but this candidate only maps the right-gusset photo onto its own surface. The opposite side remains part of generated geometry.
+
+The dimensions above are bounds of the authored model in its coordinate system, not measurements of the physical handbag. The shell/strap is not segmented into independent parts, and its current full envelope must not be used as the body size or fitting anchor. The successful validator result does not resolve those limitations.
+
+## Calibration gate
+
+Before the model can drive customer-facing fitting, the physical PB14 bag must be measured independently in three axes, with body-only width, body-only height, depth, handle rise and attachment locations recorded. Then the shell and strap need separable geometry or verified segmentation, body bounds must be recalculated, and shoulder/hand anchors must be checked against the real object. Only after those checks should a calibrated copy be connected to the live fitting renderer.
