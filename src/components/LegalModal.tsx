@@ -225,7 +225,21 @@ export function LegalModal({
 
               <section className="space-y-2">
                 <h3 className="text-base font-medium text-[var(--pb-accent)]">
-                  4. Intellectual Property &amp; Governing Law
+                  4. AI-Generated Photo Try-On
+                </h3>
+                <p>
+                  Photo try-on images are generated previews for visual reference only. Generated
+                  images may alter or approximate the bag's shape, colour, material, hardware,
+                  strap position, scale or appearance. They are not product photography, a
+                  measurement, a fit guarantee, or a representation that every detail will appear
+                  exactly as shown. Refer to the original product images, published dimensions
+                  and product description when making a purchase.
+                </p>
+              </section>
+
+              <section className="space-y-2">
+                <h3 className="text-base font-medium text-[var(--pb-accent)]">
+                  5. Intellectual Property &amp; Governing Law
                 </h3>
                 <p>
                   All silhouette designs, ambigram marks, photography, and editorial copy remain the
@@ -245,27 +259,44 @@ export function LegalModal({
 
               <section className="space-y-2">
                 <h3 className="text-base font-medium text-[var(--pb-accent)]">
-                  1. Data Minimization &amp; What We Collect
+                  1. Information You Choose to Provide
                 </h3>
                 <p>
-                  This storefront collects only information you explicitly type into a form with
-                  your active consent: your email address for back-in-stock alerts or a studio order
-                  inquiry. No account registration, phone number, home address, or payment card
-                  details are collected here.
+                  This preview storefront stores product selections and display preferences in
+                  your browser. Email addresses entered for restock alerts or studio inquiries are
+                  handled according to the consent shown beside each form. The photo try-on feature
+                  does not create a customer account or save your photo to a PabePabe profile.
                 </p>
               </section>
 
               <section className="space-y-2">
                 <h3 className="text-base font-medium text-[var(--pb-accent)]">
-                  2. Local Preferences &amp; On-Device Live Camera Mirror
+                  2. Photo Try-On &amp; Temporary Image Processing
                 </h3>
                 <p>
-                  Currency selection, shopping cart selections, and catalog view preferences stay
-                  100% locally inside your browser session and are never transmitted to any
-                  third-party analytics or ad network. When you open the Live 3D Fitting Mirror,
-                  camera video frames are processed strictly on-device in transient browser memory
-                  for body tracking and 3D rendering—no photos are captured, uploaded, stored, or
-                  transmitted to external AI services.
+                  Photo try-on is optional. Your camera is opened only after you choose “Take a
+                  photo”; you may instead upload an existing image. Nothing is sent until you
+                  select Generate photo and actively confirm the consent checkbox. The selected
+                  image is compressed in your browser and transmitted for processing through
+                  PabePabe's photo-generation endpoint to FASHN AI. PabePabe does not save the
+                  uploaded photo to an account, database, or browser storage. The image remains in
+                  the open page only so you can review the result; closing the try-on panel clears
+                  that page state.
+                </p>
+                <p>
+                  FASHN states that base64 input images are used for processing and the temporary
+                  processing copy is deleted when processing finishes, with a one-day automatic
+                  cleanup backstop. FASHN request records retain operational metadata (including
+                  the model, parameters, request status and base64 placeholders) and are not
+                  automatically deleted. When the privacy-preserving base64 output option is used,
+                  generated images are available through the status endpoint for up to 60 minutes.
+                  FASHN states that customer content is not used to train models unless the
+                  customer separately opts in. See FASHN's own privacy terms for further detail.
+                </p>
+                <p>
+                  Do not upload a photo of another person unless you have their permission. Use a
+                  photo you have the right to share and avoid including bystanders or sensitive
+                  documents in the background.
                 </p>
               </section>
 
