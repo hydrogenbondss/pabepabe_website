@@ -73,7 +73,11 @@
           1.0284,
           0.3115
         ],
-        "segmentedIntoIndependentBodyAndStrap": false
+        "segmentedIntoIndependentBodyAndStrap": false,
+        "connectedFaceComponents": 534,
+        "watertight": false,
+        "windingConsistent": true,
+        "degenerateFaces": 0
       },
       "frontPhotoSurface": {
         "vertices": 8349,
@@ -129,6 +133,30 @@
     ],
     "dimensionalAccuracy": "not calibrated to physical PB14; model-coordinate bounds only",
     "visualAccuracy": "photo-backed front, rear and right gusset; generated base shell and strap; no dedicated left gusset surface",
-    "arApproval": false
+    "arApproval": false,
+    "reviewOnlySegmentationHypothesis": {
+      "threshold": "local-Z face centroid < -0.35 model units => handle/strap; otherwise => body shell",
+      "modifiesSourceGlb": false,
+      "cutsTriangles": false,
+      "bodyShell": {
+        "faces": 366156,
+        "vertices": 197954,
+        "worldAxisBoundsMetres": [
+          0.615,
+          0.3552,
+          0.3115
+        ]
+      },
+      "handleStrap": {
+        "faces": 113207,
+        "vertices": 63509,
+        "worldAxisBoundsMetres": [
+          0.3182,
+          0.6844,
+          0.1139
+        ]
+      },
+      "validation": "visual review hypothesis only; not a verified factory seam or watertight segmentation"
+    }
   }
 }
