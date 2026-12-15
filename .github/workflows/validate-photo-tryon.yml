@@ -34,5 +34,8 @@ jobs:
       - name: Build storefront
         run: bun run build
 
+      - name: Test Shopify App Proxy security helpers
+        run: bun run test:shopify-proxy
+
       - name: Check Shopify extension JavaScript syntax
         run: node --check shopify-app/extensions/pabepabe-photo-tryon/assets/photo-try-on.js
