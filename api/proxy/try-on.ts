@@ -1,4 +1,5 @@
 import {
+  createJobToken,
   getFashnKey,
   isShopifyCdnImage,
   json,
@@ -86,7 +87,11 @@ export default async function handler(
       return json(res, 502, { error: "The image provider could not start this preview. Please try again." });
     }
 
-    return json(res, 200, { id: data.id });
+    const jobToken = createJobToken(req, proxy.shop, data.id);
+    if (!jobToken) {
+      return json(res, 503, { error: "The image request could not be secured. Please try again." });
+    }
+    return json(res, 200, { id: data.id, jobToken });
   } catch {
     return json(res, 502, { error: "The image service could not be reached. Please try again." });
   }
