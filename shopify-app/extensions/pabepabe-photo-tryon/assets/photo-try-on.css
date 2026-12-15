@@ -1,3 +1,4 @@
+.pb-tryon [hidden] { display: none !important; }
 .pb-tryon {
   --pb-photo-ink: #111;
   --pb-photo-muted: #777;
