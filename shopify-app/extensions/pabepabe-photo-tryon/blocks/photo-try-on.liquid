@@ -1,0 +1,132 @@
+{% if product %}
+  {% liquid
+    assign initial_variant = product.selected_or_first_available_variant
+    assign initial_image = initial_variant.featured_media.preview_image | default: initial_variant.image | default: product.featured_image
+  %}
+
+  {% if initial_image %}
+    <div
+      class="pb-tryon"
+      data-pb-tryon
+      data-proxy-base="/apps/pabepabe-photo-tryon"
+      data-product-image="{{ initial_image | image_url: width: 1600 }}"
+      data-product-title="{{ product.title | escape }}"
+    >
+      <button class="pb-tryon__trigger" type="button" data-pb-open>
+        {{ block.settings.button_label | escape }}
+      </button>
+      <p class="pb-tryon__hint">{{ block.settings.supporting_text | escape }}</p>
+
+      <script type="application/json" data-pb-variants>
+        [
+          {%- for variant in product.variants -%}
+            {%- assign variant_image = variant.featured_media.preview_image | default: variant.image | default: product.featured_image -%}
+            {
+              "id": {{ variant.id | json }},
+              "image": {{ variant_image | image_url: width: 1600 | json }},
+              "title": {{ variant.title | json }}
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      </script>
+
+      <dialog class="pb-tryon__dialog" data-pb-dialog aria-labelledby="pb-tryon-title-{{ block.id }}">
+        <div class="pb-tryon__shell">
+          <header class="pb-tryon__header">
+            <div>
+              <p class="pb-tryon__eyebrow">PABEPABE PHOTO TRY-ON</p>
+              <h2 id="pb-tryon-title-{{ block.id }}" class="pb-tryon__title">See the piece on you</h2>
+            </div>
+            <button class="pb-tryon__close" type="button" data-pb-close aria-label="Close photo try-on">×</button>
+          </header>
+
+          <div class="pb-tryon__body">
+            <section class="pb-tryon__visual">
+              <div class="pb-tryon__stage" data-pb-stage>
+                <div class="pb-tryon__empty" data-pb-empty>
+                  <span class="pb-tryon__mark" aria-hidden="true">＋</span>
+                  <p>Choose a portrait or take a photo. A clear, well-lit image with your upper body visible works best.</p>
+                </div>
+                <video class="pb-tryon__video" data-pb-video playsinline muted hidden></video>
+                <img class="pb-tryon__photo" data-pb-photo alt="Your selected photo" hidden>
+                <div class="pb-tryon__progress" data-pb-progress hidden>
+                  <span class="pb-tryon__spinner" aria-hidden="true"></span>
+                  <span data-pb-progress-copy>Preparing your photo…</span>
+                </div>
+              </div>
+
+              <div class="pb-tryon__actions" data-pb-actions>
+                <button class="pb-tryon__button pb-tryon__button--dark" type="button" data-pb-camera>Take a photo</button>
+                <button class="pb-tryon__button" type="button" data-pb-upload>Upload a photo</button>
+                <input data-pb-file type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                <button class="pb-tryon__button pb-tryon__button--dark" type="button" data-pb-capture hidden>Capture photo</button>
+                <button class="pb-tryon__button" type="button" data-pb-camera-cancel hidden>Cancel camera</button>
+              </div>
+
+              <div class="pb-tryon__result-actions" data-pb-result-actions hidden>
+                <a class="pb-tryon__button pb-tryon__button--dark" data-pb-download download="pabepabe-photo-try-on.jpg">Save image</a>
+                <button class="pb-tryon__button" type="button" data-pb-again>Try another photo</button>
+              </div>
+
+              <p class="pb-tryon__error" data-pb-error role="alert" hidden></p>
+            </section>
+
+            <aside class="pb-tryon__details">
+              <div class="pb-tryon__product">
+                <span class="pb-tryon__product-label">Selected piece</span>
+                <p class="pb-tryon__product-title">{{ product.title | escape }}</p>
+                <p class="pb-tryon__variant" data-pb-variant>{{ initial_variant.title | escape }}</p>
+              </div>
+
+              <div class="pb-tryon__guidance">
+                <p class="pb-tryon__section-label">For a better image</p>
+                <p>Face the camera in good light. Keep your shoulders and upper body visible. A front or slight three-quarter pose works best.</p>
+              </div>
+
+              <div class="pb-tryon__consent-wrap" data-pb-consent-wrap hidden>
+                <label class="pb-tryon__consent">
+                  <input type="checkbox" data-pb-consent>
+                  <span>I agree to send this photo to FASHN AI to generate this preview. The photo is not saved to a PabePabe account.</span>
+                </label>
+                <a class="pb-tryon__privacy" href="{{ block.settings.privacy_url }}">Privacy details</a>
+                <button class="pb-tryon__generate" type="button" data-pb-generate disabled>Generate photo</button>
+                <p class="pb-tryon__disclaimer">AI-generated visual preview only. Bag details, colour, hardware, strap position and scale may differ from the actual product. This is not a fit or measurement guarantee.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  {% endif %}
+{% endif %}
+
+{% schema %}
+{
+  "name": "Photo try-on",
+  "target": "content",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "javascript": "photo-try-on.js",
+  "stylesheet": "photo-try-on.css",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Try on with a photo"
+    },
+    {
+      "type": "text",
+      "id": "supporting_text",
+      "label": "Supporting text",
+      "default": "Take a photo or upload one to create a visual preview."
+    },
+    {
+      "type": "url",
+      "id": "privacy_url",
+      "label": "Privacy policy link"
+    }
+  ]
+}
+{% endschema %}
