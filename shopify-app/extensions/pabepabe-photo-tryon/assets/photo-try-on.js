@@ -139,26 +139,30 @@
         const variant = this.variantMap.get(String(target.value));
         if (variant) this.selectVariant(variant);
       });
-      document.addEventListener('shopify:variant-change', (event) => {
-        const variantId = event.detail?.variant?.id;
+      const handleVariantEvent = (event) => {
+        const variantId = event.detail?.variant?.id ?? event.detail?.id;
         const variant = this.variantMap.get(String(variantId));
         if (variant) this.selectVariant(variant);
-      });
+      };
+      document.addEventListener('shopify:variant-change', handleVariantEvent);
+      document.addEventListener('variant:change', handleVariantEvent);
+      document.addEventListener('product:variant-change', handleVariantEvent);
     }
 
     selectVariant(variant) {
       if (this.busy) return;
       this.productImage = variant.image || '';
       if (this.variantLabel) this.variantLabel.textContent = variant.title || '';
+      if (this.productImage) this.clearError();
+      this.syncConsent();
     }
 
     open() {
-      if (!this.productImage) {
-        this.showError('A product photo is not available for this colour. Please choose another finish.');
-        return;
-      }
       this.returnFocus = document.activeElement;
       this.dialog.showModal();
+      if (!this.productImage) {
+        this.showError('A matching product photo is not available for this colour. Choose another finish or contact the studio.');
+      }
       this.cameraButton?.focus();
     }
 
@@ -282,7 +286,7 @@
 
     syncConsent() {
       if (this.generateButton) {
-        this.generateButton.disabled = !this.photo || !this.consent?.checked || this.busy;
+        this.generateButton.disabled = !this.photo || !this.productImage || !this.consent?.checked || this.busy;
       }
     }
 
