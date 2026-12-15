@@ -44,7 +44,7 @@ function signedRequest(extra: Record<string, string> = {}): ShopifyProxyRequest 
   });
 
   const message = [...params.entries()]
-    .sort(([left], [right]) => left.localeCompare(right))
+    .sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0)
     .map(([key, value]) => `${key}=${value}`)
     .join("");
   const signature = createHmac("sha256", TEST_SECRET).update(message).digest("hex");
