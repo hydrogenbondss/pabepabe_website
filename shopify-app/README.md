@@ -1,6 +1,6 @@
 # PabePabe Photo Try-On — Shopify app scaffold
 
-This folder is the Shopify theme-app-extension source. The storefront remains Shopify-native; this app adds a product-page block and uses Shopify's App Proxy for the secure request path.
+This folder is the Shopify theme-app-extension source for a client-owned Shopify store. The developer does not need to own a merchant store or connect a personal Shopify account. The client retains store/app ownership and authorises development access. See [CLIENT-ACCESS.md](./CLIENT-ACCESS.md) before setup. The storefront remains Shopify-native; this app adds a product-page block and uses Shopify's App Proxy for the secure request path.
 
 ## What is here
 
@@ -14,7 +14,7 @@ This folder is the Shopify theme-app-extension source. The storefront remains Sh
 
 The source is prepared, but installation and live generation require:
 
-1. A Shopify app in Shopify Dev Dashboard, with its **Client ID** and **Client secret**.
+1. A Shopify app owned by the client's organisation in Shopify Dev Dashboard, with its **Client ID** and **Client secret**. The client may assign the developer the App developer role, or manage app deployment themselves.
 2. A public HTTPS backend hostname that does not require Vercel SSO or end-user login. The current `pabepabe-preview` Vercel project is SSO-protected and must not be used as the public app-proxy host.
 3. A FASHN API key.
 4. An Upstash Redis REST database for durable request limits. The generation route fails closed if this is not configured.
