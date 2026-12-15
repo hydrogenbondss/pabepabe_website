@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { ChangeEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { AlertCircle, Camera, Download, ImagePlus, LoaderCircle, RefreshCw, Upload, X } from 'lucide-react';
 import { ProductItem, ProductVariant } from '../types/store';
 
@@ -182,7 +182,7 @@ export function PhotoTryOnPanel({
     }
   };
 
-  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
