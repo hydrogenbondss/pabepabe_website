@@ -1,7 +1,10 @@
 {% if product %}
   {% liquid
     assign initial_variant = product.selected_or_first_available_variant
-    assign initial_image = initial_variant.featured_media.preview_image | default: initial_variant.image | default: product.featured_image
+    assign initial_image = initial_variant.featured_media.preview_image | default: initial_variant.image
+    if initial_image == blank and product.variants.size == 1
+      assign initial_image = product.featured_image
+    endif
   %}
 
   {% if initial_image %}
@@ -20,7 +23,10 @@
       <script type="application/json" data-pb-variants>
         [
           {%- for variant in product.variants -%}
-            {%- assign variant_image = variant.featured_media.preview_image | default: variant.image | default: product.featured_image -%}
+            {%- assign variant_image = variant.featured_media.preview_image | default: variant.image -%}
+            {%- if variant_image == blank and product.variants.size == 1 -%}
+              {%- assign variant_image = product.featured_image -%}
+            {%- endif -%}
             {
               "id": {{ variant.id | json }},
               "image": {{ variant_image | image_url: width: 1600 | json }},
@@ -88,7 +94,7 @@
                   <input type="checkbox" data-pb-consent>
                   <span>I agree to send this photo to FASHN AI to generate this preview. The photo is not saved to a PabePabe account.</span>
                 </label>
-                <a class="pb-tryon__privacy" href="{{ block.settings.privacy_url }}">Privacy details</a>
+                <a class="pb-tryon__privacy" href="{{ block.settings.privacy_url | default: shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Privacy details</a>
                 <button class="pb-tryon__generate" type="button" data-pb-generate disabled>Generate photo</button>
                 <p class="pb-tryon__disclaimer">AI-generated visual preview only. Bag details, colour, hardware, strap position and scale may differ from the actual product. This is not a fit or measurement guarantee.</p>
               </div>
