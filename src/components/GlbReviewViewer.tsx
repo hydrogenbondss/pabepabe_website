@@ -23,13 +23,23 @@ interface MeshEntry {
 type ViewerStatus = 'loading' | 'ready' | 'error';
 
 function disposeObject(root: THREE.Object3D): void {
+  const disposedGeometries = new Set<THREE.BufferGeometry>();
+  const disposedMaterials = new Set<THREE.Material>();
+  const disposedTextures = new Set<THREE.Texture>();
+
   root.traverse((object) => {
     const mesh = object as THREE.Mesh;
     if (!mesh.isMesh) return;
-    mesh.geometry?.dispose();
+
+    if (mesh.geometry && !disposedGeometries.has(mesh.geometry)) {
+      disposedGeometries.add(mesh.geometry);
+      mesh.geometry.dispose();
+    }
+
     const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
     materials.forEach((material) => {
-      if (!material) return;
+      if (!material || disposedMaterials.has(material)) return;
+      disposedMaterials.add(material);
       const record = material as unknown as Record<string, unknown>;
       [
         'map',
@@ -45,11 +55,104 @@ function disposeObject(root: THREE.Object3D): void {
         'clearcoatNormalMap',
       ].forEach((key) => {
         const texture = record[key] as THREE.Texture | undefined;
-        texture?.dispose?.();
+        if (texture && !disposedTextures.has(texture)) {
+          disposedTextures.add(texture);
+          texture.dispose();
+        }
       });
       material.dispose();
     });
   });
+}
+
+// The generated source node mixes the body and handle/strap in one mesh.
+// This review-only split classifies whole triangles by their local-Z centroid.
+// It preserves every source triangle; it does not cut, scale or repair the GLB.
+const SHELL_SPLIT_LOCAL_Z_METRES = -0.35;
+
+function splitGeneratedShellForReview(root: THREE.Object3D): boolean {
+  let sourceMesh: THREE.Mesh | null = null;
+  root.traverse((object) => {
+    const mesh = object as THREE.Mesh;
+    if (mesh.isMesh && mesh.name.trim() === 'node_0') sourceMesh = mesh;
+  });
+  if (!sourceMesh?.geometry || !sourceMesh.geometry.attributes.position || !sourceMesh.parent) {
+    return false;
+  }
+
+  const geometry = sourceMesh.geometry;
+  const positions = geometry.getAttribute('position');
+  const sourceIndex = geometry.index;
+  const triangleCount = sourceIndex ? Math.floor(sourceIndex.count / 3) : Math.floor(positions.count / 3);
+  if (triangleCount < 2) return false;
+
+  const indexAt = (index: number) => (sourceIndex ? sourceIndex.getX(index) : index);
+  let strapTriangleCount = 0;
+  let bodyTriangleCount = 0;
+
+  for (let triangle = 0; triangle < triangleCount; triangle += 1) {
+    const offset = triangle * 3;
+    const z =
+      (positions.getZ(indexAt(offset)) +
+        positions.getZ(indexAt(offset + 1)) +
+        positions.getZ(indexAt(offset + 2))) /
+      3;
+    if (z < SHELL_SPLIT_LOCAL_Z_METRES) strapTriangleCount += 1;
+    else bodyTriangleCount += 1;
+  }
+
+  if (!strapTriangleCount || !bodyTriangleCount) return false;
+
+  const bodyIndices = new Uint32Array(bodyTriangleCount * 3);
+  const strapIndices = new Uint32Array(strapTriangleCount * 3);
+  let bodyOffset = 0;
+  let strapOffset = 0;
+
+  for (let triangle = 0; triangle < triangleCount; triangle += 1) {
+    const offset = triangle * 3;
+    const a = indexAt(offset);
+    const b = indexAt(offset + 1);
+    const c = indexAt(offset + 2);
+    const z = (positions.getZ(a) + positions.getZ(b) + positions.getZ(c)) / 3;
+
+    const target = z < SHELL_SPLIT_LOCAL_Z_METRES ? strapIndices : bodyIndices;
+    const targetOffset = z < SHELL_SPLIT_LOCAL_Z_METRES ? strapOffset : bodyOffset;
+    target[targetOffset] = a;
+    target[targetOffset + 1] = b;
+    target[targetOffset + 2] = c;
+    if (z < SHELL_SPLIT_LOCAL_Z_METRES) strapOffset += 3;
+    else bodyOffset += 3;
+  }
+
+  const makePart = (name: string, indices: Uint32Array) => {
+    const partGeometry = geometry.clone();
+    partGeometry.setIndex(new THREE.BufferAttribute(indices, 1));
+    partGeometry.computeBoundingBox();
+    partGeometry.computeBoundingSphere();
+
+    const part = new THREE.Mesh(partGeometry, sourceMesh!.material);
+    part.name = name;
+    part.position.copy(sourceMesh!.position);
+    part.quaternion.copy(sourceMesh!.quaternion);
+    part.scale.copy(sourceMesh!.scale);
+    part.matrixAutoUpdate = sourceMesh!.matrixAutoUpdate;
+    if (!part.matrixAutoUpdate) part.matrix.copy(sourceMesh!.matrix);
+    part.castShadow = sourceMesh!.castShadow;
+    part.receiveShadow = sourceMesh!.receiveShadow;
+    part.frustumCulled = sourceMesh!.frustumCulled;
+    part.renderOrder = sourceMesh!.renderOrder;
+    part.layers.mask = sourceMesh!.layers.mask;
+    return part;
+  };
+
+  const parent = sourceMesh.parent;
+  parent.add(
+    makePart('Generated body shell | split hypothesis', bodyIndices),
+    makePart('Handle and strap | split hypothesis', strapIndices)
+  );
+  parent.remove(sourceMesh);
+  geometry.dispose();
+  return true;
 }
 
 /**
@@ -65,6 +168,7 @@ export function GlbReviewViewer({ onClose }: GlbReviewViewerProps) {
   const [errorMessage, setErrorMessage] = useState('');
   const [rawDimensions, setRawDimensions] = useState<THREE.Vector3 | null>(null);
   const [meshEntries, setMeshEntries] = useState<MeshEntry[]>([]);
+  const [segmentationApplied, setSegmentationApplied] = useState(false);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -129,6 +233,8 @@ export function GlbReviewViewer({ onClose }: GlbReviewViewerProps) {
         }
 
         loadedRoot = gltf.scene;
+        const splitApplied = splitGeneratedShellForReview(loadedRoot);
+        setSegmentationApplied(splitApplied);
         loadedRoot.updateMatrixWorld(true);
         const bounds = new THREE.Box3().setFromObject(loadedRoot);
         const size = new THREE.Vector3();
@@ -342,7 +448,9 @@ export function GlbReviewViewer({ onClose }: GlbReviewViewerProps) {
               </button>
             </div>
             <p className="mt-3 border-l-2 border-neutral-300 pl-2 text-[10px] leading-relaxed text-neutral-500">
-              The generated shell and strap share one mesh. The front, rear and right gusset photographs are separate overlays; there is no left-gusset photo mesh.
+              {segmentationApplied
+                ? 'Review-only split: whole triangles with local Z below −0.35 m are grouped as handle/strap; the rest are grouped as body shell. This is a geometric hypothesis, not a verified factory seam or physical calibration.'
+                : 'The generated shell and strap remain combined in one mesh. The front, rear and right gusset photographs are separate overlays; there is no left-gusset photo mesh.'}
             </p>
             <ul className="mt-3 space-y-2">
               {meshEntries.map((entry) => (
