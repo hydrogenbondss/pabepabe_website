@@ -47,3 +47,8 @@ The review UI can fail to load if the model host blocks browser cross-origin req
 ## Preview build configuration
 
 This repository uses the Bun 1.4 lockfile (`bun.lock`). The linked Vercel preview projects must install with `bun install --frozen-lockfile`; `npm ci` is incompatible because the repository does not contain an npm `package-lock.json`.
+
+
+## Expanded browser inspection
+
+The isolated review viewer now provides a per-mesh visibility inventory. Hide or show individual meshes to isolate likely body, lining, hardware and strap geometry. The visible-envelope readout recalculates from the remaining visible meshes. This is a diagnostic inspection aid: mesh names and visibility do not establish which components are dimensionally authoritative.
