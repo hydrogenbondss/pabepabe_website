@@ -91,6 +91,59 @@ function clientAddress(req: ShopifyProxyRequest): string {
   return forwarded || "unknown";
 }
 
+function clientIpHash(req: ShopifyProxyRequest): string {
+  const secret = process.env.SHOPIFY_API_SECRET;
+  if (!secret) return "";
+  return createHmac("sha256", secret)
+    .update(clientAddress(req))
+    .digest("hex")
+    .slice(0, 24);
+}
+
+export function createJobToken(
+  req: ShopifyProxyRequest,
+  shop: string,
+  id: string
+): string | null {
+  const secret = process.env.SHOPIFY_API_SECRET;
+  const ipHash = clientIpHash(req);
+  if (!secret || !ipHash) return null;
+  const payload = Buffer.from(JSON.stringify({
+    id,
+    shop,
+    ipHash,
+    expiresAt: Math.floor(Date.now() / 1000) + 3600,
+  })).toString("base64url");
+  const signature = createHmac("sha256", secret).update(payload).digest("base64url");
+  return `${payload}.${signature}`;
+}
+
+export function verifyJobToken(
+  req: ShopifyProxyRequest,
+  shop: string,
+  id: string,
+  token: string
+): boolean {
+  const secret = process.env.SHOPIFY_API_SECRET;
+  if (!secret || !/^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$/.test(token)) return false;
+  const [payload, signature] = token.split(".");
+  const expected = createHmac("sha256", secret).update(payload).digest();
+  let provided: Buffer;
+  let data: { id?: unknown; shop?: unknown; ipHash?: unknown; expiresAt?: unknown };
+  try {
+    provided = Buffer.from(signature, "base64url");
+    data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+  } catch {
+    return false;
+  }
+  if (provided.length !== expected.length || !timingSafeEqual(provided, expected)) return false;
+  if (data.id !== id || data.shop !== shop || data.ipHash !== clientIpHash(req)) return false;
+  if (typeof data.expiresAt !== "number" ||
+      data.expiresAt < Math.floor(Date.now() / 1000) ||
+      data.expiresAt > Math.floor(Date.now() / 1000) + 3605) return false;
+  return true;
+}
+
 async function redisPipeline(commands: unknown[][]): Promise<unknown[] | null> {
   const config = upstashConfig();
   if (!config) return null;
