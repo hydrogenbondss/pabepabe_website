@@ -127,8 +127,19 @@ function splitGeneratedShellForReview(root: THREE.Object3D): boolean {
   const makePart = (name: string, indices: Uint32Array) => {
     const partGeometry = geometry.clone();
     partGeometry.setIndex(new THREE.BufferAttribute(indices, 1));
-    partGeometry.computeBoundingBox();
-    partGeometry.computeBoundingSphere();
+
+    // BufferGeometry bounds normally include every source vertex, including ones
+    // unused by this split index. Compute bounds from the part's own triangle indices.
+    const partBounds = new THREE.Box3().makeEmpty();
+    const boundPoint = new THREE.Vector3();
+    for (let i = 0; i < indices.length; i += 1) {
+      boundPoint.fromBufferAttribute(positions, indices[i]);
+      partBounds.expandByPoint(boundPoint);
+    }
+    partGeometry.boundingBox = partBounds;
+    const partSphere = new THREE.Sphere();
+    partBounds.getBoundingSphere(partSphere);
+    partGeometry.boundingSphere = partSphere;
 
     const part = new THREE.Mesh(partGeometry, sourceMesh!.material);
     part.name = name;
