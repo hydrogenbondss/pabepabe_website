@@ -125,7 +125,7 @@ export function verifyJobToken(
   token: string
 ): boolean {
   const secret = process.env.SHOPIFY_API_SECRET;
-  if (!secret || !/^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$/.test(token)) return false;
+  if (!secret || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) return false;
   const [payload, signature] = token.split(".");
   const expected = createHmac("sha256", secret).update(payload).digest();
   let provided: Buffer;
