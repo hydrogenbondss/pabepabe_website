@@ -6,10 +6,10 @@ const IS_PROD = process.env.NODE_ENV === 'production';
 const DIST_ROOT = path.resolve(process.cwd(), 'dist');
 
 /**
- * PabePabe's live fitting mirror is entirely browser-side:
- * getUserMedia, MediaPipe pose/segmentation, and Three.js rendering all run
- * on the customer's device. This server deliberately exposes no photo,
- * snapshot, upload, or Gemini try-on endpoint.
+ * This Express process serves the local Vite development build and the
+ * production static bundle. Production photo try-on endpoints are Vercel
+ * Functions under /api; use Vercel's local development runtime to exercise
+ * those endpoints. Never expose the FASHN API key to browser code.
  */
 async function startServer() {
   const app = express();
