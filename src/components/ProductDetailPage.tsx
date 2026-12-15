@@ -1,11 +1,11 @@
 import { FormEvent, MouseEvent, TouchEvent, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  Bookmark,
   ChevronLeft,
   ChevronRight,
   Minus,
   Plus,
-  Volume2,
   X,
   ZoomIn,
   ZoomOut,
@@ -14,13 +14,6 @@ import { formatCurrencyPrice, getProductSpecs } from '../data/catalog';
 import { CurrencyCode, LegalDocId, ProductItem, ProductMediaFrame, ProductVariant } from '../types/store';
 import { dedupeGalleryFrames } from '../utils/catalogHelpers';
 import { useTransparentCutout } from '../utils/cutoutFilter';
-import {
-  getInteractiveObjectFeature,
-  playMechanicalClick,
-  playPercussionHit,
-  playPluckedNote,
-  playWindChord,
-} from '../utils/objectAudio';
 import {
   createIdempotencyKey,
   isValidEmail,
@@ -116,10 +109,13 @@ interface ProductDetailPageProps {
   product: ProductItem;
   initialVariantId: string | null;
   initialTryOn?: boolean;
+  initialTryOnNonce?: number;
   isStudioMode?: boolean;
   currency: CurrencyCode;
   subscribedVariantKeys: Set<string>;
   isHungOnHero?: boolean;
+  isVariantSaved?: (productId: string, variantId: string) => boolean;
+  onToggleSave?: (product: ProductItem, variantId: string) => void;
   onToggleHeroBag?: (product: ProductItem) => void;
   onClose: () => void;
   onAddToBag: (product: ProductItem, variantId: string) => void;
@@ -138,10 +134,13 @@ export function ProductDetailPage({
   product,
   initialVariantId,
   initialTryOn = false,
+  initialTryOnNonce = 0,
   isStudioMode = false,
   currency,
   subscribedVariantKeys,
   isHungOnHero = false,
+  isVariantSaved,
+  onToggleSave,
   onToggleHeroBag,
   onClose,
   onAddToBag,
@@ -154,11 +153,6 @@ export function ProductDetailPage({
   const [activeDesktopPlateIdx, setActiveDesktopPlateIdx] = useState<number>(0);
   const desktopPlateRefs = useRef<(HTMLDivElement | null)[]>([]);
   const mobileTouchStartX = useRef<number | null>(null);
-
-  // Tactile hardware & acoustic object interaction state
-  const [switchEngaged, setSwitchEngaged] = useState<boolean>(false);
-  const [activeSoundKey, setActiveSoundKey] = useState<string | null>(null);
-  const soundPulseTimerRef = useRef<number | null>(null);
 
   // In-place optical zoom state keyed by plate URL + index so clicking zooms cleanly
   const [zoomedPlateKey, setZoomedPlateKey] = useState<string | null>(null);
@@ -183,20 +177,10 @@ export function ProductDetailPage({
     setOpenAccordion('details');
     setSizeFitOpen(false);
     setTryOnOpen(initialTryOn);
-    setSwitchEngaged(false);
-    setActiveSoundKey(null);
     setError('');
     setConsentChecked(false);
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [product, initialVariantId, initialTryOn]);
-
-  useEffect(() => {
-    return () => {
-      if (soundPulseTimerRef.current !== null) {
-        window.clearTimeout(soundPulseTimerRef.current);
-      }
-    };
-  }, []);
+  }, [product, initialVariantId, initialTryOn, initialTryOnNonce]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -222,10 +206,7 @@ export function ProductDetailPage({
   const selectedVariant =
     product.variants.find((v) => v.id === selectedVariantId) ?? product.variants[0];
   const specs = getProductSpecs(product, selectedVariant);
-  const soundFeature = useMemo(
-    () => getInteractiveObjectFeature({ handle: product.handle, series: product.series }),
-    [product.handle, product.series]
-  );
+  const savedActive = Boolean(isVariantSaved?.(product.id, selectedVariant.id));
 
   // Clean gallery rhythm: [0] lead studio colorway plate, followed by unique detail angles/interiors, and on-model editorial plates
   const galleryPlates = useMemo<ProductMediaFrame[]>(() => {
@@ -270,16 +251,6 @@ export function ProductDetailPage({
     });
     return () => observer.disconnect();
   }, [galleryPlates]);
-
-  const pulseSoundFeedback = (key: string) => {
-    setActiveSoundKey(key);
-    if (soundPulseTimerRef.current !== null) {
-      window.clearTimeout(soundPulseTimerRef.current);
-    }
-    soundPulseTimerRef.current = window.setTimeout(() => {
-      setActiveSoundKey(null);
-    }, 500);
-  };
 
   const subKey = `${product.id}:${selectedVariant.id}`;
   const isSubscribed = subscribedVariantKeys.has(subKey);
@@ -432,9 +403,7 @@ export function ProductDetailPage({
         onMouseLeave={() => {
           if (isZoomed) setZoomedPlateKey(null);
         }}
-        className={`group/plate relative w-full overflow-hidden flex items-center justify-center transition-colors duration-300 ${
-          product.handle === 'on-off' && switchEngaged ? 'bg-[#161616]' : 'bg-[#F7F6F3]'
-        } ${aspectClass} ${
+        className={`group/plate relative w-full overflow-hidden flex items-center justify-center bg-[#F7F6F3] ${aspectClass} ${
           fullBleed ? '' : paddingClass
         } ${isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
       >
@@ -521,9 +490,9 @@ export function ProductDetailPage({
                   onTouchStart={handleMobileTouchStart}
                   onTouchEnd={handleMobileTouchEnd}
                   onClick={(e) => handlePlateClick(plateKey, e)}
-                  className={`relative aspect-[4/4.3] w-full overflow-hidden flex items-center justify-center transition-colors duration-300 ${
-                    product.handle === 'on-off' && switchEngaged ? 'bg-[#161616]' : 'bg-[#F7F6F3]'
-                  } ${fullBleed ? '' : 'p-6'} ${isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
+                  className={`relative aspect-[4/4.3] w-full overflow-hidden flex items-center justify-center bg-[#F7F6F3] ${
+                    fullBleed ? '' : 'p-6'
+                  } ${isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
                 >
                   <PdpPlateImage
                     plate={mobilePlate}
@@ -777,114 +746,6 @@ export function ProductDetailPage({
             </button>
           </div>
 
-          {/* Quiet Interactive Sound & Hardware Control (Opt-In Only on Matching Pieces) */}
-          {soundFeature && (
-            <div
-              data-testid="pdp-object-audio"
-              className="flex flex-wrap items-center justify-between gap-3 border-b pb-3 text-[length:var(--pb-fs-ui)]"
-              style={{ borderColor: 'var(--pb-border)' }}
-            >
-              <div className="min-w-0">
-                <p className="text-[var(--pb-accent)]">{soundFeature.title}</p>
-                <p className="text-[11px] text-[var(--pb-text-muted)]">
-                  {soundFeature.subtitle}
-                </p>
-              </div>
-
-              {soundFeature.kind === 'notes' && (
-                <div className="flex items-center gap-1.5" role="group" aria-label={soundFeature.title}>
-                  {soundFeature.notes.map((note) => {
-                    const isActive = activeSoundKey === note.label;
-                    return (
-                      <button
-                        key={note.label}
-                        type="button"
-                        onClick={() => {
-                          playPluckedNote(note.freqHz, soundFeature.timbre);
-                          pulseSoundFeedback(note.label);
-                        }}
-                        className={`h-7 min-w-[28px] px-1.5 border font-mono-tabular text-[11px] transition-colors cursor-pointer ${
-                          isActive
-                            ? 'bg-[var(--pb-accent)] text-white border-[var(--pb-accent)]'
-                            : 'bg-white text-[var(--pb-accent)] hover:bg-[#F7F6F3]'
-                        }`}
-                        style={!isActive ? { borderColor: 'var(--pb-border)' } : undefined}
-                      >
-                        {note.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              {soundFeature.kind === 'wind' && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    playWindChord(soundFeature.freqsHz, soundFeature.timbre);
-                    pulseSoundFeedback('wind');
-                  }}
-                  className="inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs text-[var(--pb-accent)] hover:bg-[#F7F6F3] transition-colors cursor-pointer"
-                  style={{ borderColor: 'var(--pb-border)' }}
-                >
-                  <Volume2 className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
-                  <span>{activeSoundKey === 'wind' ? 'Playing...' : soundFeature.actionLabel}</span>
-                </button>
-              )}
-
-              {soundFeature.kind === 'percussion' && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    playPercussionHit(soundFeature.mode);
-                    pulseSoundFeedback('percussion');
-                  }}
-                  className="inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs text-[var(--pb-accent)] hover:bg-[#F7F6F3] transition-colors cursor-pointer"
-                  style={{ borderColor: 'var(--pb-border)' }}
-                >
-                  <Volume2 className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
-                  <span>
-                    {activeSoundKey === 'percussion' ? 'Resonating...' : soundFeature.actionLabel}
-                  </span>
-                </button>
-              )}
-
-              {soundFeature.kind === 'switch' && (
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={switchEngaged}
-                  onClick={() => {
-                    const next = !switchEngaged;
-                    setSwitchEngaged(next);
-                    playMechanicalClick(next ? 'switch-on' : 'switch-off');
-                  }}
-                  className="inline-flex items-center border text-[11px] font-mono-tabular cursor-pointer overflow-hidden"
-                  style={{ borderColor: 'var(--pb-border)' }}
-                >
-                  <span
-                    className={`px-2.5 py-1 transition-colors ${
-                      !switchEngaged
-                        ? 'bg-[var(--pb-accent)] text-white'
-                        : 'bg-white text-[var(--pb-text-muted)]'
-                    }`}
-                  >
-                    OFF
-                  </span>
-                  <span
-                    className={`px-2.5 py-1 transition-colors ${
-                      switchEngaged
-                        ? 'bg-[var(--pb-accent)] text-white'
-                        : 'bg-white text-[var(--pb-text-muted)]'
-                    }`}
-                  >
-                    ON
-                  </span>
-                </button>
-              )}
-            </div>
-          )}
-
           {/* Primary Purchase Action */}
           <div className="space-y-3">
             {selectedVariant.inStock ? (
@@ -974,14 +835,34 @@ export function ProductDetailPage({
               </div>
             )}
 
-            <div className="flex items-center justify-between pt-0.5 text-[length:var(--pb-fs-ui)]">
-              <button
-                type="button"
-                onClick={() => setTryOnOpen(true)}
-                className="text-[var(--pb-text-secondary)] hover:text-[var(--pb-accent)] underline underline-offset-4 transition-colors cursor-pointer"
-              >
-                Try it on
-              </button>
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-0.5 text-[length:var(--pb-fs-ui)]">
+              <div className="flex items-center gap-5">
+                <button
+                  type="button"
+                  onClick={() => setTryOnOpen(true)}
+                  className="text-[var(--pb-text-secondary)] hover:text-[var(--pb-accent)] underline underline-offset-4 transition-colors cursor-pointer"
+                >
+                  Try it on
+                </button>
+
+                {onToggleSave && (
+                  <button
+                    type="button"
+                    onClick={() => onToggleSave(product, selectedVariant.id)}
+                    aria-pressed={savedActive}
+                    className="inline-flex items-center gap-1.5 text-[var(--pb-text-secondary)] hover:text-[var(--pb-accent)] transition-colors cursor-pointer"
+                  >
+                    <Bookmark
+                      className="w-3.5 h-3.5 stroke-[1.5]"
+                      fill={savedActive ? 'currentColor' : 'none'}
+                      aria-hidden="true"
+                    />
+                    <span className="underline underline-offset-4">
+                      {savedActive ? 'Saved' : 'Save'}
+                    </span>
+                  </button>
+                )}
+              </div>
 
               {isStudioMode && onToggleHeroBag && (
                 <button
@@ -1096,7 +977,7 @@ export function ProductDetailPage({
       {/* Focused Size & Fit Overlay */}
       {sizeFitOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-3 sm:p-6"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/45 p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="size-fit-dialog-title"
@@ -1140,39 +1021,40 @@ export function ProductDetailPage({
         </div>
       )}
 
-      {/* Focused Virtual Try-On Overlay */}
+      {/* Focused Virtual Try-On Atelier Overlay */}
       {tryOnOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-3 sm:p-6"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/50 p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="tryon-dialog-title"
           onClick={() => setTryOnOpen(false)}
         >
           <div
-            className="w-full max-w-[780px] max-h-[92vh] overflow-y-auto bg-white shadow-2xl"
+            className="w-full max-w-[960px] max-h-[92vh] overflow-y-auto border bg-white shadow-2xl"
+            style={{ borderColor: 'var(--pb-border)' }}
             onClick={(e) => e.stopPropagation()}
           >
             <div
-              className="flex items-center justify-between border-b px-5 sm:px-7 py-4"
+              className="flex items-center justify-between border-b px-5 sm:px-7 py-3.5"
               style={{ borderColor: 'var(--pb-border)' }}
             >
-              <div>
+              <div className="flex items-baseline gap-3 min-w-0">
                 <h2
                   id="tryon-dialog-title"
-                  className="font-display text-base font-normal text-[var(--pb-accent)]"
+                  className="font-display text-base font-normal text-[var(--pb-accent)] truncate"
                 >
-                  Try it on · {product.name}
+                  {product.name}
                 </h2>
-                <p className="text-xs text-[var(--pb-text-muted)]">
+                <span className="text-xs text-[var(--pb-text-muted)] truncate">
                   {selectedVariant.colorName} · {product.dimensions}
-                </p>
+                </span>
               </div>
               <button
                 type="button"
                 onClick={() => setTryOnOpen(false)}
                 aria-label="Close Try it on"
-                className="inline-flex h-9 w-9 items-center justify-center text-[var(--pb-accent)] hover:opacity-65 cursor-pointer"
+                className="inline-flex h-8 w-8 items-center justify-center text-[var(--pb-accent)] hover:opacity-65 cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
               </button>
@@ -1192,47 +1074,49 @@ export function ProductDetailPage({
       )}
 
       {/* Quiet Fixed Mobile Purchase Bar */}
-      <div
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t bg-white px-5 py-3 flex items-center justify-between gap-3"
-        style={{ borderColor: 'var(--pb-border)' }}
-      >
-        <div className="min-w-0">
-          <p className="font-mono-tabular text-sm font-normal text-[var(--pb-accent)] truncate">
-            {formatCurrencyPrice(selectedVariant.priceHkd || product.priceHkd, currency)}
-          </p>
-          <p className="text-[11px] text-[var(--pb-text-muted)] truncate">
-            {selectedVariant.colorName}
-          </p>
+      {!(sizeFitOpen || tryOnOpen) && (
+        <div
+          className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t bg-white px-5 py-3 flex items-center justify-between gap-3"
+          style={{ borderColor: 'var(--pb-border)' }}
+        >
+          <div className="min-w-0">
+            <p className="font-mono-tabular text-sm font-normal text-[var(--pb-accent)] truncate">
+              {formatCurrencyPrice(selectedVariant.priceHkd || product.priceHkd, currency)}
+            </p>
+            <p className="text-[11px] text-[var(--pb-text-muted)] truncate">
+              {selectedVariant.colorName}
+            </p>
+          </div>
+          {selectedVariant.inStock ? (
+            <button
+              type="button"
+              onClick={() => onAddToBag(product, selectedVariant.id)}
+              className="px-5 py-2.5 text-xs uppercase tracking-[0.06em] font-medium cursor-pointer whitespace-nowrap shrink-0"
+              style={{
+                backgroundColor: 'var(--pb-accent)',
+                color: 'var(--pb-accent-ink)',
+              }}
+            >
+              ADD TO CART
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                document.getElementById('pdp-waitlist-email')?.scrollIntoView({
+                  behavior: 'smooth',
+                  block: 'center',
+                });
+                document.getElementById('pdp-waitlist-email')?.focus();
+              }}
+              className="border px-4 py-2.5 text-xs font-medium text-[#B91C1C] cursor-pointer whitespace-nowrap shrink-0"
+              style={{ borderColor: 'rgba(185, 28, 28, 0.35)' }}
+            >
+              Notify Me
+            </button>
+          )}
         </div>
-        {selectedVariant.inStock ? (
-          <button
-            type="button"
-            onClick={() => onAddToBag(product, selectedVariant.id)}
-            className="px-5 py-2.5 text-xs uppercase tracking-[0.06em] font-medium cursor-pointer whitespace-nowrap shrink-0"
-            style={{
-              backgroundColor: 'var(--pb-accent)',
-              color: 'var(--pb-accent-ink)',
-            }}
-          >
-            ADD TO CART
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={() => {
-              document.getElementById('pdp-waitlist-email')?.scrollIntoView({
-                behavior: 'smooth',
-                block: 'center',
-              });
-              document.getElementById('pdp-waitlist-email')?.focus();
-            }}
-            className="border px-4 py-2.5 text-xs font-medium text-[#B91C1C] cursor-pointer whitespace-nowrap shrink-0"
-            style={{ borderColor: 'rgba(185, 28, 28, 0.35)' }}
-          >
-            Notify Me
-          </button>
-        )}
-      </div>
+      )}
     </article>
   );
 }

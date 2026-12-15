@@ -1,6 +1,34 @@
-import { ChangeEvent, useCallback, useEffect, useRef, useState } from 'react';
-import { Camera, Download, ImagePlus, Loader2, RotateCcw, Sparkles, Video } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Box, Loader2, RotateCcw, SlidersHorizontal, Sun, Video } from 'lucide-react';
 import { ProductItem, ProductVariant } from '../types/store';
+import { useTransparentCutout } from '../utils/cutoutFilter';
+import {
+  composeLiveMirrorFrame,
+  computeMediaStageRect,
+  mapMediaLandmarkToStage,
+  MirrorCompositorBuffers,
+} from '../utils/mirrorCanvasRenderer';
+import {
+  CarrySide,
+  CarryStyle,
+  computeMirrorPlacementAnchor,
+  createInitialShoulderAnchor,
+  DEFAULT_MIRROR_FIT_ADJUSTMENT,
+  getDefaultMirrorCarryStyle,
+  LIGHTING_MOODS,
+  LightingMoodId,
+  MirrorFitAdjustment,
+  MirrorTrackingQuality,
+  PoseLandmarkPoint,
+  ShoulderAnchorState,
+} from '../utils/mirrorTracking';
+import { MirrorWebGLBagRenderer } from '../utils/mirrorWebGLBag';
+import {
+  evaluateTryOn3DProductSupport,
+  loadTryOn3DBagAsset,
+  TryOn3DBagAsset,
+} from '../utils/tryOn3DBagLoader';
+import { getAllowedCarryModes, MannequinCarryPreset } from '../utils/proportionGuide';
 
 interface VirtualTryOnPanelProps {
   product: ProductItem;
@@ -8,86 +36,124 @@ interface VirtualTryOnPanelProps {
   onSelectVariant?: (variantId: string) => void;
 }
 
-type CarryStyle = 'crossbody' | 'shoulder' | 'hand';
-type SourceMode = 'camera' | 'studio' | 'upload';
+type CameraStatus =
+  | 'idle'
+  | 'requesting'
+  | 'live'
+  | 'denied'
+  | 'not-found'
+  | 'in-use'
+  | 'timeout'
+  | 'unsupported'
+  | 'error';
 
-const STUDIO_MODELS = [
-  { id: 'look-a', label: 'Model A', src: '/catalog/fit-model-01.jpg' },
-  { id: 'look-b', label: 'Model B', src: '/catalog/fit-model-02.jpg' },
+interface PoseLandmarkerLike {
+  detectForVideo: (
+    videoFrame: HTMLVideoElement,
+    timestampMs: number
+  ) => {
+    landmarks?: PoseLandmarkPoint[][];
+    segmentationMasks?: Array<{
+      width: number;
+      height: number;
+      hasFloat32Array?: () => boolean;
+      getAsFloat32Array: () => Float32Array;
+      close?: () => void;
+    }>;
+    close?: () => void;
+  };
+  close?: () => void;
+}
+
+const CARRY_LABELS: Record<MannequinCarryPreset, string> = {
+  hand: 'Hand',
+  shoulder: 'Shoulder',
+  crossbody: 'Crossbody',
+};
+
+const LIGHTING_LIST = [
+  LIGHTING_MOODS.daylight,
+  LIGHTING_MOODS.warm,
+  LIGHTING_MOODS.gallery,
+  LIGHTING_MOODS.dusk,
 ] as const;
 
-const CARRY_OPTIONS: { id: CarryStyle; label: string }[] = [
-  { id: 'crossbody', label: 'Crossbody' },
-  { id: 'shoulder', label: 'Shoulder' },
-  { id: 'hand', label: 'Hand Carry' },
-];
+const CAMERA_INIT_TIMEOUT_MS = 7500;
 
-function pickStandardAspectRatio(width: number, height: number): string {
-  const ratio = width / Math.max(1, height);
-  if (ratio > 1.2) return '4:3';
-  if (ratio < 0.85) return '3:4';
-  return '1:1';
-}
-
-async function imageElementToJpegDataUrl(
-  source: HTMLImageElement | HTMLVideoElement,
-  mirrorHorizontally = false,
-  maxDimension = 1080
-): Promise<{ dataUrl: string; aspectRatio: string }> {
-  const rawW =
-    source instanceof HTMLVideoElement ? source.videoWidth : source.naturalWidth || source.width;
-  const rawH =
-    source instanceof HTMLVideoElement ? source.videoHeight : source.naturalHeight || source.height;
-
-  const scale = Math.min(1, maxDimension / Math.max(rawW, rawH, 1));
-  const targetW = Math.max(1, Math.round(rawW * scale));
-  const targetH = Math.max(1, Math.round(rawH * scale));
-
-  const canvas = document.createElement('canvas');
-  canvas.width = targetW;
-  canvas.height = targetH;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) {
-    throw new Error('Could not initialize image canvas.');
+function getCameraStatusCopy(status: CameraStatus): { title: string; detail: string } {
+  switch (status) {
+    case 'denied':
+      return {
+        title: 'Camera access is blocked',
+        detail: 'Allow camera permission in your browser settings and press Retry Camera.',
+      };
+    case 'not-found':
+      return {
+        title: 'No camera detected',
+        detail: 'Connect a camera to preview the 3D bag in real-time 1:1 scale.',
+      };
+    case 'in-use':
+      return {
+        title: 'Camera is busy',
+        detail: 'Close other apps using the camera and press Retry Camera.',
+      };
+    case 'timeout':
+      return {
+        title: 'Mirror timed out while opening',
+        detail: 'Your camera did not respond in time. Press Retry Camera to reconnect.',
+      };
+    case 'unsupported':
+      return {
+        title: 'Live mirror unavailable here',
+        detail: 'Live camera access is unavailable in this browser context.',
+      };
+    case 'error':
+      return {
+        title: 'Could not open live mirror',
+        detail: 'Check camera permissions and press Retry Camera.',
+      };
+    default:
+      return {
+        title: 'Opening live 3D mirror…',
+        detail: 'Allow camera access when prompted. Frames stay 100% on-device.',
+      };
   }
-
-  ctx.save();
-  if (mirrorHorizontally) {
-    ctx.translate(targetW, 0);
-    ctx.scale(-1, 1);
-  }
-  ctx.drawImage(source, 0, 0, targetW, targetH);
-  ctx.restore();
-
-  return {
-    dataUrl: canvas.toDataURL('image/jpeg', 0.9),
-    aspectRatio: pickStandardAspectRatio(targetW, targetH),
-  };
 }
 
-async function urlToJpegDataUrl(url: string): Promise<{ dataUrl: string; aspectRatio: string }> {
-  const img = new Image();
-  img.crossOrigin = 'anonymous';
-  await new Promise<void>((resolve, reject) => {
-    img.onload = () => resolve();
-    img.onerror = () => reject(new Error('Could not load model portrait.'));
-    img.src = url;
-  });
-  return imageElementToJpegDataUrl(img, false, 1080);
-}
-
-async function fileToJpegDataUrl(file: File): Promise<{ dataUrl: string; aspectRatio: string }> {
-  const objectUrl = URL.createObjectURL(file);
+async function createMirrorPoseLandmarker(): Promise<{
+  landmarker: PoseLandmarkerLike;
+  supportsSegmentation: boolean;
+} | null> {
   try {
-    const img = new Image();
-    await new Promise<void>((resolve, reject) => {
-      img.onload = () => resolve();
-      img.onerror = () => reject(new Error('Could not read uploaded photo.'));
-      img.src = objectUrl;
-    });
-    return await imageElementToJpegDataUrl(img, false, 1080);
-  } finally {
-    URL.revokeObjectURL(objectUrl);
+    const vision = await import('@mediapipe/tasks-vision');
+    const fileset = await vision.FilesetResolver.forVisionTasks('/mediapipe/wasm');
+    const attempts: Array<{ delegate: 'GPU' | 'CPU'; seg: boolean }> = [
+      { delegate: 'GPU', seg: true },
+      { delegate: 'CPU', seg: true },
+      { delegate: 'CPU', seg: false },
+    ];
+    for (const attempt of attempts) {
+      try {
+        const landmarker = (await vision.PoseLandmarker.createFromOptions(fileset, {
+          baseOptions: {
+            modelAssetPath: '/mediapipe/pose_landmarker_lite.task',
+            delegate: attempt.delegate,
+          },
+          runningMode: 'VIDEO',
+          numPoses: 1,
+          minPoseDetectionConfidence: 0.4,
+          minPosePresenceConfidence: 0.4,
+          minTrackingConfidence: 0.4,
+          outputSegmentationMasks: attempt.seg,
+        })) as unknown as PoseLandmarkerLike;
+        return { landmarker, supportsSegmentation: attempt.seg };
+      } catch {
+        // Fallback cleanly to next backend tier
+      }
+    }
+    return null;
+  } catch {
+    return null;
   }
 }
 
@@ -96,486 +162,675 @@ export function VirtualTryOnPanel({
   selectedVariant,
   onSelectVariant,
 }: VirtualTryOnPanelProps) {
-  const [sourceMode, setSourceMode] = useState<SourceMode>('camera');
-  const [carryStyle, setCarryStyle] = useState<CarryStyle>('crossbody');
-  const [studioModelIdx, setStudioModelIdx] = useState<number>(0);
+  const productSupport = useMemo(
+    () => evaluateTryOn3DProductSupport(product, selectedVariant),
+    [product, selectedVariant]
+  );
 
-  const [cameraReady, setCameraReady] = useState<boolean>(false);
-  const [cameraUnavailable, setCameraUnavailable] = useState<boolean>(false);
+  const allowedCarries = useMemo(
+    () => getAllowedCarryModes(product.handle),
+    [product.handle]
+  );
 
-  // Captured/uploaded portrait + synthesized worn result
-  const [portraitDataUrl, setPortraitDataUrl] = useState<string | null>(null);
-  const [portraitAspect, setPortraitAspect] = useState<string>('3:4');
-  const [fittedImageUrl, setFittedImageUrl] = useState<string | null>(null);
-  const [showingOriginal, setShowingOriginal] = useState<boolean>(false);
+  const defaultCarry = useMemo(
+    () => getDefaultMirrorCarryStyle(product.handle, allowedCarries),
+    [product.handle, allowedCarries]
+  );
 
-  const [isFitting, setIsFitting] = useState<boolean>(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [carryStyle, setCarryStyle] = useState<CarryStyle>(defaultCarry);
+  const [carrySide, setCarrySide] = useState<CarrySide>('right');
+  const [lightingMood, setLightingMood] = useState<LightingMoodId>('daylight');
+  const [fitAdjustment, setFitAdjustment] = useState<MirrorFitAdjustment>(
+    DEFAULT_MIRROR_FIT_ADJUSTMENT
+  );
 
+  const [cameraStatus, setCameraStatus] = useState<CameraStatus>('idle');
+  const [cameraAttemptNonce, setCameraAttemptNonce] = useState<number>(0);
+  const [trackingQuality, setTrackingQuality] = useState<MirrorTrackingQuality>('standby');
+  const [assetStatus, setAssetStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [assetIsDiagnostic, setAssetIsDiagnostic] = useState<boolean>(
+    productSupport.isDiagnosticPlaceholder
+  );
+
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const mirrorCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const activeRequestIdRef = useRef<number>(0);
-  const abortControllerRef = useRef<AbortController | null>(null);
 
-  const variantFrame =
+  const poseLandmarkerRef = useRef<PoseLandmarkerLike | null>(null);
+  const poseSupportsSegRef = useRef<boolean>(false);
+  const compositorBuffersRef = useRef<MirrorCompositorBuffers | null>(null);
+  if (!compositorBuffersRef.current) {
+    compositorBuffersRef.current = new MirrorCompositorBuffers();
+  }
+  const webGLBagRef = useRef<MirrorWebGLBagRenderer | null>(null);
+  const loadedAssetRef = useRef<TryOn3DBagAsset | null>(null);
+
+  const anchorRef = useRef<ShoulderAnchorState>(
+    createInitialShoulderAnchor(product.widthCm, carryStyle, carrySide)
+  );
+  const stageLandmarksRef = useRef<PoseLandmarkPoint[] | null>(null);
+  const hasSegMaskRef = useRef<boolean>(false);
+
+  const carryStyleRef = useRef<CarryStyle>(carryStyle);
+  carryStyleRef.current = carryStyle;
+  const carrySideRef = useRef<CarrySide>(carrySide);
+  carrySideRef.current = carrySide;
+  const lightingMoodRef = useRef<LightingMoodId>(lightingMood);
+  lightingMoodRef.current = lightingMood;
+  const productWidthRef = useRef<number>(product.widthCm);
+  productWidthRef.current = product.widthCm;
+  const fitAdjustmentRef = useRef<MirrorFitAdjustment>(fitAdjustment);
+  fitAdjustmentRef.current = fitAdjustment;
+
+  useEffect(() => {
+    setCarryStyle(defaultCarry);
+    setFitAdjustment(DEFAULT_MIRROR_FIT_ADJUSTMENT);
+  }, [defaultCarry, product.handle]);
+
+  // Initialize and cleanly dispose the 3D WebGL renderer once per mount
+  useEffect(() => {
+    try {
+      webGLBagRef.current = new MirrorWebGLBagRenderer();
+    } catch {
+      webGLBagRef.current = null;
+    }
+    return () => {
+      loadedAssetRef.current?.dispose();
+      loadedAssetRef.current = null;
+      webGLBagRef.current?.dispose();
+      webGLBagRef.current = null;
+    };
+  }, []);
+
+  // Load genuine GLB or Phase 1 diagnostic 3D Flute Boston model whenever product/variant changes
+  useEffect(() => {
+    if (!productSupport.supported) {
+      webGLBagRef.current?.setAsset(null);
+      loadedAssetRef.current?.dispose();
+      loadedAssetRef.current = null;
+      setAssetStatus('error');
+      return;
+    }
+
+    const rendererInstance = webGLBagRef.current;
+    if (!rendererInstance) {
+      setAssetStatus('error');
+      return;
+    }
+
+    let cancelled = false;
+    setAssetStatus('loading');
+
+    void loadTryOn3DBagAsset(rendererInstance.renderer, product, selectedVariant)
+      .then((asset) => {
+        if (cancelled) {
+          asset.dispose();
+          return;
+        }
+        const prev = loadedAssetRef.current;
+        loadedAssetRef.current = asset;
+        rendererInstance.setAsset(asset);
+        prev?.dispose();
+        setAssetIsDiagnostic(asset.isDiagnosticPlaceholder);
+        setAssetStatus('ready');
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setAssetStatus('error');
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [product, selectedVariant, productSupport.supported]);
+
+  const activeBagFrame =
     product.images[selectedVariant.preferredFrameIndex] ??
     product.images.find((f) => f.kind === 'studio') ??
     product.images[0];
-  const bagStudioUrl = variantFrame?.url || product.images[0]?.url || '';
-  const activeStudioModel = STUDIO_MODELS[studioModelIdx % STUDIO_MODELS.length];
+  const bagPreviewPath = activeBagFrame?.url || product.images[0]?.url;
+  const bagThumbSrc = useTransparentCutout(
+    activeBagFrame?.cutoutUrl ?? bagPreviewPath,
+    Boolean(bagPreviewPath),
+    true
+  );
+  const activeLightingSpec = LIGHTING_MOODS[lightingMood];
 
   const stopCamera = useCallback(() => {
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
     }
-    setCameraReady(false);
+    if (videoRef.current && videoRef.current.srcObject) {
+      videoRef.current.srcObject = null;
+    }
+    compositorBuffersRef.current?.clearMask();
+    stageLandmarksRef.current = null;
+    hasSegMaskRef.current = false;
   }, []);
 
-  // Open mirrored selfie camera when in live camera view without a captured portrait yet
+  // Pre-load MediaPipe PoseLandmarker + Silhouette Segmentation
   useEffect(() => {
+    if (!productSupport.supported || poseLandmarkerRef.current) return;
     let cancelled = false;
+    void createMirrorPoseLandmarker().then((bundle) => {
+      if (cancelled) {
+        bundle?.landmarker.close?.();
+        return;
+      }
+      if (bundle) {
+        poseLandmarkerRef.current = bundle.landmarker;
+        poseSupportsSegRef.current = bundle.supportsSegmentation;
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [productSupport.supported]);
 
-    async function openCamera() {
-      if (sourceMode !== 'camera' || portraitDataUrl) {
-        stopCamera();
-        return;
-      }
+  useEffect(() => {
+    return () => {
+      poseLandmarkerRef.current?.close?.();
+      poseLandmarkerRef.current = null;
+    };
+  }, []);
+
+  // Open continuous portrait mirror camera stream
+  useEffect(() => {
+    if (!productSupport.supported) {
+      stopCamera();
+      setCameraStatus('idle');
+      return;
+    }
+
+    let cancelled = false;
+    let initTimeoutId: number | null = null;
+
+    async function openMirrorCamera() {
       if (!navigator.mediaDevices?.getUserMedia) {
-        setCameraUnavailable(true);
-        setSourceMode('studio');
+        setCameraStatus('unsupported');
         return;
       }
+
+      setCameraStatus('requesting');
+
+      let timedOut = false;
+      initTimeoutId = window.setTimeout(() => {
+        timedOut = true;
+        if (!cancelled) {
+          stopCamera();
+          setCameraStatus('timeout');
+        }
+      }, CAMERA_INIT_TIMEOUT_MS);
 
       try {
         const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 1200 } },
+          video: {
+            facingMode: 'user',
+            width: { ideal: 1280 },
+            height: { ideal: 960 },
+          },
           audio: false,
         });
-        if (cancelled) {
+
+        if (cancelled || timedOut) {
           stream.getTracks().forEach((t) => t.stop());
           return;
         }
+
         streamRef.current = stream;
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-          await videoRef.current.play().catch(() => {});
+        const vid = videoRef.current;
+        if (vid) {
+          vid.defaultMuted = true;
+          vid.muted = true;
+          vid.srcObject = stream;
+          await new Promise<void>((resolve) => {
+            if (vid.readyState >= 2 && vid.videoWidth > 0) {
+              resolve();
+              return;
+            }
+            const onReady = () => {
+              if (vid.videoWidth > 0) {
+                vid.removeEventListener('loadeddata', onReady);
+                vid.removeEventListener('loadedmetadata', onReady);
+                resolve();
+              }
+            };
+            vid.addEventListener('loadeddata', onReady);
+            vid.addEventListener('loadedmetadata', onReady);
+            window.setTimeout(() => {
+              vid.removeEventListener('loadeddata', onReady);
+              vid.removeEventListener('loadedmetadata', onReady);
+              resolve();
+            }, 3000);
+          });
+          await vid.play().catch(() => {});
         }
-        if (!cancelled) {
-          setCameraReady(true);
-          setCameraUnavailable(false);
+
+        if (cancelled || timedOut) return;
+        if (initTimeoutId !== null) {
+          window.clearTimeout(initTimeoutId);
+          initTimeoutId = null;
         }
-      } catch {
-        if (!cancelled) {
-          setCameraUnavailable(true);
-          setSourceMode('studio');
+        setCameraStatus('live');
+      } catch (err: unknown) {
+        if (initTimeoutId !== null) {
+          window.clearTimeout(initTimeoutId);
+          initTimeoutId = null;
+        }
+        if (cancelled || timedOut) return;
+
+        const name = (err as { name?: string })?.name || '';
+        if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+          setCameraStatus('denied');
+        } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+          setCameraStatus('not-found');
+        } else if (name === 'NotReadableError' || name === 'TrackStartError') {
+          setCameraStatus('in-use');
+        } else {
+          setCameraStatus('error');
         }
       }
     }
 
-    openCamera();
+    void openMirrorCamera();
 
     return () => {
       cancelled = true;
+      if (initTimeoutId !== null) {
+        window.clearTimeout(initTimeoutId);
+      }
       stopCamera();
     };
-  }, [sourceMode, portraitDataUrl, stopCamera]);
+  }, [cameraAttemptNonce, productSupport.supported, stopCamera]);
 
-  // Abort in-flight synthesis when unmounted
+  // Continuous Real-Time 3D Live Mirror loop (with software-WebGL afterDraw pacing)
   useEffect(() => {
-    return () => {
-      abortControllerRef.current?.abort();
+    if (cameraStatus !== 'live' || !productSupport.supported) return;
+
+    let stopped = false;
+    let rafId = 0;
+    let timerId = 0;
+    let lastVideoTime = -1;
+    let lastDetectMs = 0;
+    let lastReportedQuality: MirrorTrackingQuality = anchorRef.current.trackingQuality;
+
+    const scheduleNext = () => {
+      if (stopped) return;
+      const glBag = webGLBagRef.current;
+      if (glBag?.isSoftwareGl) {
+        timerId = glBag.afterDraw(() => {
+          if (!stopped) {
+            rafId = window.requestAnimationFrame(tick);
+          }
+        });
+      } else {
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
-  }, []);
 
-  const runGeminiTryOn = useCallback(
-    async (params: {
-      personDataUrl: string;
-      aspectRatio: string;
-      variant: ProductVariant;
-      carry: CarryStyle;
-    }) => {
-      abortControllerRef.current?.abort();
-      const controller = new AbortController();
-      abortControllerRef.current = controller;
-      const reqId = ++activeRequestIdRef.current;
+    const tick = (nowMs: number) => {
+      if (stopped) return;
 
-      const targetFrame =
-        product.images[params.variant.preferredFrameIndex] ??
-        product.images.find((f) => f.kind === 'studio') ??
-        product.images[0];
-      const bagPath = targetFrame?.url || product.images[0]?.url;
+      const vid = videoRef.current;
+      const canvas = mirrorCanvasRef.current;
+      const stage = stageRef.current;
+      const buffers = compositorBuffersRef.current;
+      const glBag = webGLBagRef.current;
 
-      if (!bagPath) {
-        setErrorMessage('Studio photograph for this color is unavailable.');
+      if (
+        !vid ||
+        !canvas ||
+        !stage ||
+        !buffers ||
+        vid.readyState < 2 ||
+        vid.videoWidth <= 0 ||
+        vid.videoHeight <= 0
+      ) {
+        rafId = window.requestAnimationFrame(tick);
         return;
       }
 
-      setIsFitting(true);
-      setErrorMessage(null);
-      setShowingOriginal(false);
+      const stageW = Math.max(220, stage.clientWidth);
+      const stageH = Math.max(280, stage.clientHeight);
+      const dpr = glBag?.isSoftwareGl ? 1 : Math.min(2, window.devicePixelRatio || 1);
+      const targetPixelW = Math.round(stageW * dpr);
+      const targetPixelH = Math.round(stageH * dpr);
+      if (canvas.width !== targetPixelW || canvas.height !== targetPixelH) {
+        canvas.width = targetPixelW;
+        canvas.height = targetPixelH;
+      }
 
-      try {
-        const response = await fetch('/api/try-on', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: controller.signal,
-          body: JSON.stringify({
-            personImageBase64: params.personDataUrl,
-            personMimeType: 'image/jpeg',
-            bagImagePath: bagPath,
-            bagName: product.name,
-            colorName: params.variant.colorName,
-            dimensions: product.dimensions,
-            carryStyle: params.carry,
-            aspectRatio: params.aspectRatio,
-          }),
-        });
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
 
-        const payload = (await response.json().catch(() => ({}))) as {
-          imageUrl?: string;
-          error?: string;
-        };
+      const coverRect = computeMediaStageRect(
+        vid.videoWidth,
+        vid.videoHeight,
+        stageW,
+        stageH,
+        'cover'
+      );
 
-        if (reqId !== activeRequestIdRef.current) return;
+      const tracker = poseLandmarkerRef.current;
+      if (tracker && vid.currentTime !== lastVideoTime && nowMs - lastDetectMs >= 28) {
+        lastVideoTime = vid.currentTime;
+        lastDetectMs = nowMs;
+        try {
+          const result = tracker.detectForVideo(vid, nowMs);
+          const rawPose = result.landmarks?.[0];
+          if (rawPose && rawPose.length > 0) {
+            stageLandmarksRef.current = rawPose.map((pt) => {
+              const mapped = mapMediaLandmarkToStage(pt.x, pt.y, coverRect, stageW, stageH);
+              return {
+                x: mapped.x,
+                y: mapped.y,
+                z: pt.z,
+                visibility: pt.visibility,
+              };
+            });
+          } else {
+            stageLandmarksRef.current = null;
+          }
 
-        if (!response.ok || !payload.imageUrl) {
-          throw new Error(
-            payload.error || 'Could not fit the bag onto this photo. Please try another frame.'
-          );
-        }
-
-        setFittedImageUrl(payload.imageUrl);
-      } catch (err: unknown) {
-        if ((err as { name?: string })?.name === 'AbortError') return;
-        if (reqId !== activeRequestIdRef.current) return;
-        setErrorMessage(
-          err instanceof Error ? err.message : 'Unable to generate your try-on right now.'
-        );
-      } finally {
-        if (reqId === activeRequestIdRef.current) {
-          setIsFitting(false);
+          if (poseSupportsSegRef.current && result.segmentationMasks?.[0]) {
+            const mask = result.segmentationMasks[0];
+            if (typeof mask.getAsFloat32Array === 'function') {
+              const floatData = mask.getAsFloat32Array();
+              buffers.updateSegmentationMask(mask.width, mask.height, floatData);
+              hasSegMaskRef.current = true;
+            }
+          }
+          result.close?.();
+        } catch {
+          // Maintain smooth continuity if tracker drops one frame
         }
       }
-    },
-    [product.dimensions, product.images, product.name]
-  );
 
-  // Instant one-tap camera shutter -> capture & wear bag via Gemini
-  const handleShutterTryOn = async () => {
-    const vid = videoRef.current;
-    if (!vid || vid.videoWidth <= 0) return;
-    try {
-      const { dataUrl, aspectRatio } = await imageElementToJpegDataUrl(vid, true, 1080);
-      setPortraitDataUrl(dataUrl);
-      setPortraitAspect(aspectRatio);
-      setFittedImageUrl(null);
-      stopCamera();
-      await runGeminiTryOn({
-        personDataUrl: dataUrl,
-        aspectRatio,
-        variant: selectedVariant,
-        carry: carryStyle,
+      const nextAnchor = computeMirrorPlacementAnchor({
+        landmarks: stageLandmarksRef.current,
+        bagWidthCm: productWidthRef.current,
+        carryStyle: carryStyleRef.current,
+        carrySide: carrySideRef.current,
+        prev: anchorRef.current,
+        fitAdjustment: fitAdjustmentRef.current,
       });
-    } catch (err: unknown) {
-      setErrorMessage(err instanceof Error ? err.message : 'Failed to capture camera frame.');
-    }
-  };
+      anchorRef.current = nextAnchor;
 
-  // Try selected bag & carry style onto Studio Model A / B
-  const handleFitStudioModel = async () => {
-    try {
-      setErrorMessage(null);
-      const { dataUrl, aspectRatio } = await urlToJpegDataUrl(activeStudioModel.src);
-      setPortraitDataUrl(dataUrl);
-      setPortraitAspect(aspectRatio);
-      setFittedImageUrl(null);
-      await runGeminiTryOn({
-        personDataUrl: dataUrl,
-        aspectRatio,
-        variant: selectedVariant,
-        carry: carryStyle,
+      if (nextAnchor.trackingQuality !== lastReportedQuality) {
+        lastReportedQuality = nextAnchor.trackingQuality;
+        canvas.dataset.trackingMode = nextAnchor.trackingQuality;
+        setTrackingQuality(nextAnchor.trackingQuality);
+      }
+
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      composeLiveMirrorFrame({
+        ctx,
+        video: vid,
+        stageW,
+        stageH,
+        anchor: nextAnchor,
+        carryStyle: carryStyleRef.current,
+        carrySide: carrySideRef.current,
+        lightingMood: lightingMoodRef.current,
+        buffers,
+        hasSegmentationMask: hasSegMaskRef.current,
+        nowMs,
+        webGLBagRenderer: glBag,
       });
-    } catch (err: unknown) {
-      setErrorMessage(err instanceof Error ? err.message : 'Failed to prepare model look.');
+      ctx.restore();
+
+      scheduleNext();
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => {
+      stopped = true;
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timerId);
+    };
+  }, [cameraStatus, productSupport.supported]);
+
+  const handleRetryCamera = () => {
+    setCameraAttemptNonce((n) => n + 1);
+  };
+
+  const handleResetFit = () => {
+    setFitAdjustment(DEFAULT_MIRROR_FIT_ADJUSTMENT);
+  };
+
+  const handleSwitchToBlackCroc = () => {
+    if (!onSelectVariant) return;
+    const target = product.variants.find(
+      (v) => v.colorName.trim().toLowerCase() === 'black croc'
+    );
+    if (target) {
+      onSelectVariant(target.id);
     }
   };
 
-  // Upload user's outfit portrait & immediately run Gemini try-on
-  const handleFileSelected = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
-    try {
-      const { dataUrl, aspectRatio } = await fileToJpegDataUrl(file);
-      setSourceMode('upload');
-      setPortraitDataUrl(dataUrl);
-      setPortraitAspect(aspectRatio);
-      setFittedImageUrl(null);
-      stopCamera();
-      await runGeminiTryOn({
-        personDataUrl: dataUrl,
-        aspectRatio,
-        variant: selectedVariant,
-        carry: carryStyle,
-      });
-    } catch (err: unknown) {
-      setErrorMessage(err instanceof Error ? err.message : 'Could not read selected image.');
-    }
-  };
+  const cameraReady = cameraStatus === 'live';
+  const cameraHasFailure =
+    cameraStatus !== 'idle' && cameraStatus !== 'requesting' && cameraStatus !== 'live';
+  const cameraCopy = getCameraStatusCopy(cameraStatus);
+  const needsStepBack = cameraReady && trackingQuality !== 'full-pose';
+  const hasFitOffset =
+    fitAdjustment.shiftXPct !== 0 ||
+    fitAdjustment.shiftYPct !== 0 ||
+    fitAdjustment.scaleMult !== 1;
 
-  const handleSelectCarry = async (nextCarry: CarryStyle) => {
-    setCarryStyle(nextCarry);
-    if (portraitDataUrl) {
-      await runGeminiTryOn({
-        personDataUrl: portraitDataUrl,
-        aspectRatio: portraitAspect,
-        variant: selectedVariant,
-        carry: nextCarry,
-      });
+  const instructionText = (() => {
+    if (!productSupport.supported) {
+      return productSupport.reason || '3D live fitting unavailable for this configuration.';
     }
-  };
-
-  const handleSelectColor = async (variant: ProductVariant) => {
-    onSelectVariant?.(variant.id);
-    if (portraitDataUrl) {
-      await runGeminiTryOn({
-        personDataUrl: portraitDataUrl,
-        aspectRatio: portraitAspect,
-        variant,
-        carry: carryStyle,
-      });
+    if (!cameraReady) {
+      return 'Live camera preview processes entirely on-device. No images are captured or uploaded.';
     }
-  };
-
-  const handleResetToLive = () => {
-    abortControllerRef.current?.abort();
-    setIsFitting(false);
-    setErrorMessage(null);
-    setFittedImageUrl(null);
-    setPortraitDataUrl(null);
-    setShowingOriginal(false);
-    if (!cameraUnavailable) {
-      setSourceMode('camera');
-    } else {
-      setSourceMode('studio');
+    if (trackingQuality === 'full-pose') {
+      return 'Live 3D scale active · Turn slightly to inspect gusset depth, flute hardware, and occlusion.';
     }
-  };
-
-  const activeDisplaySrc =
-    showingOriginal && portraitDataUrl
-      ? portraitDataUrl
-      : fittedImageUrl || portraitDataUrl || (sourceMode === 'studio' ? activeStudioModel.src : null);
+    return 'Step back slightly until both shoulders and upper chest enter the frame.';
+  })();
 
   return (
-    <div data-testid="virtual-tryon-panel" className="flex flex-col bg-[#111111] text-white">
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="image/jpeg,image/png,image/webp"
-        className="hidden"
-        onChange={handleFileSelected}
-      />
-
-      {/* Primary Viewfinder / Portrait Result Stage */}
-      <div className="relative aspect-[4/4.4] sm:aspect-[4/3.6] w-full overflow-hidden bg-[#141414] select-none">
-        {activeDisplaySrc ? (
-          <img
-            src={activeDisplaySrc}
-            alt={
-              fittedImageUrl && !showingOriginal
-                ? `${product.name} in ${selectedVariant.colorName} worn`
-                : 'Try on portrait preview'
-            }
-            className={`h-full w-full object-cover object-top transition-opacity duration-300 ${
-              isFitting ? 'opacity-65' : 'opacity-100'
-            }`}
-          />
-        ) : (
+    <div
+      data-testid="virtual-tryon-panel"
+      data-render-engine="webgl-3d-v2"
+      data-diagnostic-asset={assetIsDiagnostic ? 'true' : 'false'}
+      className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_336px] bg-white text-[var(--pb-accent)]"
+    >
+      {/* Left Atelier Stage: Pure On-Device Real-Time 3D Live Mirror */}
+      <div className="bg-[#F4F3F0] p-4 sm:p-6 flex items-center justify-center">
+        <div
+          ref={stageRef}
+          className="relative aspect-[3/4] max-h-[48vh] lg:max-h-[70vh] w-full max-w-[480px] overflow-hidden border bg-[#ECEAE4] select-none"
+          style={{ borderColor: 'var(--pb-border)' }}
+        >
           <video
             ref={videoRef}
             autoPlay
             muted
             playsInline
-            className="h-full w-full object-cover object-center"
-            style={{
-              transform: 'scaleX(-1)',
-              opacity: cameraReady ? 1 : 0,
-            }}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0"
           />
-        )}
+          <canvas
+            ref={mirrorCanvasRef}
+            data-testid="mirror-live-canvas"
+            data-tracking-mode={trackingQuality}
+            data-asset-status={assetStatus}
+            className="relative z-0 block h-full w-full transition-opacity duration-300"
+            style={{ opacity: productSupport.supported && cameraReady ? 1 : 0 }}
+          />
 
-        {/* Camera permission / connecting fallback */}
-        {!activeDisplaySrc && sourceMode === 'camera' && !cameraReady && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center px-6 bg-[#141414]">
-            <Video className="w-6 h-6 text-white/70 stroke-[1.5]" aria-hidden="true" />
-            <p className="text-xs text-white/80">Opening your camera…</p>
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="text-xs underline underline-offset-4 text-white hover:opacity-75 cursor-pointer"
-              >
-                Upload Photo
-              </button>
-              <button
-                type="button"
-                onClick={() => setSourceMode('studio')}
-                className="text-xs underline underline-offset-4 text-white/70 hover:text-white cursor-pointer"
-              >
-                Use Studio Model
-              </button>
-            </div>
-          </div>
-        )}
+          {/* Subtle Studio Lighting Vignette */}
+          {productSupport.supported && (
+            <div
+              data-testid="mirror-lighting-overlay"
+              data-mood={lightingMood}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-10 transition-all duration-500"
+              style={{
+                background: activeLightingSpec.overlayGradient,
+                boxShadow: `inset 0 1px 24px ${activeLightingSpec.rimHighlight}`,
+              }}
+            />
+          )}
 
-        {/* Top Minimal Utility Bar */}
-        <div className="absolute inset-x-0 top-0 z-20 flex flex-wrap items-center justify-between gap-2 px-4 pt-3.5 pb-7 bg-gradient-to-b from-black/70 via-black/30 to-transparent text-[11px]">
-          <div className="flex items-center gap-3">
-            {bagStudioUrl && (
-              <div className="flex items-center gap-2 bg-black/55 px-2 py-1 backdrop-blur-xs border border-white/15">
-                <img
-                  src={bagStudioUrl}
-                  alt={product.name}
-                  className="h-7 w-7 object-contain bg-white"
-                />
-                <span className="text-white/90 font-medium pr-1 max-w-[140px] truncate">
-                  {selectedVariant.colorName}
-                </span>
+          {/* Subtle Framing Marks when awaiting shoulder tracking */}
+          {productSupport.supported && needsStepBack && (
+            <>
+              <div aria-hidden="true" className="pointer-events-none absolute inset-5 z-20">
+                <span className="absolute top-0 left-0 h-4 w-4 border-t border-l border-white/65" />
+                <span className="absolute top-0 right-0 h-4 w-4 border-t border-r border-white/65" />
+                <span className="absolute bottom-14 left-0 h-4 w-4 border-b border-l border-white/65" />
+                <span className="absolute bottom-14 right-0 h-4 w-4 border-b border-r border-white/65" />
               </div>
-            )}
-          </div>
 
-          <div className="flex items-center gap-4">
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 text-white/85 hover:text-white underline underline-offset-4 cursor-pointer"
+              <div
+                data-testid="mirror-framing-guide"
+                className="absolute inset-x-0 bottom-0 z-20 border-t bg-white/95 px-4 py-3 text-center"
+                style={{ borderColor: 'var(--pb-border)' }}
+              >
+                <p className="text-[11px] leading-snug text-[var(--pb-text-secondary)]">
+                  Step back slightly until shoulders &amp; upper chest are visible
+                </p>
+              </div>
+            </>
+          )}
+
+          {/* Non-GLB / Non-Phase-1 Product Scope Notice (Zero 2D Overlay Fallback) */}
+          {!productSupport.supported && (
+            <div
+              data-testid="tryon-unsupported-notice"
+              className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 text-center px-6 bg-[#F4F3F0]"
             >
-              <ImagePlus className="w-3.5 h-3.5 stroke-[1.5]" aria-hidden="true" />
-              <span>Upload Photo</span>
-            </button>
+              <Box
+                className="w-5 h-5 text-[var(--pb-text-muted)] stroke-[1.35]"
+                aria-hidden="true"
+              />
+              <div className="space-y-1.5 max-w-[290px]">
+                <p className="text-xs font-medium text-[var(--pb-accent)]">
+                  3D Asset Pending for {product.name}
+                </p>
+                <p className="text-[11px] text-[var(--pb-text-secondary)] leading-relaxed">
+                  {productSupport.reason}
+                </p>
+              </div>
 
-            {sourceMode === 'studio' && !portraitDataUrl ? (
-              <>
+              {productSupport.requiredColorName && onSelectVariant && (
                 <button
                   type="button"
-                  onClick={() => setStudioModelIdx((i) => (i + 1) % STUDIO_MODELS.length)}
-                  className="text-white/85 hover:text-white underline underline-offset-4 cursor-pointer"
+                  onClick={handleSwitchToBlackCroc}
+                  className="border bg-[#111111] px-4 py-2 text-[11px] font-medium text-white hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
+                  style={{ borderColor: 'var(--pb-accent)' }}
                 >
-                  Switch Model
+                  Switch to {productSupport.requiredColorName}
                 </button>
-                {!cameraUnavailable && (
-                  <button
-                    type="button"
-                    onClick={() => setSourceMode('camera')}
-                    className="text-white/85 hover:text-white underline underline-offset-4 cursor-pointer"
-                  >
-                    Camera
-                  </button>
-                )}
-              </>
-            ) : !portraitDataUrl ? (
-              <button
-                type="button"
-                onClick={() => setSourceMode('studio')}
-                className="text-white/80 hover:text-white underline underline-offset-4 cursor-pointer"
-              >
-                Studio Model
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleResetToLive}
-                className="inline-flex items-center gap-1 text-white/85 hover:text-white underline underline-offset-4 cursor-pointer"
-              >
-                <RotateCcw className="w-3 h-3 stroke-[1.5]" aria-hidden="true" />
-                <span>{cameraUnavailable ? 'Studio Model' : 'Retake'}</span>
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Clean Fitting Progress Overlay */}
-        {isFitting && (
-          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 px-6 text-center bg-black/35">
-            <Loader2 className="w-7 h-7 animate-spin text-white" aria-hidden="true" />
-            <p className="text-xs tracking-[0.04em] text-white">
-              Fitting {product.name} in {selectedVariant.colorName}…
-            </p>
-            <p className="text-[11px] text-white/70 max-w-xs">
-              Draping strap and leather silhouette naturally onto your outfit.
-            </p>
-          </div>
-        )}
-
-        {/* Inline API Error Notice */}
-        {errorMessage && !isFitting && (
-          <div
-            role="alert"
-            className="absolute inset-x-4 top-16 z-30 border border-white/20 bg-black/88 px-4 py-3 text-xs text-white flex flex-wrap items-center justify-between gap-3"
-          >
-            <p className="text-white/90 leading-relaxed flex-1 min-w-[200px]">{errorMessage}</p>
-            {portraitDataUrl && (
-              <button
-                type="button"
-                onClick={() =>
-                  runGeminiTryOn({
-                    personDataUrl: portraitDataUrl,
-                    aspectRatio: portraitAspect,
-                    variant: selectedVariant,
-                    carry: carryStyle,
-                  })
-                }
-                className="border border-white px-3 py-1.5 text-[11px] font-medium hover:bg-white hover:text-[#111111] transition-colors cursor-pointer shrink-0"
-              >
-                Try Again
-              </button>
-            )}
-          </div>
-        )}
-
-        {/* Bottom Controls */}
-        <div className="absolute inset-x-0 bottom-0 z-20 px-4 pt-9 pb-4 bg-gradient-to-t from-black/85 via-black/50 to-transparent space-y-3">
-          {/* Carry Style Selector + Before/After Toggle */}
-          <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-4">
-              {CARRY_OPTIONS.map((option) => {
-                const active = carryStyle === option.id;
-                return (
-                  <button
-                    key={option.id}
-                    type="button"
-                    disabled={isFitting}
-                    onClick={() => handleSelectCarry(option.id)}
-                    className={`cursor-pointer transition-opacity disabled:opacity-50 ${
-                      active
-                        ? 'text-white font-medium underline underline-offset-4'
-                        : 'text-white/65 hover:text-white'
-                    }`}
-                  >
-                    {option.label}
-                  </button>
-                );
-              })}
+              )}
             </div>
+          )}
 
-            {fittedImageUrl && portraitDataUrl && (
-              <button
-                type="button"
-                onClick={() => setShowingOriginal((prev) => !prev)}
-                className="text-[11px] text-white/85 hover:text-white underline underline-offset-4 cursor-pointer"
-              >
-                {showingOriginal ? 'Show Fitted Bag' : 'Compare Original'}
-              </button>
-            )}
+          {/* Camera Connecting or Permission Recovery Overlay */}
+          {productSupport.supported && !cameraReady && (
+            <div
+              data-testid="tryon-camera-fallback"
+              className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 text-center px-6 bg-[#F4F3F0]"
+            >
+              {cameraStatus === 'requesting' || cameraStatus === 'idle' ? (
+                <Loader2
+                  className="w-5 h-5 animate-spin text-[var(--pb-text-muted)] stroke-[1.35]"
+                  aria-hidden="true"
+                />
+              ) : (
+                <Video
+                  className="w-5 h-5 text-[var(--pb-text-muted)] stroke-[1.35]"
+                  aria-hidden="true"
+                />
+              )}
+
+              <div className="space-y-1.5 max-w-[260px]">
+                <p className="text-xs font-medium text-[var(--pb-accent)]">{cameraCopy.title}</p>
+                <p className="text-[11px] text-[var(--pb-text-secondary)] leading-relaxed">
+                  {cameraCopy.detail}
+                </p>
+              </div>
+
+              {cameraHasFailure && (
+                <button
+                  type="button"
+                  onClick={handleRetryCamera}
+                  className="border bg-[#111111] px-4 py-2 text-[11px] font-medium text-white hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
+                  style={{ borderColor: 'var(--pb-accent)' }}
+                >
+                  Retry Camera
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Right Column: Live 3D Fitting Controls */}
+      <aside
+        className="border-t lg:border-t-0 lg:border-l bg-white p-5 sm:p-6 flex flex-col justify-between gap-5"
+        style={{ borderColor: 'var(--pb-border)' }}
+      >
+        <div className="space-y-4">
+          {/* Bag Preview & Physical Proportions */}
+          <div
+            data-testid="tryon-queued-piece"
+            className="flex items-center gap-3.5 border-b pb-4"
+            style={{ borderColor: 'var(--pb-border)' }}
+          >
+            <div className="h-14 w-14 shrink-0 flex items-center justify-center bg-[#F7F6F3] p-1">
+              {(bagThumbSrc || bagPreviewPath) && (
+                <img
+                  src={bagThumbSrc || bagPreviewPath}
+                  alt={product.name}
+                  referrerPolicy="no-referrer"
+                  className="max-h-full max-w-full object-contain"
+                />
+              )}
+            </div>
+            <div className="min-w-0 space-y-0.5">
+              <p className="text-xs font-medium text-[var(--pb-accent)] truncate">
+                {product.name}
+              </p>
+              <p className="text-[11px] text-[var(--pb-text-secondary)] truncate">
+                {selectedVariant.colorName}
+              </p>
+              <p className="font-mono-tabular text-[11px] text-[var(--pb-text-muted)]">
+                {product.dimensions}
+              </p>
+              {assetIsDiagnostic && productSupport.supported && (
+                <p
+                  data-testid="diagnostic-model-notice"
+                  className="text-[10px] uppercase tracking-[0.06em] text-[var(--pb-text-muted)] pt-0.5"
+                >
+                  Phase 1 3D Diagnostic Model
+                </p>
+              )}
+            </div>
           </div>
 
-          {/* Colorway Swatches + Primary Try It On Action */}
-          <div className="flex items-center justify-between gap-4">
+          {/* Colorway Selection */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between text-[11px]">
+              <span className="uppercase tracking-[0.08em] text-[var(--pb-text-muted)]">
+                Colorway
+              </span>
+              <span className="text-[var(--pb-text-secondary)] truncate max-w-[170px]">
+                {selectedVariant.colorName}
+              </span>
+            </div>
             <div
-              className="flex items-center gap-2 overflow-x-auto pb-no-scrollbar py-1"
+              className="flex flex-wrap items-center gap-2 py-0.5"
               role="group"
               aria-label="Colorways"
             >
@@ -588,62 +843,223 @@ export function VirtualTryOnPanel({
                   <button
                     key={variant.id}
                     type="button"
-                    disabled={!onSelectVariant || isFitting}
-                    onClick={() => handleSelectColor(variant)}
+                    disabled={!onSelectVariant}
+                    onClick={() => onSelectVariant?.(variant.id)}
                     title={variant.colorName}
                     aria-label={`Try on ${variant.colorName}`}
-                    className={`h-8 w-8 shrink-0 rounded-full border-2 transition-transform cursor-pointer disabled:opacity-50 ${
-                      active ? 'border-white scale-110' : 'border-white/40 opacity-80 hover:opacity-100'
+                    className={`h-6 w-6 shrink-0 rounded-full border transition-transform cursor-pointer disabled:opacity-45 ${
+                      active
+                        ? 'border-[#111111] ring-1 ring-[#111111] ring-offset-2'
+                        : 'border-black/20 opacity-85 hover:opacity-100'
                     }`}
                     style={{ background: swatchBg }}
                   />
                 );
               })}
             </div>
+          </div>
 
-            {fittedImageUrl ? (
-              <a
-                href={fittedImageUrl}
-                download={`${product.handle}-${selectedVariant.colorName.toLowerCase().replace(/\s+/g, '-')}-tryon.png`}
-                className="inline-flex items-center gap-2 bg-white px-4 py-2.5 text-xs font-medium text-[#111111] hover:bg-white/90 shrink-0"
+          {/* Carry Posture */}
+          <div className="space-y-2 border-t pt-4" style={{ borderColor: 'var(--pb-border)' }}>
+            <span className="block text-[11px] uppercase tracking-[0.08em] text-[var(--pb-text-muted)]">
+              Carry
+            </span>
+            {allowedCarries.length === 1 ? (
+              <span
+                data-testid="tryon-carry-single"
+                className="text-xs font-medium text-[var(--pb-accent)]"
               >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Save Look</span>
-              </a>
-            ) : sourceMode === 'camera' && !portraitDataUrl ? (
-              <button
-                type="button"
-                disabled={!cameraReady || isFitting}
-                onClick={handleShutterTryOn}
-                aria-label="Take photo and try on bag"
-                className="inline-flex items-center gap-2.5 bg-white px-4 py-2.5 text-xs font-medium text-[#111111] hover:bg-white/90 disabled:opacity-45 cursor-pointer shrink-0"
-              >
-                <Camera className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Try it on</span>
-              </button>
+                {CARRY_LABELS[allowedCarries[0]]} carry only
+              </span>
             ) : (
-              <button
-                type="button"
-                disabled={isFitting}
-                onClick={() =>
-                  portraitDataUrl
-                    ? runGeminiTryOn({
-                        personDataUrl: portraitDataUrl,
-                        aspectRatio: portraitAspect,
-                        variant: selectedVariant,
-                        carry: carryStyle,
-                      })
-                    : handleFitStudioModel()
-                }
-                className="inline-flex items-center gap-2 bg-white px-4 py-2.5 text-xs font-medium text-[#111111] hover:bg-white/90 disabled:opacity-45 cursor-pointer shrink-0"
-              >
-                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Try it on</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-4 text-xs" role="group" aria-label="Carry style">
+                {allowedCarries.map((mode) => {
+                  const active = carryStyle === mode;
+                  return (
+                    <button
+                      key={mode}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setCarryStyle(mode)}
+                      className={`pb-0.5 cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
+                        active
+                          ? 'border-b border-[var(--pb-accent)] text-[var(--pb-accent)] font-medium'
+                          : 'text-[var(--pb-text-muted)] hover:text-[var(--pb-accent)]'
+                      }`}
+                    >
+                      {CARRY_LABELS[mode]}
+                    </button>
+                  );
+                })}
+              </div>
             )}
           </div>
+
+          {/* Side & Left/Right Fitting Adjustments */}
+          <div
+            className="space-y-3.5 border-t pt-4 text-xs"
+            style={{ borderColor: 'var(--pb-border)' }}
+          >
+            <div className="flex items-center justify-between gap-3" role="group" aria-label="Shoulder side">
+              <span className="text-[11px] uppercase tracking-[0.08em] text-[var(--pb-text-muted)]">
+                Side
+              </span>
+              <div className="flex items-center gap-3.5">
+                {(['left', 'right'] as const).map((side) => {
+                  const active = carrySide === side;
+                  return (
+                    <button
+                      key={side}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setCarrySide(side)}
+                      className={`pb-0.5 capitalize cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
+                        active
+                          ? 'border-b border-[var(--pb-accent)] text-[var(--pb-accent)] font-medium'
+                          : 'text-[var(--pb-text-muted)] hover:text-[var(--pb-accent)]'
+                      }`}
+                    >
+                      {side}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="space-y-2.5 pt-1">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.08em] text-[var(--pb-text-muted)]">
+                  <SlidersHorizontal className="w-3 h-3 stroke-[1.35]" aria-hidden="true" />
+                  <span>Fit Adjustments</span>
+                </span>
+                {hasFitOffset && (
+                  <button
+                    type="button"
+                    onClick={handleResetFit}
+                    className="inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.06em] text-[var(--pb-text-secondary)] hover:text-[var(--pb-accent)] cursor-pointer"
+                  >
+                    <RotateCcw className="w-2.5 h-2.5" aria-hidden="true" />
+                    Reset
+                  </button>
+                )}
+              </div>
+
+              <label className="block space-y-1">
+                <div className="flex justify-between text-[11px] text-[var(--pb-text-secondary)]">
+                  <span>Left / Right Shift</span>
+                  <span className="font-mono-tabular">
+                    {fitAdjustment.shiftXPct > 0
+                      ? `+${fitAdjustment.shiftXPct}%`
+                      : `${fitAdjustment.shiftXPct}%`}
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={-12}
+                  max={12}
+                  step={1}
+                  value={fitAdjustment.shiftXPct}
+                  onChange={(e) =>
+                    setFitAdjustment((prev) => ({
+                      ...prev,
+                      shiftXPct: Number(e.target.value),
+                    }))
+                  }
+                  aria-label="Left or right horizontal fit offset"
+                  className="w-full accent-[#111111] cursor-pointer"
+                />
+              </label>
+
+              <label className="block space-y-1">
+                <div className="flex justify-between text-[11px] text-[var(--pb-text-secondary)]">
+                  <span>Height Offset</span>
+                  <span className="font-mono-tabular">
+                    {fitAdjustment.shiftYPct > 0
+                      ? `+${fitAdjustment.shiftYPct}%`
+                      : `${fitAdjustment.shiftYPct}%`}
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={-10}
+                  max={10}
+                  step={1}
+                  value={fitAdjustment.shiftYPct}
+                  onChange={(e) =>
+                    setFitAdjustment((prev) => ({
+                      ...prev,
+                      shiftYPct: Number(e.target.value),
+                    }))
+                  }
+                  aria-label="Vertical height fit offset"
+                  className="w-full accent-[#111111] cursor-pointer"
+                />
+              </label>
+
+              <label className="block space-y-1">
+                <div className="flex justify-between text-[11px] text-[var(--pb-text-secondary)]">
+                  <span>Fine Scale</span>
+                  <span className="font-mono-tabular">
+                    {Math.round(fitAdjustment.scaleMult * 100)}%
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={85}
+                  max={115}
+                  step={1}
+                  value={Math.round(fitAdjustment.scaleMult * 100)}
+                  onChange={(e) =>
+                    setFitAdjustment((prev) => ({
+                      ...prev,
+                      scaleMult: Number(e.target.value) / 100,
+                    }))
+                  }
+                  aria-label="Fine 3D scale calibration"
+                  className="w-full accent-[#111111] cursor-pointer"
+                />
+              </label>
+            </div>
+
+            <div className="space-y-2 border-t pt-3.5" style={{ borderColor: 'var(--pb-border)' }}>
+              <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.08em] text-[var(--pb-text-muted)]">
+                <Sun className="w-3 h-3 stroke-[1.35]" aria-hidden="true" />
+                <span>Atelier Light</span>
+              </span>
+              <div className="flex flex-wrap items-center gap-3.5" role="group" aria-label="Mirror lighting">
+                {LIGHTING_LIST.map((mood) => {
+                  const active = lightingMood === mood.id;
+                  return (
+                    <button
+                      key={mood.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setLightingMood(mood.id)}
+                      className={`pb-0.5 cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
+                        active
+                          ? 'border-b border-[var(--pb-accent)] text-[var(--pb-accent)] font-medium'
+                          : 'text-[var(--pb-text-muted)] hover:text-[var(--pb-accent)]'
+                      }`}
+                    >
+                      {mood.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
+
+        {/* Pure On-Device Guidance (Zero Capture / Zero Upload) */}
+        <div className="space-y-1.5 border-t pt-4" style={{ borderColor: 'var(--pb-border)' }}>
+          <p
+            data-testid="tryon-instruction-bar"
+            className="text-[11px] text-[var(--pb-text-secondary)] leading-relaxed"
+          >
+            {instructionText}
+          </p>
+        </div>
+      </aside>
     </div>
   );
 }

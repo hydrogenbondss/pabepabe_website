@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   sanitizeEmailInput,
   sanitizeSearchInput,
@@ -8,14 +10,49 @@ import {
 } from './sanitize';
 import { buildShopifyCartPermalink } from '../services/shopifyAdapter';
 import {
+  buildHouseSilhouetteShelf,
   clampMannequinBagPosition,
+  cmToInchesLabel,
+  computeBagVolumetricCapacity,
+  computeCarrySchematicPose,
   computeContainedImageBox,
   computeEssentialPlatePct,
   computeProportionScaleMetrics,
+  easeOutCubic,
+  formatCubicBezierPath,
+  getAllowedCarryModes,
+  getBagStrapDropSpecs,
   getMannequinCarryPresetPosition,
+  getPlainSizeCategory,
+  interpolateCarrySchematic,
   parseDepthCm,
 } from './proportionGuide';
 import { getInteractiveObjectFeature } from './objectAudio';
+import {
+  computeAmbientLightFilter,
+  computeBagBodyBoundsFromProfile,
+  computeFluidShoulderAnchor,
+  computeMirrorPlacementAnchor,
+  computeRoomLightResponse,
+  createInitialShoulderAnchor,
+  getBagMirrorAnatomy,
+  getDefaultMirrorCarryStyle,
+  LIGHTING_MOODS,
+  PoseLandmarkPoint,
+  shouldRenderMirrorBag,
+} from './mirrorTracking';
+import { evaluateTryOn3DProductSupport } from './tryOn3DBagLoader';
+import {
+  computeWearableStrap3DPlan,
+  stagePercentToWorld,
+  worldToStagePx,
+} from './mirrorStrapMath';
+import {
+  computeLeatherStrapColors,
+  computeMediaStageRect,
+  mapMediaLandmarkToStage,
+  transformBagPointToStage,
+} from './mirrorCanvasRenderer';
 import { resolveStoreRoute } from './routing';
 import { computePreloaderPercent, shouldSkipPreloader } from './loaderLogic';
 import { parseTryOnApiError } from './tryOnError';
@@ -26,6 +63,11 @@ import {
   segmentArchiveProducts,
   sortCatalogProducts,
 } from './catalogHelpers';
+import {
+  isVariantSaved,
+  pruneSavedItems,
+  toggleSavedItemInList,
+} from './wishlistHelpers';
 import { ACCEPTED_PAYMENT_METHODS } from '../components/PaymentMethodsBar';
 import {
   ART_STORIES,
@@ -309,11 +351,15 @@ test('computeProportionScaleMetrics enforces strict 1:1 mannequin-to-bag cm scal
   assert.ok(largeTall.figureHeightPctOfPlate > largeShort.figureHeightPctOfPlate);
 
   const clamped = clampMannequinBagPosition({ xPct: 4, bottomCm: 190 });
-  assert.deepEqual(clamped, { xPct: 18, bottomCm: 138 });
+  assert.deepEqual(clamped, { xPct: 12, bottomCm: 138 });
 
-  const shoulderPos = getMannequinCarryPresetPosition('shoulder', 170, 22);
-  const handPos = getMannequinCarryPresetPosition('hand', 170, 22);
+  const shoulderPos = getMannequinCarryPresetPosition('shoulder', 170, 22, 24);
+  const handPos = getMannequinCarryPresetPosition('hand', 170, 22, 24);
+  const crossbodyPos = getMannequinCarryPresetPosition('crossbody', 170, 22, 24);
   assert.ok(shoulderPos.bottomCm > handPos.bottomCm);
+  assert.ok((shoulderPos.xOffsetCqh ?? 0) < -10);
+  assert.ok((handPos.xOffsetCqh ?? 0) <= (shoulderPos.xOffsetCqh ?? 0));
+  assert.ok((crossbodyPos.xOffsetCqh ?? 0) < 0 && (crossbodyPos.xOffsetCqh ?? 0) > (shoulderPos.xOffsetCqh ?? 0));
 
   const contained = computeContainedImageBox({
     containerWidth: 600,
@@ -558,5 +604,673 @@ test('All 28 catalog items map every colorway variant cleanly to an existing dis
   assert.equal(deduped.length, 1);
   assert.equal(deduped[0].url, canvasFrame.url);
 });
+
+test('getBagStrapDropSpecs, getAllowedCarryModes, and computeBagVolumetricCapacity enforce physical carry limits and house shelf cuts', () => {
+  for (const item of PRODUCT_CATALOG) {
+    const allowed = getAllowedCarryModes(item.handle);
+    assert.ok(allowed.length >= 1 && allowed.length <= 3, `${item.handle} carry list invalid`);
+  }
+
+  // Flute Boston: Shoulder & Hand only (no crossbody)
+  const fluteDrops = getBagStrapDropSpecs({
+    handle: 'fluet-boston',
+    widthCm: 24,
+    heightCm: 18,
+    dimensions: '18 × 24 × 9 cm',
+  });
+  assert.deepEqual(fluteDrops.allowedCarries, ['shoulder', 'hand']);
+  assert.equal(fluteDrops.handleDropCm, 27);
+  assert.equal(fluteDrops.shoulderDropCm, 27);
+  assert.equal(fluteDrops.crossbodyDropMinCm, null);
+  assert.equal(fluteDrops.crossbodyDropMaxCm, null);
+  assert.equal(cmToInchesLabel(25.4), '10.0"');
+
+  // Knob Bag Small: Crossbody + Shoulder + Hand
+  const knobSmallDrops = getBagStrapDropSpecs({
+    handle: 'knob-bag-small',
+    widthCm: 30,
+    heightCm: 22,
+    dimensions: '22 × 30 × 12 cm',
+  });
+  assert.deepEqual(knobSmallDrops.allowedCarries, ['crossbody', 'shoulder', 'hand']);
+  assert.ok(
+    knobSmallDrops.crossbodyDropMaxCm !== null &&
+      knobSmallDrops.crossbodyDropMinCm !== null &&
+      knobSmallDrops.crossbodyDropMaxCm > knobSmallDrops.crossbodyDropMinCm
+  );
+
+  // Shaker Bag: Sculpted handle carry only
+  const shakerDrops = getBagStrapDropSpecs({
+    handle: 'shaker-bag',
+    widthCm: 23,
+    heightCm: 14,
+    dimensions: '14 × 23 × 8 cm',
+  });
+  assert.deepEqual(shakerDrops.allowedCarries, ['hand']);
+  assert.equal(shakerDrops.shoulderDropCm, null);
+  assert.equal(shakerDrops.crossbodyDropMinCm, null);
+
+  const rainbootDrops = getBagStrapDropSpecs({
+    handle: 'rainboot-earpod-mini-bag-exclusive-pink',
+    widthCm: 10,
+    heightCm: 11,
+    dimensions: '11 × 10 × 5 cm',
+  });
+  assert.equal(rainbootDrops.handleDropCm, null);
+  assert.equal(rainbootDrops.strapWidthCm, 0.6);
+
+  const knobLargeVol = computeBagVolumetricCapacity({
+    handle: 'knob-bag-large',
+    name: 'KNOB bag LARGE',
+    widthCm: 38,
+    heightCm: 27,
+    dimensions: '27 × 38 × 10 cm',
+  });
+  assert.ok(knobLargeVol.usableLiters >= 7.0);
+  const laptopItem = knobLargeVol.packableItems.find((i) => i.id === 'laptop14')!;
+  assert.equal(laptopItem.fits, true);
+  assert.ok(laptopItem.pctOfBag > 0 && laptopItem.pctOfBag <= 50);
+
+  const miniVol = computeBagVolumetricCapacity({
+    handle: 'knob-mini',
+    name: 'KNOB mini',
+    widthCm: 17,
+    heightCm: 14,
+    dimensions: '14 × 17 × 8 cm',
+  });
+  assert.ok(miniVol.usableLiters >= 1.2 && miniVol.usableLiters <= 2.0);
+  assert.equal(miniVol.packableItems.find((i) => i.id === 'laptop14')!.fits, false);
+  assert.equal(miniVol.packableItems.find((i) => i.id === 'phone')!.fits, true);
+  assert.ok(miniVol.archiveBenchmarks.some((b) => b.isCurrent));
+
+  assert.equal(getPlainSizeCategory(24, 18), 'Compact Daily');
+  assert.equal(getPlainSizeCategory(38, 27), 'Carryall Size');
+  const shelf = buildHouseSilhouetteShelf({
+    handle: 'fluet-boston',
+    name: 'Flute Boston',
+    widthCm: 24,
+    heightCm: 18,
+  });
+  assert.equal(shelf.length, 5);
+  assert.equal(shelf.filter((s) => s.isCurrent)[0]?.handle, 'fluet-boston');
+  assert.ok(shelf.every((s) => s.imageUrl.endsWith('-cutout.png')));
+});
+
+test('mirrorTracking rejects close-up chest frames and computes shoulder-anchored strap geometry & lighting filters', () => {
+  const initial = createInitialShoulderAnchor(24, 'crossbody', 'right');
+  assert.equal(initial.shouldersInFrame, false);
+
+  // Simulate 25-landmark array where shoulders span >84% (extreme face-only closeup)
+  const closeupLandmarks: PoseLandmarkPoint[] = Array.from({ length: 25 }, () => ({
+    x: 0.5,
+    y: 0.5,
+    visibility: 0.9,
+  }));
+  closeupLandmarks[11] = { x: 0.06, y: 0.22, z: -0.2, visibility: 0.95 };
+  closeupLandmarks[12] = { x: 0.94, y: 0.23, z: -0.2, visibility: 0.95 };
+  const closeResult = computeFluidShoulderAnchor({
+    landmarks: closeupLandmarks,
+    bagWidthCm: 30,
+    carryStyle: 'shoulder',
+    carrySide: 'right',
+    prev: initial,
+  });
+  assert.equal(closeResult.shouldersInFrame, false);
+
+  // Single-shoulder clipped edge frame (x = 0.99 off-stage) must also reject
+  const clippedLandmarks = closeupLandmarks.map((pt) => ({ ...pt }));
+  clippedLandmarks[11] = { x: 0.52, y: 0.46, z: -0.1, visibility: 0.95 };
+  clippedLandmarks[12] = { x: 0.99, y: 0.48, z: -0.1, visibility: 0.95 };
+  assert.equal(
+    computeFluidShoulderAnchor({
+      landmarks: clippedLandmarks,
+      bagWidthCm: 30,
+      carryStyle: 'shoulder',
+      carrySide: 'right',
+      prev: initial,
+    }).shouldersInFrame,
+    false
+  );
+
+  // Neck-only webcam framing near bottom edge (shoulders at y=80%, leaving <20% chest room) must reject to prevent face/chin bag overlays
+  const bottomCroppedWebcam: PoseLandmarkPoint[] = Array.from({ length: 25 }, () => ({
+    x: 0.5,
+    y: 1.15,
+    visibility: 0.2,
+  }));
+  bottomCroppedWebcam[11] = { x: 0.78, y: 0.8, z: -0.08, visibility: 0.45 };
+  bottomCroppedWebcam[12] = { x: 0.22, y: 0.81, z: -0.07, visibility: 0.45 };
+  const croppedResult = computeFluidShoulderAnchor({
+    landmarks: bottomCroppedWebcam,
+    bagWidthCm: 30,
+    carryStyle: 'shoulder',
+    carrySide: 'right',
+    prev: createInitialShoulderAnchor(30, 'shoulder', 'right'),
+  });
+  assert.equal(croppedResult.shouldersInFrame, false);
+  assert.equal(shouldRenderMirrorBag(croppedResult), false);
+
+  // Portrait-mirror torso framing (shoulders at y=36%, ~46% span) activates tracking & smoothly reveals bag
+  const portraitDeskLandmarks: PoseLandmarkPoint[] = Array.from({ length: 25 }, () => ({
+    x: 0.5,
+    y: 0.78,
+    visibility: 0.65,
+  }));
+  portraitDeskLandmarks[11] = { x: 0.73, y: 0.36, z: -0.06, visibility: 0.92 };
+  portraitDeskLandmarks[12] = { x: 0.27, y: 0.37, z: -0.05, visibility: 0.92 };
+  const portraitTracked = computeFluidShoulderAnchor({
+    landmarks: portraitDeskLandmarks,
+    bagWidthCm: 20,
+    carryStyle: 'hand',
+    carrySide: 'right',
+    prev: createInitialShoulderAnchor(20, 'hand', 'right'),
+  });
+  assert.equal(portraitTracked.shouldersInFrame, true);
+  assert.equal(shouldRenderMirrorBag(portraitTracked), true);
+  assert.ok(portraitTracked.bagWidthPct <= 34);
+
+  // Realistic boutique mirror upper-torso framing (~34% shoulder span)
+  const framedLandmarks: PoseLandmarkPoint[] = Array.from({ length: 25 }, () => ({
+    x: 0.5,
+    y: 0.72,
+    visibility: 0.85,
+  }));
+  framedLandmarks[11] = { x: 0.67, y: 0.28, z: -0.05, visibility: 0.96 };
+  framedLandmarks[12] = { x: 0.33, y: 0.29, z: -0.03, visibility: 0.96 };
+  framedLandmarks[23] = { x: 0.62, y: 0.66, visibility: 0.85 };
+  framedLandmarks[24] = { x: 0.38, y: 0.66, visibility: 0.85 };
+
+  const tracked = computeFluidShoulderAnchor({
+    landmarks: framedLandmarks,
+    bagWidthCm: 24,
+    carryStyle: 'crossbody',
+    carrySide: 'right',
+    prev: initial,
+  });
+  assert.equal(tracked.shouldersInFrame, true);
+  assert.equal(shouldRenderMirrorBag(tracked), true);
+  assert.ok(tracked.anchorYPct > tracked.shoulderYPct);
+  assert.ok(tracked.bagWidthPct >= 13 && tracked.bagWidthPct <= 34);
+
+  // Deadband stability: once settled, tiny 0.2% webcam jitter holds anchor steady without bouncing
+  let settled = tracked;
+  for (let i = 0; i < 24; i++) {
+    settled = computeFluidShoulderAnchor({
+      landmarks: framedLandmarks,
+      bagWidthCm: 24,
+      carryStyle: 'crossbody',
+      carrySide: 'right',
+      prev: settled,
+    });
+  }
+  const jittered = framedLandmarks.map((pt) => ({ ...pt }));
+  jittered[11] = { ...jittered[11], x: 0.672, y: 0.281 };
+  jittered[12] = { ...jittered[12], x: 0.331, y: 0.291 };
+  const afterJitter = computeFluidShoulderAnchor({
+    landmarks: jittered,
+    bagWidthCm: 24,
+    carryStyle: 'crossbody',
+    carrySide: 'right',
+    prev: settled,
+  });
+  assert.equal(afterJitter.anchorXPct, settled.anchorXPct);
+  assert.equal(afterJitter.anchorYPct, settled.anchorYPct);
+
+  // Verify shoulder carry tucks inward onto collarbone/trapezius hollow rather than floating outward
+  let shoulderTracked = createInitialShoulderAnchor(24, 'shoulder', 'right');
+  for (let i = 0; i < 6; i++) {
+    shoulderTracked = computeFluidShoulderAnchor({
+      landmarks: framedLandmarks,
+      bagWidthCm: 24,
+      carryStyle: 'shoulder',
+      carrySide: 'right',
+      prev: shoulderTracked,
+    });
+  }
+  assert.equal(shoulderTracked.shouldersInFrame, true);
+  assert.ok(Math.abs(shoulderTracked.anchorYPct - shoulderTracked.shoulderYPct) < 4);
+  assert.ok(
+    shoulderTracked.anchorXPct < 67 && shoulderTracked.anchorXPct > 55,
+    `Expected shoulder anchor tucked cleanly on shoulder seam between center (50) and outer deltoid (67), got ${shoulderTracked.anchorXPct}`
+  );
+
+  // Verify hand carry keeps low wrists inside visible mirror canvas (<= 72%)
+  const lowWristLandmarks = framedLandmarks.map((pt) => ({ ...pt }));
+  lowWristLandmarks[15] = { x: 0.28, y: 0.9, visibility: 0.92 };
+  lowWristLandmarks[16] = { x: 0.72, y: 0.9, visibility: 0.92 };
+  let handTracked = createInitialShoulderAnchor(30, 'hand', 'right');
+  for (let i = 0; i < 6; i++) {
+    handTracked = computeFluidShoulderAnchor({
+      landmarks: lowWristLandmarks,
+      bagWidthCm: 30,
+      carryStyle: 'hand',
+      carrySide: 'right',
+      prev: handTracked,
+    });
+  }
+  assert.equal(handTracked.wristDetected, true);
+  assert.ok(handTracked.anchorYPct <= 72.5, `Expected hand carry anchorY <= 72.5, got ${handTracked.anchorYPct}`);
+
+  const warmFilter = computeAmbientLightFilter({ luma: 150, warmth: 24 }, 'warm');
+  assert.ok(warmFilter.includes('brightness('));
+  assert.ok(warmFilter.includes('sepia('));
+  assert.equal(Object.keys(LIGHTING_MOODS).length, 4);
+
+  // Verify all 28 silhouettes define calibrated mirror cutout anatomy & canvas projection math
+  for (const bag of PRODUCT_CATALOG) {
+    const anat = getBagMirrorAnatomy(bag.handle);
+    assert.ok(anat.bodyTopFrac >= 0 && anat.bodyTopFrac <= 0.75, `${bag.handle} bodyTopFrac invalid`);
+    assert.ok(anat.bodySpanFrac >= 0.45 && anat.bodySpanFrac <= 1.0, `${bag.handle} bodySpanFrac invalid`);
+  }
+  assert.equal(getDefaultMirrorCarryStyle('knob-mini', ['crossbody', 'shoulder', 'hand']), 'crossbody');
+  assert.equal(getDefaultMirrorCarryStyle('fluet-boston', ['shoulder', 'hand']), 'shoulder');
+  assert.equal(getDefaultMirrorCarryStyle('shaker-bag', ['hand']), 'hand');
+
+  // Verify chest-up desk webcam distance (~64% shoulder span) tracks reliably and guards chin ceiling
+  const deskChestUp: PoseLandmarkPoint[] = Array.from({ length: 25 }, () => ({
+    x: 0.5,
+    y: 0.9,
+    visibility: 0.7,
+  }));
+  deskChestUp[0] = { x: 0.5, y: 0.14, z: -0.05, visibility: 0.95 };
+  deskChestUp[11] = { x: 0.82, y: 0.38, z: -0.04, visibility: 0.92 };
+  deskChestUp[12] = { x: 0.18, y: 0.39, z: 0.04, visibility: 0.92 };
+  deskChestUp[23] = { x: 0.75, y: 1.15, visibility: 0.2 };
+  deskChestUp[24] = { x: 0.25, y: 1.15, visibility: 0.2 };
+  const deskResult = computeFluidShoulderAnchor({
+    landmarks: deskChestUp,
+    bagWidthCm: 20,
+    carryStyle: 'crossbody',
+    carrySide: 'right',
+    prev: createInitialShoulderAnchor(20, 'crossbody', 'right'),
+  });
+  assert.equal(deskResult.shouldersInFrame, true);
+  assert.equal(deskResult.hipVisible, false);
+  assert.ok(deskResult.chinCeilingYPct >= 26, 'Chin ceiling should keep straps strictly below jawline');
+  assert.ok(deskResult.anchorYPct >= 48 && deskResult.anchorYPct <= 72, 'Crossbody bag stays inside lower torso view');
+
+  // Verify directional room lighting & 3D strap spline / projection round-trip math
+  const leftLitRoom = computeRoomLightResponse(
+    { luma: 118, warmth: 16, lightDirX: -0.75, lightDirY: -0.5, blackFloor: 18, whiteCeiling: 220 },
+    'daylight'
+  );
+  assert.ok(leftLitRoom.keyPos[0] < 0, 'Key light tracks bright left room window');
+  assert.ok(leftLitRoom.shadowOffsetX > 0, 'Garment shadow casts opposite the bright left light');
+
+  const roundTripWorld = stagePercentToWorld({
+    pctX: 38,
+    pctY: 64,
+    worldZ: 0.04,
+    cameraZ: 2.6,
+    fovDeg: 44,
+    aspect: 480 / 640,
+  });
+  const roundTripPx = worldToStagePx({
+    point: roundTripWorld,
+    cameraZ: 2.6,
+    fovDeg: 44,
+    stageW: 480,
+    stageH: 640,
+  });
+  assert.ok(Math.abs(roundTripPx.x - 480 * 0.38) < 0.05);
+  assert.ok(Math.abs(roundTripPx.y - 640 * 0.64) < 0.05);
+
+  const strapPlan = computeWearableStrap3DPlan({
+    carryStyle: 'crossbody',
+    carrySide: 'right',
+    anchor: deskResult,
+    bagOriginWorld: { x: 0.2, y: -0.25, z: 0 },
+    outerRingWorld: { x: 0.34, y: -0.14, z: 0.03 },
+    innerRingWorld: { x: 0.06, y: -0.14, z: 0.03 },
+    strapWidthWorld: 0.028,
+    cameraZ: 2.6,
+    fovDeg: 44,
+    stageW: 480,
+    stageH: 640,
+  });
+  assert.equal(strapPlan.hasStrap, true);
+  assert.ok(strapPlan.frontPoints.length >= 4);
+  assert.ok(strapPlan.backPoints.length >= 2);
+  assert.ok(strapPlan.backPoints[strapPlan.backPoints.length - 1].z < 0, 'Back strap tucks behind shoulder');
+
+  const coverRect = computeMediaStageRect(1280, 720, 640, 480, 'cover');
+  assert.equal(coverRect.height, 480);
+  assert.ok(coverRect.width > 640);
+  assert.ok(coverRect.x < 0);
+  const centerPoint = mapMediaLandmarkToStage(0.5, 0.5, coverRect, 640, 480);
+  assert.equal(Number(centerPoint.x.toFixed(2)), 0.5);
+  assert.equal(Number(centerPoint.y.toFixed(2)), 0.5);
+
+  const strapPalette = computeLeatherStrapColors('#111111');
+  assert.ok(strapPalette.base.startsWith('rgb('));
+  assert.ok(strapPalette.highlight.startsWith('rgba('));
+  assert.ok(strapPalette.hardware.startsWith('rgba('));
+
+  // Verify face-only webcam framing hides the bag cutout cleanly (no floating chin/nose bags)
+  const closeFaceOnly: PoseLandmarkPoint[] = Array.from({ length: 25 }, () => ({
+    x: 0.5,
+    y: 1.15,
+    visibility: 0.1,
+  }));
+  closeFaceOnly[0] = { x: 0.5, y: 0.34, z: -0.1, visibility: 0.95 }; // nose
+  closeFaceOnly[7] = { x: 0.58, y: 0.33, z: -0.05, visibility: 0.9 }; // left ear
+  closeFaceOnly[8] = { x: 0.42, y: 0.33, z: -0.05, visibility: 0.9 }; // right ear
+  const upperFallback = computeMirrorPlacementAnchor({
+    landmarks: closeFaceOnly,
+    bagWidthCm: 20,
+    carryStyle: 'crossbody',
+    carrySide: 'right',
+    prev: initial,
+  });
+  assert.equal(upperFallback.trackingQuality, 'upper-frame');
+  assert.equal(upperFallback.shouldersInFrame, false);
+  assert.equal(shouldRenderMirrorBag(upperFallback), false);
+
+  const standbyFallback = computeMirrorPlacementAnchor({
+    landmarks: null,
+    bagWidthCm: 20,
+    carryStyle: 'crossbody',
+    carrySide: 'right',
+    prev: initial,
+  });
+  assert.equal(standbyFallback.trackingQuality, 'standby');
+  assert.equal(shouldRenderMirrorBag(standbyFallback), false);
+
+  // Verify dense leather pouch body bounds separate asymmetric flat-lay horizontal studio straps
+  const cols = Array.from({ length: 100 }, (_, x) => (x < 37 ? 0.05 : 0.78));
+  const rows = Array.from({ length: 100 }, (_, y) => (y < 49 ? 0.1 : 0.6));
+  const bounds = computeBagBodyBoundsFromProfile({
+    lowerColCoverage: cols,
+    midRowCoverage: rows,
+  });
+  assert.equal(bounds.hasHorizontalFlatStraps, true);
+  assert.ok(bounds.bodyCenterXFrac > 0.65 && bounds.bodyCenterXFrac < 0.72);
+  assert.ok(bounds.pouchTopYFrac >= 0.48 && bounds.pouchTopYFrac <= 0.51);
+
+  // Verify exact bag-space D-ring transformation matches rotation & foreshortening math
+  const ringStage = transformBagPointToStage({
+    originX: 300,
+    originY: 200,
+    localX: 40,
+    localY: -30,
+    rollRad: 0,
+    yawScaleX: 0.85,
+  });
+  assert.equal(ringStage.x, 334);
+  assert.equal(ringStage.y, 170);
+});
+
+test('wishlistHelpers toggle, dedupe, and prune saved product-colorway pairs cleanly', () => {
+  const flute = PRODUCT_CATALOG.find((p) => p.handle === 'fluet-boston')!;
+  const fluteVariant = flute.variants[0];
+  const knob = PRODUCT_CATALOG.find((p) => p.handle === 'knob-bag-small')!;
+  const knobVariant = knob.variants[0];
+
+  const addedFirst = toggleSavedItemInList([], flute.id, fluteVariant.id, '2026-12-11T00:00:00Z');
+  assert.equal(addedFirst.saved, true);
+  assert.equal(isVariantSaved(addedFirst.nextItems, flute.id, fluteVariant.id), true);
+
+  const addedSecond = toggleSavedItemInList(
+    addedFirst.nextItems,
+    knob.id,
+    knobVariant.id,
+    '2026-12-11T00:01:00Z'
+  );
+  assert.equal(addedSecond.saved, true);
+  assert.equal(addedSecond.nextItems.length, 2);
+  assert.equal(addedSecond.nextItems[0].productId, knob.id);
+
+  // Removing an existing saved item leaves the rest intact
+  const removedFirst = toggleSavedItemInList(addedSecond.nextItems, flute.id, fluteVariant.id);
+  assert.equal(removedFirst.saved, false);
+  assert.equal(removedFirst.nextItems.length, 1);
+  assert.equal(isVariantSaved(removedFirst.nextItems, flute.id, fluteVariant.id), false);
+
+  // Deduplication and unknown-ID pruning
+  const pruned = pruneSavedItems(
+    [
+      ...addedSecond.nextItems,
+      { productId: knob.id, variantId: knobVariant.id, savedAt: '2026-12-11T00:02:00Z' },
+      { productId: 'missing-product', variantId: 'missing-variant', savedAt: '2026-12-11T00:03:00Z' },
+    ],
+    PRODUCT_CATALOG
+  );
+  assert.equal(pruned.length, 2);
+});
+
+test('computeCarrySchematicPose and interpolateCarrySchematic morph seamlessly between crossbody, shoulder, and hand', () => {
+  const strapDrops = getBagStrapDropSpecs({
+    handle: 'knob-mini',
+    widthCm: 20,
+    heightCm: 15,
+    dimensions: '15 × 20 × 7 cm',
+  });
+
+  const crossPose = computeCarrySchematicPose({
+    carry: 'crossbody',
+    statureCm: 170,
+    widthCm: 20,
+    heightCm: 15,
+    strapDrops,
+  });
+  const shoulderPose = computeCarrySchematicPose({
+    carry: 'shoulder',
+    statureCm: 170,
+    widthCm: 20,
+    heightCm: 15,
+    strapDrops,
+  });
+  const handPose = computeCarrySchematicPose({
+    carry: 'hand',
+    statureCm: 170,
+    widthCm: 20,
+    heightCm: 15,
+    strapDrops,
+  });
+
+  assert.equal(crossPose.carry, 'crossbody');
+  assert.equal(shoulderPose.carry, 'shoulder');
+  assert.equal(handPose.carry, 'hand');
+
+  // Distinct anatomical origins and bag coordinates calibrated to sculptural mannequin
+  assert.ok(crossPose.originX > shoulderPose.originX);
+  assert.ok(shoulderPose.originX > handPose.originX);
+  assert.ok(shoulderPose.originY < handPose.originY);
+  assert.ok(crossPose.bagRotateDeg > handPose.bagRotateDeg);
+
+  // Stature changes dynamically scale figure height and anatomical hip datum
+  const petitePose = computeCarrySchematicPose({
+    carry: 'crossbody',
+    statureCm: 160,
+    widthCm: 20,
+    heightCm: 15,
+    strapDrops,
+  });
+  const tallPose = computeCarrySchematicPose({
+    carry: 'crossbody',
+    statureCm: 182,
+    widthCm: 20,
+    heightCm: 15,
+    strapDrops,
+  });
+  assert.ok(tallPose.mannequinHeightPx > petitePose.mannequinHeightPx);
+  assert.ok(tallPose.hipDatumY > petitePose.hipDatumY);
+
+  // Interpolation endpoints and mid-motion smoothness
+  assert.deepEqual(interpolateCarrySchematic(crossPose, handPose, 0), crossPose);
+  assert.deepEqual(interpolateCarrySchematic(crossPose, handPose, 1), handPose);
+  const mid = interpolateCarrySchematic(crossPose, handPose, 0.5);
+  assert.ok(mid.originX < crossPose.originX && mid.originX > handPose.originX);
+  assert.ok(mid.originY > crossPose.originY && mid.originY < handPose.originY);
+  assert.ok(easeOutCubic(0.5) > 0.5 && easeOutCubic(0.5) < 1);
+  assert.ok(formatCubicBezierPath(mid.strandA).startsWith('M '));
+  assert.ok(formatCubicBezierPath(mid.strandB).includes(' C '));
+});
+
+test('all catalog PNGs stay within WebGL/Safari 4096px texture ceiling and cutout PNGs preserve true RGBA alpha', () => {
+  const catalogDir = path.resolve(process.cwd(), 'public/catalog');
+  const pngFiles = fs.readdirSync(catalogDir).filter((name) => name.endsWith('.png'));
+  assert.ok(pngFiles.length > 0);
+
+  for (const file of pngFiles) {
+    const buf = fs.readFileSync(path.join(catalogDir, file));
+    assert.equal(buf.toString('hex', 0, 8), '89504e470d0a1a0a', `${file} invalid PNG header`);
+    const width = buf.readUInt32BE(16);
+    const height = buf.readUInt32BE(20);
+    const colorType = buf.readUInt8(25);
+    assert.ok(
+      width <= 4096 && height <= 4096,
+      `${file} (${width}x${height}) exceeds 4096px GPU/browser texture ceiling`
+    );
+    if (file.endsWith('-cutout.png')) {
+      assert.equal(
+        colorType,
+        6,
+        `${file} must use RGBA (colorType=6) so backgrounds are transparent rather than solid black`
+      );
+    }
+  }
+});
+
+test('all 28 products report physical bag body dimensions without strap lengths or raw pre-order strings, and knob-tote fits a 14" laptop', () => {
+  for (const product of PRODUCT_CATALOG) {
+    const nums =
+      product.dimensions
+        .replace(/×/g, 'x')
+        .match(/\d+(?:\.\d+)?/g)
+        ?.map(Number) ?? [];
+    assert.ok(nums.length >= 2, `${product.handle} should report at least 2 dimension numbers`);
+    assert.equal(
+      nums.some((n) => n > 80),
+      false,
+      `${product.handle} dimensions "${product.dimensions}" appear to include strap length > 80 cm`
+    );
+
+    const depth = parseDepthCm(product.dimensions, product.widthCm);
+    assert.ok(depth > 0 && depth < Math.max(product.widthCm, product.heightCm), `${product.handle} invalid depth ${depth}`);
+
+    for (const variant of product.variants) {
+      assert.equal(
+        /\bdelivery\b/i.test(variant.colorName),
+        false,
+        `${product.handle} variant "${variant.colorName}" leaks delivery/pre-order copy`
+      );
+    }
+
+    if (product.cutoutUrl) {
+      assert.equal(
+        fs.existsSync(path.join(process.cwd(), 'public', product.cutoutUrl)),
+        true,
+        `Missing cutout asset ${product.cutoutUrl}`
+      );
+    }
+    for (const frame of product.images) {
+      assert.equal(
+        fs.existsSync(path.join(process.cwd(), 'public', frame.url)),
+        true,
+        `Missing image asset ${frame.url}`
+      );
+    }
+  }
+
+  const knobTote = PRODUCT_CATALOG.find((p) => p.handle === 'knob-tote')!;
+  const toteCap = computeBagVolumetricCapacity({
+    handle: knobTote.handle,
+    name: knobTote.name,
+    widthCm: knobTote.widthCm,
+    heightCm: knobTote.heightCm,
+    dimensions: knobTote.dimensions,
+  });
+  assert.equal(toteCap.depthCm, 13);
+  assert.equal(toteCap.packableItems.find((i) => i.id === 'laptop14')?.fits, true);
+});
+
+test('Phase 1 Try-On V2 gates 3D live mirror strictly to Flute Boston Black Croc or glbUrl products and remains 100% on-device', () => {
+  const flute = PRODUCT_CATALOG.find((p) => p.handle === 'fluet-boston')!;
+  const blackCroc = flute.variants.find((v) => v.colorName === 'Black Croc')!;
+  const white = flute.variants.find((v) => v.colorName === 'White')!;
+  const ocarina = PRODUCT_CATALOG.find((p) => p.handle === 'ocarina-bag')!;
+
+  const blackCrocSupport = evaluateTryOn3DProductSupport(flute, blackCroc);
+  assert.equal(blackCrocSupport.supported, true);
+  assert.equal(blackCrocSupport.isDiagnosticPlaceholder, true);
+  assert.equal(blackCrocSupport.requiredColorName, 'Black Croc');
+
+  const whiteSupport = evaluateTryOn3DProductSupport(flute, white);
+  assert.equal(whiteSupport.supported, false);
+  assert.equal(whiteSupport.requiredColorName, 'Black Croc');
+
+  const ocarinaSupport = evaluateTryOn3DProductSupport(ocarina, ocarina.variants[0]);
+  assert.equal(ocarinaSupport.supported, false);
+  assert.equal(ocarinaSupport.requiredColorName, null);
+
+  const glbSupport = evaluateTryOn3DProductSupport(
+    { ...flute, glbUrl: '/models/flute-boston.glb' },
+    white
+  );
+  assert.equal(glbSupport.supported, true);
+  assert.equal(glbSupport.isDiagnosticPlaceholder, false);
+
+  // Verify MirrorFitAdjustment & yaw-foreshortening compensation preserve true 3D width under +-25 deg body turn
+  const basePose: PoseLandmarkPoint[] = Array.from({ length: 25 }, () => ({
+    x: 0.5,
+    y: 0.72,
+    visibility: 0.88,
+  }));
+  basePose[0] = { x: 0.5, y: 0.14, z: -0.05, visibility: 0.95 };
+  basePose[11] = { x: 0.67, y: 0.28, z: -0.02, visibility: 0.95 };
+  basePose[12] = { x: 0.33, y: 0.28, z: -0.02, visibility: 0.95 };
+
+  const baseline = computeFluidShoulderAnchor({
+    landmarks: basePose,
+    bagWidthCm: 24,
+    carryStyle: 'shoulder',
+    carrySide: 'right',
+    prev: createInitialShoulderAnchor(24, 'shoulder', 'right'),
+  });
+
+  const shifted = computeFluidShoulderAnchor({
+    landmarks: basePose,
+    bagWidthCm: 24,
+    carryStyle: 'shoulder',
+    carrySide: 'right',
+    prev: createInitialShoulderAnchor(24, 'shoulder', 'right'),
+    fitAdjustment: { shiftXPct: 6, shiftYPct: -4, scaleMult: 1.1 },
+  });
+  assert.ok(shifted.anchorXPct > baseline.anchorXPct + 4.5);
+  assert.ok(shifted.anchorYPct < baseline.anchorYPct - 2.5);
+  assert.ok(shifted.bagWidthPct > baseline.bagWidthPct * 1.07);
+
+  // Simulate ~25 deg body turn narrowing projected shoulder X span by cos(25 deg) while shoulder Z shifts
+  const turnedPose = basePose.map((pt) => ({ ...pt }));
+  turnedPose[11] = { x: 0.648, y: 0.28, z: -0.22, visibility: 0.95 };
+  turnedPose[12] = { x: 0.352, y: 0.28, z: 0.08, visibility: 0.95 };
+  let turned = createInitialShoulderAnchor(24, 'shoulder', 'right');
+  for (let i = 0; i < 6; i += 1) {
+    turned = computeFluidShoulderAnchor({
+      landmarks: turnedPose,
+      bagWidthCm: 24,
+      carryStyle: 'shoulder',
+      carrySide: 'right',
+      prev: turned,
+    });
+  }
+  assert.ok(Math.abs(turned.yawDeg) >= 18);
+  assert.ok(
+    Math.abs(turned.bagWidthPct - baseline.bagWidthPct) < baseline.bagWidthPct * 0.2,
+    `Expected yaw-compensated bagWidthPct (${turned.bagWidthPct}) to preserve scale near ${baseline.bagWidthPct}`
+  );
+
+  // Verify V2 VirtualTryOnPanel has zero /api/try-on network calls, zero file uploads, and zero 2D bag draw calls
+  const tryOnSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/components/VirtualTryOnPanel.tsx'),
+    'utf8'
+  );
+  assert.equal(tryOnSrc.includes('/api/try-on'), false);
+  assert.equal(tryOnSrc.includes('FileReader'), false);
+  assert.equal(tryOnSrc.includes('mirror-save-snapshot'), false);
+  assert.equal(tryOnSrc.includes('drawTryOnBagLayer'), false);
+});
+
 
 

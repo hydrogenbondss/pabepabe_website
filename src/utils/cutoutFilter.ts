@@ -2,16 +2,55 @@ import { useEffect, useState } from 'react';
 
 const cutoutCache = new Map<string, Promise<string>>();
 
+function cropTransparentMargins(
+  srcCanvas: HTMLCanvasElement,
+  imgData: ImageData,
+  w: number,
+  h: number
+): string | null {
+  const data = imgData.data;
+  let minX = w;
+  let maxX = -1;
+  let minY = h;
+  let maxY = -1;
+
+  for (let y = 0; y < h; y += 1) {
+    for (let x = 0; x < w; x += 1) {
+      if (data[(y * w + x) * 4 + 3] > 20) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+
+  if (maxX < minX || maxY < minY) return null;
+  const cropW = maxX - minX + 1;
+  const cropH = maxY - minY + 1;
+  // Already tightly bounded within ~2% on every axis
+  if (cropW >= w * 0.96 && cropH >= h * 0.96) return null;
+
+  const trimmed = document.createElement('canvas');
+  trimmed.width = cropW;
+  trimmed.height = cropH;
+  const tCtx = trimmed.getContext('2d');
+  if (!tCtx) return null;
+  tCtx.drawImage(srcCanvas, minX, minY, cropW, cropH, 0, 0, cropW, cropH);
+  return trimmed.toDataURL('image/png');
+}
+
 /**
  * Strips studio white backgrounds from both JPEG and partially masked PNG cutouts,
  * clears enclosed white handle arches, and gently de-fringes edge halos for seamless
  * real-world AR try-on and gallery pedestal mounting.
  */
-export function removeStudioWhiteBackdrop(src: string): Promise<string> {
+export function removeStudioWhiteBackdrop(src: string, trimPadding = false): Promise<string> {
   if (!src || src.endsWith('.svg') || src.startsWith('data:image/svg')) {
     return Promise.resolve(src);
   }
-  const existing = cutoutCache.get(src);
+  const cacheKey = `${src}|trim:${trimPadding ? '1' : '0'}`;
+  const existing = cutoutCache.get(cacheKey);
   if (existing) return existing;
 
   const task = new Promise<string>((resolve) => {
@@ -35,7 +74,7 @@ export function removeStudioWhiteBackdrop(src: string): Promise<string> {
         const canvas = document.createElement('canvas');
         canvas.width = w;
         canvas.height = h;
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
         if (!ctx) {
           resolve(src);
           return;
@@ -46,8 +85,8 @@ export function removeStudioWhiteBackdrop(src: string): Promise<string> {
         const data = imgData.data;
         const total = w * h;
 
-        // If the image already has a transparent perimeter (clean PNG cutout), return it untouched
-        // so bright off-white or Smog Blue leather highlights remain 100% true to studio photography.
+        // If the image already has a transparent perimeter (clean PNG cutout), return untouched
+        // unless trimPadding is requested (e.g. calibrated 1:1 mannequin scaling).
         let borderSamples = 0;
         let transparentBorderSamples = 0;
         const stepX = Math.max(1, Math.floor(w / 48));
@@ -63,6 +102,11 @@ export function removeStudioWhiteBackdrop(src: string): Promise<string> {
           if (data[(y * w + (w - 1)) * 4 + 3] < 25) transparentBorderSamples += 1;
         }
         if (borderSamples > 0 && transparentBorderSamples / borderSamples >= 0.55) {
+          if (trimPadding) {
+            const cropped = cropTransparentMargins(canvas, imgData, w, h);
+            resolve(cropped ?? src);
+            return;
+          }
           resolve(src);
           return;
         }
@@ -215,6 +259,13 @@ export function removeStudioWhiteBackdrop(src: string): Promise<string> {
         }
 
         ctx.putImageData(imgData, 0, 0);
+        if (trimPadding) {
+          const cropped = cropTransparentMargins(canvas, imgData, w, h);
+          if (cropped) {
+            resolve(cropped);
+            return;
+          }
+        }
         resolve(canvas.toDataURL('image/png'));
       } catch {
         resolve(src);
@@ -224,11 +275,15 @@ export function removeStudioWhiteBackdrop(src: string): Promise<string> {
     img.src = src;
   });
 
-  cutoutCache.set(src, task);
+  cutoutCache.set(cacheKey, task);
   return task;
 }
 
-export function useTransparentCutout(src: string | undefined, enabled = true): string | undefined {
+export function useTransparentCutout(
+  src: string | undefined,
+  enabled = true,
+  trimPadding = false
+): string | undefined {
   const [resolved, setResolved] = useState<string | undefined>(src);
 
   useEffect(() => {
@@ -237,13 +292,13 @@ export function useTransparentCutout(src: string | undefined, enabled = true): s
       return;
     }
     let active = true;
-    removeStudioWhiteBackdrop(src).then((out) => {
+    removeStudioWhiteBackdrop(src, trimPadding).then((out) => {
       if (active) setResolved(out);
     });
     return () => {
       active = false;
     };
-  }, [src, enabled]);
+  }, [src, enabled, trimPadding]);
 
   return resolved;
 }

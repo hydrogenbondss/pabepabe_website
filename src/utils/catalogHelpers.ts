@@ -4,6 +4,13 @@ export function hasAnyInStockVariant(product: ProductItem): boolean {
   return product.variants.some((v) => v.inStock);
 }
 
+export const FULL_BLEED_STUDIO_URLS = new Set([
+  '/catalog/on-off-color-on-off-dark-mode-1912.jpg',
+  '/catalog/socket-bag-color-socket-dark-mode-2728.jpg',
+  '/catalog/single-rainboot-color-sky-blue-6120.jpg',
+  '/catalog/single-rainboot-color-black-4248.jpg',
+]);
+
 const CANONICAL_IMAGE_ALIASES: Record<string, string> = {
   '/catalog/fluet-boston-3.jpg': '/catalog/fluet-boston-color-black-croc-4472.jpg',
   '/catalog/fluet-boston-4.jpg': '/catalog/fluet-boston-color-white-6312.jpg',

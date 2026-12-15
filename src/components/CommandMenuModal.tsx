@@ -12,6 +12,7 @@ interface CommandMenuModalProps {
   onSelectSeries: (series: SeriesFilter) => void;
   onSelectRecent: () => void;
   onSelectStories: () => void;
+  onOpenSaved?: () => void;
   onOpenBag: () => void;
   onOpenLegal: (doc: LegalDocId) => void;
 }
@@ -24,6 +25,7 @@ export function CommandMenuModal({
   onSelectSeries,
   onSelectRecent,
   onSelectStories,
+  onOpenSaved,
   onOpenBag,
   onOpenLegal,
 }: CommandMenuModalProps) {
@@ -153,6 +155,7 @@ export function CommandMenuModal({
                   { label: 'Objects', action: () => onSelectSeries('object') },
                   { label: 'Limited Edition', action: () => onSelectSeries('limited') },
                   { label: 'Art Stories', action: onSelectStories },
+                  ...(onOpenSaved ? [{ label: 'Saved Items', action: onOpenSaved }] : []),
                   { label: 'Open Cart', action: onOpenBag },
                   { label: 'Refund Policy', action: () => onOpenLegal('refunds') },
                 ] as const

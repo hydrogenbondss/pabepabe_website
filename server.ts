@@ -1,7 +1,7 @@
 import express, { Request, Response } from 'express';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { GoogleGenAI } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { parseTryOnApiError } from './src/utils/tryOnError';
 
 const PORT = Number(process.env.PORT) || 3000;
@@ -11,6 +11,13 @@ const DIST_ROOT = path.resolve(process.cwd(), 'dist');
 
 const ALLOWED_IMAGE_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const VALID_CARRY_STYLES = new Set(['crossbody', 'shoulder', 'hand']);
+const VALID_CARRY_SIDES = new Set(['left', 'right']);
+const LIGHTING_PROMPT_BY_MOOD: Record<string, string> = {
+  daylight: 'soft natural boutique daylight',
+  warm: 'warm late-afternoon golden sunlight',
+  gallery: 'clean architectural overhead gallery lighting',
+  dusk: 'quiet low-key evening ambient lighting',
+};
 const ALLOWED_ASPECT_RATIOS = new Set([
   '1:1',
   '2:3',
@@ -35,20 +42,38 @@ function buildTryOnPrompt(input: {
   colorName: string;
   dimensions: string;
   carryStyle: string;
+  carrySide: 'left' | 'right';
+  lightingHint?: string;
 }): string {
+  const nums = input.dimensions
+    .replace(/×/g, 'x')
+    .match(/\d+(?:\.\d+)?/g)
+    ?.map(Number)
+    .filter((n) => Number.isFinite(n) && n > 0);
+  const maxDimCm = nums && nums.length >= 2 ? Math.max(nums[0], nums[1]) : 26;
+  const approxTorsoPct = Math.max(20, Math.min(95, Math.round((maxDimCm / 44) * 100)));
+  const isMini = maxDimCm <= 22;
+
+  const scaleCalibration = isMini
+    ? `STRICT PETITE SCALE: This is a compact MINI handbag (~${Math.round(maxDimCm)} cm wide — only ~${approxTorsoPct}% of an adult’s ~44 cm shoulder width, roughly 2× the width of a human palm). Keep it genuinely small and petite; never enlarge it to medium-tote size.`
+    : `Scale strictly true-to-life (~${Math.round(maxDimCm)} cm across, roughly ${approxTorsoPct}% of an adult’s ~44 cm shoulder width and calibrated against ~9 cm palm width).`;
+
+  const viewerSideLabel = input.carrySide === 'left' ? 'left side of the frame' : 'right side of the frame';
+  const oppSideLabel = input.carrySide === 'left' ? 'right collarbone/shoulder' : 'left collarbone/shoulder';
+
   const placementText =
     input.carryStyle === 'shoulder'
-      ? 'slung naturally over one shoulder so the leather strap wraps physically over the shoulder seam, disappears behind the back of the shoulder, and the bag rests tucked comfortably under the upper arm beside the ribs/hip'
+      ? `slung naturally over the shoulder on the ${viewerSideLabel} so the leather strap wraps physically over the shoulder seam, disappears behind the back of the shoulder/collar, and the bag rests tucked comfortably under the upper arm beside the ribs/waist`
       : input.carryStyle === 'hand'
-      ? 'held naturally in the wearer’s hand by the top handle or resting casually from the forearm at relaxed arm-length beside the hip'
-      : 'worn naturally crossbody across the chest and torso so the leather strap passes over the far shoulder and wraps diagonally behind the neck/collar while the bag body rests snug against the side hip';
+      ? `held naturally in the wearer’s fingers on the ${viewerSideLabel} by the exact rounded top handle arch from Image 2 (never alter handle thickness, arch height, curvature, or knotted side strap hardware) visibly beside the torso/arm`
+      : `worn naturally crossbody: the leather strap passes over the ${oppSideLabel} seam, disappears behind the collar/neck, sweeps diagonally across the torso fabric with subtle weight tension and soft garment shadow, and meets the bag resting snug at the hip or upper waist on the ${viewerSideLabel}`;
 
   return [
     'Photorealistically edit Image 1 (the person in their real outfit and setting) so they are physically wearing and carrying the exact handbag shown in Image 2.',
-    `Bag specification: ${input.bagName} in ${input.colorName}, physical dimensions ${input.dimensions} (use ~44 cm human shoulder width as scale reference).`,
-    `Carrying pose: ${placementText}.`,
-    'Critical realism rules: Never paste a flat studio cutout or hover the bag above clothing. Weave the leather strap naturally behind collars, hair, or sleeves where occluded; press subtle fabric wrinkles beneath strap weight; allow the wearer’s arm or hand to naturally overlap where appropriate; and cast soft contact shadows onto the garment directly under the bag and strap.',
-    'Preserve 100% of the person’s face, expression, hair, skin tone, outfit details, and original room background from Image 1. Match camera lighting, color temperature, lens blur, leather grain, and metallic hardware sheen from Image 2. Return a single seamless photograph with zero borders or text.',
+    `Bag specification: ${input.bagName} in ${input.colorName}, physical dimensions ${input.dimensions}. ${scaleCalibration}`,
+    `Carrying pose: ${placementText}. Ensure 100% of the handbag body, hardware, and strap remain cleanly visible inside the frame of Image 1 (if Image 1 is a chest-up or waist-cropped webcam view, wear the bag slightly higher against the side ribs/upper arm so the full bag is clearly visible rather than cut off below the bottom edge).`,
+    'Critical realism rules: Preserve 100% of the bag’s silhouette, top-handle arch curvature, strap drop proportions, knotted side lanyard, hardware lock, leather finish, and exact colorway from Image 2. Never redesign the handles, shrink/stretch the arch height, paste a flat studio cutout, or hover the bag above clothing. Physically integrate the strap beneath fabric collars, sleeves, or hair where occluded; compress subtle natural folds in the wearer’s shirt/jacket beneath strap pressure; overlap the wearer’s arm or hand naturally where appropriate; and cast authentic directional contact shadows onto garments directly beneath the bag and strap.',
+    `Keep 100% of the person’s identity, face, pose, clothing prints/graphics, and original room environment from Image 1 unchanged (only adjust natural drape where worn). Match ${input.lightingHint || 'the camera lighting'}, color temperature, camera focus blur, leather grain, and brushed metallic sheen from Image 2. Return a single seamless photograph with zero borders, overlays, or text.`,
   ].join(' ');
 }
 
@@ -74,7 +99,9 @@ async function startServer() {
         colorName,
         dimensions,
         carryStyle = 'crossbody',
+        carrySide = 'right',
         aspectRatio = '3:4',
+        lightingMood = 'daylight',
       } = req.body ?? {};
 
       if (
@@ -124,6 +151,10 @@ async function startServer() {
         typeof carryStyle === 'string' && VALID_CARRY_STYLES.has(carryStyle)
           ? carryStyle
           : 'crossbody';
+      const safeCarrySide: 'left' | 'right' =
+        typeof carrySide === 'string' && VALID_CARRY_SIDES.has(carrySide)
+          ? (carrySide as 'left' | 'right')
+          : 'right';
       const safeAspectRatio =
         typeof aspectRatio === 'string' && ALLOWED_ASPECT_RATIOS.has(aspectRatio)
           ? aspectRatio
@@ -160,11 +191,19 @@ async function startServer() {
                 colorName: safeColorName,
                 dimensions: safeDimensions,
                 carryStyle: safeCarryStyle,
+                carrySide: safeCarrySide,
+                lightingHint:
+                  typeof lightingMood === 'string'
+                    ? LIGHTING_PROMPT_BY_MOOD[lightingMood]
+                    : undefined,
               }),
             },
           ],
         },
         config: {
+          thinkingConfig: {
+            thinkingLevel: ThinkingLevel.MINIMAL,
+          },
           imageConfig: {
             aspectRatio: safeAspectRatio,
             imageSize: '1K',

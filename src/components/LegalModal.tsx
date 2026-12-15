@@ -257,12 +257,15 @@ export function LegalModal({
 
               <section className="space-y-2">
                 <h3 className="text-base font-medium text-[var(--pb-accent)]">
-                  2. Local Preferences Only
+                  2. Local Preferences &amp; On-Device Live Camera Mirror
                 </h3>
                 <p>
                   Currency selection, shopping cart selections, and catalog view preferences stay
                   100% locally inside your browser session and are never transmitted to any
-                  third-party analytics or ad network.
+                  third-party analytics or ad network. When you open the Live 3D Fitting Mirror,
+                  camera video frames are processed strictly on-device in transient browser memory
+                  for body tracking and 3D rendering—no photos are captured, uploaded, stored, or
+                  transmitted to external AI services.
                 </p>
               </section>
 
@@ -321,8 +324,10 @@ export function LegalModal({
                 </h3>
                 <ul className="list-disc pl-5 space-y-1 text-xs font-mono-tabular text-[var(--pb-text-primary)]">
                   <li>pabepabe-bag-v2: Preserves items added to your shopping cart</li>
+                  <li>pabepabe-saved-v1: Preserves items bookmarked in your saved drawer</li>
                   <li>pabepabe-waitlist-v2: Records restock requests you explicitly consented to</li>
-                  <li>pabepabe-gallery-tokens-v4: Saves display preferences</li>
+                  <li>pabepabe-gallery-tokens-v5: Saves display preferences</li>
+                  <li>pabepabe-hero-handles-v3: Saves studio showroom hero stand selections</li>
                 </ul>
               </section>
 

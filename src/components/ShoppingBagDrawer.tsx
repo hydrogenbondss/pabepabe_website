@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useRef, useState } from 'react';
 import { Minus, Plus, X } from 'lucide-react';
 import { CURRENCY_OPTIONS, formatCurrencyPrice, PRODUCT_CATALOG } from '../data/catalog';
 import { CartLineItem, CurrencyCode, LegalDocId } from '../types/store';
+import { FULL_BLEED_STUDIO_URLS } from '../utils/catalogHelpers';
 import { createIdempotencyKey, isValidEmail, sanitizeEmailInput } from '../utils/sanitize';
 import { PaymentMethodsBar } from './PaymentMethodsBar';
 
@@ -203,26 +204,33 @@ export function ShoppingBagDrawer({
               </div>
 
               <ul className="space-y-4">
-                {resolvedLines.map(({ line, product, variant }) => (
-                  <li
-                    key={`${product.id}:${variant.id}`}
-                    className="flex gap-4 border-b pb-4"
-                    style={{ borderColor: 'var(--pb-border)' }}
-                  >
-                    <div
-                      className="h-20 w-20 p-1.5 shrink-0 flex items-center justify-center"
-                      style={{ backgroundColor: 'var(--pb-surface)' }}
+                {resolvedLines.map(({ line, product, variant }) => {
+                  const thumbUrl =
+                    product.images[variant.preferredFrameIndex]?.url ?? product.images[0]?.url;
+                  const isFullBleedThumb = Boolean(thumbUrl && FULL_BLEED_STUDIO_URLS.has(thumbUrl));
+                  return (
+                    <li
+                      key={`${product.id}:${variant.id}`}
+                      className="flex gap-4 border-b pb-4"
+                      style={{ borderColor: 'var(--pb-border)' }}
                     >
-                      <img
-                        src={
-                          product.images[variant.preferredFrameIndex]?.url ??
-                          product.images[0]?.url
-                        }
-                        alt={product.name}
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-contain mix-blend-multiply"
-                      />
-                    </div>
+                      <div
+                        className={`h-20 w-20 shrink-0 flex items-center justify-center overflow-hidden ${
+                          isFullBleedThumb ? '' : 'p-1.5'
+                        }`}
+                        style={{ backgroundColor: 'var(--pb-surface)' }}
+                      >
+                        <img
+                          src={thumbUrl}
+                          alt={product.name}
+                          referrerPolicy="no-referrer"
+                          className={`h-full w-full ${
+                            isFullBleedThumb
+                              ? 'object-cover object-center'
+                              : 'object-contain mix-blend-multiply'
+                          }`}
+                        />
+                      </div>
                     <div className="flex flex-1 flex-col justify-between gap-2 min-w-0">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
@@ -278,7 +286,8 @@ export function ShoppingBagDrawer({
                       </div>
                     </div>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </>
           )}

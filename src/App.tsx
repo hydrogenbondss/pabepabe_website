@@ -17,6 +17,7 @@ import {
   ProductItem,
   ProductVariant,
   RestockSubscription,
+  SavedLineItem,
   SeriesFilter,
   SortOption,
 } from './types/store';
@@ -28,6 +29,7 @@ import { ArtStoriesSection } from './components/ArtStoriesSection';
 import { StockistMarquee } from './components/StockistMarquee';
 import { ProductDetailPage } from './components/ProductDetailPage';
 import { ShoppingBagDrawer } from './components/ShoppingBagDrawer';
+import { SavedItemsDrawer } from './components/SavedItemsDrawer';
 import { GateArchiveModal } from './components/GateArchiveModal';
 import { DesignSlidersDrawer } from './components/DesignSlidersDrawer';
 import { LegalModal } from './components/LegalModal';
@@ -43,9 +45,15 @@ import {
   segmentArchiveProducts,
   sortCatalogProducts,
 } from './utils/catalogHelpers';
+import {
+  isVariantSaved as checkVariantSaved,
+  pruneSavedItems,
+  toggleSavedItemInList,
+} from './utils/wishlistHelpers';
 
 const TOKENS_STORAGE_KEY = 'pabepabe-gallery-tokens-v5';
 const BAG_STORAGE_KEY = 'pabepabe-bag-v2';
+const SAVED_STORAGE_KEY = 'pabepabe-saved-v1';
 const WAITLIST_STORAGE_KEY = 'pabepabe-waitlist-v2';
 const HERO_HANDLES_STORAGE_KEY = 'pabepabe-hero-handles-v3';
 
@@ -84,6 +92,9 @@ export function App() {
   const [cartItems, setCartItems] = useState<CartLineItem[]>(() =>
     loadStoredJson(BAG_STORAGE_KEY, [])
   );
+  const [savedItems, setSavedItems] = useState<SavedLineItem[]>(() =>
+    pruneSavedItems(loadStoredJson(SAVED_STORAGE_KEY, []), PRODUCT_CATALOG)
+  );
   const [waitlist, setWaitlist] = useState<RestockSubscription[]>(() =>
     loadStoredJson(WAITLIST_STORAGE_KEY, [])
   );
@@ -106,6 +117,7 @@ export function App() {
     product: ProductItem;
     variantId: string;
     openTryOn: boolean;
+    openTryOnNonce: number;
   } | null>(() => {
     if (!initialRoute.productHandle) return null;
     const matched = PRODUCT_CATALOG.find((p) => p.handle === initialRoute.productHandle);
@@ -114,9 +126,11 @@ export function App() {
       product: matched,
       variantId: getDefaultVariant(matched).id,
       openTryOn: false,
+      openTryOnNonce: 0,
     };
   });
   const [bagOpen, setBagOpen] = useState<boolean>(false);
+  const [savedOpen, setSavedOpen] = useState<boolean>(false);
   const [gatesOpen, setGatesOpen] = useState<boolean>(false);
   const [slidersOpen, setSlidersOpen] = useState<boolean>(false);
   const [commandOpen, setCommandOpen] = useState<boolean>(false);
@@ -140,11 +154,12 @@ export function App() {
   ) => {
     const targetVariant =
       product.variants.find((v) => v.id === variantId) ?? getDefaultVariant(product);
-    setDetailState({
+    setDetailState((prev) => ({
       product,
       variantId: targetVariant.id,
       openTryOn,
-    });
+      openTryOnNonce: (prev?.openTryOnNonce ?? 0) + 1,
+    }));
     const targetPath = `/bags/${product.handle}`;
     if (window.location.pathname !== targetPath) {
       window.history.pushState({}, '', targetPath);
@@ -203,9 +218,14 @@ export function App() {
       setActivePage(resolved.page);
       if (resolved.productHandle) {
         const matched = PRODUCT_CATALOG.find((p) => p.handle === resolved.productHandle);
-        setDetailState(
+        setDetailState((prev) =>
           matched
-            ? { product: matched, variantId: getDefaultVariant(matched).id, openTryOn: false }
+            ? {
+                product: matched,
+                variantId: getDefaultVariant(matched).id,
+                openTryOn: false,
+                openTryOnNonce: (prev?.openTryOnNonce ?? 0) + 1,
+              }
             : null
         );
       } else {
@@ -265,6 +285,14 @@ export function App() {
       // Ignore storage quota errors
     }
   }, [cartItems]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(savedItems));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [savedItems]);
 
   useEffect(() => {
     try {
@@ -549,13 +577,46 @@ export function App() {
     });
   };
 
+  const handleToggleSave = (product: ProductItem, variantId: string) => {
+    const variant = product.variants.find((v) => v.id === variantId);
+    const { nextItems, saved } = toggleSavedItemInList(savedItems, product.id, variantId);
+    setSavedItems(nextItems);
+    showToast(
+      saved
+        ? {
+            message: `Saved ${product.name} (${variant?.colorName ?? ''})`,
+            undoLabel: 'View Saved',
+            onUndo: () => {
+              setBagOpen(false);
+              setSavedOpen(true);
+            },
+          }
+        : {
+            message: `Removed ${product.name} from Saved`,
+          }
+    );
+  };
+
+  const handleRemoveSavedItem = (productId: string, variantId: string) => {
+    setSavedItems((prev) =>
+      prev.filter((item) => !(item.productId === productId && item.variantId === variantId))
+    );
+  };
+
+  const handleMoveSavedToBag = (product: ProductItem, variantId: string) => {
+    handleAddToBag(product, variantId);
+    handleRemoveSavedItem(product.id, variantId);
+  };
+
   const handleEraseLocalData = () => {
     setCartItems([]);
+    setSavedItems([]);
     setWaitlist([]);
     setHeroHandles(HERO_RAIL_HANDLES);
     setTokens(DEFAULT_DESIGN_TOKENS);
     try {
       window.localStorage.removeItem(BAG_STORAGE_KEY);
+      window.localStorage.removeItem(SAVED_STORAGE_KEY);
       window.localStorage.removeItem(WAITLIST_STORAGE_KEY);
       window.localStorage.removeItem(HERO_HANDLES_STORAGE_KEY);
       window.localStorage.removeItem(TOKENS_STORAGE_KEY);
@@ -617,6 +678,7 @@ export function App() {
 
       <Navbar
         bagCount={totalBagCount}
+        savedCount={savedItems.length}
         activePage={activePage}
         activeSeries={seriesFilter}
         overHero={activePage === 'shop' && !detailState}
@@ -626,7 +688,14 @@ export function App() {
           setSeriesFilter(series);
           handleSelectPage('shop', '#collections');
         }}
-        onOpenBag={() => setBagOpen(true)}
+        onOpenBag={() => {
+          setSavedOpen(false);
+          setBagOpen(true);
+        }}
+        onOpenSaved={() => {
+          setBagOpen(false);
+          setSavedOpen(true);
+        }}
         onOpenSearch={() => setCommandOpen(true)}
       />
 
@@ -636,10 +705,15 @@ export function App() {
             product={detailState.product}
             initialVariantId={detailState.variantId}
             initialTryOn={detailState.openTryOn}
+            initialTryOnNonce={detailState.openTryOnNonce}
             isStudioMode={isStudioMode}
             currency={currency}
             subscribedVariantKeys={subscribedVariantKeys}
             isHungOnHero={heroHandles.includes(detailState.product.handle)}
+            isVariantSaved={(productId, variantId) =>
+              checkVariantSaved(savedItems, productId, variantId)
+            }
+            onToggleSave={handleToggleSave}
             onToggleHeroBag={isStudioMode ? handleToggleHeroBag : undefined}
             onClose={closeProductDetail}
             onAddToBag={handleAddToBag}
@@ -767,6 +841,10 @@ export function App() {
                               currency={currency}
                               showDizzyStars={tokens.showDizzyStars}
                               priority={segIdx === 0 && itemIdx < 3}
+                              isVariantSaved={(productId, variantId) =>
+                                checkVariantSaved(savedItems, productId, variantId)
+                              }
+                              onToggleSave={handleToggleSave}
                               onOpenDetail={(item, variantId, openTryOn = false) =>
                                 openProductDetail(item, variantId, openTryOn)
                               }
@@ -953,7 +1031,11 @@ export function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-5 z-50 inline-flex items-center gap-3 border bg-white px-5 py-3 text-xs text-[var(--pb-accent)] shadow-xl"
+          className={`fixed left-5 right-5 sm:right-auto z-50 inline-flex items-center gap-3 border bg-white px-5 py-3 text-xs text-[var(--pb-accent)] shadow-xl ${
+            detailState
+              ? 'bottom-[calc(4.75rem+env(safe-area-inset-bottom))] lg:bottom-[max(1.25rem,env(safe-area-inset-bottom))]'
+              : 'bottom-[max(1.25rem,env(safe-area-inset-bottom))]'
+          }`}
           style={{ borderColor: 'var(--pb-accent)' }}
         >
           <Check className="w-3.5 h-3.5 text-[#15803D] shrink-0" aria-hidden="true" />
@@ -988,6 +1070,23 @@ export function App() {
         }}
       />
 
+      <SavedItemsDrawer
+        open={savedOpen}
+        items={savedItems}
+        currency={currency}
+        onChangeCurrency={setCurrency}
+        onInspectProduct={(product, variantId, openTryOn = false) =>
+          openProductDetail(product, variantId, openTryOn)
+        }
+        onMoveToBag={handleMoveSavedToBag}
+        onRemoveItem={handleRemoveSavedItem}
+        onClearSaved={() => {
+          setSavedItems([]);
+          showToast({ message: 'Saved items cleared.' });
+        }}
+        onClose={() => setSavedOpen(false)}
+      />
+
       <GateArchiveModal
         open={gatesOpen}
         onClose={() => setGatesOpen(false)}
@@ -1008,7 +1107,14 @@ export function App() {
           handleSelectPage('shop', '#collections');
         }}
         onSelectStories={() => handleSelectPage('stories')}
-        onOpenBag={() => setBagOpen(true)}
+        onOpenSaved={() => {
+          setBagOpen(false);
+          setSavedOpen(true);
+        }}
+        onOpenBag={() => {
+          setSavedOpen(false);
+          setBagOpen(true);
+        }}
         onOpenLegal={(doc) => setLegalDoc(doc)}
       />
 

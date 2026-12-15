@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Bookmark, Menu, X } from 'lucide-react';
 import { STACKED_AMBIGRAM_LOGO } from '../data/catalog';
 import { SeriesFilter } from '../types/store';
 
 interface NavbarProps {
   bagCount: number;
+  savedCount?: number;
   activePage: 'shop' | 'stories' | 'about' | '404';
   activeSeries?: SeriesFilter;
   overHero?: boolean;
@@ -12,11 +13,13 @@ interface NavbarProps {
   onSelectPage: (page: 'shop' | 'stories' | 'about', sectionHash?: string) => void;
   onSelectSeries?: (series: SeriesFilter) => void;
   onOpenBag: () => void;
+  onOpenSaved?: () => void;
   onOpenSearch: () => void;
 }
 
 export function Navbar({
   bagCount,
+  savedCount = 0,
   activePage,
   activeSeries = 'all',
   overHero = false,
@@ -24,6 +27,7 @@ export function Navbar({
   onSelectPage,
   onSelectSeries,
   onOpenBag,
+  onOpenSaved,
   onOpenSearch,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -172,7 +176,9 @@ export function Navbar({
         </a>
 
         {/* Right Borderless Utility Links */}
-        <div className={`justify-self-end flex items-center gap-6 text-[length:var(--pb-fs-ui)] font-normal ${inkClass}`}>
+        <div
+          className={`justify-self-end flex items-center gap-3.5 sm:gap-5 md:gap-6 text-[length:var(--pb-fs-ui)] font-normal ${inkClass}`}
+        >
           <button
             type="button"
             onClick={onOpenSearch}
@@ -180,6 +186,23 @@ export function Navbar({
           >
             Search
           </button>
+
+          {onOpenSaved && (
+            <button
+              type="button"
+              onClick={onOpenSaved}
+              aria-label={`Open saved items (${savedCount} items)`}
+              className="inline-flex items-center gap-1.5 py-1 font-mono-tabular hover:underline underline-offset-4 transition-opacity cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-current"
+            >
+              <Bookmark
+                className="w-3.5 h-3.5 stroke-[1.5] shrink-0 sm:hidden"
+                fill={savedCount > 0 ? 'currentColor' : 'none'}
+                aria-hidden="true"
+              />
+              <span className="sm:hidden text-[12px]">({savedCount})</span>
+              <span className="hidden sm:inline">Saved ({savedCount})</span>
+            </button>
+          )}
 
           <button
             type="button"

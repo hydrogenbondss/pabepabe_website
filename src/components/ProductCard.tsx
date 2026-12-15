@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react';
+import { Bookmark, ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react';
 import { formatCurrencyPrice } from '../data/catalog';
 import { CurrencyCode, ProductItem, ProductVariant } from '../types/store';
-import { getDefaultVariant } from '../utils/catalogHelpers';
+import { FULL_BLEED_STUDIO_URLS, getDefaultVariant } from '../utils/catalogHelpers';
 import { useTransparentCutout } from '../utils/cutoutFilter';
 
 export function formatPrice(priceHkd: number, currency: CurrencyCode): string {
@@ -14,6 +14,8 @@ interface ProductCardProps {
   currency: CurrencyCode;
   showDizzyStars?: boolean;
   priority?: boolean;
+  isVariantSaved?: (productId: string, variantId: string) => boolean;
+  onToggleSave?: (product: ProductItem, variantId: string) => void;
   onOpenDetail: (product: ProductItem, variantId: string, openTryOn?: boolean) => void;
 }
 
@@ -37,13 +39,6 @@ export function ColorSwatchDot({
   );
 }
 
-const FULL_BLEED_STUDIO_URLS = new Set([
-  '/catalog/on-off-color-on-off-dark-mode-1912.jpg',
-  '/catalog/socket-bag-color-socket-dark-mode-2728.jpg',
-  '/catalog/single-rainboot-color-sky-blue-6120.jpg',
-  '/catalog/single-rainboot-color-black-4248.jpg',
-]);
-
 function getModelCropClasses(url: string): string {
   if (url.includes('furniture-print-net-bag-model')) {
     return 'object-cover object-center scale-[1.38] group-hover:scale-[1.42]';
@@ -61,6 +56,8 @@ export function ProductCard({
   product,
   currency,
   priority = false,
+  isVariantSaved,
+  onToggleSave,
   onOpenDetail,
 }: ProductCardProps) {
   const defaultVariant = getDefaultVariant(product);
@@ -80,6 +77,7 @@ export function ProductCard({
 
   const selectedVariant =
     product.variants.find((v) => v.id === selectedVariantId) ?? defaultVariant;
+  const savedActive = Boolean(isVariantSaved?.(product.id, selectedVariant.id));
 
   const colorwayIndices = useMemo(() => {
     const unique: number[] = [];
@@ -168,6 +166,34 @@ export function ProductCard({
         }}
         onClick={() => onOpenDetail(product, selectedVariant.id, false)}
       >
+        {onToggleSave && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleSave(product, selectedVariant.id);
+            }}
+            aria-pressed={savedActive}
+            aria-label={
+              savedActive
+                ? `Remove ${product.name} (${selectedVariant.colorName}) from saved items`
+                : `Save ${product.name} (${selectedVariant.colorName})`
+            }
+            title={savedActive ? 'Saved' : 'Save bag'}
+            className={`absolute right-2.5 top-2.5 z-30 inline-flex h-8 w-8 items-center justify-center bg-white/88 text-[var(--pb-accent)] transition-opacity duration-150 hover:bg-white cursor-pointer ${
+              savedActive
+                ? 'opacity-100'
+                : 'opacity-80 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100'
+            }`}
+          >
+            <Bookmark
+              className="w-3.5 h-3.5 stroke-[1.5]"
+              fill={savedActive ? 'currentColor' : 'none'}
+              aria-hidden="true"
+            />
+          </button>
+        )}
+
         {selectedVariant.noArchivePhoto ? (
           <div className="relative z-10 h-full w-full bg-[#F7F6F3] flex flex-col items-center justify-center p-6 text-center gap-3">
             <span

@@ -121,6 +121,12 @@ export interface CartLineItem {
   quantity: number;
 }
 
+export interface SavedLineItem {
+  productId: string;
+  variantId: string;
+  savedAt: string;
+}
+
 export interface RestockSubscription {
   key: string;
   productId: string;
