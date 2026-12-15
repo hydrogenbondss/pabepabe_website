@@ -1,5 +1,6 @@
 import {
   getFashnKey,
+  verifyJobToken,
   json,
   rateLimitStatus,
   requestUrl,
@@ -24,9 +25,12 @@ export default async function handler(
     return json(res, 429, { error: "Please slow down and try again." });
   }
 
-  const id = requestUrl(req).searchParams.get("id") || "";
-  if (!/^[A-Za-z0-9_-]{8,100}$/.test(id)) {
-    return json(res, 400, { error: "Invalid image request." });
+  const params = requestUrl(req).searchParams;
+  const id = params.get("id") || "";
+  const jobToken = params.get("token") || "";
+  if (!/^[A-Za-z0-9_-]{8,100}$/.test(id) ||
+      !verifyJobToken(req, proxy.shop, id, jobToken)) {
+    return json(res, 404, { error: "This generated image is unavailable for this session." });
   }
 
   try {
