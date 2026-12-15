@@ -20,7 +20,7 @@ import {
   sanitizeEmailInput,
 } from '../utils/sanitize';
 import { ProportionScaleStage } from './ProportionScaleStage';
-import { VirtualTryOnPanel } from './VirtualTryOnPanel';
+import { PhotoTryOnPanel } from './PhotoTryOnPanel';
 
 const FULL_BLEED_PDP_PATTERNS = [
   'on-off-color-on-off-dark-mode',
@@ -842,7 +842,7 @@ export function ProductDetailPage({
                   onClick={() => setTryOnOpen(true)}
                   className="text-[var(--pb-text-secondary)] hover:text-[var(--pb-accent)] underline underline-offset-4 transition-colors cursor-pointer"
                 >
-                  Try it on
+                  Try on with a photo
                 </button>
 
                 {onToggleSave && (
@@ -1060,14 +1060,10 @@ export function ProductDetailPage({
               </button>
             </div>
 
-            <VirtualTryOnPanel
+            <PhotoTryOnPanel
               product={product}
               selectedVariant={selectedVariant}
-              onSelectVariant={(variantId) => {
-                setSelectedVariantId(variantId);
-                setMobileSlideIdx(0);
-                setZoomedPlateKey(null);
-              }}
+              onOpenPrivacy={() => onOpenLegal('privacy')}
             />
           </div>
         </div>
