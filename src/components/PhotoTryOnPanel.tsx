@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
-import { AlertCircle, Camera, Download, ImagePlus, LoaderCircle, RefreshCw, Upload, X } from 'lucide-react';
+import { AlertCircle, Camera, ImagePlus, Upload, X } from 'lucide-react';
 import type { ProductItem, ProductVariant } from '../types/store';
 
 interface PhotoTryOnPanelProps {
@@ -8,8 +8,6 @@ interface PhotoTryOnPanelProps {
   selectedVariant: ProductVariant;
   onOpenPrivacy: () => void;
 }
-
-type TryOnState = 'idle' | 'starting' | 'processing' | 'complete';
 
 function stopStream(stream: MediaStream | null) {
   stream?.getTracks().forEach((track) => track.stop());
@@ -78,12 +76,7 @@ export function PhotoTryOnPanel({
   const [cameraOpen, setCameraOpen] = useState(false);
   const [cameraBusy, setCameraBusy] = useState(false);
   const [photo, setPhoto] = useState<string | null>(null);
-  const [result, setResult] = useState<string | null>(null);
-  const [consent, setConsent] = useState(false);
-  const [state, setState] = useState<TryOnState>('idle');
   const [error, setError] = useState('');
-  const [progressCopy, setProgressCopy] = useState('Preparing your photo…');
-  const generationAvailable = false;
 
   const preferredFrame = selectedVariant.noArchivePhoto
     ? undefined
@@ -112,18 +105,12 @@ export function PhotoTryOnPanel({
   useEffect(() => {
     closeCamera();
     setPhoto(null);
-    setResult(null);
-    setConsent(false);
-    setState('idle');
     setError('');
   }, [product.id, selectedVariant.id, closeCamera]);
 
   const choosePhoto = useCallback((nextPhoto: string) => {
     closeCamera();
     setPhoto(nextPhoto);
-    setResult(null);
-    setConsent(false);
-    setState('idle');
     setError('');
   }, [closeCamera]);
 
@@ -188,18 +175,10 @@ export function PhotoTryOnPanel({
     }
   };
 
-  const generateTryOn = async () => {
-    setError(
-      'Photo generation is not connected to this React preview. The Shopify product-page app is the live integration target.'
-    );
-  };
 
   const startAgain = () => {
     closeCamera();
     setPhoto(null);
-    setResult(null);
-    setConsent(false);
-    setState('idle');
     setError('');
   };
 
@@ -214,9 +193,7 @@ export function PhotoTryOnPanel({
         </div>
 
         <div className="relative flex min-h-[340px] items-center justify-center overflow-hidden border bg-[#f4f4f2] sm:min-h-[420px]" style={{ borderColor: 'var(--pb-border)' }}>
-          {result ? (
-            <img src={result} alt={`AI-generated photo of you with ${product.name}`} className="h-full max-h-[620px] w-full object-contain" />
-          ) : cameraOpen ? (
+          {cameraOpen ? (
             <video ref={videoRef} autoPlay playsInline muted className="h-full max-h-[620px] w-full object-contain" />
           ) : photo ? (
             <img src={photo} alt="Your selected photo" className="h-full max-h-[620px] w-full object-contain" />
@@ -228,59 +205,14 @@ export function PhotoTryOnPanel({
               </p>
             </div>
           )}
-          {state === 'starting' || state === 'processing' ? (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-white/90 px-6 text-center">
-              <LoaderCircle className="h-7 w-7 animate-spin text-[var(--pb-accent)]" />
-              <p className="text-sm text-[var(--pb-accent)]">{progressCopy}</p>
-              <p className="text-xs text-[var(--pb-text-muted)]">This usually takes a short while.</p>
-            </div>
-          ) : null}
         </div>
 
-        {result ? (
-          <div className="flex flex-wrap gap-2">
-            <a
-              href={result}
-              download={`pabepabe-${product.handle}-try-on.jpg`}
-              className="inline-flex items-center gap-2 border px-4 py-2.5 text-xs text-[var(--pb-accent)]"
-              style={{ borderColor: 'var(--pb-border)' }}
-            >
-              <Download className="h-3.5 w-3.5" /> Save image
-            </a>
-            <button type="button" onClick={startAgain} className="inline-flex items-center gap-2 border px-4 py-2.5 text-xs text-[var(--pb-accent)]" style={{ borderColor: 'var(--pb-border)' }}>
-              <RefreshCw className="h-3.5 w-3.5" /> Try another photo
-            </button>
-          </div>
-        ) : (
-          <div className="flex flex-wrap gap-2">
-            {cameraOpen ? (
-              <>
-                <button type="button" onClick={() => void capturePhoto()} className="inline-flex items-center gap-2 px-4 py-2.5 text-xs text-white" style={{ backgroundColor: 'var(--pb-accent)' }}>
-                  <Camera className="h-3.5 w-3.5" /> Capture photo
-                </button>
-                <button type="button" onClick={closeCamera} className="inline-flex items-center gap-2 border px-4 py-2.5 text-xs" style={{ borderColor: 'var(--pb-border)' }}>
-                  <X className="h-3.5 w-3.5" /> Cancel
-                </button>
-              </>
-            ) : (
-              <>
-                <button type="button" onClick={() => void openCamera()} disabled={cameraBusy || state !== 'idle'} className="inline-flex items-center gap-2 px-4 py-2.5 text-xs text-white disabled:opacity-50" style={{ backgroundColor: 'var(--pb-accent)' }}>
-                  <Camera className="h-3.5 w-3.5" /> {cameraBusy ? 'Opening camera…' : 'Take a photo'}
-                </button>
-                <button type="button" onClick={() => fileInputRef.current?.click()} disabled={state !== 'idle'} className="inline-flex items-center gap-2 border px-4 py-2.5 text-xs text-[var(--pb-accent)] disabled:opacity-50" style={{ borderColor: 'var(--pb-border)' }}>
-                  <Upload className="h-3.5 w-3.5" /> Upload a photo
-                </button>
-                <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => void handleFileChange(event)} className="hidden" aria-label="Upload a photo" />
-              </>
-            )}
-          </div>
-        )}
-
-        {photo && !result && state === 'idle' && !cameraOpen ? (
+        {photo && !cameraOpen ? (
           <button type="button" onClick={startAgain} className="text-xs text-[var(--pb-text-secondary)] underline underline-offset-4">
             Choose a different photo
           </button>
         ) : null}
+
 
         {error ? (
           <p role="alert" className="flex items-start gap-2 text-xs leading-relaxed text-[#a12626]">
@@ -312,23 +244,19 @@ export function PhotoTryOnPanel({
           <p>Use a single-person photo. A front or slight three-quarter pose works best.</p>
         </div>
 
-        {photo && !result ? (
+        {photo ? (
           <div className="space-y-3 border-t pt-4" style={{ borderColor: 'var(--pb-border)' }}>
-            <label className="flex items-start gap-2 text-xs leading-relaxed text-[var(--pb-text-secondary)]">
-              <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-black" />
-              <span>
-                I agree to send this photo to FASHN AI to generate this preview. This preview does not send or save your photo.
-                {' '}<button type="button" onClick={onOpenPrivacy} className="underline underline-offset-2 text-[var(--pb-accent)]">Privacy details</button>.
-              </span>
-            </label>
-            <button type="button" onClick={() => void generateTryOn()} disabled={!consent || !productFrame || state !== 'idle' || !generationAvailable} className="w-full px-4 py-3 text-xs uppercase tracking-[0.06em] text-white disabled:cursor-not-allowed disabled:opacity-40" style={{ backgroundColor: 'var(--pb-accent)' }}>
-              Generation is available on the Shopify product page after setup
-            </button>
-            <p className="text-[11px] leading-relaxed text-[var(--pb-text-muted)]">
-              This is a non-generating design preview. The Shopify version will create an illustrative AI image, not a size, scale or fit measurement. Bag details may not be reproduced exactly.
+            <p className="text-xs leading-relaxed text-[var(--pb-text-secondary)]">
+              Your photo stays in this preview and is not uploaded or sent for processing.
             </p>
+            <p className="text-[11px] leading-relaxed text-[var(--pb-text-muted)]">
+              Photo generation will be provided by the Shopify product-page feature once the app and image service are configured.
+            </p>
+            <button type="button" onClick={onOpenPrivacy} className="text-xs text-[var(--pb-accent)] underline underline-offset-4">
+              Privacy details
+            </button>
           </div>
-        ) : null}
+        ) : null}l}
       </aside>
     </div>
   );
