@@ -73,3 +73,15 @@ The dimensions above are bounds of the authored model in its coordinate system, 
 ## Calibration gate
 
 Before the model can drive customer-facing fitting, the physical PB14 bag must be measured independently in three axes, with body-only width, body-only height, depth, handle rise and attachment locations recorded. Then the shell and strap need separable geometry or verified segmentation, body bounds must be recalculated, and shoulder/hand anchors must be checked against the real object. Only after those checks should a calibrated copy be connected to the live fitting renderer.
+
+
+## Review-only shell segmentation hypothesis
+
+The unlabelled generated shell mesh is not a single watertight surface: a face-adjacency check found 534 disconnected face components, although triangle winding is consistent and no degenerate faces were reported. This is another reason not to treat it as a production CAD/AR asset.
+
+For inspection only, the viewer now partitions its triangles by local-Z centroid at -0.35 model units (the GLB handoff describes the coordinates as metres):
+
+- **Body-shell hypothesis:** 366,156 triangles; approximate world-axis envelope 61.5 × 35.5 × 31.2 cm.
+- **Handle/strap hypothesis:** 113,207 triangles; approximate world-axis envelope 31.8 × 68.4 × 11.4 cm.
+
+The split preserves every triangle and only changes how the viewer groups and displays the generated mesh. It does not edit the hosted GLB, infer a factory seam, create a watertight solid, or calibrate the model. The boundary is a visual-review hypothesis to test against the source photographs and the physical bag.
