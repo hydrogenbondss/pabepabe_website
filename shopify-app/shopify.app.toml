@@ -1,0 +1,13 @@
+# Copy the client ID from Shopify Dev Dashboard.
+client_id = "REPLACE_WITH_SHOPIFY_APP_CLIENT_ID"
+name = "PabePabe Photo Try-On"
+application_url = "https://REPLACE_WITH_PUBLIC_APP_HOST"
+embedded = false
+
+[access_scopes]
+scopes = "write_app_proxy"
+
+[app_proxy]
+url = "https://REPLACE_WITH_PUBLIC_APP_HOST/api/proxy"
+prefix = "apps"
+subpath = "pabepabe-photo-tryon"
