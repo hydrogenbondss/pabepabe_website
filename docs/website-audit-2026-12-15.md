@@ -58,3 +58,36 @@ The model needs clean, public product photography for each supported variant. Cu
 ## Scope boundary
 
 Changes in this branch affect only the React preview project. They do not change the live Shopify theme, product data, checkout, orders or live policy pages. The live Shopify theme is not present in this repository, and the connected GitHub repositories inspected do not include a Shopify theme/app-extension project.
+
+
+## Public Shopify storefront audit (15 December 2026)
+
+Reviewed the public home page, product collection, About Us page, one representative product page, and the shipping policy.
+
+### Fix before adding photo try-on
+
+- **Stale preorder promise:** the KNOB mini (FALL26 Winter limited edition) product page still says “Preordering, delivery date 7th of December, 2026”. That date has passed. Confirm whether orders have shipped, then replace the text with the actual current fulfilment status/date or remove the outdated promise.
+- **Shipping expectations are too vague:** the site-wide notice says delivery times may be longer due to stock instability, but gives no range or explanation. The published Shipping policy only asks for an English address and a deliverable email, then explains import taxes. Add current processing time, dispatch estimate, delivery estimate by region, shipping charges/free-shipping thresholds if any, tracking, preorder handling, customs responsibility and who to contact when a parcel is delayed.
+- **Returns/exchanges and privacy need a live check:** the public policy URLs for refund and privacy/terms were not readable in the audit browser. Verify the actual Shopify policy pages in Admin before adding photo uploads. Do not assume the updated React preview policy is applied to Shopify.
+- **Newsletter copy needs editing:** the homepage currently says “Want to get closely to our Promotions, new products and sales? Directly to your inbox :D”. Rewrite this to fluent brand-appropriate English and check the actual opt-in message/consent text.
+- **About Us copy needs a copy-edit:** the English paragraph has visible punctuation/spacing and grammar issues (“object , we create design…”). Keep the bilingual meaning and PabePabe's own tone, but edit the English with care rather than replacing it with generic brand language.
+- **Product information should be standardised:** the audited KNOB mini page gives height, width, depth, top-handle and detachable-strap measurements, which is useful. Confirm every product page has the same structured set where applicable: dimensions, handle drop, detachable strap range, materials, lining, closure/hardware, what fits, care and colour/material variation. Clearly distinguish model measurements from physical product measurements.
+- **Variant source photos need preparation:** for AI try-on, each supported colour/material variant needs one approved product-only image that accurately shows the selected bag. A general lifestyle/model photo or another colourway must not be silently substituted.
+- **Homepage and collection alignment:** the home page features a subset of the catalogue while the collection lists a broader range. Review featured products, sold-out/preorder status, price and collection ordering together so promotional placements match current stock and availability.
+- **Contact form data:** the About Us form asks for a phone number. Confirm whether it is truly necessary; make it optional or remove it if email is sufficient, and ensure the live privacy notice explains its use.
+
+### What looked in place
+
+- The public store has a conventional product collection, product pages with variant selection and HKD pricing, a native Add to cart action, and Shopify shipping information at checkout.
+- The audited KNOB mini page already shows useful physical dimensions and strap lengths.
+- The home page displays the SOHO shop address and published opening hours; confirm these remain accurate before promoting store visits.
+
+### Updated priority order
+
+1. Correct the past-dated preorder line and clarify delivery expectations.
+2. Verify and improve live Shopify refund, privacy and terms pages.
+3. Curate per-variant product-only try-on input images and pilot one suitable bag.
+4. Build the Shopify theme app block and server-side app-proxy/backend integration.
+5. Complete consent, provider retention, generation limits/rate limiting and output disclaimers before launch.
+6. Standardise PDP measurements/material/care information and proofread the English copy.
+7. Improve React preview performance and complete its Shopify commerce integration only if the custom React storefront is still intended to replace the native Shopify theme.
