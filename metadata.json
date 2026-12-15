@@ -1,10 +1,7 @@
 {
   "name": "Remix pabepabe_website",
-  "description": "Imported from GitHub: hydrogenbondss/pabepabe_website",
+  "description": "PabePabe live bag mirror. Camera frames are processed entirely on-device.",
   "requestFramePermissions": [
     "camera"
-  ],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
   ]
 }
