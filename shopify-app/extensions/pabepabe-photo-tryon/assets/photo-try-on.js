@@ -333,7 +333,7 @@
           }),
         });
         const startData = await start.json().catch(() => ({}));
-        if (!start.ok || typeof startData.id !== 'string') {
+        if (!start.ok || typeof startData.id !== 'string' || typeof startData.jobToken !== 'string') {
           throw new Error(startData.error || 'Photo try-on is unavailable right now.');
         }
 
@@ -343,6 +343,7 @@
           await wait(2200);
           const statusUrl = new URL(`${this.proxyBase}/status`, window.location.origin);
           statusUrl.searchParams.set('id', startData.id);
+          statusUrl.searchParams.set('token', startData.jobToken);
           const response = await fetch(statusUrl, {
             credentials: 'same-origin',
             headers: { Accept: 'application/json' },
