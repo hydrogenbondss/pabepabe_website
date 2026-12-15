@@ -93,8 +93,24 @@ Reviewed the public home page, product collection, About Us page, one representa
 7. Improve React preview performance and complete its Shopify commerce integration only if the custom React storefront is still intended to replace the native Shopify theme.
 
 
-### Flute Boston pilot notes
+### Photo try-on pilot product correction
 
-- The current Shopify product page lists four finishes: Black Croc, Classic Black, White and Brown Nubuck, plus a product gallery. This gives a sensible first pilot, provided the selected finish is passed to the provider as the exact matching product image.
-- The visible product description describes shoulder straps and a spacious interior, but does not state the product's height, width, depth, strap drop, weight or capacity. Add verified measurements to this PDP before launching a try-on preview.
-- Keep the generated output labelled as a styling preview. Do not claim that the image verifies bag scale, capacity, strap drop or physical fit.
+The earlier React-only asset was named Flute Boston, but the current public Shopify product catalogue reviewed on 15 December 2026 does not list a Flute Boston product. The live listing is **Flute SOFT bag**. Its product page lists a 34 × 15.5 × 13 cm body, 25 cm handle and ox leather (with lamp leather for Brown). This is a better first pilot candidate, subject to confirming every variant has a matching product-only source image and confirming any missing strap/drop specifications.
+
+### Additional live-store consistency findings
+
+- **KNOB bag SMALL price mismatch:** the homepage lists HK$1,980, while the product page reviewed on 15 December 2026 shows HK$2,420. Confirm the intended price in Shopify Admin and make the homepage price dynamic rather than separately typed.
+- **KNOB bag SMALL version imagery:** the product description says the new version uses a magnetic closure rather than the lock shown in the product page imagery. Replace outdated photos or clearly distinguish the previous version.
+- **Store opening-hours mismatch:** the homepage lists Tuesday–Sunday, 14:00–19:00. The contact page lists Tuesday–Friday, 13:00–19:00 and weekends, 12:00–20:00 (Monday closed). Confirm the authoritative hours and align both pages.
+- **Contact form data:** the About Us form requires name, email, phone number and message. Confirm whether phone is necessary for enquiries; remove it or make it optional if email is enough.
+
+
+## Shopify implementation progress
+
+A Shopify theme app extension scaffold is now in this branch under `shopify-app/`. The product-page app block uses selected-variant Shopify media and provides camera capture, photo upload, explicit generation consent, result preview and a save-image action. The backend is exposed through Shopify App Proxy routes under `api/proxy/`.
+
+The App Proxy backend verifies Shopify's SHA-256 HMAC signature, checks the configured store domain and path, rejects stale/replayed requests, validates Shopify CDN product images, and requires Upstash-based request limits before calling FASHN. The older unsigned direct generation routes have been removed. The separate React/Vercel preview is explicitly marked as a non-generating design preview.
+
+**Not installed or live:** No Shopify Dev Dashboard Client ID/secret, public non-SSO backend hostname, FASHN API key or Upstash Redis credentials are configured. The extension has not been deployed to Shopify or added to a published theme. The current Vercel preview project is SSO-protected and is not an acceptable public App Proxy backend. No live product, price, order, policy or theme settings have been edited.
+
+See `shopify-app/README.md` for the deployment checklist and `shopify-app/docs/live-storefront-copy-review-2026-12-15.md` for ready-to-review copy and policy updates.
