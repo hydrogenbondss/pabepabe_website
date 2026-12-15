@@ -145,7 +145,15 @@ export function GlbReviewViewer({ onClose }: GlbReviewViewerProps) {
           if (!mesh.isMesh) return;
 
           const id = 'mesh-' + meshIndex;
-          const displayName = mesh.name.trim() || 'Mesh ' + (meshIndex + 1);
+          const sourceName = mesh.name.trim();
+          const displayName =
+            sourceName === 'node_0'
+              ? 'Generated body + strap shell (one unsegmented mesh)'
+              : sourceName
+                  .replace('PB14 front photograph | curved surface', 'Front photograph surface')
+                  .replace('PB14 rear photograph | curved surface', 'Rear photograph surface')
+                  .replace('PB14 right gusset | curved original side photo', 'Right gusset photograph surface')
+                  .replace('PB14 Interior | ', 'Interior | ') || 'Mesh ' + (meshIndex + 1);
           const meshBounds = new THREE.Box3().setFromObject(mesh);
           const meshSize = new THREE.Vector3();
           meshBounds.getSize(meshSize);
@@ -333,6 +341,9 @@ export function GlbReviewViewer({ onClose }: GlbReviewViewerProps) {
                 Hide all
               </button>
             </div>
+            <p className="mt-3 border-l-2 border-neutral-300 pl-2 text-[10px] leading-relaxed text-neutral-500">
+              The generated shell and strap share one mesh. The front, rear and right gusset photographs are separate overlays; there is no left-gusset photo mesh.
+            </p>
             <ul className="mt-3 space-y-2">
               {meshEntries.map((entry) => (
                 <li key={entry.id} className="border-b border-black/5 pb-2 last:border-0">
