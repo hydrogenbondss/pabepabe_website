@@ -256,7 +256,7 @@ export function PhotoTryOnPanel({
               Privacy details
             </button>
           </div>
-        ) : null}l}
+        ) : null}
       </aside>
     </div>
   );
