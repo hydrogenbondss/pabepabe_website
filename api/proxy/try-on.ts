@@ -69,6 +69,7 @@ export default async function handler(
         inputs: {
           model_image: modelImage,
           product_image: productImage,
+          prompt: "Place the exact bag shown in the product image on the person in the model image, using the bag's existing handles or strap as designed. Preserve the bag's silhouette, colour, material, hardware, logo and proportions. Do not redesign the bag or add extra accessories.",
           resolution: "1k",
           generation_mode: "balanced",
           num_images: 1,
