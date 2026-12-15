@@ -122,7 +122,7 @@ export function SavedItemsDrawer({
                 No saved bags yet
               </p>
               <p className="text-xs leading-relaxed text-[var(--pb-text-muted)] max-w-[260px] mx-auto">
-                Bookmark any silhouette while browsing to revisit finishes, proportions, or try-on looks later.
+                Bookmark a silhouette to revisit its finishes and proportions later.
               </p>
             </div>
           ) : (
