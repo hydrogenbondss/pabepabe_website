@@ -196,11 +196,17 @@ export function VirtualTryOnPanel({
   );
 
   // Deliberately gated: this review utility is not a customer-facing control.
-  const [modelReviewMode] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      new URLSearchParams(window.location.search).get('modelReview') === '1'
-  );
+  const [modelReviewMode] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    if (new URLSearchParams(window.location.search).get('modelReview') === '1') {
+      return true;
+    }
+    try {
+      return window.sessionStorage.getItem('pabepabe:pb14-model-review') === '1';
+    } catch {
+      return false;
+    }
+  });
   const [modelReviewOpen, setModelReviewOpen] = useState(false);
   const isFluteBostonBlackCroc =
     product.handle === 'fluet-boston' &&
