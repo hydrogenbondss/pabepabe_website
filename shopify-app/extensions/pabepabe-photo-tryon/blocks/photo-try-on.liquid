@@ -7,12 +7,12 @@
     endif
   %}
 
-  {% if initial_image %}
+  {% if product.featured_image %}
     <div
       class="pb-tryon"
       data-pb-tryon
       data-proxy-base="/apps/pabepabe-photo-tryon"
-      data-product-image="{{ initial_image | image_url: width: 1600 }}"
+      data-product-image="{% if initial_image %}{{ initial_image | image_url: width: 1600 }}{% endif %}"
       data-product-title="{{ product.title | escape }}"
     >
       <button class="pb-tryon__trigger" type="button" data-pb-open>
