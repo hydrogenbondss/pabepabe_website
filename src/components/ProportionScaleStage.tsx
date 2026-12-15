@@ -4,7 +4,7 @@ import { CAMPAIGN_MEDIA } from '../data/catalog';
 import { ProductItem, ProductVariant } from '../types/store';
 import { FULL_BLEED_STUDIO_URLS } from '../utils/catalogHelpers';
 import { useTransparentCutout } from '../utils/cutoutFilter';
-import { getBagMirrorAnatomy } from '../utils/mirrorTracking';
+import { getBagBodyAnatomy } from '../utils/bagBodyAnatomy';
 import {
   buildHouseSilhouetteShelf,
   CarrySchematicPose,
@@ -262,7 +262,7 @@ export function ProportionScaleStage({
     product.images[0]?.url;
 
   const bagCutoutSrc = useTransparentCutout(rawBagSrc, Boolean(rawBagSrc), true);
-  const bagAnatomy = useMemo(() => getBagMirrorAnatomy(product.handle), [product.handle]);
+  const bagAnatomy = useMemo(() => getBagBodyAnatomy(product.handle), [product.handle]);
 
   const metrics = useMemo(
     () =>
