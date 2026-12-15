@@ -4,6 +4,9 @@ name = "PabePabe Photo Try-On"
 application_url = "https://REPLACE_WITH_PUBLIC_APP_HOST"
 embedded = false
 
+[auth]
+redirect_urls = []
+
 [access_scopes]
 scopes = "write_app_proxy"
 
