@@ -13,6 +13,13 @@ interface GlbReviewViewerProps {
   onClose: () => void;
 }
 
+interface MeshEntry {
+  id: string;
+  name: string;
+  dimensions: THREE.Vector3;
+  visible: boolean;
+}
+
 type ViewerStatus = 'loading' | 'ready' | 'error';
 
 function disposeObject(root: THREE.Object3D): void {
@@ -52,10 +59,12 @@ function disposeObject(root: THREE.Object3D): void {
 export function GlbReviewViewer({ onClose }: GlbReviewViewerProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const controlsRef = useRef<OrbitControls | null>(null);
+  const meshObjectsRef = useRef<Map<string, THREE.Object3D>>(new Map());
   const [status, setStatus] = useState<ViewerStatus>('loading');
   const [progress, setProgress] = useState(0);
   const [errorMessage, setErrorMessage] = useState('');
   const [rawDimensions, setRawDimensions] = useState<THREE.Vector3 | null>(null);
+  const [meshEntries, setMeshEntries] = useState<MeshEntry[]>([]);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -128,9 +137,34 @@ export function GlbReviewViewer({ onClose }: GlbReviewViewerProps) {
         bounds.getCenter(center);
         setRawDimensions(size.clone());
 
+        const meshObjects = new Map<string, THREE.Object3D>();
+        const inventory: MeshEntry[] = [];
+        let meshIndex = 0;
+        loadedRoot.traverse((object) => {
+          const mesh = object as THREE.Mesh;
+          if (!mesh.isMesh) return;
+
+          const id = 'mesh-' + meshIndex;
+          const displayName = mesh.name.trim() || 'Mesh ' + (meshIndex + 1);
+          const meshBounds = new THREE.Box3().setFromObject(mesh);
+          const meshSize = new THREE.Vector3();
+          meshBounds.getSize(meshSize);
+
+          meshObjects.set(id, mesh);
+          inventory.push({
+            id,
+            name: displayName,
+            dimensions: meshSize,
+            visible: mesh.visible,
+          });
+          meshIndex += 1;
+        });
+        meshObjectsRef.current = meshObjects;
+        setMeshEntries(inventory);
+
         // Centre for orbiting only. Do not rescale, reorient or alter mesh geometry.
         loadedRoot.position.sub(center);
-        scene.add(loadedRoot);
+        loadedRoot.updateMatrixWorld(true);
 
         const sphere = new THREE.Sphere();
         bounds.getBoundingSphere(sphere);
@@ -190,6 +224,7 @@ export function GlbReviewViewer({ onClose }: GlbReviewViewerProps) {
       resizeObserver.disconnect();
       controls?.dispose();
       if (controlsRef.current === controls) controlsRef.current = null;
+      meshObjectsRef.current.clear();
       if (loadedRoot) disposeObject(loadedRoot);
       renderer.dispose();
       renderer.domElement.remove();
@@ -197,6 +232,39 @@ export function GlbReviewViewer({ onClose }: GlbReviewViewerProps) {
   }, [onClose]);
 
   const formatDimension = (value: number) => (value * 100).toFixed(1) + ' cm';
+
+  const toggleMesh = (id: string, visible: boolean) => {
+    const target = meshObjectsRef.current.get(id);
+    if (!target) return;
+    target.visible = visible;
+    setMeshEntries((current) =>
+      current.map((entry) => (entry.id === id ? { ...entry, visible } : entry))
+    );
+
+    const bounds = new THREE.Box3();
+    meshObjectsRef.current.forEach((object) => {
+      if (object.visible) bounds.expandByObject(object);
+    });
+    const size = new THREE.Vector3();
+    if (!bounds.isEmpty()) bounds.getSize(size);
+    setRawDimensions(size);
+  };
+
+  const setAllMeshesVisible = (visible: boolean) => {
+    meshObjectsRef.current.forEach((object) => {
+      object.visible = visible;
+    });
+    setMeshEntries((current) => current.map((entry) => ({ ...entry, visible })));
+    const bounds = new THREE.Box3();
+    meshObjectsRef.current.forEach((object) => {
+      if (object.visible) bounds.expandByObject(object);
+    });
+    const size = new THREE.Vector3();
+    if (!bounds.isEmpty()) bounds.getSize(size);
+    setRawDimensions(size);
+  };
+
+  const visibleMeshCount = meshEntries.filter((entry) => entry.visible).length;
 
   return (
     <div
@@ -229,37 +297,81 @@ export function GlbReviewViewer({ onClose }: GlbReviewViewerProps) {
           </button>
         </header>
 
-        <div className="relative min-h-[360px] flex-1 bg-[#f0f1f1]">
-          <div ref={mountRef} className="h-[54vh] min-h-[360px] w-full sm:h-[64vh]" />
-          {status === 'loading' && (
-            <div
-              aria-live="polite"
-              className="absolute inset-x-0 bottom-4 mx-auto w-fit bg-white/95 px-4 py-2 text-xs text-neutral-700 shadow"
-            >
-              Loading 3D model{progress > 0 ? ' · ' + progress + '%' : '…'}
+        <div className="relative grid min-h-[360px] flex-1 grid-cols-1 bg-[#f0f1f1] lg:grid-cols-[minmax(0,1fr)_260px]">
+          <div className="relative min-h-[360px]">
+            <div ref={mountRef} className="h-[48vh] min-h-[360px] w-full sm:h-[62vh]" />
+            {status === 'loading' && (
+              <div
+                aria-live="polite"
+                className="absolute inset-x-0 bottom-4 mx-auto w-fit bg-white/95 px-4 py-2 text-xs text-neutral-700 shadow"
+              >
+                Loading 3D model{progress > 0 ? ' · ' + progress + '%' : '…'}
+              </div>
+            )}
+            {status === 'error' && (
+              <div className="absolute inset-x-4 bottom-4 mx-auto max-w-xl border border-red-200 bg-white px-4 py-3 text-xs text-red-800 shadow">
+                <strong className="block">Model could not be displayed.</strong>
+                <span>{errorMessage}</span>
+              </div>
+            )}
+          </div>
+
+          <aside className="max-h-[20vh] overflow-y-auto border-t border-black/10 bg-white px-4 py-3 lg:max-h-none lg:border-l lg:border-t-0">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-[10px] font-medium uppercase tracking-[0.12em] text-neutral-700">
+                Mesh inventory
+              </h3>
+              <span className="font-mono text-[10px] text-neutral-500">
+                {visibleMeshCount}/{meshEntries.length} visible
+              </span>
             </div>
-          )}
-          {status === 'error' && (
-            <div className="absolute inset-x-4 bottom-4 mx-auto max-w-xl border border-red-200 bg-white px-4 py-3 text-xs text-red-800 shadow">
-              <strong className="block">Model could not be displayed.</strong>
-              <span>{errorMessage}</span>
+            <div className="mt-2 flex items-center gap-3 text-[10px] text-neutral-500">
+              <button type="button" onClick={() => setAllMeshesVisible(true)} className="underline underline-offset-2 hover:text-black">
+                Show all
+              </button>
+              <button type="button" onClick={() => setAllMeshesVisible(false)} className="underline underline-offset-2 hover:text-black">
+                Hide all
+              </button>
             </div>
-          )}
+            <ul className="mt-3 space-y-2">
+              {meshEntries.map((entry) => (
+                <li key={entry.id} className="border-b border-black/5 pb-2 last:border-0">
+                  <label className="flex cursor-pointer items-start gap-2">
+                    <input
+                      type="checkbox"
+                      checked={entry.visible}
+                      onChange={(event) => toggleMesh(entry.id, event.target.checked)}
+                      className="mt-0.5 accent-black"
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[11px] text-neutral-800">{entry.name}</span>
+                      <span className="mt-0.5 block font-mono text-[9px] text-neutral-500">
+                        {formatDimension(entry.dimensions.x)} × {formatDimension(entry.dimensions.y)} × {formatDimension(entry.dimensions.z)}
+                      </span>
+                    </span>
+                  </label>
+                </li>
+              ))}
+              {status === 'ready' && meshEntries.length === 0 && (
+                <li className="text-[11px] text-neutral-500">No mesh objects were found.</li>
+              )}
+            </ul>
+          </aside>
         </div>
 
         <footer className="grid gap-3 border-t border-black/10 px-5 py-4 text-xs text-neutral-600 sm:grid-cols-[1fr_auto] sm:items-center sm:px-7">
           <div className="space-y-1">
             {rawDimensions ? (
               <p className="font-mono">
-                Raw model envelope: {formatDimension(rawDimensions.x)} ×{' '}
+                Visible envelope: {formatDimension(rawDimensions.x)} ×{' '}
                 {formatDimension(rawDimensions.y)} × {formatDimension(rawDimensions.z)}
-                <span className="ml-2 text-neutral-400">includes strap; not physical calibration</span>
+                <span className="ml-2 text-neutral-400">model bounds, not physical calibration</span>
               </p>
             ) : (
               <p>Drag to rotate · Scroll to zoom · Right-drag to pan</p>
             )}
             <p className="text-[11px] text-neutral-500">
-              Body geometry, opposite gusset, scale and carry anchors still require physical verification.
+              Model units are displayed as centimetres per the asset handoff. Body geometry, opposite gusset, scale and carry anchors still require physical verification.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
