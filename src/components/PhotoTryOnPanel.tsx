@@ -1,6 +1,7 @@
-import { ChangeEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { ChangeEvent } from 'react';
 import { AlertCircle, Camera, Download, ImagePlus, LoaderCircle, RefreshCw, Upload, X } from 'lucide-react';
-import { ProductItem, ProductVariant } from '../types/store';
+import type { ProductItem, ProductVariant } from '../types/store';
 
 interface PhotoTryOnPanelProps {
   product: ProductItem;
@@ -87,10 +88,10 @@ export function PhotoTryOnPanel({
   const [error, setError] = useState('');
   const [progressCopy, setProgressCopy] = useState('Preparing your photo…');
 
-  const productFrame =
-    product.images[selectedVariant.preferredFrameIndex] ??
-    product.images.find((frame) => frame.kind === 'studio') ??
-    product.images[0];
+  const preferredFrame = selectedVariant.noArchivePhoto
+    ? undefined
+    : product.images[selectedVariant.preferredFrameIndex];
+  const productFrame = preferredFrame?.kind === 'studio' ? preferredFrame : undefined;
   const productImageUrl = productFrame
     ? new URL(productFrame.url, window.location.origin).toString()
     : '';
@@ -355,6 +356,11 @@ export function PhotoTryOnPanel({
               <p className="text-xs text-[var(--pb-text-muted)]">Selected piece</p>
               <p className="mt-1 text-sm text-[var(--pb-accent)]">{product.name}</p>
               <p className="mt-1 text-xs text-[var(--pb-text-secondary)]">{selectedVariant.colorName}</p>
+              {!productFrame ? (
+                <p className="mt-2 text-[11px] leading-relaxed text-[#a12626]">
+                  A matching studio photo is not available for this colour yet.
+                </p>
+              ) : null}
             </div>
           </div>
         </div>
@@ -374,7 +380,7 @@ export function PhotoTryOnPanel({
                 {' '}<button type="button" onClick={onOpenPrivacy} className="underline underline-offset-2 text-[var(--pb-accent)]">Privacy details</button>.
               </span>
             </label>
-            <button type="button" onClick={() => void generateTryOn()} disabled={!consent || state !== 'idle'} className="w-full px-4 py-3 text-xs uppercase tracking-[0.06em] text-white disabled:cursor-not-allowed disabled:opacity-40" style={{ backgroundColor: 'var(--pb-accent)' }}>
+            <button type="button" onClick={() => void generateTryOn()} disabled={!consent || !productFrame || state !== 'idle'} className="w-full px-4 py-3 text-xs uppercase tracking-[0.06em] text-white disabled:cursor-not-allowed disabled:opacity-40" style={{ backgroundColor: 'var(--pb-accent)' }}>
               Generate photo
             </button>
             <p className="text-[11px] leading-relaxed text-[var(--pb-text-muted)]">
