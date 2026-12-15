@@ -67,10 +67,6 @@ async function preparePhoto(file: Blob): Promise<string> {
   }
 }
 
-function wait(ms: number): Promise<void> {
-  return new Promise((resolve) => window.setTimeout(resolve, ms));
-}
-
 export function PhotoTryOnPanel({
   product,
   selectedVariant,
@@ -87,15 +83,12 @@ export function PhotoTryOnPanel({
   const [state, setState] = useState<TryOnState>('idle');
   const [error, setError] = useState('');
   const [progressCopy, setProgressCopy] = useState('Preparing your photo…');
+  const generationAvailable = false;
 
   const preferredFrame = selectedVariant.noArchivePhoto
     ? undefined
     : product.images[selectedVariant.preferredFrameIndex];
   const productFrame = preferredFrame?.kind === 'studio' ? preferredFrame : undefined;
-  const productImageUrl = productFrame
-    ? new URL(productFrame.url, window.location.origin).toString()
-    : '';
-
   const closeCamera = useCallback(() => {
     stopStream(streamRef.current);
     streamRef.current = null;
@@ -324,12 +317,12 @@ export function PhotoTryOnPanel({
             <label className="flex items-start gap-2 text-xs leading-relaxed text-[var(--pb-text-secondary)]">
               <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-black" />
               <span>
-                I agree to send this photo to FASHN AI to generate this preview. The photo is not saved to my PabePabe account.
+                I agree to send this photo to FASHN AI to generate this preview. This preview does not send or save your photo.
                 {' '}<button type="button" onClick={onOpenPrivacy} className="underline underline-offset-2 text-[var(--pb-accent)]">Privacy details</button>.
               </span>
             </label>
-            <button type="button" onClick={() => void generateTryOn()} disabled={!consent || !productFrame || state !== 'idle' || true} className="w-full px-4 py-3 text-xs uppercase tracking-[0.06em] text-white disabled:cursor-not-allowed disabled:opacity-40" style={{ backgroundColor: 'var(--pb-accent)' }}>
-              Generate photo on Shopify
+            <button type="button" onClick={() => void generateTryOn()} disabled={!consent || !productFrame || state !== 'idle' || !generationAvailable} className="w-full px-4 py-3 text-xs uppercase tracking-[0.06em] text-white disabled:cursor-not-allowed disabled:opacity-40" style={{ backgroundColor: 'var(--pb-accent)' }}>
+              Generation is available on the Shopify product page after setup
             </button>
             <p className="text-[11px] leading-relaxed text-[var(--pb-text-muted)]">
               This is a non-generating design preview. The Shopify version will create an illustrative AI image, not a size, scale or fit measurement. Bag details may not be reproduced exactly.
