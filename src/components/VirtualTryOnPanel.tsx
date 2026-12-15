@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Box, Loader2, RotateCcw, SlidersHorizontal, Sun, Video } from 'lucide-react';
 import { ProductItem, ProductVariant } from '../types/store';
 import { useTransparentCutout } from '../utils/cutoutFilter';
@@ -29,7 +29,9 @@ import {
   TryOn3DBagAsset,
 } from '../utils/tryOn3DBagLoader';
 import { getAllowedCarryModes, MannequinCarryPreset } from '../utils/proportionGuide';
-import { GlbReviewViewer } from './GlbReviewViewer';
+const GlbReviewViewer = lazy(() =>
+  import('./GlbReviewViewer').then((module) => ({ default: module.GlbReviewViewer }))
+);
 
 interface VirtualTryOnPanelProps {
   product: ProductItem;
@@ -1087,7 +1089,15 @@ export function VirtualTryOnPanel({
       </aside>
 
       {modelReviewOpen && isFluteBostonBlackCroc && (
-        <GlbReviewViewer onClose={closeModelReview} />
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/75 text-xs text-white">
+              Opening 3D review…
+            </div>
+          }
+        >
+          <GlbReviewViewer onClose={closeModelReview} />
+        </Suspense>
       )}
     </div>
   );
