@@ -1,4 +1,3 @@
-const MAX_MODEL_IMAGE_LENGTH = 3_800_000;
 const DEFAULT_ALLOWED_ORIGINS = [
   "https://pabepabeofficial.com",
   "https://www.pabepabeofficial.com",
@@ -50,19 +49,6 @@ function optionsResponse(request: Request): Response {
   }});
 }
 
-function productImageIsAllowed(value: string, request: Request): boolean {
-  try {
-    const url = new URL(value);
-    if (url.protocol !== "https:") return false;
-    const requestHost = new URL(request.url).hostname;
-    return url.hostname === requestHost ||
-      url.hostname === "cdn.shopify.com" ||
-      url.hostname === "pabepabeofficial.com" ||
-      url.hostname === "www.pabepabeofficial.com";
-  } catch {
-    return false;
-  }
-}
 
 export function OPTIONS(request: Request): Response {
   return optionsResponse(request);
