@@ -196,70 +196,9 @@ export function PhotoTryOnPanel({
   };
 
   const generateTryOn = async () => {
-    if (!photo || !consent || !productImageUrl || state === 'starting' || state === 'processing') return;
-    setError('');
-    setResult(null);
-    setState('starting');
-    setProgressCopy('Sending your photo securely for processing…');
-    try {
-      let productImageInput = productImageUrl;
-      if (new URL(productImageUrl).origin === window.location.origin) {
-        const productResponse = await fetch(productImageUrl, { credentials: 'same-origin' });
-        if (!productResponse.ok) {
-          throw new Error('The product photo could not be loaded. Please try again.');
-        }
-        productImageInput = await preparePhoto(await productResponse.blob());
-      }
-
-      const startResponse = await fetch('/api/try-on', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          modelImage: photo,
-          productImage: productImageInput,
-          consent: true,
-        }),
-      });
-      const startPayload = await startResponse.json().catch(() => ({}));
-      if (!startResponse.ok) {
-        throw new Error(startPayload.error || 'Photo try-on is not available right now.');
-      }
-      if (typeof startPayload.id !== 'string') {
-        throw new Error('The image service did not return a valid request.');
-      }
-
-      setState('processing');
-      setProgressCopy('Creating your photo…');
-      const deadline = Date.now() + 90000;
-      while (Date.now() < deadline) {
-        await wait(2200);
-        const statusResponse = await fetch(
-          `/api/try-on-status?id=${encodeURIComponent(startPayload.id)}`,
-          { cache: 'no-store' }
-        );
-        const statusPayload = await statusResponse.json().catch(() => ({}));
-        if (!statusResponse.ok) {
-          throw new Error(statusPayload.error || 'Could not retrieve the generated photo.');
-        }
-        if (statusPayload.status === 'completed' && typeof statusPayload.image === 'string') {
-          setResult(statusPayload.image);
-          setState('complete');
-          return;
-        }
-        if (statusPayload.status === 'failed') {
-          throw new Error(statusPayload.error || 'The image could not be generated. Please try another photo.');
-        }
-        setProgressCopy(
-          statusPayload.status === 'in_queue'
-            ? 'Your photo is in the image queue…'
-            : 'Creating your photo…'
-        );
-      }
-      throw new Error('This is taking longer than expected. Please try again in a moment.');
-    } catch (cause) {
-      setState('idle');
-      setError(cause instanceof Error ? cause.message : 'Photo try-on failed. Please try again.');
-    }
+    setError(
+      'Photo generation is not connected to this React preview. The Shopify product-page app is the live integration target.'
+    );
   };
 
   const startAgain = () => {
@@ -389,11 +328,11 @@ export function PhotoTryOnPanel({
                 {' '}<button type="button" onClick={onOpenPrivacy} className="underline underline-offset-2 text-[var(--pb-accent)]">Privacy details</button>.
               </span>
             </label>
-            <button type="button" onClick={() => void generateTryOn()} disabled={!consent || !productFrame || state !== 'idle'} className="w-full px-4 py-3 text-xs uppercase tracking-[0.06em] text-white disabled:cursor-not-allowed disabled:opacity-40" style={{ backgroundColor: 'var(--pb-accent)' }}>
-              Generate photo
+            <button type="button" onClick={() => void generateTryOn()} disabled={!consent || !productFrame || state !== 'idle' || true} className="w-full px-4 py-3 text-xs uppercase tracking-[0.06em] text-white disabled:cursor-not-allowed disabled:opacity-40" style={{ backgroundColor: 'var(--pb-accent)' }}>
+              Generate photo on Shopify
             </button>
             <p className="text-[11px] leading-relaxed text-[var(--pb-text-muted)]">
-              This is an AI-generated visual preview, not a size, scale or fit measurement. Bag details may not be reproduced exactly.
+              This is a non-generating design preview. The Shopify version will create an illustrative AI image, not a size, scale or fit measurement. Bag details may not be reproduced exactly.
             </p>
           </div>
         ) : null}
