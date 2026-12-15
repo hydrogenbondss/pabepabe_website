@@ -91,3 +91,10 @@ Reviewed the public home page, product collection, About Us page, one representa
 5. Complete consent, provider retention, generation limits/rate limiting and output disclaimers before launch.
 6. Standardise PDP measurements/material/care information and proofread the English copy.
 7. Improve React preview performance and complete its Shopify commerce integration only if the custom React storefront is still intended to replace the native Shopify theme.
+
+
+### Flute Boston pilot notes
+
+- The current Shopify product page lists four finishes: Black Croc, Classic Black, White and Brown Nubuck, plus a product gallery. This gives a sensible first pilot, provided the selected finish is passed to the provider as the exact matching product image.
+- The visible product description describes shoulder straps and a spacious interior, but does not state the product's height, width, depth, strap drop, weight or capacity. Add verified measurements to this PDP before launching a try-on preview.
+- Keep the generated output labelled as a styling preview. Do not claim that the image verifies bag scale, capacity, strap drop or physical fit.
