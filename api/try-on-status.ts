@@ -1,68 +1,73 @@
-const DEFAULT_ALLOWED_ORIGINS = [
+type ApiRequest = {
+  method?: string;
+  headers: Record<string, string | string[] | undefined>;
+  query?: Record<string, string | string[] | undefined>;
+};
+type ApiResponse = {
+  setHeader(name: string, value: string): void;
+  status(code: number): ApiResponse;
+  json(body: unknown): void;
+  end(): void;
+};
+
+const DEFAULT_ALLOWED_ORIGINS = new Set([
   "https://pabepabeofficial.com",
   "https://www.pabepabeofficial.com",
-];
+]);
 
-function allowedOrigins(): Set<string> {
-  const configured = (process.env.PHOTO_TRYON_ALLOWED_ORIGINS || "")
-    .split(",")
-    .map((value) => value.trim())
-    .filter(Boolean);
-  return new Set([...DEFAULT_ALLOWED_ORIGINS, ...configured]);
+function header(req: ApiRequest, name: string): string {
+  const value = req.headers[name.toLowerCase()];
+  return Array.isArray(value) ? value[0] || "" : value || "";
 }
 
-function isAllowedOrigin(request: Request): boolean {
-  const origin = request.headers.get("origin");
+function isAllowedOrigin(req: ApiRequest): boolean {
+  const origin = header(req, "origin");
   if (!origin) return true;
-  try {
-    if (origin === new URL(request.url).origin) return true;
-  } catch {
-    return false;
+  const host = header(req, "host");
+  if (host && origin === `https://${host}`) return true;
+  const configured = (process.env.PHOTO_TRYON_ALLOWED_ORIGINS || "")
+    .split(",").map((value) => value.trim()).filter(Boolean);
+  return DEFAULT_ALLOWED_ORIGINS.has(origin) || configured.includes(origin);
+}
+
+function respond(req: ApiRequest, res: ApiResponse, status: number, body: unknown): void {
+  const origin = header(req, "origin");
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("Vary", "Origin");
+  if (origin && isAllowedOrigin(req)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Max-Age", "600");
   }
-  return allowedOrigins().has(origin);
+  res.status(status).json(body);
 }
 
-function jsonResponse(request: Request, body: unknown, status = 200): Response {
-  const headers = new Headers({
-    "Content-Type": "application/json; charset=utf-8",
-    "Cache-Control": "no-store",
-    "Vary": "Origin",
-  });
-  const origin = request.headers.get("origin");
-  if (origin && isAllowedOrigin(request)) {
-    headers.set("Access-Control-Allow-Origin", origin);
-    headers.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    headers.set("Access-Control-Allow-Headers", "Content-Type");
-    headers.set("Access-Control-Max-Age", "600");
+export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {
+  if (req.method === "OPTIONS") {
+    if (!isAllowedOrigin(req)) return respond(req, res, 403, { error: "Origin not allowed." });
+    const origin = header(req, "origin");
+    if (origin) {
+      res.setHeader("Access-Control-Allow-Origin", origin);
+      res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+      res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+      res.setHeader("Access-Control-Max-Age", "600");
+      res.setHeader("Vary", "Origin");
+    }
+    res.status(204).end();
+    return;
   }
-  return new Response(JSON.stringify(body), { status, headers });
-}
-
-function optionsResponse(request: Request): Response {
-  if (!isAllowedOrigin(request)) return new Response(null, { status: 403 });
-  return new Response(null, { status: 204, headers: {
-    "Access-Control-Allow-Origin": request.headers.get("origin") || new URL(request.url).origin,
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
-    "Access-Control-Max-Age": "600",
-    "Vary": "Origin",
-  }});
-}
-
-
-export function OPTIONS(request: Request): Response {
-  return optionsResponse(request);
-}
-
-export async function GET(request: Request): Promise<Response> {
-  if (!isAllowedOrigin(request)) return jsonResponse(request, { error: "Origin not allowed." }, 403);
+  if (req.method !== "GET") return respond(req, res, 405, { error: "Method not allowed." });
+  if (!isAllowedOrigin(req)) return respond(req, res, 403, { error: "Origin not allowed." });
   if (process.env.PHOTO_TRYON_ENABLED !== "true" || !process.env.FASHN_API_KEY) {
-    return jsonResponse(request, { error: "Photo generation is not enabled." }, 503);
+    return respond(req, res, 503, { error: "Photo generation is not enabled." });
   }
 
-  const id = new URL(request.url).searchParams.get("id") || "";
+  const rawId = req.query?.id;
+  const id = Array.isArray(rawId) ? rawId[0] || "" : rawId || "";
   if (!/^[A-Za-z0-9_-]{8,100}$/.test(id)) {
-    return jsonResponse(request, { error: "Invalid generation request." }, 400);
+    return respond(req, res, 400, { error: "Invalid generation request." });
   }
 
   try {
@@ -72,23 +77,19 @@ export async function GET(request: Request): Promise<Response> {
       signal: AbortSignal.timeout(12000),
     });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      return jsonResponse(request, { error: "Could not retrieve the generated photo." }, 502);
-    }
-
+    if (!response.ok) return respond(req, res, 502, { error: "Could not retrieve the generated photo." });
     if (data.status === "failed") {
-      return jsonResponse(request, { status: "failed", error: "The image could not be generated. Please try another photo." });
+      return respond(req, res, 200, { status: "failed", error: "The image could not be generated. Please try another photo." });
     }
     if (data.status !== "completed") {
-      return jsonResponse(request, { status: data.status || "processing" });
+      return respond(req, res, 200, { status: data.status || "processing" });
     }
-
     const image = Array.isArray(data.output) ? data.output[0] : null;
     if (typeof image !== "string" || !image.startsWith("data:image/")) {
-      return jsonResponse(request, { error: "The generated image was not returned in the expected private format." }, 502);
+      return respond(req, res, 502, { error: "The generated image was not returned in the expected private format." });
     }
-    return jsonResponse(request, { status: "completed", image });
+    return respond(req, res, 200, { status: "completed", image });
   } catch {
-    return jsonResponse(request, { error: "The image service could not be reached. Please try again." }, 502);
+    return respond(req, res, 502, { error: "The image service could not be reached. Please try again." });
   }
 }
