@@ -188,7 +188,7 @@ export function PhotoTryOnPanel({
         <div>
           <p className="text-sm text-[var(--pb-accent)]">A photo of you, with the piece.</p>
           <p className="mt-1 text-xs leading-relaxed text-[var(--pb-text-secondary)]">
-            Take a portrait or upload one from your device. We’ll generate an image showing this bag on you.
+            Take a photo or upload a portrait. You can review the image here before using the Shopify photo try-on.
           </p>
         </div>
 
@@ -204,6 +204,29 @@ export function PhotoTryOnPanel({
                 Choose a clear, well-lit photo where your shoulders and upper body are visible.
               </p>
             </div>
+          )}
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {cameraOpen ? (
+            <>
+              <button type="button" onClick={() => void capturePhoto()} className="inline-flex items-center gap-2 px-4 py-2.5 text-xs text-white" style={{ backgroundColor: 'var(--pb-accent)' }}>
+                <Camera className="h-3.5 w-3.5" /> Capture photo
+              </button>
+              <button type="button" onClick={closeCamera} className="inline-flex items-center gap-2 border px-4 py-2.5 text-xs" style={{ borderColor: 'var(--pb-border)' }}>
+                <X className="h-3.5 w-3.5" /> Cancel
+              </button>
+            </>
+          ) : (
+            <>
+              <button type="button" onClick={() => void openCamera()} disabled={cameraBusy} className="inline-flex items-center gap-2 px-4 py-2.5 text-xs text-white disabled:opacity-50" style={{ backgroundColor: 'var(--pb-accent)' }}>
+                <Camera className="h-3.5 w-3.5" /> {cameraBusy ? 'Opening camera…' : 'Take a photo'}
+              </button>
+              <button type="button" onClick={() => fileInputRef.current?.click()} className="inline-flex items-center gap-2 border px-4 py-2.5 text-xs text-[var(--pb-accent)]" style={{ borderColor: 'var(--pb-border)' }}>
+                <Upload className="h-3.5 w-3.5" /> Upload a photo
+              </button>
+              <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => void handleFileChange(event)} className="hidden" aria-label="Upload a photo" />
+            </>
           )}
         </div>
 
