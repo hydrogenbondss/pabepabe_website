@@ -139,7 +139,7 @@
         const variant = this.variantMap.get(String(target.value));
         if (variant) this.selectVariant(variant);
       });
-      this.root.addEventListener('shopify:variant-change', (event) => {
+      document.addEventListener('shopify:variant-change', (event) => {
         const variantId = event.detail?.variant?.id;
         const variant = this.variantMap.get(String(variantId));
         if (variant) this.selectVariant(variant);
@@ -229,7 +229,7 @@
         return;
       }
       try {
-        this.setPhoto(await blobToDataUrl(blob));
+        this.setPhoto(await preparePhoto(blob));
       } catch (error) {
         this.showError(error.message || 'Could not prepare this photo.');
       }
