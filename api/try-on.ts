@@ -11,6 +11,7 @@ type ApiResponse = {
 };
 
 const MAX_MODEL_IMAGE_LENGTH = 3_800_000;
+const MAX_PRODUCT_IMAGE_LENGTH = 3_800_000;
 const DEFAULT_ALLOWED_ORIGINS = new Set([
   "https://pabepabeofficial.com",
   "https://www.pabepabeofficial.com",
@@ -99,8 +100,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
       modelImage.length > MAX_MODEL_IMAGE_LENGTH) {
     return respond(req, res, 400, { error: "Please use a JPG photo under 2.8 MB after compression." });
   }
-  if (!productImageIsAllowed(productImage, req)) {
-    return respond(req, res, 400, { error: "The selected product image is not on an approved store domain." });
+  const productImageIsDataUri =
+    /^data:image\\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(productImage) &&
+    productImage.length <= MAX_PRODUCT_IMAGE_LENGTH;
+  if (!productImageIsDataUri && !productImageIsAllowed(productImage, req)) {
+    return respond(req, res, 400, { error: "The selected product image is not on an approved store domain or valid image data URI." });
   }
 
   try {
