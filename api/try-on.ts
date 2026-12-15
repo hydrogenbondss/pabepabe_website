@@ -1,61 +1,56 @@
+type ApiRequest = {
+  method?: string;
+  headers: Record<string, string | string[] | undefined>;
+  body?: unknown;
+};
+type ApiResponse = {
+  setHeader(name: string, value: string): void;
+  status(code: number): ApiResponse;
+  json(body: unknown): void;
+  end(): void;
+};
+
 const MAX_MODEL_IMAGE_LENGTH = 3_800_000;
-const DEFAULT_ALLOWED_ORIGINS = [
+const DEFAULT_ALLOWED_ORIGINS = new Set([
   "https://pabepabeofficial.com",
   "https://www.pabepabeofficial.com",
-];
+]);
 
-function allowedOrigins(): Set<string> {
-  const configured = (process.env.PHOTO_TRYON_ALLOWED_ORIGINS || "")
-    .split(",")
-    .map((value) => value.trim())
-    .filter(Boolean);
-  return new Set([...DEFAULT_ALLOWED_ORIGINS, ...configured]);
+function header(req: ApiRequest, name: string): string {
+  const value = req.headers[name.toLowerCase()];
+  return Array.isArray(value) ? value[0] || "" : value || "";
 }
 
-function isAllowedOrigin(request: Request): boolean {
-  const origin = request.headers.get("origin");
+function isAllowedOrigin(req: ApiRequest): boolean {
+  const origin = header(req, "origin");
   if (!origin) return true;
-  try {
-    if (origin === new URL(request.url).origin) return true;
-  } catch {
-    return false;
+  const host = header(req, "host");
+  if (host && origin === `https://${host}`) return true;
+  const configured = (process.env.PHOTO_TRYON_ALLOWED_ORIGINS || "")
+    .split(",").map((value) => value.trim()).filter(Boolean);
+  return DEFAULT_ALLOWED_ORIGINS.has(origin) || configured.includes(origin);
+}
+
+function respond(req: ApiRequest, res: ApiResponse, status: number, body: unknown): void {
+  const origin = header(req, "origin");
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("Vary", "Origin");
+  if (origin && isAllowedOrigin(req)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Max-Age", "600");
   }
-  return allowedOrigins().has(origin);
+  res.status(status).json(body);
 }
 
-function jsonResponse(request: Request, body: unknown, status = 200): Response {
-  const headers = new Headers({
-    "Content-Type": "application/json; charset=utf-8",
-    "Cache-Control": "no-store",
-    "Vary": "Origin",
-  });
-  const origin = request.headers.get("origin");
-  if (origin && isAllowedOrigin(request)) {
-    headers.set("Access-Control-Allow-Origin", origin);
-    headers.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    headers.set("Access-Control-Allow-Headers", "Content-Type");
-    headers.set("Access-Control-Max-Age", "600");
-  }
-  return new Response(JSON.stringify(body), { status, headers });
-}
-
-function optionsResponse(request: Request): Response {
-  if (!isAllowedOrigin(request)) return new Response(null, { status: 403 });
-  return new Response(null, { status: 204, headers: {
-    "Access-Control-Allow-Origin": request.headers.get("origin") || new URL(request.url).origin,
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
-    "Access-Control-Max-Age": "600",
-    "Vary": "Origin",
-  }});
-}
-
-function productImageIsAllowed(value: string, request: Request): boolean {
+function productImageIsAllowed(value: string, req: ApiRequest): boolean {
   try {
     const url = new URL(value);
     if (url.protocol !== "https:") return false;
-    const requestHost = new URL(request.url).hostname;
-    return url.hostname === requestHost ||
+    const host = header(req, "host").split(":")[0];
+    return url.hostname === host ||
       url.hostname === "cdn.shopify.com" ||
       url.hostname === "pabepabeofficial.com" ||
       url.hostname === "www.pabepabeofficial.com";
@@ -64,38 +59,48 @@ function productImageIsAllowed(value: string, request: Request): boolean {
   }
 }
 
-export function OPTIONS(request: Request): Response {
-  return optionsResponse(request);
-}
-
-export async function POST(request: Request): Promise<Response> {
-  if (!isAllowedOrigin(request)) return jsonResponse(request, { error: "Origin not allowed." }, 403);
+export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {
+  if (req.method === "OPTIONS") {
+    if (!isAllowedOrigin(req)) return respond(req, res, 403, { error: "Origin not allowed." });
+    const origin = header(req, "origin");
+    if (origin) {
+      res.setHeader("Access-Control-Allow-Origin", origin);
+      res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+      res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+      res.setHeader("Access-Control-Max-Age", "600");
+      res.setHeader("Vary", "Origin");
+    }
+    res.status(204).end();
+    return;
+  }
+  if (req.method !== "POST") return respond(req, res, 405, { error: "Method not allowed." });
+  if (!isAllowedOrigin(req)) return respond(req, res, 403, { error: "Origin not allowed." });
   if (process.env.PHOTO_TRYON_ENABLED !== "true") {
-    return jsonResponse(request, { error: "Photo try-on is being prepared and is not enabled yet." }, 503);
+    return respond(req, res, 503, { error: "Photo try-on is being prepared and is not enabled yet." });
   }
   const apiKey = process.env.FASHN_API_KEY;
   if (!apiKey) {
-    return jsonResponse(request, { error: "Photo generation is not connected yet. Please contact the studio." }, 503);
+    return respond(req, res, 503, { error: "Photo generation is not connected yet. Please contact the studio." });
   }
 
-  let payload: { modelImage?: unknown; productImage?: unknown; consent?: unknown };
-  try {
-    payload = await request.json();
-  } catch {
-    return jsonResponse(request, { error: "Invalid request body." }, 400);
+  const payload = typeof req.body === "string"
+    ? (() => { try { return JSON.parse(req.body); } catch { return null; } })()
+    : req.body;
+  if (!payload || typeof payload !== "object") {
+    return respond(req, res, 400, { error: "Invalid request body." });
   }
-
-  const modelImage = typeof payload.modelImage === "string" ? payload.modelImage : "";
-  const productImage = typeof payload.productImage === "string" ? payload.productImage : "";
-  if (payload.consent !== true) {
-    return jsonResponse(request, { error: "Please confirm the photo-processing consent." }, 400);
+  const data = payload as { modelImage?: unknown; productImage?: unknown; consent?: unknown };
+  const modelImage = typeof data.modelImage === "string" ? data.modelImage : "";
+  const productImage = typeof data.productImage === "string" ? data.productImage : "";
+  if (data.consent !== true) {
+    return respond(req, res, 400, { error: "Please confirm the photo-processing consent." });
   }
   if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(modelImage) ||
       modelImage.length > MAX_MODEL_IMAGE_LENGTH) {
-    return jsonResponse(request, { error: "Please use a JPG photo under 2.8 MB after compression." }, 400);
+    return respond(req, res, 400, { error: "Please use a JPG photo under 2.8 MB after compression." });
   }
-  if (!productImageIsAllowed(productImage, request)) {
-    return jsonResponse(request, { error: "The selected product image is not on an approved store domain." }, 400);
+  if (!productImageIsAllowed(productImage, req)) {
+    return respond(req, res, 400, { error: "The selected product image is not on an approved store domain." });
   }
 
   try {
@@ -119,12 +124,12 @@ export async function POST(request: Request): Promise<Response> {
       }),
       signal: AbortSignal.timeout(20000),
     });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok || typeof data.id !== "string") {
-      return jsonResponse(request, { error: "The image provider could not start this try-on. Please try again." }, 502);
+    const responseData = await response.json().catch(() => ({}));
+    if (!response.ok || typeof responseData.id !== "string") {
+      return respond(req, res, 502, { error: "The image provider could not start this try-on. Please try again." });
     }
-    return jsonResponse(request, { id: data.id });
+    return respond(req, res, 200, { id: responseData.id });
   } catch {
-    return jsonResponse(request, { error: "The image service could not be reached. Please try again." }, 502);
+    return respond(req, res, 502, { error: "The image service could not be reached. Please try again." });
   }
 }
