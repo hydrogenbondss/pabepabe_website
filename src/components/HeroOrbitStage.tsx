@@ -1,14 +1,12 @@
-import { useEffect, useRef, useState, type MutableRefObject, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { getHeroSpecForProduct } from '../data/catalog';
 import type { ProductItem } from '../types/store';
 
 interface HeroOrbitStageProps {
   products: ProductItem[];
-  scrollSignalRef: MutableRefObject<number>;
   stageRevealed?: boolean;
   onTexturesProgress?: (loaded: number, total: number) => void;
-  onSlideAvailability?: (canLeft: boolean, canRight: boolean) => void;
   onInspectProduct: (product: ProductItem, variantId?: string) => void;
 }
 
@@ -25,10 +23,8 @@ function signedCircularDistance(index: number, activeIndex: number, length: numb
 
 export function HeroOrbitStage({
   products,
-  scrollSignalRef,
   stageRevealed = true,
   onTexturesProgress,
-  onSlideAvailability,
   onInspectProduct,
 }: HeroOrbitStageProps) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -39,6 +35,14 @@ export function HeroOrbitStage({
   const pointerStartRef = useRef<{ x: number; pointerId: number } | null>(null);
   const suppressClickRef = useRef(false);
   const loadedImagesRef = useRef<Set<string>>(new Set());
+  const progressKeyRef = useRef('');
+  const onTexturesProgressRef = useRef(onTexturesProgress);
+  onTexturesProgressRef.current = onTexturesProgress;
+  const productsKey = products.map((product) => product.handle).join('|');
+  if (progressKeyRef.current !== productsKey) {
+    progressKeyRef.current = productsKey;
+    loadedImagesRef.current.clear();
+  }
 
   const count = products.length;
   const safeActiveIndex = clampIndex(activeIndex, count);
@@ -60,28 +64,13 @@ export function HeroOrbitStage({
 
   useEffect(() => {
     setActiveIndex((current) => clampIndex(current, products.length));
-    loadedImagesRef.current.clear();
-    const total = products.length + 1;
-    onTexturesProgress?.(1, total);
-    onSlideAvailability?.(products.length > 1, products.length > 1);
-  }, [products, onTexturesProgress, onSlideAvailability]);
-
-  useEffect(() => {
-    if (count <= 1) return;
-    const interval = window.setInterval(() => {
-      const signal = scrollSignalRef.current;
-      if (!signal) return;
-      scrollSignalRef.current = 0;
-      const steps = Math.max(1, Math.round(Math.abs(signal) / 340));
-      setActiveIndex((current) => clampIndex(current + (signal > 0 ? steps : -steps), count));
-    }, 60);
-    return () => window.clearInterval(interval);
-  }, [count, scrollSignalRef]);
+    onTexturesProgressRef.current?.(loadedImagesRef.current.size + 1, products.length + 1);
+  }, [productsKey, count]);
 
   const markImageLoaded = (handle: string) => {
     if (loadedImagesRef.current.has(handle)) return;
     loadedImagesRef.current.add(handle);
-    onTexturesProgress?.(loadedImagesRef.current.size + 1, count + 1);
+    onTexturesProgressRef.current?.(loadedImagesRef.current.size + 1, count + 1);
   };
 
   const finishDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
