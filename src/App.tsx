@@ -751,6 +751,8 @@ export function App() {
             <HeroBagRail
               products={heroProducts}
               allProducts={PRODUCT_CATALOG}
+              currency={currency}
+              onAddToBag={handleAddToBag}
               isStudioMode={isStudioMode}
               stageRevealed={stageRevealed}
               onTexturesProgress={(loaded, total) => setHeroProgress({ loaded, total })}
