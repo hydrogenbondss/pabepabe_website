@@ -264,10 +264,12 @@ export function HeroBagRail({
         )}
       </div>
 
-      {/* Circular collection showcase replacing the individual metal pedestals */}
+      {/* Interactive bag carousel */}
       <div id="hero-orbit-stage" className="relative bg-white">
         <HeroOrbitStage
           products={products}
+          currency={currency}
+          onAddToBag={onAddToBag}
           stageRevealed={stageRevealed}
           onTexturesProgress={onTexturesProgress}
           onInspectProduct={(product, variantId) =>
@@ -396,7 +398,7 @@ export function HeroBagRail({
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => toggleHandleOnStand(item.handle)}
+                    onClick={() => toggleHandleInCollection(item.handle)}
                     className={`group flex flex-col justify-between border p-3 text-left transition-colors cursor-pointer ${
                       isSelected
                         ? 'border-[var(--pb-accent)] bg-[var(--pb-surface)]'
