@@ -7,7 +7,7 @@ import {
   X,
 } from 'lucide-react';
 import { CAMPAIGN_MEDIA, HERO_RAIL_HANDLES } from '../data/catalog';
-import { ProductItem } from '../types/store';
+import { CurrencyCode, ProductItem } from '../types/store';
 import { HeroOrbitStage } from './HeroOrbitStage';
 
 export type HeroMediaScene = 'campaign' | 'campaign-two';
@@ -15,6 +15,8 @@ export type HeroMediaScene = 'campaign' | 'campaign-two';
 interface HeroBagRailProps {
   products: ProductItem[];
   allProducts: ProductItem[];
+  currency: CurrencyCode;
+  onAddToBag: (product: ProductItem, variantId: string) => void;
   isStudioMode?: boolean;
   stageRevealed?: boolean;
   onTexturesProgress?: (loaded: number, total: number) => void;
@@ -30,6 +32,8 @@ const HERO_MEDIA_SCENES: { id: HeroMediaScene; ariaLabel: string }[] = [
 export function HeroBagRail({
   products,
   allProducts,
+  currency,
+  onAddToBag,
   isStudioMode = false,
   stageRevealed = true,
   onTexturesProgress,
@@ -122,7 +126,7 @@ export function HeroBagRail({
   return (
     <section
       id="bag-rail"
-      aria-label="Campaign Film & Circular Collection"
+      aria-label="Campaign Film & Featured Bag Carousel"
       className="relative overflow-hidden bg-white"
     >
       {/* Desktop: Full-Screen Side-by-Side [][] Portrait Films | Mobile: Full-Screen Single Frame + Bottom-Right 2-Dot Switcher */}
@@ -292,13 +296,13 @@ export function HeroBagRail({
             >
               <div>
                 <p className="text-[length:var(--pb-fs-ui)] text-[var(--pb-text-muted)]">
-                  Collection Display Curator
+                  Featured Bag Curator
                 </p>
                 <h2
                   id="hero-curator-title"
                   className="font-display text-xl font-normal text-[var(--pb-accent)] mt-1"
                 >
-                  Choose Bags for Collection Display
+                  Choose Bags for the Featured Carousel
                 </h2>
               </div>
 
@@ -319,7 +323,7 @@ export function HeroBagRail({
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="text-[length:var(--pb-fs-ui)] font-medium text-[var(--pb-accent)]">
-                  Current Display Order
+                  Carousel Order
                 </span>
                 <button
                   type="button"
@@ -362,8 +366,8 @@ export function HeroBagRail({
                     {products.length > 1 && (
                       <button
                         type="button"
-                        onClick={() => toggleHandleOnStand(item.handle)}
-                        aria-label={`Remove ${item.name} from collection display`}
+                        onClick={() => toggleHandleInCollection(item.handle)}
+                        aria-label={`Remove ${item.name} from the carousel`}
                         className="pl-0.5 text-[#B91C1C] hover:opacity-75 cursor-pointer"
                       >
                         ×
