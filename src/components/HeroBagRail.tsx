@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
-  ChevronLeft,
-  ChevronRight,
   Plus,
   RotateCcw,
   SlidersHorizontal,
@@ -10,7 +8,7 @@ import {
 } from 'lucide-react';
 import { CAMPAIGN_MEDIA, HERO_RAIL_HANDLES } from '../data/catalog';
 import { ProductItem } from '../types/store';
-import { HeroWebGLStage } from './HeroWebGLStage';
+import { HeroOrbitStage } from './HeroOrbitStage';
 
 export type HeroMediaScene = 'campaign' | 'campaign-two';
 
@@ -40,14 +38,11 @@ export function HeroBagRail({
 }: HeroBagRailProps) {
   const [curatorOpen, setCuratorOpen] = useState(false);
   const [curatorSearch, setCuratorSearch] = useState('');
-  const [canSlideLeft, setCanSlideLeft] = useState(false);
-  const [canSlideRight, setCanSlideRight] = useState(products.length > 1);
   const [activeMedia, setActiveMedia] = useState<HeroMediaScene>('campaign');
   const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth < 768 : false
   );
 
-  const scrollSignalRef = useRef<number>(0);
   const videoRefs = useRef<Record<HeroMediaScene, HTMLVideoElement | null>>({
     campaign: null,
     'campaign-two': null,
@@ -102,11 +97,7 @@ export function HeroBagRail({
     );
   }, [allProducts, curatorSearch]);
 
-  const scrollRackBy = (offsetPx: number) => {
-    scrollSignalRef.current += offsetPx;
-  };
-
-  const toggleHandleOnStand = (handle: string) => {
+  const toggleHandleInCollection = (handle: string) => {
     const current = products.map((p) => p.handle);
     if (current.includes(handle)) {
       if (current.length <= 1) return;
@@ -131,7 +122,7 @@ export function HeroBagRail({
   return (
     <section
       id="bag-rail"
-      aria-label="Campaign Film & Pedestal Bag Showcase"
+      aria-label="Campaign Film & Circular Collection"
       className="relative overflow-hidden bg-white"
     >
       {/* Desktop: Full-Screen Side-by-Side [][] Portrait Films | Mobile: Full-Screen Single Frame + Bottom-Right 2-Dot Switcher */}
@@ -264,61 +255,21 @@ export function HeroBagRail({
             className="absolute right-6 bottom-6 z-20 inline-flex items-center gap-1.5 border border-white/50 bg-black/40 px-3 py-1.5 text-[length:var(--pb-fs-ui)] text-white hover:bg-black/65 transition-colors cursor-pointer"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Stands</span>
+            <span>Collection</span>
           </button>
         )}
       </div>
 
-      {/* Seamless Showroom Pedestal Stands Stage (~1/2 inch gap below full-screen videos) */}
-      <div
-        id="hero-pedestal-stage"
-        className="group/pedestal relative bg-white pt-10 sm:pt-12 pb-4"
-      >
-        <div className="relative mx-auto max-w-[1440px]">
-          <HeroWebGLStage
-            products={products}
-            scrollSignalRef={scrollSignalRef}
-            stageRevealed={stageRevealed}
-            onTexturesProgress={onTexturesProgress}
-            onSlideAvailability={(canLeft, canRight) => {
-              setCanSlideLeft(canLeft);
-              setCanSlideRight(canRight);
-            }}
-            onInspectProduct={(product, variantId) =>
-              onInspectProduct(product, false, variantId)
-            }
-          />
-
-          <button
-            type="button"
-            disabled={!canSlideLeft}
-            onClick={() => scrollRackBy(-340)}
-            aria-label="Slide pedestal rail left"
-            className={`inline-flex absolute left-2.5 sm:left-4 top-[42%] -translate-y-1/2 z-30 h-9 w-9 items-center justify-center border bg-white/95 text-[var(--pb-accent)] transition-opacity duration-200 cursor-pointer disabled:pointer-events-none ${
-              canSlideLeft
-                ? 'opacity-85 md:opacity-0 md:group-hover/pedestal:opacity-100 focus-visible:opacity-100 hover:bg-[var(--pb-surface)]'
-                : 'opacity-0'
-            }`}
-            style={{ borderColor: 'var(--pb-border)' }}
-          >
-            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            disabled={!canSlideRight}
-            onClick={() => scrollRackBy(340)}
-            aria-label="Slide pedestal rail right"
-            className={`inline-flex absolute right-2.5 sm:right-4 top-[42%] -translate-y-1/2 z-30 h-9 w-9 items-center justify-center border bg-white/95 text-[var(--pb-accent)] transition-opacity duration-200 cursor-pointer disabled:pointer-events-none ${
-              canSlideRight
-                ? 'opacity-85 md:opacity-0 md:group-hover/pedestal:opacity-100 focus-visible:opacity-100 hover:bg-[var(--pb-surface)]'
-                : 'opacity-0'
-            }`}
-            style={{ borderColor: 'var(--pb-border)' }}
-          >
-            <ChevronRight className="w-4 h-4" aria-hidden="true" />
-          </button>
-        </div>
+      {/* Circular collection showcase replacing the individual metal pedestals */}
+      <div id="hero-orbit-stage" className="relative bg-white">
+        <HeroOrbitStage
+          products={products}
+          stageRevealed={stageRevealed}
+          onTexturesProgress={onTexturesProgress}
+          onInspectProduct={(product, variantId) =>
+            onInspectProduct(product, false, variantId)
+          }
+        />
       </div>
 
       {/* Curator Modal (Accessible via ?studio=1) */}
@@ -341,13 +292,13 @@ export function HeroBagRail({
             >
               <div>
                 <p className="text-[length:var(--pb-fs-ui)] text-[var(--pb-text-muted)]">
-                  Stand Display Curator
+                  Collection Display Curator
                 </p>
                 <h2
                   id="hero-curator-title"
                   className="font-display text-xl font-normal text-[var(--pb-accent)] mt-1"
                 >
-                  Choose Bags to Hang in Stand Display
+                  Choose Bags for Collection Display
                 </h2>
               </div>
 
@@ -412,7 +363,7 @@ export function HeroBagRail({
                       <button
                         type="button"
                         onClick={() => toggleHandleOnStand(item.handle)}
-                        aria-label={`Remove ${item.name} from stand`}
+                        aria-label={`Remove ${item.name} from collection display`}
                         className="pl-0.5 text-[#B91C1C] hover:opacity-75 cursor-pointer"
                       >
                         ×
@@ -465,12 +416,12 @@ export function HeroBagRail({
                         {isSelected ? (
                           <span className="inline-flex items-center gap-0.5 text-[var(--pb-accent)] font-medium">
                             <Check className="w-3 h-3" aria-hidden="true" />
-                            Hung
+                            Shown
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-0.5 text-[var(--pb-text-muted)] group-hover:text-[var(--pb-accent)]">
                             <Plus className="w-3 h-3" aria-hidden="true" />
-                            Hang
+                            Show
                           </span>
                         )}
                       </div>
