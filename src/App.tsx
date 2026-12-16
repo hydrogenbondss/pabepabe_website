@@ -747,7 +747,7 @@ export function App() {
             <h1 className="sr-only">
               PabePabe® Sculptural Leather Bags &amp; Objects
             </h1>
-            {/* Physical PabePabe® Store Pedestal Bag Display */}
+            {/* PabePabe® featured bag carousel */}
             <HeroBagRail
               products={heroProducts}
               allProducts={PRODUCT_CATALOG}
